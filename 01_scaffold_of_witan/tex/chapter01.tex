@@ -1,0 +1,103 @@
+\chapter{The Hook: Squaring the Circle}
+\label{ch:squaring_circle}
+
+Every great detective story begins with a locked room. In the history of mathematics, that locked room is the problem of \textbf{squaring the circle}.
+
+For more than two thousand years, geometers attempted to construct, using only an unmarked straightedge and a compass, a square whose area is exactly equal to that of a given circle. In 1882, Ferdinand von Lindemann finally closed the door on the classical problem by proving that $\pi$ is a transcendental number~\cite{lindemann1882}. Because $\pi$ cannot be the root of any polynomial equation with rational coefficients, it cannot be constructed in a finite number of Euclidean steps. Case closed.
+
+Or is it?
+
+\section{A Question of Framing}
+
+Consider the historical context in which the problem originated. Long before the nineteenth-century definition of transcendental numbers, ancient builders, surveyors, and astronomers worked in a world of physical ratios, chords, and integer proportions. To an ancient geometer, asking how to relate a circle to a square was not a trick question designed to waste centuries of effort; it was a practical engineering instruction.
+
+When we try to square a circle of radius $r = 1$ in isolation, we immediately collide with $\sqrt{\pi}$, which refuses to align with rational grid coordinates. However, if we construct the relationship step by step using pure compass-and-straightedge geometry---the \textbf{Quadrature Geometric Frame (QGF)}---a remarkably clean proportionality emerges.
+
+\section{The QGF Compass-and-Straightedge Solution}
+
+Begin with an arbitrary baseline $A$, choose an arbitrary center point $B$, and set an arbitrary compass opening $C$ to define the base radius $\overline{BC} = 5$. Around center $B$, this defines a circle of area:
+\begin{equation}
+	A_5 = \pi (\overline{BC})^2 = 25\pi \approx 78.53981634
+	\label{eq:area_circle_a5}
+\end{equation}
+
+Through pure Euclidean bisection using overlapping arcs (\textit{Vesica Piscis}), the construction unfolds without a single numerical ruler:
+\begin{enumerate}
+	\item A perpendicular line $G$ is erected through $B$, and a first \textit{Vesica Piscis} ($D$, spanning $2.5$ to $7.5$) establishes the vertical bisector line $E$ at radius $2.5$.
+	\item A second \textit{Vesica Piscis} ($F$) bisects the interval between $5$ and $7.5$, locating the exact rational pole at:
+	\begin{equation}
+		\overline{BF} = 5 + \frac{7.5 - 5}{2} = 6.25 = 2.5^2
+	\end{equation}
+	\item Drawing circle $H$ around $B$ with radius $\overline{BF} = 6.25$ and connecting its cardinal intersections along line $A$ and perpendicular $G$ produces an inscribed square of side length $\overline{BF}\sqrt{2}$, whose area is:
+	\begin{equation}
+		A_4 = \left(\overline{BF}\sqrt{2}\right)^2 = (6.25\sqrt{2})^2 = 78.125
+		\label{eq:area_square_a4}
+	\end{equation}
+\end{enumerate}
+
+Within the QGF coordinate system, the pole at $6.25$ is intersected by the reciprocal scaling factor $0.64 = \frac{4}{2.5^2}$, satisfying the exact identity $2.5^2 \times \frac{4}{2.5^2} = 4$.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=0.52]
+		% Baseline A and Perpendicular G through B (0,0)
+		\draw[dashed, gray!70] (-8.5,0) -- (9.5,0) node[right, black, font=\small] {$A$};
+		\draw[dashed, gray!70] (0,-8.5) -- (0,8.5) node[above, black, font=\small] {$G$};
+		
+		% Construction arcs (Vesica Piscis D and F)
+		\draw[dashed, red!40!gray, thin] (5,0) circle (5);
+		\draw[dashed, red!40!gray, thin] (2.5,0) circle (5);
+		\draw[dashed, red!40!gray, thin] (7.5,0) circle (5);
+		
+		% Vertical bisector lines E (at 2.5) and F (at 6.25)
+		\draw[dashed, gray!80] (2.5,-6.5) -- (2.5,6.8) node[above, black, font=\small] {$E$};
+		\draw[dashed, gray!80] (6.25,-6.5) -- (6.25,6.5) node[below right, black, font=\small] {$F$};
+		
+		% Circle A_5 (radius BC = 5, green)
+		\draw[very thick, green!55!black] (0,0) circle (5);
+		\node[green!45!black, font=\small] at (-3.8,-3.9) {$A_5$};
+		
+		% Circle H at pole radius 6.25 (dark red)
+		\draw[thick, red!65!black] (0,0) circle (6.25);
+		\node[red!65!black, font=\small] at (-4.9,4.7) {$H$};
+		
+		% Inscribed Square A_4 (vertices at (+-6.25,0) and (0,+-6.25))
+		\draw[very thick, red!75!black] (6.25,0) -- (0,6.25) -- (-6.25,0) -- (0,-6.25) -- cycle;
+		\node[red!75!black, font=\small] at (4.4,-4.4) {$A_4$};
+		
+		% Key points B, C, F
+		\fill[black] (0,0) circle (2.5pt) node[below left, font=\small] {$B$};
+		\fill[black] (5,0) circle (2.5pt) node[below left, font=\small] {$C$};
+		\fill[black] (6.25,0) circle (2.5pt);
+		\node[font=\small] at (8.2, 4.2) {$D$};
+	\end{tikzpicture}
+	\caption{The QGF Compass-and-Straightedge Solution: from arbitrary baseline $A$, center $B$, and radius $\overline{BC} = 5$ (circle $A_5$, green), successive \textit{Vesica Piscis} constructions ($D$ and $F$) establish the pole circle $H$ at radius $6.25 = 2.5^2$ and the inscribed square $A_4$ (red).}
+	\label{fig:qgf_solution}
+\end{figure}
+
+\section{The Quadrature Constant ($\qc$)}
+
+Compare the area of the circle $A_5$ in Equation~\eqref{eq:area_circle_a5} with the area of the constructed square $A_4$ in Equation~\eqref{eq:area_square_a4}. Their ratio defines the \textbf{Quadrature Constant} ($\qc$):
+
+\begin{equation}
+	\qc = \frac{A_5}{A_4} = \frac{25\pi}{78.125} = \frac{8\pi}{25} = \frac{2\pi}{2.5^2} \approx 1.0053096491487338
+	\label{eq:qc_def}
+\end{equation}
+
+Look closely at what this construction achieves. It does not violate Lindemann's theorem; $\pi$ remains transcendental. Instead, it reveals that the fundamental geometric coupling between a circle and a square is not exact equality ($1:1$), but a deterministic near-unity ratio of $\qc \approx 1.00531$, differing from unity by just over half a percent:
+
+\begin{equation}
+	\Delta = \qc - 1 \approx 0.00530965
+\end{equation}
+
+In physical geometry and astronomy, a slight near-unity offset is an engine. Just as the mismatch between the lunar month and the solar year drives the great precessional cycles of the heavens, the slight tension between circular area ($A_5 = 25\pi$) and rational square geometry ($A_4 = 78.125$) generates a deterministic stepping mechanism.
+
+\section{Like a Ladder Up the Wall}
+
+To visualize how discrete grid coordinates bridge the gap to continuous curves, imagine a ladder leaning against a vertical wall.
+
+At a $45^\circ$ angle, the base and the height are equal ($1:1$), giving a diagonal slope of $\sqrt{2}$---the exact diagonal scaling factor of the square $A_4$ ($\overline{BF}\sqrt{2}$). If we shift the base inward by half a unit while keeping the height fixed ($1:2$), the ladder steepens to an angle of $\arctan(2) \approx 63.43^\circ$, and its length becomes $\sqrt{1^2 + 2^2} = \sqrt{5} \approx 2.2360679$.
+
+Notice how $\sqrt{5}$ sits directly adjacent to our $2.5$ boundary ($2.5 = \frac{5}{2}$) and the base radius $\overline{BC} = 5$. By stepping a geometric frame between $45^\circ$ and $63.43^\circ$, ancient practitioners needed neither decimal expansions of $\pi$ nor infinite calculus. They could lock circular rotation to a rational grid using nothing more than a stretched cord and a compass.
+
+In the next chapter, we will see that the Egyptians, Babylonians, and megalithic builders of northwestern Europe were working inside this very same convex geometric frame
