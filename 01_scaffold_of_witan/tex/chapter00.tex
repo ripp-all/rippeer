@@ -1,0 +1,89 @@
+% !TeX encoding = UTF-8
+% !TeX program = pdflatex
+% ArXiv pdf output = 1
+% \pdfoutput=1
+
+\documentclass[11pt,a4paper,twoside,openright]{book}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{geometry}
+\geometry{margin=2.8cm}
+
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{float}
+\usepackage[normalem]{ulem}
+\usepackage{booktabs}
+\usepackage{csquotes}
+\usepackage{microtype}
+
+% TikZ Libraries
+\usepackage{tikz, fp}
+\usepackage{tkz-euclide}
+\usetikzlibrary{math, intersections, calc, arrows.meta, positioning}
+\usepackage{pgffor, pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Hyperlinks & Metadata
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+	pdftitle={The Scaffold of Witan: An Ancient Introduction to New Science},
+	pdfauthor={J. Helenklaken},
+	pdfsubject={Geometry, Paleoclimatology, Number Theory, and Ancient Metrology}
+}
+
+% Custom Mathematical Macros
+\newcommand{\qc}{\mathrm{qc}}
+\newcommand{\My}{\mathrm{My}}
+\newcommand{\Rc}{\mathrm{Rc}}
+
+\title{\Huge \textbf{The Scaffold of Witan}\\[0.6em]
+	\Large \textit{An Ancient Introduction to New Science}}
+\author{J. Helenklaken}
+\date{February 2025}
+
+\begin{document}
+	
+	\frontmatter
+	\maketitle
+	
+	\chapter*{Preface \& License}
+	\addcontentsline{toc}{chapter}{Preface \& License}
+	This work is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0). 
+	
+	\noindent\textbf{The Two-Volume Architecture:} This first volume, \textit{The Scaffold of Witan}, serves as a conceptual, historical, and empirical introduction for the general reader. It demonstrates how an ancient geometric instruction set predicts paleoclimatic transitions with statistical precision. Readers seeking the formal number-theoretic derivations, prime spectra, Riemann zeta zero analysis, and falsifiable cosmological predictions are invited to consult the companion volume, \textit{On the Volume of Number, $\zeta$ Zeros, and Particle Repulsion} (Volume II).
+	
+	\tableofcontents
+	
+	\mainmatter
+	\include{./tex/chapter00}
+	\include{./tex/chapter01}
+	\include{./tex/chapter02}
+	\include{./tex/chapter03}
+	\include{./tex/chapter04}
+	\include{./tex/chapter05}
+	
+	\backmatter
+	\begin{thebibliography}{9}
+		
+		\bibitem{kutateladze2008}
+		Kutateladze, S. S. (2008). \textit{Alexandrov, Mal'tsev, and Lurie: Convexity and Harpedonaptae}. Siberian Mathematical Journal / Vladikavkaz Mathematical Journal.
+		
+		\bibitem{lindemann1882}
+		von Lindemann, F. (1882). \textit{Ueber die Zahl $\pi$}. Mathematische Annalen, 20, 213--225.
+		
+		\bibitem{santillana1969}
+		de Santillana, G., \& von Dechend, H. (1969). \textit{Hamlet's Mill: An Essay Investigating the Origins of Human Knowledge and Its Transmission Through Myth}. Gambit.
+		
+		\bibitem{thom1967}
+		Thom, A. (1967). \textit{Megalithic Sites in Britain}. Oxford University Press.
+		
+		\bibitem{intimate}
+		Rasmussen, S. O., et al. (2014). \textit{A stratigraphic framework for abrupt climatic changes during the Last Glacial Period based on three synchronized Greenland ice-core records: refining and extending the INTIMATE event stratigraphy}. Quaternary Science Reviews, 106, 14--28.
+		
+	\end{thebibliography}
+	
+\end{document}
