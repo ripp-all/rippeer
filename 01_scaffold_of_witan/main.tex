@@ -1,76 +1,89 @@
-\chapter{The Hook: Squaring the Circle}
-\label{ch:squaring_circle}
+% !TeX encoding = UTF-8
+% !TeX program = pdflatex
+% ArXiv pdf output = 1
+% \pdfoutput=1
 
-Every great detective story begins with a locked room. In the history of mathematics, that locked room is the problem of \textbf{squaring the circle}.
+\documentclass[11pt,a4paper,twoside,openright]{book}
 
-For more than two thousand years, geometers attempted to construct, using only an unmarked straightedge and a compass, a square whose area is exactly equal to that of a given circle. In 1882, Ferdinand von Lindemann finally closed the door on the classical problem by proving that $\pi$ is a transcendental number~\cite{lindemann1882}. Because $\pi$ cannot be the root of any polynomial equation with rational coefficients, it cannot be constructed in a finite number of Euclidean steps. Case closed.
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{geometry}
+\geometry{margin=2.8cm}
 
-Or is it?
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{float}
+\usepackage[normalem]{ulem}
+\usepackage{booktabs}
+\usepackage{csquotes}
+\usepackage{microtype}
 
-\section{A Question of Framing}
+% TikZ Libraries
+\usepackage{tikz, fp}
+\usepackage{tkz-euclide}
+\usetikzlibrary{math, intersections, calc, arrows.meta, positioning}
+\usepackage{pgffor, pgfplots}
+\pgfplotsset{compat=1.18}
 
-Consider the historical context in which the problem originated. Long before the nineteenth-century definition of transcendental numbers, ancient builders, surveyors, and astronomers worked in a world of physical ratios, chords, and integer proportions. To an ancient geometer, asking how to relate a circle to a square was not a trick question designed to waste centuries of effort; it was a practical engineering instruction.
+% Hyperlinks & Metadata
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+	pdftitle={The Scaffold of Witan: An Ancient Introduction to New Science},
+	pdfauthor={J. Helenklaken},
+	pdfsubject={Geometry, Paleoclimatology, Number Theory, and Ancient Metrology}
+}
 
-If a direct Euclidean construction of $\sqrt{\pi}$ is impossible, why did the problem persist across cultures as a foundational benchmark of geometric mastery? 
+% Custom Mathematical Macros
+\newcommand{\qc}{\mathrm{qc}}
+\newcommand{\My}{\mathrm{My}}
+\newcommand{\Rc}{\mathrm{Rc}}
 
-The answer lies in a subtle shift of perspective. When we try to square a circle of radius $r = 1$, we immediately collide with $\pi$, because the area is $A = \pi r^2 = \pi$. The square root of $\pi$ refuses to align cleanly with rational grid coordinates. However, if we step back and examine the relationship between a circle and a square within a shared reference frame, a remarkably clean proportionality emerges.
+\title{\Huge \textbf{The Scaffold of Witan}\\[0.6em]
+	\Large \textit{An Ancient Introduction to New Science}}
+\author{J. Helenklaken}
+\date{February 2025}
 
-\section{The Quadrature Constant ($\qc$)}
-
-Consider a reference circle of radius $r = 1$ (circumference $C = 2\pi$) paired against a square reference frame governed by the half-integer boundary $2.5$ (where $2.5^2 = 6.25$, or equivalently the quarter-ratio $5/2$). We define the \textbf{Quadrature Constant} ($\qc$) as the ratio between the full circular circumference and this quadratic boundary:
-
-\begin{equation}
-	\qc = \frac{2\pi}{2.5^2} = \frac{2\pi}{6.25} = \frac{8\pi}{25} \approx 1.0053096491487338
-	\label{eq:qc_def}
-\end{equation}
-
-Look closely at the numerical value in Equation~\eqref{eq:qc_def}. It deviates from exact unity ($1.000000\dots$) by just over half a percent:
-
-\begin{equation}
-	\Delta = \qc - 1 \approx 0.00530965
-\end{equation}
-
-In pure algebra, a deviation of $0.0053$ is simply an inequality. In physical geometry, astronomy, and harmonic systems, a near-unity ratio of this magnitude is an engine. Just as the slight mismatch between the lunar month and the solar year drives the great precessional cycles of the heavens, the slight tension between circular rotation ($2\pi$) and discrete square grid geometry ($2.5^2$) generates a deterministic stepping mechanism.
-
-\begin{figure}[H]
-	\centering
-	\begin{tikzpicture}[scale=1.6]
-		% Grid and axes
-		\draw[very thin, color=gray!30] (-1.5,-1.5) grid[step=0.25] (1.5,1.5);
-		\draw[-{Stealth[length=2mm]}, thick] (-1.6,0) -- (1.6,0) node[right] {$x$};
-		\draw[-{Stealth[length=2mm]}, thick] (0,-1.6) -- (0,1.6) node[above] {$y$};
+\begin{document}
+	
+	\frontmatter
+	\maketitle
+	
+	\chapter*{Preface \& License}
+	\addcontentsline{toc}{chapter}{Preface \& License}
+	This work is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0). 
+	
+	\noindent\textbf{The Two-Volume Architecture:} This first volume, \textit{The Scaffold of Witan}, serves as a conceptual, historical, and empirical introduction for the general reader. It demonstrates how an ancient geometric instruction set predicts paleoclimatic transitions with statistical precision. Readers seeking the formal number-theoretic derivations, prime spectra, Riemann zeta zero analysis, and falsifiable cosmological predictions are invited to consult the companion volume, \textit{On the Volume of Number, $\zeta$ Zeros, and Particle Repulsion} (Volume II).
+	
+	\tableofcontents
+	
+	\mainmatter
+	\include{./tex/chapter00}
+	\include{./tex/chapter01}
+	\include{./tex/chapter02}
+	\include{./tex/chapter03}
+	\include{./tex/chapter04}
+	\include{./tex/chapter05}
+	
+	\backmatter
+	\begin{thebibliography}{9}
 		
-		% Unit Circle (r = 1)
-		\draw[thick, blue!75!black] (0,0) circle (1cm);
-		\node[blue!75!black, font=\small] at (0.85, 0.85) {$C = 2\pi$};
+		\bibitem{kutateladze2008}
+		Kutateladze, S. S. (2008). \textit{Alexandrov, Mal'tsev, and Lurie: Convexity and Harpedonaptae}. Siberian Mathematical Journal / Vladikavkaz Mathematical Journal.
 		
-		% Reference Square corresponding to sqrt(6.25)/2 = 1.25 scale or equivalent area
-		% Drawing the inscribed/circumscribed relationship for visual clarity
-		\draw[thick, red!75!black, dashed] (-0.8862,-0.8862) rectangle (0.8862,0.8862);
-		\node[red!75!black, font=\small] at (-0.95, -1.05) {Equal Area Square ($\sqrt{\pi}$)};
+		\bibitem{lindemann1882}
+		von Lindemann, F. (1882). \textit{Ueber die Zahl $\pi$}. Mathematische Annalen, 20, 213--225.
 		
-		% Half-integer grid marker (1.25 = 2.5 / 2)
-		\draw[thick, green!50!black] (-1.25,-1.25) rectangle (1.25,1.25);
-		\node[green!50!black, font=\small] at (0, -1.42) {Rational Grid Frame ($2.5 \times 2.5$ scaled)};
+		\bibitem{santillana1969}
+		de Santillana, G., \& von Dechend, H. (1969). \textit{Hamlet's Mill: An Essay Investigating the Origins of Human Knowledge and Its Transmission Through Myth}. Gambit.
 		
-		% Angle diagonal (like a ladder up the wall: 45 deg vs arctan(2) = 63.43 deg)
-		\draw[thick, orange!85!black] (0,0) -- (1,1) node[midway, below right, font=\scriptsize] {$45^\circ$};
-		\draw[thick, purple!80!black] (0,0) -- (0.5,1) node[above, font=\scriptsize] {$63.43^\circ$};
-	\end{tikzpicture}
-	\caption{The Quadrature Reference Frame: contrasting the continuous unit circle ($2\pi$), the transcendental equal-area square ($\sqrt{\pi}$), and the rational grid boundary ($2.5^2$) alongside the discrete angular shift from $45^\circ$ to $\arctan(2) \approx 63.43^\circ$.}
-	\label{fig:quadrature_frame}
-\end{figure}
-
-\section{Like a Ladder Up the Wall}
-
-To visualize how discrete grid numbers bridge the gap to continuous curves, imagine a ladder leaning against a vertical wall.
-
-At a $45^\circ$ angle, the base and the height are equal ($1:1$), giving a diagonal slope of $\sqrt{2}$. If we shift the base inward by half a unit while keeping the height fixed ($1:2$), the ladder steepens to an angle of $\arctan(2) \approx 63.43^\circ$, and its length becomes $\sqrt{1^2 + 2^2} = \sqrt{5} \approx 2.2360679$.
-
-Notice how $\sqrt{5}$ sits directly adjacent to our $2.5$ boundary ($2.5 = \frac{5}{2}$). By stepping a geometric frame between $45^\circ$ and $63.43^\circ$, ancient practitioners did not need decimal expansions of $\pi$ or infinite calculus. They could approximate circular arcs and harmonic intervals using integer right triangles and rope divisions.
-
-\section{From Geometry to Instruction Set}
-
-Why does this matter? Because once you recognize $\qc = \frac{2\pi}{2.5^2}$ as a deliberate bridge between circular motion and square grid coordinates, scattered anomalies across ancient history suddenly snap into focus.
-
-In the next chapter, we will see that the Egyptians, Babylonians, and megalithic builders of northwestern Europe were not merely guessing at land boundaries or temple proportions. They were working inside the very same convex geometric frame—leaving behind a measurable trail of bread crumbs that leads straight to a working predictive algorithm.
+		\bibitem{thom1967}
+		Thom, A. (1967). \textit{Megalithic Sites in Britain}. Oxford University Press.
+		
+		\bibitem{intimate}
+		Rasmussen, S. O., et al. (2014). \textit{A stratigraphic framework for abrupt climatic changes during the Last Glacial Period based on three synchronized Greenland ice-core records: refining and extending the INTIMATE event stratigraphy}. Quaternary Science Reviews, 106, 14--28.
+		
+	\end{thebibliography}
+	
+\end{document}
