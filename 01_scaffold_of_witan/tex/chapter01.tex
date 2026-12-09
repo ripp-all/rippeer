@@ -37,48 +37,6 @@ Through pure Euclidean bisection using overlapping arcs (\textit{Vesica Piscis})
 
 Within the QGF coordinate system, the pole at $6.25$ is intersected by the reciprocal scaling factor $0.64 = \frac{4}{2.5^2}$, satisfying the exact identity $2.5^2 \times \frac{4}{2.5^2} = 4$.
 
-\begin{figure}[htbp]
-	\centering
-	\begin{tikzpicture}[scale=0.38, line cap=round, line join=round]
-		% === 1. HOOFDASSEN (lijn A & verticale as richting G) ===
-		\draw[dashed, black!75, line width=0.55pt] (-16.0, 0) -- (16.0, 0);
-		\draw[dashed, black!75, line width=0.55pt] (0, -10.2) -- (0, 10.6);
-		
-		% === 2. GROTE VESICA PISCIS CIRKELS (r = 10, zwarte stippellijn) ===
-		\draw[dotted, black!70, line width=0.55pt] (-5, 0) circle (10);
-		\draw[dotted, black!70, line width=0.55pt] ( 5, 0) circle (10);
-		
-		% === 3. BASISCIRKEL ROND B (r = 5, doorgetrokken) ===
-		\draw[solid, black, line width=0.95pt] (0, 0) circle (5);
-		
-		% === 4. BLAUWE PASSERCONSTRUCTIE VOOR E = 2.5 EN F = 6.25 ===
-		% Grote blauwe cirkel (r = 5) gecentreerd op het rechter snijpunt (5, 0)
-		\draw[dotted, blue!85!black, line width=0.65pt] (5, 0) circle (5);
-		
-		% Twee kleinere blauwe cirkels (r = 2.5) rond (5, 0) en (7.5, 0) voor halvering tot 6.25
-		\draw[dotted, blue!85!black, line width=0.65pt] (5.0, 0) circle (2.5);
-		\draw[dotted, blue!85!black, line width=0.65pt] (7.5, 0) circle (2.5);
-		
-		% === 5. CONSTRUCTIELIJNEN E (x = 2.5) EN F (x = 6.25) ===
-		\draw[dashed, black!75, line width=0.55pt] (2.5, -5.6) -- (2.5, 5.6);
-		\draw[dashed, black!75, line width=0.55pt] (6.25, -3.2) -- (6.25, 3.2);
-		
-		% === 6. GEDRAAID VIERKANT (hoekpunten op +-6.25, oppervlakte 78.125) ===
-		\draw[solid, black, line width=0.95pt]
-		(6.25, 0) -- (0, 6.25) -- (-6.25, 0) -- (0, -6.25) -- cycle;
-		
-		% === 7. LABELS (A, B, E, F, G en straal 5) ===
-		\node[font=\itshape\large] at (-14.6, -0.85) {A};
-		\node[font=\itshape\large] at (-0.75, -0.85) {B};
-		\node[font=\normalfont\large] at (4.35, -0.85) {5};
-		\node[font=\itshape\large] at (2.5, 6.45) {E};
-		\node[font=\itshape\large] at (6.25, -4.15) {F};
-		\node[font=\itshape\large] at (0, 11.45) {G};
-	\end{tikzpicture}
-	\caption{Quadrature of the Circle}
-	\label{fig:quadrature}
-\end{figure}
-%-----------------------------
 \begin{figure}[H]
 	\centering
 	\input{tex/tikz/figure_3_3_quadrature}
