@@ -37,29 +37,51 @@ Through pure Euclidean bisection using overlapping arcs (\textit{Vesica Piscis})
 
 Within the QGF coordinate system, the pole at $6.25$ is intersected by the reciprocal scaling factor $0.64 = \frac{4}{2.5^2}$, satisfying the exact identity $2.5^2 \times \frac{4}{2.5^2} = 4$.
 
+\section{The Quadrature Constant}
+The square of $\Delta P_{s}$ is defined as the quadrature constant:
+\begin{samepage}
+	{\footnotesize { \capequation{~\ref{eq:quadratureconstant} The quadrature constant}}}
+	\begin{equation}
+		\looparrowright=\left(\Delta P_{s}\right)^{2}=\frac{2\pi}{2.5^{2}} \approx 1.0053.
+		\label{eq:quadratureconstant}
+	\end{equation}
+\end{samepage}
+
+
+Depending on context the following equivalences of the quadrature constant will appear in the document.
+\begin{samepage}
+	{\footnotesize { \capequation{~\ref{eq:quadratureconstantequiv} The qc equivalences}}}
+	\begin{equation}
+		\text{The equivalences of } \looparrowright=\frac{\pi}{3.125}= \frac{2\pi}{6.25}=\frac{2\pi}{2.5^2} }
+	\label{eq:quadratureconstantequiv}
+\end{equation}
+\end{samepage}
+
+
+\begin{figure}[htbp]
+\centering
+\scalebox{1}{
+	\input{TeX_files/figures/chp03tikz02_quadratureconstantleap.tex}
+}
+\caption{Quadrature constant leap.}
+\label{fig:quadrature_constant_leap}
+\end{figure}
+
+This constant suggests a deep relationship between rational and real numbers, as well as a mapping between their respective domains.
+
+
+\section{Quadrature Reference Frame}
+
+A geometric interpretation of the quadrature constant aligns with a coordinate transformation between $\mathbb{Q}$ and $\mathbb{R}$. Constructing a Cartesian framework with precise scale factors provides a means of mapping these transformations.
+
+
+
 \begin{figure}[H]
 	\centering
 	\input{tex/tikz/figure_3_3_quadrature}
 	\caption[Figure 3.3: Quadrature reference frame]{}
 	\label{fig:figure33quadrature}
 \end{figure}
-
-\section{The Quadrature Constant ($\qc$)}
-
-Compare the area of the circle $A_5$ in Equation~\eqref{eq:area_circle_a5} with the area of the constructed square $A_4$ in Equation~\eqref{eq:area_square_a4}. Their ratio defines the \textbf{Quadrature Constant} ($\qc$):
-
-\begin{equation}
-	\qc = \frac{A_5}{A_4} = \frac{25\pi}{78.125} = \frac{8\pi}{25} = \frac{2\pi}{2.5^2} \approx 1.0053096491487338
-	\label{eq:qc_def}
-\end{equation}
-
-Look closely at what this construction achieves. It does not violate Lindemann's theorem; $\pi$ remains transcendental. Instead, it reveals that the fundamental geometric coupling between a circle and a square is not exact equality ($1:1$), but a deterministic near-unity ratio of $\qc \approx 1.00531$, differing from unity by just over half a percent:
-
-\begin{equation}
-	\Delta = \qc - 1 \approx 0.00530965
-\end{equation}
-
-In physical geometry and astronomy, a slight near-unity offset is an engine. Just as the mismatch between the lunar month and the solar year drives the great precessional cycles of the heavens, the slight tension between circular area ($A_5 = 25\pi$) and rational square geometry ($A_4 = 78.125$) generates a deterministic stepping mechanism.
 
 \section{Like a Ladder Up the Wall}
 
