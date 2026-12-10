@@ -1,73 +1,63 @@
-\chapter{The Scaffold of Witan}
-\label{ch:scaffold_of_witan}
+\chapter{The Hook: Squaring the Circle}
+\label{ch:squaring_circle}
 
-If the Quadrature Geometric Frame (QGF) is a natural compass-and-straightedge construction, we should expect to find its fingerprints in the earliest traditions of land surveying, numerical notation, and monumental architecture. When we examine the historical record across Egypt, Mesopotamia, and Neolithic Europe, those fingerprints appear not as vague coincidences, but as concrete operational tools.
+Every great detective story begins with a locked room. In the history of mathematics, that locked room is the problem of \textbf{squaring the circle}.
 
-\section{The Harpedonaptae and Experimental Convexity}
+For more than two thousand years, geometers attempted to construct, using only an unmarked straightedge and a compass, a square whose area is exactly equal to that of a given circle. In 1882, Ferdinand von Lindemann finally closed the door on the classical problem by proving that $\pi$ is a transcendental number~\cite{lindemann1882}. Because $\pi$ cannot be the root of any polynomial equation with rational coefficients, it cannot be constructed in a finite number of Euclidean steps. Case closed.
 
-In ancient Egypt, long before Euclid codified geometry into axioms, royal surveyors known as the \textit{Harpedonaptae}---literally \enquote{rope-stretchers}---were tasked with re-establishing field boundaries after the annual flooding of the Nile and orienting monumental temples. Alongside their ancient Indian counterparts, the \textit{Shulba-vid} authors of the \textit{Shulba Sutras}, these practitioners worked with knotted cords pegged into the earth.
+Or is it?
 
-As mathematician S.~S.~Kutateladze observed in his historical analysis of convexity~\cite{kutateladze2008}, pulling a closed loop of rope taut around fixed stakes is an experimental realization of a \textbf{complete convex set}. A stretched cord naturally minimizes perimeter for a given boundary, automatically forming straight segments and circular arcs without algebraic calculation. When the \textit{Harpedonaptae} laid out squares, diagonals ($\sqrt{2}$), and overlapping circular arcs (\textit{Vesica Piscis}) on the ground, they were physically executing the exact construction shown in Figure~\ref{fig:qgf_solution}.
+\section{A Question of Framing}
 
-\section{Babylonian Cuneiform and Triangular Grids}
+Consider the historical context in which the problem originated. Long before the nineteenth-century definition of transcendental numbers, ancient builders, surveyors, and astronomers worked in a world of physical ratios, chords, and integer proportions. To an ancient geometer, asking how to relate a circle to a square was not a trick question designed to waste centuries of effort; it was a practical engineering instruction.
 
-Moving east to Mesopotamia, we encounter the sexagesimal (base-$60$) system of ancient Babylon. Why base $60$, and why did Babylonian scribes represent numbers using only two wedge-shaped impressions---the vertical unit wedge (\texttt{I} for $1$) and the corner wedge (\texttt{<} for $10$)?
+When we try to square a circle of radius $r = 1$ in isolation, we immediately collide with $\sqrt{\pi}$, which refuses to align with rational grid coordinates. However, if we construct the relationship step by step using pure compass-and-straightedge geometry---the \textbf{Quadrature Geometric Frame (QGF)}---a remarkably clean proportionality emerges.
 
-Consider the sequence of \textbf{triangular numbers}:
+Within the QGF coordinate system, the rational pole at $6.25 = 2.5^2$ is balanced by the reciprocal scaling factor $0.64 = \frac{4}{2.5^2}$, satisfying the exact identity $2.5^2 \times \frac{4}{2.5^2} = 4$.
+
+\section{The Quadrature Constant}
+
+Let $\Delta P_{s} = \frac{\sqrt{2\pi}}{2.5}$ denote the fundamental linear scaling ratio between the circular and square domains. The square of $\Delta P_{s}$ defines the \textbf{Quadrature Constant} ($\qc$):
+\begin{samepage}
+	\begin{equation}
+		\qc = \looparrowright = \left(\Delta P_{s}\right)^{2} = \frac{2\pi}{2.5^{2}} \approx 1.00530965.
+		\label{eq:quadratureconstant}
+	\end{equation}
+\end{samepage}
+
+\section{The QGF Compass-and-Straightedge Solution}
+
+Begin with an arbitrary baseline $A$, choose an arbitrary center point $B$, and set an arbitrary compass opening $C$ to define the base radius $\overline{BC} = 5$. Around center $B$, this defines a circle of area:
 \begin{equation}
-	T_n = 1, \; 3, \; 6, \; 10, \; 15, \; 21, \; 28, \; 36, \dots
+	A_5 = \pi (\overline{BC})^2 = 25\pi \approx 78.53981634.
+	\label{eq:area_circle_a5}
 \end{equation}
-In a discrete square grid of $6 \times 6 = 36$ cells, the foundational $3 \times 3 = 9$ sub-grid forms a natural harmonic core. Within a sexagesimal frame of $60$, these grid partitions correspond to the elementary fractions $\frac{9}{60} = 0.15$ and $\frac{1}{60}$. Even the visual grouping of Babylonian cuneiform numerals---stacking vertical strokes in tiers of three up to $9$, capped by the ten-wedge at $10$---mirrors the triangular packing of discrete units inside a circular-square grid.
 
-\begin{figure}[H]
+Through pure Euclidean bisection using overlapping arcs (\textit{Vesica Piscis}), the construction unfolds without a single numerical ruler (Figure~\ref{fig:figure33quadrature}):
+\begin{enumerate}
+	\item A perpendicular line $G$ is erected through $B$, and a first \textit{Vesica Piscis} ($D$, spanning $2.5$ to $7.5$) establishes the vertical bisector line $E$ at radius $2.5$.
+	\item A second \textit{Vesica Piscis} ($F$) bisects the interval between $5$ and $7.5$, locating the exact rational pole at:
+	\begin{equation}
+		\overline{BF} = 5 + \frac{7.5 - 5}{2} = 6.25 = 2.5^2.
+	\end{equation}
+	\item Drawing circle $H$ around $B$ with radius $\overline{BF} = 6.25$ and connecting its cardinal intersections along line $A$ and perpendicular $G$ produces an inscribed square of side length $\overline{BF}\sqrt{2}$, whose area is:
+	\begin{equation}
+		A_4 = \left(\overline{BF}\sqrt{2}\right)^2 = (6.25\sqrt{2})^2 = 78.125.
+		\label{eq:area_square_a4}
+	\end{equation}
+\end{enumerate}
+
+Comparing the two areas reveals why this construction is so effective:
+\begin{equation}
+	\frac{A_5}{A_4} = \frac{25\pi}{78.125} = \frac{2\pi}{2.5^2} = \qc \approx 1.00531.
+\end{equation}
+In practical metrological terms, equating $A_5$ and $A_4$ corresponds to the classical Mesopotamian quadrature approximation $\pi \approx \frac{25}{8} = 3.125$, capturing the true area of the circle to within $0.53\%$ using nothing more than pure integer bisection. A geometric interpretation of the quadrature constant thus aligns directly with a coordinate transformation between $\mathbb{Q}$ and $\mathbb{R}$.
+
+\begin{figure}[htbp]
 	\centering
-	\begin{tikzpicture}[scale=0.65]
-		% Outer 6x6 grid (36 cells)
-		\draw[step=1cm, gray!50, thin] (0,0) grid (6,6);
-		\draw[very thick, black] (0,0) rectangle (6,6);
-		
-		% Highlighted 3x3 harmonic core (9 cells)
-		\fill[blue!12] (0,0) rectangle (3,3);
-		\draw[very thick, blue!70!black] (0,0) rectangle (3,3);
-		
-		% Diagonal showing triangular partitioning
-		\draw[thick, red!75!black, dashed] (0,0) -- (6,6);
-		
-		% Triangular number markers along the 3x3 core
-		\fill[red!75!black] (0.5,0.5) circle (3pt);
-		\fill[red!75!black] (0.5,1.5) circle (3pt) (1.5,1.5) circle (3pt);
-		\fill[red!75!black] (0.5,2.5) circle (3pt) (1.5,2.5) circle (3pt) (2.5,2.5) circle (3pt);
-		
-		% Annotations
-		\node[blue!70!black, font=\small, align=center] at (1.5,-0.6) {$3 \times 3 = 9$\\($9/60 = 0.15$)};
-		\node[black, font=\small, align=center] at (4.5,-0.6) {$6 \times 6 = 36$\\(Sexagesimal Core)};
-	\end{tikzpicture}
-	\caption{The Discrete Grid Partition: a $3 \times 3$ harmonic core ($9$ units) nested inside a $6 \times 6$ frame ($36$ units), illustrating triangular number packing ($1, 3, 6\dots$) and the sexagesimal fractions $9/60$ and $1/60$.}
-	\label{fig:babylonian_grid}
+	\input{tex/tikz/figure_3_3_quadrature}
+	\caption{Quadrature reference frame.}
+	\label{fig:figure33quadrature}
 \end{figure}
 
-\section{Megalithic Metrology and the Etymology of Witan}
-
-Further north, mid-twentieth-century engineering surveys of hundreds of stone circles across Britain and Brittany led Alexander Thom to identify a standardized prehistoric unit of length: the \textbf{Megalithic Yard} ($\My \approx 0.82966\text{ m}$), alongside the \textbf{Egyptian Royal Cubit} ($\Rc \approx 0.5236\text{ m}$)~\cite{thom1967}.
-
-Strikingly, the Royal Cubit aligns closely with $\frac{\pi}{6}\text{ m} \approx 0.523599\text{ m}$, linking linear measurement directly to the geometry of the unit circle divided by six. When megalithic builders laid out flattened circles and egg-shaped rings using integer multiples of the Megalithic Yard and Pythagorean triangles, they were embedding $\qc$ ratios directly into stone landscapes.
-
-Why was this knowledge guarded and transmitted in fragments? In Old English, the word \textbf{Witan} (from \textit{witan}, \enquote{to know} or \enquote{to be aware of}) referred to the council of wise advisors who preserved customary law and calendrical reckoning. As Giorgio de Santillana and Hertha von Dechend argued in \textit{Hamlet's Mill}~\cite{santillana1969}, archaic myths encoding the astronomical precession of the equinoxes---where the heavens shift by $1^\circ$ every $72$ years ($25{,}920$ years for a full $360^\circ$ cycle)---served as a durable memory palace.
-
-\begin{table}[H]
-	\centering
-	\caption{Cross-Cultural Anchors of the Quadrature Geometric Frame}
-	\label{tab:cultural_anchors}
-	\begin{tabular}{@{}lll@{}}
-		\toprule
-		\textbf{Tradition / Domain} & \textbf{Operational Tool} & \textbf{QGF Structural Link} \\
-		\midrule
-		Egyptian \textit{Harpedonaptae} & Knotted survey cords & Complete convex sets \& \textit{Vesica Piscis} \\
-		Babylonian Scribes & Sexagesimal base-$60$ & $3 \times 3$ inside $6 \times 6$ grids; $\frac{9}{60}$ and $\frac{1}{60}$ \\
-		Megalithic Builders & $\My$ \& Royal Cubit ($\Rc$) & Circular-to-linear ratios ($\pi/6$) \\
-		Archaic Myth (\textit{Witan}) & Precessional numbers ($72$, $360$) & Long-cycle calendrical calibration \\
-		\bottomrule
-	\end{tabular}
-\end{table}
-
-To prove that this historical synthesis is more than clever pattern-matching, we must apply the \enquote{Show, Don't Tell} rule from Chapter~\ref{ch:introduction}. In the next chapter, we feed five elementary seed values from this geometric frame into a predictive algorithm and test it against the geological record of Earth's climate.
+In the next chapter, we will see that the Egyptians, Babylonians, and megalithic builders of northwestern Europe were working inside this very same convex geometric frame.
