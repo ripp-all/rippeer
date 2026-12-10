@@ -1,0 +1,42 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%Figure sum formula
+\begin{figure}[ht]
+	\centering
+	\begin{tikzpicture}[scale=0.3]
+	\filldraw (1,0) rectangle (2,1);
+	\node at (2.5,0.5) {$+$};
+	\draw (3,0) rectangle (5,2);
+	\draw (3,0) grid(5,2);
+	\filldraw (3,0) rectangle (4,1);
+	\node at (5.5,0.5) {$+$};
+	\draw (6,0) rectangle (9,3);
+	\draw (6,0) grid(9,3);
+	\filldraw (6,0) rectangle (7,1);
+	\node at (9.5,0.5) {$+$};
+	\draw (10,0) rectangle (14,4);
+	\draw (10,0) grid(14,4);
+	\filldraw (10,0) rectangle (11,1);
+	\node at (14.5,0.5) {$+$};
+	\draw (15,0) rectangle (20,5);
+	\draw (15,0) grid(20,5);
+	\filldraw (15,0) rectangle (16,1);
+	\node at (21.8,0.5) {$+\dots=$};
+	\draw (24,0) rectangle (30,6);
+	\draw (24,0) grid(27,3);
+	\draw (24,3) -- (30,3);
+	\draw (27,0) -- (27,6);
+	\filldraw (24,0) -- (24,3) -- (25,3) -- (25,2) -- (26,2) -- (26,1)-- (27,1) -- (27,0) -- (24,0);
+	%text elements
+	\node[above] at (1.5,1) {$1$};
+	\node[above] at (4,2) {$2\times2$};    
+	\node[above] at (7.5,3) {$3\times3$};
+	\node[above] at (12,4) {$4\times4$};
+	\node[above] at (17.5,5) {$5\times5$};
+	\node[above right] at (27,6) {$\infty\times\infty$};
+	\node[above left] at (24,6) {$\pi$};
+	\node at (30,0)[below right] {$\pi$};
+	\end{tikzpicture}
+	\label{fig:sumformulachap4}
+\caption{Again The sum formula}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%	

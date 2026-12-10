@@ -1,0 +1,82 @@
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\begin{figure} %M-brane mono surface radii group III
+		\centering
+		\begin{tikzpicture}[scale=7]
+		%\begin{scope}
+		%\clip ;
+		% coordinates
+		\coordinate (O) at (0,0);
+		\coordinate (G) at (-1,1);
+		\coordinate (D) at (0,1);
+		\coordinate (F) at (0.5, 0.5);
+		\coordinate (C) at (0.5,0);
+		\coordinate (E) at (0.25,-0.25);
+		\coordinate (B) at (0,-0.25);
+		\coordinate (H) at (-0.125,-0.125);
+		\coordinate (A) at (-0.125,0); %
+		
+		% arc
+		\draw[blue,thin,-stealth] (G) arc [start angle=135, end angle=90,radius=sqrt(2)];
+		\draw[red,thick,-stealth] (D) arc [start angle=90, end angle=45,radius=1];
+		\draw[blue,thin,-stealth] (F) arc [start angle=45, end angle=0,radius=sqrt(0.5)];
+		\draw[red,thick,-stealth] (C) arc [start angle=0, end angle=-45,radius=0.5];
+		\draw[blue,thin,-stealth] (E) arc [start angle=-45, end angle=-90,radius=sqrt(0.125)];
+		\draw[red,thick,-stealth] (B) arc [start angle=-90, end angle=-135,radius=0.25];
+		\draw[thick, dashed,-stealth] (H) arc [start angle=-135, end angle=-180,radius=sqrt(0.03125)];
+		\draw[thick, dashed,-stealth] (A) arc [start angle=-180, end angle=-225,radius=0.125];
+				
+		%node
+		\node[below left] (o) at(O){\fontsize{13}{13}$O$};
+		\node[above left] (i1) at (G) {\fontsize{25}{25}$G$};
+		\node[above] (i2) at (D) {\fontsize{23}{23}$D$};
+		\node[above right] (i3) at (F) {\fontsize{21}{21}$F$};
+		\node[right] (i4)at(C){\fontsize{19}{19}$C$};
+		\node[below right] (i5) at (E) {\fontsize{17}{17}$E$};
+		\node[below] (i6) at(B){\fontsize{15}{15}$B$};
+		\node[below left] (i7) at(H){\fontsize{13}{13}$H$};
+		\node[left] (i8) at(A){\fontsize{11}{11}$A$};
+		
+		%Remarks
+		\node[red,left,rectangle split] (cd) at(-0.65,0.35)
+		{\fontsize{12}{12}$\overline{CD}=\sqrt{\frac{1}{4}}\times\sqrt{5}\rightarrow$\nodepart{second}\fontsize{12}{12}$T_{n=4}\rightarrow r_{q}=\sqrt{\frac{4}{5}}$};
+
+		\node[red,left,rectangle split] (bc) at(-0.65,0.05)
+		{\fontsize{12}{12}$\overline{BC}=\sqrt{\frac{1}{16}}\times\sqrt{5}\rightarrow$\nodepart{second}\fontsize{12}{12}$T_{n=4}\rightarrow a=\sqrt{3.2^{-1}}$};
+		
+		\node[red,left] (bc) at(-0.65,-0.10)
+		{\fontsize{12}{12}$\overline{OD}\rightarrow c=1\rightarrow T_{n=2}$};
+		
+		\node[red,left] (bc) at(-0.65,-0.25)
+		{\fontsize{12}{12}$\overline{OB}\rightarrow c=\sqrt{\frac{1}{16}}\rightarrow T_{n=6}$};
+
+		%Triangles 
+		%blue big 
+		\draw[blue,thin] (O)--(G) node[pos=0.7, left=0.5]{\fontsize{15}{15}$Universe\,max$};
+		\draw[blue,thin] (G)--(F) node[pos=0.4, above=.2]{\fontsize{15}{15}${}\propto\sqrt{5}{}\choose{curv.}$};
+		\draw[blue,thin] (F)--(O);
+		%bue small
+		\draw[blue,thin] (O)--(F);
+		\draw[blue,thin] (F)--(E);
+		\draw[blue,thin] (E)--(O);
+		%red big
+		\draw[red,thick] (O)--(D) node[pos=0.35, left=.1] {}; %{\fontsize{13}{13}${T_{n}=2}\choose{c=1}$};
+		\draw[red,thick] (D)--(C) node[pos=0.25, right=.4] {}; %{\fontsize{15}{15}${}\propto\sqrt{5}{}\choose{curv.}$};
+		\draw[red,thick] (C)--(O);
+		%red small
+		\draw[red,thick] (O)--(C);
+		\draw[red,thick] (C)--(B);
+		\draw[red,thick] (B)--(O);
+
+		\draw[thick,dotted] (H)--(O);
+		\draw[thick,dotted] (A)--(O);
+		
+		%universe
+		\filldraw[opacity=0.1] (O) -- (D) -- (C)-- (O);
+		\filldraw[opacity=0.2] (O) -- (B) -- (C)-- (O);
+
+		%\end{scope}
+		\end{tikzpicture}
+		\caption{M-brane mono surface radii group III}
+		\label{fig:mbrangemonosurfaceradiigroupIII}
+	\end{figure}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

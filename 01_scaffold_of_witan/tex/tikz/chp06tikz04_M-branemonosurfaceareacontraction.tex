@@ -1,0 +1,94 @@
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\begin{figure} %M-brane mono surface area contraction
+		\centering
+		\begin{tikzpicture}[scale=7]
+		%\begin{scope}
+		%\clip ;
+		% coordinates
+		\coordinate (O) at (0,0);
+		\coordinate (G) at (-1,1);
+		\coordinate (D) at (0,1);
+		\coordinate (F) at (0.5, 0.5);
+		\coordinate (C) at (0.5,0);
+		\coordinate (E) at (0.25,-0.25);
+		\coordinate (B) at (0,-0.25);
+		\coordinate (H) at (-0.125,-0.125);
+		\coordinate (A) at (-0.125,0); %
+		
+		%midpoints radii
+		\coordinate (mOG) at ($(O)!0.5!(G)$);
+		\coordinate (mOD) at ($(O)!0.5!(D)$);
+		\coordinate (mOF) at ($(O)!0.5!(F)$);
+		\coordinate (mOC) at ($(O)!0.5!(C)$);
+		\coordinate (mOE) at ($(O)!0.5!(E)$);
+		\coordinate (mOB) at ($(O)!0.5!(B)$);
+		\coordinate (mOH) at ($(O)!0.5!(H)$);
+		\coordinate (mOA) at ($(O)!0.5!(A)$);
+		
+		%draw very thick U border
+		\draw[ultra thick] (O) -- (-1,0) -- (G) -- (D);
+		\draw[ultra thick] (O) -- (mOG) -- (D) -- (F);
+		\draw[ultra thick] (O) -- (mOD) -- (F) -- (C);
+		\draw[ultra thick] (O) -- (mOF) -- (C) -- (E);
+		\draw[ultra thick] (O) -- (mOC) -- (E) -- (B);
+		\draw[ultra thick] (O) -- (mOE) -- (B) -- (H);
+		\draw[ultra thick] (O) -- (mOB) -- (H) -- (A);
+		
+		%spiral in midpoints
+		\draw[red, ultra thick, dashed, -stealth] (mOG) -- (mOD) -- (mOF) -- (mOC) -- (mOE) -- (mOB) -- (mOH) -- (mOA); 
+
+		% arc
+		\draw[thin,-stealth, rectangle split] (G) node[above=0.3] {\fontsize{18}{18}${T_{n=1}\rightarrow}$\nodepart{second}${ a=\left(\sqrt{2}\right)^{-1}}$} arc [start angle=135, end angle=90,radius=sqrt(2)];
+		\draw[thick,-stealth] (D) arc [start angle=90, end angle=45,radius=1];
+		\draw[thin,-stealth] (F) arc [start angle=45, end angle=0,radius=sqrt(0.5)];
+		\draw[thick,-stealth] (C) arc [start angle=0, end angle=-45,radius=0.5];
+		\draw[thin,-stealth] (E) arc [start angle=-45, end angle=-90,radius=sqrt(0.125)];
+		\draw[thick,-stealth] (B) arc [start angle=-90, end angle=-135,radius=0.25];
+		\draw[thick, dashed,-stealth] (H) arc [start angle=-135, end angle=-180,radius=sqrt(0.03125)];
+		\draw[thick, dashed,-stealth] (A) arc [start angle=-180, end angle=-225,radius=0.125];
+		%node
+		\node[below left] (o) at(O){};
+		\node[above left] (i1) at (G) {};
+		\node[above=.5,rectangle split] (i2) at (D) {\fontsize{18}{18}${T_n=\infty}$\nodepart{second}${\rightarrow a=\frac{1}{2}}$};
+		\node[above right] (i3) at (F) {};
+		\node[right] (i4)at(C){};
+		\node[below right] (i5) at (E) {};
+		\node[below] (i6) at(B){};
+		\node[below left] (i7) at(H){};
+		\node[left] (i8) at(A){};
+		
+		%Squares
+		\filldraw[rotate=90,gray,opacity=0.03] (O) rectangle (1,1);
+		\filldraw[rotate=45,gray,opacity=0.03] (O) rectangle ({sqrt(0.5)},{sqrt(0.5)});
+		\filldraw[rotate=0,gray,opacity=0.03] (O) rectangle (0.5,0.5);
+		\filldraw[rotate=-45,gray,opacity=0.03] (O) rectangle ({sqrt(0.125)},{sqrt(0.125)});
+		\filldraw[rotate=-90,gray,opacity=0.03] (O) rectangle (0.25,0.25);
+		\filldraw[rotate=-135,gray,opacity=0.03] (O) rectangle ({sqrt(0.03125)},{sqrt(0.03125)});
+		\filldraw[rotate=-180,gray,opacity=0.03] (O) rectangle (0.125,0.125);
+
+		%Exposed area
+		\filldraw[gray,opacity=0.2] (mOG) -- (G) -- (D) -- (mOG) ;
+		\filldraw[gray,opacity=0.2] (mOD) -- (D) -- (F) -- (mOD);
+		\filldraw[gray,opacity=0.2] (mOF) -- (F) -- (C) -- (mOF);
+		\filldraw[gray,opacity=0.2] (mOC) -- (C) -- (E) -- (mOC);
+		\filldraw[gray,opacity=0.2] (mOE) -- (E) -- (B) -- (mOE);
+		\filldraw[gray,opacity=0.2] (mOB) -- (B) -- (H) -- (mOB);
+		\filldraw[gray,opacity=0.2] (mOH) -- (H) -- (A) -- (mOH);
+		%\filldraw[gray,opacity=0.16] (mOA) -- (A) -- (A) -- (mOA);
+
+		%node
+		\node[above=0.6] at (mOG) {\fontsize{20}{20}$A$};
+		\node[above right=0.5] at (mOD) {\fontsize{18}{18}$B$};
+		\node[right=0.4] at (mOF) {\fontsize{16}{16}$C$};
+		\node[below right=0.3] at (mOC) {\fontsize{14}{14}$D$};
+		\node[below=0.2] at (mOE) {\fontsize{12}{12}$E$};
+		\node[below left=0.05] at (mOB) {\fontsize{10}{10}$F$};
+		\node[left=0.0] at (mOH) {\fontsize{8}{8}$G$};
+
+		
+		%\end{scope}
+		\end{tikzpicture}
+		\caption{M-brane mono surface area contraction}
+		\label{fig:mbrangemonosurfaceareacontraction}
+	\end{figure}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

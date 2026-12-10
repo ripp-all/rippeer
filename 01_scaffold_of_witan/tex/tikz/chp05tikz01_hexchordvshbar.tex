@@ -1,0 +1,42 @@
+\begin{figure}[ht] %Hexagonal chord versus $\hbar$
+	\centering
+	\begin{tikzpicture}[scale=10]
+	%fig Hexagonal chord versus c=hbar
+	%coordinates
+	\coordinate (A) at (1/2,0);
+	\coordinate (B) at (1,0);
+	\coordinate (C) at (1/2,{sqrt(3/4)});
+	\coordinate (D) at (1/2,1);
+	\coordinate (E) at (0,0);
+	
+	%Node
+	\node[below left] (a) at (A) {A};
+	\node[below right] (b) at (B) {B=1};
+	\node[left] (c) at (C) {$r_q=\sqrt{\frac{3}{4}}\rightarrow\space C \hspace{5pt}$};
+	\node[above right] (d) at (D) {D $\rightarrow r_q=1$};
+	\node[below left] (e) at (E) {E=0};
+	
+	%sides
+	\draw[thick] (A)--(B) node[pos=0.5,below]{$a=\frac{1}{2}$};
+	\draw[thick] (A)--(C) node[pos=0.5,left]{b};
+	\draw[thick] (B)--(C) node[pos=0.5,left]{$c_{vesica}$};
+	\draw[thick] (B)--(D) node[pos=0.5,right]{$c_{\hbar}\approx1.118033991$};
+	\draw[thin] (C)--(D);
+	\draw[thin, dotted] (E)--(C);
+	\draw[thin, dotted] (A)--(E);
+	
+	%dots
+	\fill[red] (A) circle [radius=0.3pt];
+	\fill[red] (B) circle [radius=0.3pt];
+	\fill[red] (C) circle [radius=0.3pt];
+	\fill[red] (D) circle [radius=0.3pt];
+	\fill[red] (E) circle [radius=0.3pt];
+	
+	%draw (0,0) circle[radius=0.5];
+	\draw[dashed] (1,0) arc[start angle=0, end angle=90, radius=1];
+	\draw[dashed] (E) arc[start angle=180, end angle=90, radius=1];
+	
+	\end{tikzpicture}
+	\label{fig:hexchordvshbar}
+	\caption{Hexagonal chord versus $\hbar$}
+\end{figure}}

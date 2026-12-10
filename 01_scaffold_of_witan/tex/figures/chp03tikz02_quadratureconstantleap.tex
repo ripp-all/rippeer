@@ -1,0 +1,17 @@
+	\begin{tikzpicture}[scale=2.5]
+	\coordinate (A) at (0,0);
+	\coordinate (B) at (0.5,0);
+	\coordinate (C) at (1.8,0);
+	\coordinate (D) at (2.5,0);
+	
+	\draw[thick, -Stealth] (A) -- (B);
+	\draw[very thick, red, dashed] (B) -- (C);
+	\draw[thick, -Stealth] (C) -- (D);
+	\draw[very thick, red, -Stealth] (B) to[bend left=90] node[above,pos=0.5] {$x\times\looparrowright$} (C) ; %\fontsize{25}{25}
+	
+	\node[below left] (a) at (A) {$x$}; %\fontsize{25}{25}
+	\node[below] (b) at (B) {$2.5^2$}; %\fontsize{25}{25}
+	\node[below] (c) at (C) {$2\pi$}; %\fontsize{25}{25}
+	\node[below right] (d) at (D) {$\infty$}; %\fontsize{25}{25}
+		
+	\end{tikzpicture}

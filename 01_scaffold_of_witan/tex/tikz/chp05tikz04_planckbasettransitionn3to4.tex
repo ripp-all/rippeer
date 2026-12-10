@@ -1,0 +1,153 @@
+%% Tikz figure %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[ht] %Planck base - Transition $T_{n=3}\,to\,T_{n=4}$
+	\centering
+	\begin{tikzpicture}[scale=10]
+	%fig Planck base transition tn=3 to tn=4
+	%variables 
+	\def\offsetaxis{-0.2};
+	\def\offsetaxis{-0.2};
+	%var y-zeta
+	\def\yzeta1{{sqrt(0.5)}};
+	\def\yzeta2{sqrt(3/4)};
+	\def\yzeta3{1.136630193};
+	%var current slider
+	\def\rqslide{sqrt(4/5)};
+	\def\aslide{sqrt(10/32)};
+	
+	%coordinates
+	\coordinate (Origin) at (0,0);
+	\coordinate (xmax) at (1,0);
+	\coordinate (ymax) at (0,1);
+	\coordinate (yside) at (-0.2,0);
+	\coordinate (xside) at (0,-0.2);
+	%Rq
+	\coordinate (initrq) at (0,{sqrt(0.5)});
+	\coordinate (limitrq) at (ymax);
+	%a
+	\coordinate (inita) at ({sqrt(0.5)},0);
+	\coordinate (limita) at (0.5,0);
+	
+	%Framework
+	%draw x and y axis
+	\draw[thick,dashed] (Origin) -- (xmax);
+	\draw[thick,dashed] (Origin) -- (ymax);
+	%draw shadow axis
+	\draw[thick,dashed] ($(Origin) + (-0.2,0)$) -- ($(ymax) + (-0.2,0)$);
+	\draw[thick,dashed] ($(Origin) + (0,-0.2)$) -- ($(xmax) + (0,-0.2)$);
+	%draw arc
+	\draw[thick, dotted] (0.5,0) arc[start angle=0, end angle=90, radius=0.5];
+	\draw[thick, dotted] ({sqrt(0.5)},0) arc[start angle=0, end angle=90, radius={sqrt(0.5)}];
+	\draw[thick, dotted] (1,0) arc[start angle=0, end angle=90, radius=1];
+	%Slider rq and a
+	%Slider rq
+	\draw[very thick,-stealth] (initrq) -- (limitrq); 
+	\draw[very thick,-stealth] ($(initrq) + (-0.2,0)$)  -- ($(limitrq) + (-0.2,0)$) node[pos=0.5,left=1cm,text width=0.2cm]{$r_q=\sqrt{\frac{n}{n+1}}$}; 
+	%Slider a
+	\draw[very thick,-stealth] (inita) -- (limita);
+	\draw[very thick,-stealth] ($(inita) + (0,-0.2)$) -- ($(limita) + (0,-0.2)$)  node[pos=0.5,above]{$a$}; 
+	%Top zeta 2 box
+	\draw[] (-0.2,1) -- (limitrq) node[pos=0.5,above]{$\zeta\left(>2\right)$};
+	%Shaded areas
+	\filldraw[lightgray,opacity=0.4] (initrq)--(limitrq)--(inita)--(limita)--(initrq);
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	% Set up scenarios
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%Always show    
+	%coordinates chords and length
+	%Zeta 2 t n=3
+	\coordinate (az2) at ({sqrt(1/3)},0);
+	\coordinate (rqz2) at (0,{sqrt(3/4)});
+	%zeta < 2 rectangle
+	\draw[dashed] (rqz2) rectangle(-0.2,{sqrt(0.5)}) node[pos=0.5]{$\zeta\left(<2\right)$};
+	%zeta = 2 rectangle
+	\draw[dashed] (rqz2) rectangle(-0.2,1) node[pos=0.5]{$\zeta\left(2\right)$};
+	
+	\draw [thick,name path=topline] (limitrq)--(limita);
+	\def\toplineLength{1.118033989};
+	\def\toplinehbar{1.057371264};
+	%node and texts
+	\node[below left] at (initrq) {$r_q=\sqrt{2}^{\, -1\nearrow}$};
+	\node[below right] at (inita) {$^{\nwarrow}\sqrt{2}^{\,-1}$};
+	\node[below right] at (limita) {$\frac{1}{2}$};
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%% Conditional
+	\newif\ifexecute;
+	\executetrue;
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%% Bottom line
+	\executefalse;
+	\ifexecute
+	%draw chords
+	\draw [very thick, name path=bottomline] ({initrq})--(inita);
+	%Chord length
+	\def\bottomlineLength{1};
+	\def\bottomlinehbar{1};
+	%Intersection points
+	\fill [name intersections={of=topline and bottomline}] (intersection-1) circle (0.3pt);
+	\filldraw[gray,opacity=0.25] (limitrq)--(limita)--(initrq)--(inita)--(limitrq);
+	%%%%%%%%%%%%%%%%%%%%%%%%%
+	%% Angle intersection
+	%% Gives degrees offset deg X -1
+	% Second method
+	\tkzFindAngle(xmax,Origin,intersection-1);
+	\tkzGetAngle{angleBCA};    
+	%\node[] (<name>) (canvas polar cs:angle=\angleBCA,radius=2cm);
+	\node[right] (isectangle) at (canvas polar cs:angle={\angleBCA},radius=1cm) {};
+	\fill[] (isectangle) circle (0.35pt) node [above right]{$T_{n=1}\rightarrow\round{4}{\angleBCA}^{\circ}$};
+	%\round{4}{\angleBCA} 54.7397
+	\draw[dashed] (Origin) -- (isectangle);
+	\fi
+	\executetrue;
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%% scenario zeta 2 Tn 3
+	%\executefalse;
+	\ifexecute
+	\def\zeta2lineLength{1.030776};
+	\def\zeta2hbar{{sqrt(1.030776)}};
+	\draw [thick, blue, name path=zeta2line] (az2)--(rqz2);
+	\filldraw[blue,opacity=0.25] (rqz2) rectangle(-0.2,1);
+	\fill [blue,name intersections={of=topline and zeta2line}] (intersection-1) circle (0.3pt);
+	\filldraw[blue,opacity=0.25] (limitrq)--(limita)--(az2)--(rqz2)--(limitrq);
+	%%%%%%%%%%%%%%%%%%%%%%%%%
+	%% Angle intersection
+	%% Gives degrees offset deg X -1        % Second method
+	\tkzFindAngle(xmax,Origin,intersection-1);
+	\tkzGetAngle{angleBCA};    
+	%\node[] (<name>) (canvas polar cs:angle=\angleBCA,radius=2cm);
+	\node[right] (isectangle) at (canvas polar cs:angle={\angleBCA},radius=1cm) {};
+	\fill[blue] (isectangle) circle (0.3pt) node[above right]{$\round{4}{\angleBCA}^{\circ}\,T_{n=3}$};
+	%\round{4}{\angleBCA}  60.0581
+	\draw[blue, dashed] (Origin) -- (isectangle);
+	\fi
+	\executetrue;
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%% scenario zeta 2 Tn 4
+	\coordinate (atn4) at ({sqrt(10/32)},0);
+	\coordinate (rqtn4) at (0,{sqrt(4/5)});
+	%\executefalse;
+	\ifexecute
+	\def\tn4lineLength{1.1125};
+	\def\tn4hbar{{sqrt(1.1125)}};
+	
+	\draw [thick, red, name path=tn4line] (atn4)--(rqtn4);
+	\filldraw[red,opacity=0.25] (rqtn4) rectangle(-0.2,1);
+	\fill [red,name intersections={of=topline and tn4line}] (intersection-1) circle (0.3pt);
+	\filldraw[red,opacity=0.25] (limitrq)--(limita)--(atn4)--(rqtn4)--(limitrq);
+	%%%%%%%%%%%%%%%%%%%%%%%%%
+	%% Angle intersection
+	%% Gives degrees offset deg X -1        % Second method
+	\tkzFindAngle(xmax,Origin,intersection-1);
+	\tkzGetAngle{angleBCA};    
+	%\node[] (<name>) (canvas polar cs:angle=-\angleBCA,radius=2cm);
+	\node[right] (isectangle) at (canvas polar cs:angle={\angleBCA},radius=1cm) {};
+	\fill[red] (isectangle) circle (0.3pt) node[above left]{$\round{4}{\angleBCA}^{\circ}\,T_{n=4}$};
+	%\round{4}{\angleBCA} 60.8385
+	\draw[red, dashed] (Origin) -- (isectangle);
+	\fi
+	\executetrue;
+	%%% tot hier ok %%%
+	
+	\end{tikzpicture}
+	\label{fig:planckbasettransitionn3to4}
+	\caption{Planck base - Transition $T_{n=3}\,to\,T_{n=4}$}
+\end{figure}

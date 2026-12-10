@@ -1,0 +1,48 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[ht]
+	\centering
+	\begin{tikzpicture}[scale=8]
+	\begin{scope}
+	\clip (-0.2,-0.2) rectangle (0.65,0.65);
+	\def\triangLow{0.5};
+	\def\triangHigh{{sqrt(0.5)}};
+	\def\tn3Marker{{sqrt(2*(6/36)}};
+	%draw affected area
+	\draw[very thick,red] (0,0)--(0.5,0)--(0.5,1/6)--(2/6,1/6)--(2/6,2/6)--(1/6,2/6)--(1/6,0.5)--(0,0.5)--(0,0);
+	%draw analog overshoot
+	\draw[very thick, red] (0,\tn3Marker) -- (\tn3Marker,0);
+	%fill analog overshoot
+	%draw affected area projection plane
+	\filldraw[thin, red] (0,0)--(\tn3Marker,0)--(0,\tn3Marker)--(0,0);
+	%overlay borders and grid
+	\draw (0,0) rectangle(1,1);
+	\draw (0,0.5) -- (1,0.5);
+	\draw (0.5,0) -- (0.5,1);
+	\draw[help lines] (0,0) grid[step=1/6] (1,1);
+	\draw[very thick] (0,0) rectangle(0.5,0.5);
+	% Lower limit
+	%draw (0,0) circle[radius=0.5];
+	\draw[dashed] (\triangLow,0) arc[start angle=0, end angle=90, radius=\triangLow];
+	\draw [dashed] (\triangLow,0) -- (0,\triangLow);
+	% Higher limit
+	%draw (0,0) circle[radius={sqrt(0.5)}];
+	\draw[dashed] (\triangHigh,0) arc[start angle=0, end angle=90, radius=\triangHigh];
+	\draw[dashed] (0,\triangHigh) -- (\triangHigh,0);
+	%Marker zeta(2)
+	\node (tn3) at (\tn3Marker,-0.05){$T_{n=3}$};
+	\draw[-,thick] (\tn3Marker,0) -- (\tn3Marker,-0.05);
+	\node [left] at (0,\triangHigh){$T_{n=0}$};
+	\node [left] at (0,\triangLow){$T_{n=\infty}$};
+	%
+	% Use roman numerals for quadrants
+	\newcommand{\RNum}[1]{\uppercase\expandafter{\romannumeral #1\relax}};
+	\node [below left] at (1,1){\RNum{1}};
+	\node [below left] at (0.5,1){\RNum{2}};
+	\node [below left] at (0.5,0.5){\RNum{3}};
+	\node [below left] at (1,0.5){\RNum{4}};
+	\end{scope}
+	\end{tikzpicture}
+	\label{fig:triangular2projectionplane}
+	\caption{Triangular to projection plane}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%	

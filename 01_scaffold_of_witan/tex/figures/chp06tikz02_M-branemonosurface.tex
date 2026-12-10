@@ -1,0 +1,53 @@
+%	\begin{tikzpicture}[scale=6]
+	\begin{scope}
+	%\clip ;
+	% coordinates
+	\coordinate (O) at (0,0);
+	\coordinate (umax) at (-1,1);
+	
+		%universe
+		\filldraw[opacity=0.2] (O) -- (-1,0) -- (-1,1)-- (0,1) --(O);
+		
+		%Side 
+		\draw[blue,thick] (O)--(umax);
+		\node[right=.9] (i2) at (umax) {$\sqrt{2}$}; %\fontsize{25}{25}
+		% arc
+		\draw[blue,thick, dashed,-stealth] (umax) arc [start angle=135, end angle=90,radius=sqrt(2)];
+		
+		%%%
+		\draw[green,thick] (O)--(0,1);
+		\node[below right=.3] (i2) at (0,1) {$1$};
+		% arc
+		\draw[green,thick, dashed,-stealth] (0,1) arc [start angle=90, end angle=45,radius=1];
+		
+		%%%
+		\draw[red, thick] (O)--({sqrt(0.25)},{sqrt(0.25)});
+		\node[below=.3] (i3) at ({sqrt(0.25)},{sqrt(0.25)}) {$$}; %\fontsize{20}{20} + $$ node?
+		% arc
+		\draw[red,thick, dashed,-stealth] ({sqrt(0.25)},{sqrt(0.25)}) arc [start angle=45, end angle=0,radius=sqrt(0.5)];
+		
+		%%%
+		\draw[orange,thick] (O)--(0.5,0);
+		\node[below left=.3] (i4) at (0.5,0) {$\frac{1}{2}$};
+		% arc
+		\draw[orange,thick, dashed,-stealth] (0.5,0) arc [start angle=0, end angle=-45,radius=0.5];
+			
+		%%%
+		\draw[blue,thick] (O)--(0.25,-0.25);
+		\node[left=.3] (i5) at (0.25,-0.25) {$$}; %\fontsize{15}{15}$$
+		% arc
+		\draw[blue,thick, dashed,-Stealth] (0.25,-0.25) arc [start angle=-45, end angle=-90,radius=sqrt(0.125)];
+		
+		%%%
+		\draw[green,thick] (O)--(0,-0.25);
+		\node[above left=.1] (i6) at (0,-0.25) {$\frac{1}{4}$}; %\fontsize{15}{15}$$
+		% arc
+		\draw[green,thick, dashed,-stealth] (0,-0.25) arc [start angle=-90, end angle=-135,radius=0.25];
+		
+		%%%
+		\draw[red,thick] (O)--(-0.125,-0.125);
+		% arc
+		\draw[red,thick, dashed,-stealth] (-0.125,-0.125) arc [start angle=-135, end angle=-180,radius=sqrt(0.03125)];
+		
+	\end{scope}
+%	\end{tikzpicture}

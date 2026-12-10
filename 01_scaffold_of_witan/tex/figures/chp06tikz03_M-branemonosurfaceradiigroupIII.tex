@@ -1,0 +1,79 @@
+
+		% coordinates
+		\coordinate (O) at (0,0);
+		\coordinate (G) at (-1,1);
+		\coordinate (D) at (0,1);
+		\coordinate (F) at (0.5, 0.5);
+		\coordinate (C) at (0.5,0);
+		\coordinate (E) at (0.25,-0.25);
+		\coordinate (B) at (0,-0.25);
+		\coordinate (H) at (-0.125,-0.125);
+		\coordinate (A) at (-0.125,0); %
+		
+		% arc
+		\draw[blue,thin,-stealth] (G) arc [start angle=135, end angle=90,radius=sqrt(2)];
+		\draw[red,thick,-stealth] (D) arc [start angle=90, end angle=45,radius=1];
+		\draw[blue,thin,-stealth] (F) arc [start angle=45, end angle=0,radius=sqrt(0.5)];
+		\draw[red,thick,-stealth] (C) arc [start angle=0, end angle=-45,radius=0.5];
+		\draw[blue,thin,-stealth] (E) arc [start angle=-45, end angle=-90,radius=sqrt(0.125)];
+		\draw[red,thick,-stealth] (B) arc [start angle=-90, end angle=-135,radius=0.25];
+		\draw[thick, dashed,-stealth] (H) arc [start angle=-135, end angle=-180,radius=sqrt(0.03125)];
+		\draw[thick, dashed,-stealth] (A) arc [start angle=-180, end angle=-225,radius=0.125];
+		
+				%Triangles 
+		%blue big 
+		\draw[blue,thin] (O)--(G) node[pos=0.7, left=0.5]{$Universe\,max$};
+		\draw[blue,thin] (G)--(F) node[pos=0.4, above=.2]{$\propto\sqrt{5}\text{ curve}}$};
+		\draw[blue,thin] (F)--(O);
+		%bue small
+		\draw[blue,thin] (O)--(F);
+		\draw[blue,thin] (F)--(E);
+		\draw[blue,thin] (E)--(O);
+		%red big
+		\draw[red,thick] (O)--(D) node[pos=0.35, left=.1] {}; %{${T_{n}=2}\choose{c=1}$};
+		\draw[red,thick] (D)--(C) node[pos=0.25, right=.4] {}; %{${}\propto\sqrt{5}{}\choose{curv.}$};
+		\draw[red,thick] (C)--(O);
+		%red small
+		\draw[red,thick] (O)--(C);
+		\draw[red,thick] (C)--(B);
+		\draw[red,thick] (B)--(O);
+		
+		\draw[thick,dotted] (H)--(O);
+		\draw[thick,dotted] (A)--(O);
+		
+		%universe
+		\filldraw[opacity=0.1] (O) -- (D) -- (C)-- (O);
+		\filldraw[opacity=0.2] (O) -- (B) -- (C)-- (O);
+				
+		%node
+		\node[below left] (o) at(O){$O$};
+		\node[above left] (i1) at (G) {$G$};
+		\node[above] (i2) at (D) {$D$};
+		\node[above right] (i3) at (F) {$F$};
+		\node[right] (i4)at(C){$C$};
+		\node[below right] (i5) at (E) {$E$};
+		\node[below] (i6) at(B){$B$};
+		\node[below left] (i7) at(H){$H$};
+		\node[left] (i8) at(A){$A$};
+		
+		%Remarks
+		
+		%Textbox
+		
+		\node [mybox] (box) at (-1,0){%
+		\begin{minipage}{0.6\textwidth}
+			Provide explanation, and
+			
+			formulas *outside* the picture!
+			\begin{align*} % align* - no formula numbering needed!
+				\overline{CD} =\sqrt{\frac{1}{4}}\times\sqrt{5}&\rightarrow T_{n=4}\rightarrow r_{q}=\sqrt{\frac{4}{5}} \\
+				\overline{BC} = \sqrt{\frac{1}{16}}\times\sqrt{5}&\rightarrow T_{n=4}\rightarrow a=\sqrt{3.2^{-1}} \\
+				\overline{OD}\rightarrow c &=1\rightarrow T_{n=2}\\
+				\overline{OB}\rightarrow c &=\sqrt{\frac{1}{16}}\rightarrow T_{n=6}\\
+			\end{align*}
+		\end{minipage}
+		};
+		
+
+	
+	

@@ -1,0 +1,39 @@
+\begin{tikzpicture}[scale=2]
+	% Define paths BEFORE using them
+	\draw[name path=topline] (0,1) -- (1,1);
+	\draw[name path=bottomline] (0,0) -- (1,0);
+	
+	% Intersection Calculation
+	\path [name intersections={of=topline and bottomline, by=intersection-1}];
+	
+	% Ensure intersection exists before using it
+	\ifx\intersection-1\undefined
+	% No intersection found, skip calculations
+	\else
+	\tkzFindAngle(intersection-1,Origin,xmax);
+	\tkzGetAngle{angleBCA};
+	
+	% Place the node only if intersection exists
+	\node[right] (isectangle) at (canvas polar cs:angle=-{\angleBCA},radius=1cm) {};
+	\fill[blue] (isectangle) circle (0.3pt) node [above right]{$\angleBCA^{\circ}$};
+	\draw[blue, dotted] (Origin) -- (isectangle);
+	\fi
+	
+	% Loop to process multiple intersections
+	\foreach \n in {1,2} {
+		\coordinate (atn) at ({0.5/sqrt(\n/(\n+1))},0);
+		\coordinate (rqtn) at (0,{sqrt(\n/(\n+1))});
+		\draw [red,thin, dotted, name path=tn4line] (atn)--(rqtn);
+		\path [name intersections={of=topline and tn4line, by=intersection-1}];
+		
+		\ifx\intersection-1\undefined
+		% No intersection found, skip calculations
+		\else
+		\tkzFindAngle(intersection-1,Origin,xmax);
+		\tkzGetAngle{angleBCA};
+		\node[right] (isectangle) at (canvas polar cs:angle=-{\angleBCA},radius=1cm) {};
+		\fill[blue] (isectangle) circle (0.3pt) node[above right]{$\angleBCA^{\circ}$};
+		\draw[blue, dotted] (Origin) -- (isectangle);
+		\fi
+	}
+\end{tikzpicture}

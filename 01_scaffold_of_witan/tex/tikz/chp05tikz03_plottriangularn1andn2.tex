@@ -1,0 +1,138 @@
+\begin{figure}[ht] %Triangular plot
+	\centering
+	\begin{tikzpicture}[scale=10]
+	%macro
+	
+	%fig Planck base total range
+	%variables 
+	\def\offsetaxis{-0.2};
+	\def\offsetaxis{-0.2};
+	%var y-zeta
+	\def\yzeta1{{sqrt(0.5)}};
+	\def\yzeta2{sqrt(3/4)};
+	\def\yzeta3{1.136630193};
+	%var current slider
+	\def\rqslide{sqrt(4/5)};
+	\def\aslide{sqrt(10/32)};
+	
+	%coordinates
+	\coordinate (Origin) at (0,0);
+	\coordinate (xmax) at (1,0);
+	\coordinate (ymax) at (0,1);
+	\coordinate (yside) at (-0.2,0);
+	\coordinate (xside) at (0,-0.2);
+	%Rq
+	\coordinate (initrq) at (0,{sqrt(0.5)});
+	\coordinate (limitrq) at (ymax);
+	%a
+	\coordinate (inita) at ({sqrt(0.5)},0);
+	\coordinate (limita) at (0.5,0);
+	
+	%Framework
+	%draw x and y axis
+	\draw[thick,dashed] (Origin) -- (xmax);
+	\draw[thick,dashed] (Origin) -- (ymax);
+	%draw shadow axis
+	\draw[thick,dashed] ($(Origin) + (-0.2,0)$) -- ($(ymax) + (-0.2,0)$);
+	\draw[thick,dashed] ($(Origin) + (0,-0.2)$) -- ($(xmax) + (0,-0.2)$);
+	%draw arc
+	\draw[thick, dotted] (0.5,0) arc[start angle=0, end angle=90, radius=0.5];
+	\draw[thick, dotted] ({sqrt(0.5)},0) arc[start angle=0, end angle=90, radius={sqrt(0.5)}];
+	\draw[thick, dotted] (1,0) arc[start angle=0, end angle=90, radius=1];
+	
+	%Shaded areas
+	\filldraw[lightgray,opacity=0.4] (initrq)--(limitrq)--(inita)--(limita)--(initrq);
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	% Set up scenarios
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%Always show    
+	%coordinates chords and length
+	%Zeta 2 T n=3
+	\coordinate (az2) at ({sqrt(1/3)},0);
+	\coordinate (rqz2) at (0,{sqrt(3/4)});
+	%zeta < 2 rectangle
+	\draw[dashed] (rqz2) rectangle(-0.2,{sqrt(0.5)}) node[pos=0.5]{$\zeta\left(<2\right)$};
+	%zeta = 2 rectangle
+	\draw[dashed] (rqz2) rectangle(-0.2,1) node[pos=0.5]{$\zeta\left(2\right)$};
+	\draw [thick,name path=topline] (limitrq)--(limita);
+	%node and texts
+	\node[below left] at (initrq) {$r_q=\sqrt{2}^{\, -1\nearrow}$};
+	\node[below right] at (inita) {$^{\nwarrow}\sqrt{2}^{\,-1}$};
+	\node[below right] at (limita) {$\frac{1}{2}$};
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%% Conditional
+	\newif\ifexecute;
+	\executetrue;
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%% Bottom line
+	%\executefalse;
+	\ifexecute
+	%draw chords
+	\draw [very thick, name path=bottomline] ({initrq})--(inita);
+	%Chord length
+	\def\bottomlineLength{1};
+	\def\bottomlinehbar{1};
+	%Intersection points
+	\fill [red, name intersections={of=topline and         bottomline}] (intersection-1) circle (0.3pt);
+	\filldraw[gray,opacity=0.25] (limitrq)--(limita)--(initrq)--(inita)--(limitrq);
+	%%%%%%%%%%%%%%%%%%%%%%%%%
+	%% Angle intersection
+	%% Gives degrees offset deg X -1
+	% Second method
+	\tkzFindAngle(intersection-1,Origin,xmax);
+	\tkzGetAngle{angleBCA};    
+	%\node[] (<name>) (canvas polar cs:angle=-\angleBCA,radius=2cm);
+	\node[right] (isectangle) at (canvas polar cs:angle=-{\angleBCA},radius=1cm) {};
+	% \fill[blue] (isectangle) circle (0.35pt) node [above right]{$54.7397^{\circ}$};
+	%$((-1)*\round{4}{\angleBCA})^{\circ}$
+	\draw[blue, dotted] (Origin) -- (isectangle);
+	\fi
+	\executetrue;
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%% scenario n1 triangular table
+	\def\tnn{1};
+	\def\tnnp{2};
+	\coordinate (atn) at ({0.5/sqrt(\tnn/\tnnp)},0);
+	\coordinate (rqtn) at (0,{sqrt(\tnn/\tnnp)});
+	%\executefalse;
+	\ifexecute
+	\def\tn4lineLength{1.1125};
+	\def\tn4hbar{{sqrt(1.1125)}};
+	%%%%%%%%
+	%% Loop (81 max)
+	\foreach \n in {1,2}{
+		\coordinate (atn) at ({0.5/sqrt(\n/(\n+1))},0);
+		\coordinate (rqtn) at (0,{sqrt(\n/(\n+1))});
+		\draw [red,thin, dotted, name path=tn4line] (atn)--(rqtn);
+		\filldraw[red,opacity=0.25] (rqtn) rectangle(-0.2,1);
+		\fill [red ,name intersections={of=topline and tn4line}] (intersection-1) circle (0.3pt);
+		\filldraw[red,opacity=0.25] (limitrq)--(limita)--(atn)--(rqtn)--(limitrq);
+		%%%%%%%%%%%%%%%%%%%%%%%%%
+		%% Angle intersection
+		%% Gives degrees offset deg X -1
+		% Second method
+		\tkzFindAngle(intersection-1,Origin,xmax);
+		\tkzGetAngle{angleBCA};
+		%\node[] (<name>) (canvas polar cs:angle=-\angleBCA,radius=2cm);
+		\node[right] (isectangle) at (canvas polar cs:angle=-{\angleBCA},radius=1cm) {};
+		
+		\fill[blue] (isectangle) circle (0.3pt) node[above right]{${\round{4}{\angleBCA}^{\circ}}$};
+		%$\round{4}{\angleBCA}^{\circ}$
+		\draw[blue, dotted] (Origin) -- (isectangle);
+	} %error undefined control sequence. } (if /round not defined)
+	%\fill[blue] (isectangle) circle (0.35pt) node[above right]{${\round{4}{\angleBCA}^{\circ}}^{\circ}$};
+	%$\round{4}{\angleBCA}^{\circ}$
+	\executetrue;
+	%Slider rq and a
+	%Slider rq
+	\draw[very thick,-stealth] (initrq) -- (limitrq); 
+	\draw[very thick,-stealth] ($(initrq) + (-0.2,0)$)  -- ($(limitrq) + (-0.2,0)$) node[pos=0.5,left=1cm,text width=0.2cm]{$r_q=\sqrt{\frac{n}{n+1}}$}; 
+	%Slider a
+	\draw[very thick,-stealth] (inita) -- (limita);
+	\draw[very thick,-stealth] ($(inita) + (0,-0.2)$) -- ($(limita) + (0,-0.2)$)  node[pos=0.5,above]{$a$}; 
+	%Top zeta 2 box
+	\draw[] (-0.2,1) -- (limitrq) node[pos=0.5,above]{$\zeta\left(>2\right)$};
+	\end{tikzpicture}
+	\label{fig:plottriangularn1andn2}
+	\caption{Plot Triangular $T_{n=1}\,and\,T_{n=2}$}
+\end{figure}

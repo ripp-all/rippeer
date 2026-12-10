@@ -1,0 +1,54 @@
+	\begin{tikzpicture}[scale=.9]
+	\begin{scope}
+		\clip (-6.30,6.5) rectangle (10,-6.30);
+		
+		%coordinates
+		\coordinate (O) at (0,0);
+		\coordinate (six) at (6,0);
+		\coordinate (qpole) at (6.25,0);
+		\coordinate (2pi) at (2*pi,0);
+
+		%coordinates hexagon
+		\coordinate (c0) at (0:6);
+		\coordinate (c1) at (60:6);
+		\coordinate (c2) at (120:6);
+		\coordinate (c3) at (180:6);
+		\coordinate (c4) at (240:6);
+		\coordinate (c5) at (300:6);		
+
+		%draw circles
+		\draw[dotted] (O) circle (6);
+		\draw[dashed] (O) circle (6.25);
+		%draw pole at 2pi
+		\draw[thick,red,dotted] (O) circle (2*pi);
+
+		%draw axis
+		\draw[thin,dotted] (0,2*pi) -- (0,-2*pi);
+		\draw[thick,dotted] (c3) -- (six);
+
+		%draw vesica
+		\draw[dashed] (six) circle (6) ;
+
+		%draw half axis
+		\draw[thick,dotted] (c1) -- (c5);
+		
+		%draw chord and radial
+		\draw[thick,dotted] (O) -- (c1);
+		\draw[very thick, blue] (six) -- (c1);
+
+		%draw hexagon		
+		\filldraw[thin, blue, opacity=0.15] (c0) -- (c1)--(c2)--(c3)--(c4)--(c5)--(c0);
+
+		%filled dots
+		\fill[] (O) circle (3pt);
+		\fill[blue] (c1) circle (3pt);
+		\fill[] (six) circle (3pt);
+		\fill[blue] (qpole) circle (3pt);
+
+		%Texts
+		\node[right] (nc1) at (c1) {\fontsize{10}{10}${\,\leftarrow}\,P_{\star}=\frac{\pi}{3}\rightarrow60^{\circ}$}; 
+		\node[below left] (nsix) at (six) {\fontsize{10}{10}$P\Delta=\frac{24}{25}=0.96^{\nearrow}$};
+		\node[right] (nqpole) at (qpole) {\fontsize{10}{10}$\,\leftarrow\,Pole=\frac{25}{25}=1$}; 	
+
+		\end{scope}
+	\end{tikzpicture}

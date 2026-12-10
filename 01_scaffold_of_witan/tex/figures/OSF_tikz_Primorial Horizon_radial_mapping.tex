@@ -1,0 +1,89 @@
+	\begin{tikzpicture}[scale=.75]
+		\clip (-8,-2) rectangle (9,7);
+		\begin{scope}
+			
+			%Figure label beneath clip region
+			\coordinate[label = above right:$\text{Figure Primorial horizon radial mapping}$] (A03) at (-4.3,-2.2);
+			
+			% x-axis
+			\draw [thin, dashed, black] (-7,0) to (7,0);
+			\node[below] at (-7,0){$x$};
+			% y-axis
+			\draw [thin, dashed, black] (0,7) to (0,-7);
+			\node[above] at (0,7){$y$};
+			
+			% Circle A - radius 1/qc - not to scale
+			\draw[thin, black] (0,0) circle(5);
+			\node[below left] at (0:5){${\small A\begin{cases}\:x=\frac{1}{\looparrowright}\\C_{A}\in\mathbb{Q}\end{cases}}$};
+			
+			% Circle B - radius 1
+			\draw[thin,red] (0,0) circle(2.5^2);
+			\node[below right] at (0:{2*3.14159}){${\small B\begin{cases}\:x=1\\C_{B}\in\mathbb{R}\end{cases}}$};
+			
+			% Stack of concentric circles
+			\draw[thin, dotted, black] (0,0) circle(2.5);
+			\draw[thin, dotted, black] (0,0) circle(7.5);
+			\draw[thin, dotted, black] (0,0) circle(12.5);
+			
+			\draw[thin, dotted, red] (0,0) circle(3.75);
+			\draw[thin, dotted, red] (0,0) circle(8.5);
+			\draw[thin, dotted, red] (0,0) circle(13.5);
+			
+			
+			%coordinate points
+			\coordinate[label = above left:${\small A_{01}}$] (A01) at (360:5);
+			\coordinate[label = above right:${\small B_{01}}$] (B01) at (360:2.5^2);
+			\draw[black, latex-latex] (A01) --  node[below]{$\looparrowright$}(B01);
+			
+			\coordinate[label = above right:$A_{02}$] (A02) at (180:5);
+			\coordinate[label = above left:$B_{02}$] (B02) at (180:2.5^2);
+			\draw[black, latex-latex] (A02) -- node[below]{$\looparrowright$} (B02);
+			
+			
+			\coordinate[label = below right:$A_{03}\thinspace \frac{2.5^{2}}{3}\in\mathbb{Q}$] (A03) at (120:5);
+			\coordinate[label = above left:$\frac{2\pi}{3}\in\mathbb{R}\thinspace B_{03}$] (B03) at (120:2.5^2);
+			\draw[black, latex-latex] (A03) -- node[right]{$\looparrowright$}(B03);
+			\draw[black, dotted] (0,0) -- (A03);
+			
+			\coordinate[label = below left:$A_{04}$] (A04) at (90:5);
+			\coordinate[label = above left:$B_{04}$] (B04) at (90:2.5^2);
+			\draw[black, latex-latex] (A04) -- node[right]{$\looparrowright$}(B04);
+			
+			\coordinate[label = below left:$A_{05}$] (A05) at (72:5);
+			\coordinate[label = above right:$B_{05}$] (B05) at (72:2.5^2);
+			\draw[black, latex-latex] (A05) -- node[below right]{$\looparrowright$}(B05);
+			
+			\coordinate[label = below left:$A_{06}$] (A06) at (60:5);
+			\coordinate[label = above right:$B_{06}$] (B06) at (60:2.5^2);
+			\draw[black, latex-latex] (A06) -- node[below right]{$\looparrowright$}(B06);
+			
+			\coordinate[label = below left:$A_{07}$] (A07) at (51.4285:5);
+			\coordinate[label = above right:$B_{07}$] (B07) at (51.4285:2.5^2);
+			\draw[black, latex-latex] (A07) -- node[below right]{$\looparrowright$}(B07);
+			
+			%\coordinate[label = below left:$A_{08}$] (A08) at (45:5);
+			%\coordinate[label = above right:$B_{08}$] (B08) at (45:2.5^2);
+			%\draw[black, latex-latex] (A08) -- (B08);
+			
+			%\coordinate[label = below left:$A_{09}$] (A09) at (40:5);
+			%\coordinate[label = above right:$B_{09}$] (B09) at (40:2.5^2);
+			%\draw[black, latex-latex] (A09) -- (B09);
+			
+			%\coordinate[label = below left:$A_{10}$] (A10) at (36:5);
+			%\coordinate[label = above right:$B_{10}$] (B10) at (36:2.5^2);
+			%\draw[black, latex-latex] (A10) -- (B10);
+			
+			\coordinate[label = below left:$\frac{2.5^{2}}{11}\in\mathbb{Q}\thinspace A_{11}$] (A11) at (32.7272:5);
+			\coordinate[label = above right:$B_{11}\thinspace \frac{2\pi}{11}\in\mathbb{R}$] (B11) at (32.7272:2.5^2);
+			\draw[black, latex-latex] (A11) --  node[below right]{$\looparrowright$}(B11);
+			\draw[black, dotted] (0,0) -- (A07);			
+			
+			%\coordinate[label = below left:$A_{12}$] (A12) at (30:5);
+			%\coordinate[label = above right:$B_{12}$] (B12) at (30:2.5^2);
+			%\draw[black, latex-latex] (A12) -- (B12);
+			
+			%\coordinate[label = below left:$A_{13}$] (A13) at (27.6923:5);
+			%\coordinate[label = above right:$B_{13}$] (B13) at (27.6923:2.5^2);
+			%\draw[black, latex-latex] (A13) -- (B13);			
+		\end{scope}
+	\end{tikzpicture}

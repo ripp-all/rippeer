@@ -1,0 +1,173 @@
+	\begin{tikzpicture}[scale=4,spy using outlines={circle, magnification=6, size=2cm, connect spies}]
+	
+	% Magnifying glass
+	%spy glass
+	\coordinate (spypoint) at (6.5,0); 
+	\coordinate (spyviewer) at (10,-7); 
+	%\spy[width=6cm,height=2cm] on (spypoint) in node [fill=white] at (spyviewer); 
+		\begin{scope}
+		%\clip (-0.2,-0.15) rectangle (1.1,0.7);
+		%\clip (-0.8,-0.30) rectangle (1,1);
+		
+		%Goniometric;
+		%\def\fs{18};%fontsize
+		%\def\varnamex{{0.5*cos(atan(1/3))}};
+		%\def\varnamey{{0.5*sin(atan(1/3))}};
+		%\def\varnamesomething{{0.5*tan(atan(1/3)}};
+		
+		% coordinates
+		%\coordinate (A) at (0,0);
+		%\coordinate (A) at (\varnamex,\varnamey);
+		% relative coordinates
+		%\coordinate (A1) at ($(A) + (-0.05,0.15)$);
+		\coordinate (a) at (0.5,0) node[below] (A) at (a){$A$};
+			\coordinate (a1) at ($(a) +(0,-0.2)$); 		
+			\coordinate (a2) at ($(a1) +(0,-0.2)$); 
+			\coordinate (a3) at ($(a2) +(0,-0.2)$) ;				
+			\coordinate (a4) at ($(a3) +(0,-0.2)$) ;				
+			\coordinate (a5) at ($(a4) +(0,-0.2)$) ;				
+			\coordinate (a6) at ($(a5) +(0,-0.2)$) ;				
+		\coordinate (b) at ({(sin(60)+0.5)},0) node[below] (B) at (b){$B$};
+			\coordinate (b1) at ($(b) +(0,-0.2)$); 		
+			\coordinate (b2) at ($(b1) +(0,-0.2)$); 
+			\coordinate (b3) at ($(b2) +(0,-0.2)$) ;
+		\coordinate (c) at ({(sin(60)+0.5)},{(sin(60))}) node[above right] (C) at (c){$C$};
+		\coordinate (d) at (60:1) node[above right] (D) at (d){$D$};
+		\coordinate (e) at ({(sin(60))},0) node[below ] (E) at (e){$E$};
+			\coordinate (e1) at ($(e) +(0,-0.2)$); 		
+			\coordinate (e2) at ($(e1) +(0,-0.2)$); 
+			\coordinate (e3) at ($(e2) +(0,-0.2)$) ;
+		
+		\coordinate (f) at (1,0);
+		\coordinate (g) at ({(sin(60)+0.5)},0.5) node[right] (G) at (g){$G$};
+		\coordinate (h) at (30:1) node[above right] (H) at (h){$H$};
+		\coordinate (i) at (1,1) node[above right] (I) at (i){$I$};
+		\coordinate (j) at (0,1) node[above left] (J) at (j){J\,\,$r_q=1$};
+			\coordinate (j2) at (-1,0);
+		
+		\coordinate (k) at (120:1) node[above left] (K) at (k){$K$};
+			\coordinate (k2) at ($(k) + (-{sin(120)},-{sin(120)})$);
+
+		\coordinate (l) at (135:1) node[above left] (L) at (l){$L$};
+			\coordinate (l2) at ($(l) + (-{sin(135)},-{sin(135)})$);
+
+		\coordinate (m) at (150:1) node[above left] (M) at (m){$M$};
+			\coordinate (m2) at ($(m) + (-{sin(150)},-{sin(150)})$);
+		\coordinate (n) at (0,1);
+		\coordinate (o) at (0,0) node[below right] (O) at (o){$O$};
+		\coordinate (r) at (1,0) node[below] (R) at (r){$R$};
+			\coordinate (r1) at ($(r) +(0,-0.2)$); 		
+			\coordinate (r2) at ($(r1) +(0,-0.2)$); 
+			\coordinate (r3) at ($(r2) +(0,-0.2)$) ;
+			
+		
+	
+		%dots
+		\fill (a) circle (.3pt);
+		\fill (b) circle (.3pt);
+		\fill (c) circle (.3pt);
+		\fill (d) circle (.3pt);
+		\fill (e) circle (.3pt);
+		\fill (f) circle (.3pt);
+		\fill (g) circle (.3pt);
+		\fill (h) circle (.3pt);
+		\fill (i) circle (.3pt);
+		\fill (j) circle (.3pt);
+		\fill (k) circle (.3pt);
+		\fill (l) circle (.3pt);
+		\fill (m) circle (.3pt);
+		\fill (n) circle (.3pt);
+		\fill (o) circle (.3pt);
+		\fill (r) circle (.3pt);
+
+		\fill (j2) circle (.3pt);
+		\fill (k2) circle (.3pt);
+		\fill (l2) circle (.3pt);
+		\fill (m2) circle (.3pt);
+		
+		%circle
+		\draw[] (f) arc (0:180:1);
+		
+		%radials
+		\draw[] (o) -- (k) node[at end,right=0.2]{$\frac{2}{3}\pi$};
+		\draw[] (o) -- (l) node[at end,right=0.2]{$\frac{3}{4}\pi$};
+		\draw[] (o) -- (m) node[at end,right=0.2]{$\frac{5}{6}\pi$};
+		\draw[] (f) -- (d);% node[at end,right]{$\frac{2}{3}\pi$};
+		\draw[] (b) -- (d);% node[at end,right]{$\frac{2}{3}\pi$};
+		
+		%draw helplines
+		\draw[dotted] (c) -- (k);
+		\draw[dotted] (i) -- (j);
+		\draw[dotted] (g) -- (m);
+		\draw[dotted] (b) -- (l2);
+		\draw[] (o) -- (0,-1);
+		\path (A) -- (D)  node[pos=0.5,left=0.2]{$\sqrt{\frac{3}{4}}$};
+
+		%helplines 3th quadrant
+		\draw[thick] (a1) -- (b1) node [pos=0.5, above]{0.8660254};
+		\draw[dotted] (a2) -- (b2);
+		\draw[thick] (e2) -- (b2) node [pos=0.5, above]{0.5};
+		\draw[dotted] (a3) -- (b3);
+		\draw[thick] (a3) -- (r3) node [pos=0.5, above]{0.5};
+		
+		% verticals
+		\draw[dotted] (a) -- (a3);
+		\draw[dotted] (e) -- (e3);
+		\draw[dotted] (r) -- (r3);
+		\draw[dotted] (b) -- (b3);
+		
+		%squares
+		\filldraw[gray, opacity=0.2] (b) rectangle (d); 
+		\filldraw[gray, opacity=0.2] (b) rectangle (h); 
+		\filldraw[gray, opacity=0.2] (o) rectangle (j); 
+		\filldraw[gray, opacity=0.2] (b) rectangle (h); 
+		\filldraw[gray, opacity=0.2] (b) rectangle (h); 
+		\filldraw[gray, opacity=0.2] (b) rectangle (h); 
+		\filldraw[gray, opacity=0.2] (j) rectangle (j2); 
+		\filldraw[gray, opacity=0.2] (k) rectangle (k2); 
+		\filldraw[gray, opacity=0.2] (l) rectangle (l2); 
+		\filldraw[gray, opacity=0.2] (m) rectangle (m2); 
+
+		%squares
+		\draw[thin, dashed] (f) rectangle (j);
+		\draw[thin] (b) rectangle (d); 
+		\draw[thin] (b) rectangle (h); 
+		\draw[thin] (o) rectangle (j) node[near end,right]{$\frac{\pi}{2}$};; 
+		\draw[thin] (b) rectangle (h); 
+		\draw[thin] (b) rectangle (h); 
+		\draw[thin] (b) rectangle (h); 
+		\draw[thin] (j) rectangle (j2); 
+		\draw[thin] (k) rectangle (k2); 
+		\draw[thin] (l) rectangle (l2); 
+		\draw[thin] (m) rectangle (m2); 
+		
+		%Text
+			% TOP
+			\node[above] at (0,1.1) {\fontsize{12}{12}\begin{tabular}{l}
+			$x=\frac{1}{6}\left(2n\times sin\left(\frac{2\pi}{2n}\right)\right)\,and\,P_{cor}=1-\left(\frac{sin\left(\pi x\right)}{\pi x}\right)^2$\\
+			$$\\
+				\end{tabular}};
+		
+			% 3th quadrant
+			\node[below right] at (-1.5,-0.1) {\begin{tabular}{l} %\fontsize{12}{12}
+			$\rho=\frac{\pi}{3}$\\
+			$P_{cor}=1-\left(\frac{sin\left(\rho_{\infty}\right)}{\rho_{\infty}}\right)^2$\\
+			$=1-\left(\sqrt{\frac{3}{4}}\times\left(\frac{0.96}{\looparrowright}\right)\right)^2$\\
+			$P_{cor}=1-\frac{1\frac{1}{8}}{\zeta\left(2\right)}=1-\frac{V}{\zeta\left(2\right)}$\\
+			$\rightarrow\left(1\frac{1}{4}\right)\times\left(0.9\right)=1\frac{1}{8}$\\
+			$A=P_{cor}\rightarrow a=\sqrt{A}\approx0.5622117132\dots$\\
+			$r_q=\frac{0.5}{a}\approx0.8893446869$\\
+			$r_x=\frac{r_q}{\sqrt{0.96\times\left(\looparrowright\right)^{-1}}}\approx0.9100901707$\\
+			$SA=4\pi\left(r_x\right)^2\approx10.40827388$\\
+			$\hbar=2\pi\times\frac{SA}{\pi^2}\approx2\pi\times1.054578629\approx6.62611295$\\
+			$$\\
+				\end{tabular}};
+
+			% 4th quadrant
+			\node[right] at (a5) {\fontsize{12}{12}\begin{tabular}{l}
+				$\square ABCD\rightarrow A=\left(\sqrt{\frac{3}{4}}\right)^2=\frac{3}{4}$\\
+				$\square EBGH\rightarrow A=\left(\frac{1}{2}\right)^2=\frac{1}{4}$\\
+				$$\\
+				\end{tabular}};
+		\end{scope}
+	\end{tikzpicture}

@@ -1,0 +1,57 @@
+\begin{tikzpicture}[scale=2]
+	%fig Planck base total range
+	%variables 
+	\def\offsetaxis{-0.2}
+	%var y-zeta
+	\def\yzeta1{{sqrt(0.5)}}
+	\def\yzeta2{{sqrt(3/4)}}
+	\def\yzeta3{1.136630193}
+	%var current slider
+	\def\rqslide{sqrt(4/5)}
+	\def\aslide{sqrt(10/32)}
+	
+	%coordinates
+	\coordinate (Origin) at (0,0);
+	\coordinate (xmax) at (1,0);
+	\coordinate (ymax) at (0,1);
+	
+	%Framework
+	\draw[thick,dashed] (Origin) -- (xmax);
+	\draw[thick,dashed] (Origin) -- (ymax);
+	
+	%Intersection Calculation
+	\path [name intersections={of=topline and bottomline, by=intersection-1}];
+	
+	% Ensure Intersection Exists Before Using It
+	\ifx\intersection-1\undefined
+	% No intersection found, skip angle calculation
+	\else
+	\tkzFindAngle(intersection-1,Origin,xmax);
+	\tkzGetAngle{angleBCA};
+	
+	% Place the node only if intersection exists
+	\node[right] (isectangle) at (canvas polar cs:angle=-{\angleBCA},radius=1cm) {};
+	\fill[blue] (isectangle) circle (0.3pt) node [above right]{$\angleBCA^{\circ}$};
+	\draw[blue, dotted] (Origin) -- (isectangle);
+	\fi
+	
+	% Loop Fix
+	\foreach \n in {1,2} {
+		\coordinate (atn) at ({0.5/sqrt(\n/(\n+1))},0);
+		\coordinate (rqtn) at (0,{sqrt(\n/(\n+1))});
+		\draw [red,thin, dotted, name path=tn4line] (atn)--(rqtn);
+		\filldraw[red,opacity=0.25] (rqtn) rectangle(-0.2,1);
+		\path [name intersections={of=topline and tn4line, by=intersection-1}];
+		
+		\ifx\intersection-1\undefined
+		% No intersection found, skip calculations
+		\else
+		\tkzFindAngle(intersection-1,Origin,xmax);
+		\tkzGetAngle{angleBCA};
+		\node[right] (isectangle) at (canvas polar cs:angle=-{\angleBCA},radius=1cm) {};
+		\fill[blue] (isectangle) circle (0.3pt) node[above right]{$\angleBCA^{\circ}$};
+		\draw[blue, dotted] (Origin) -- (isectangle);
+		\fi
+	}
+	
+\end{tikzpicture}

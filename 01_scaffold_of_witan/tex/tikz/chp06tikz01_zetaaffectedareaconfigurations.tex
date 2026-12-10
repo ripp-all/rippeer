@@ -1,0 +1,63 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[ht] % Zeta affected area configurations
+	\centering
+	\begin{tikzpicture}[scale=0.4]
+	\def\xoffset{8};
+	
+	%draw 4 config area plots
+	\foreach \n in {0,...,3}{
+		%x coordinate	
+		\def\curx{\n*\xoffset};
+		
+		%framework 6x6, 4 quadrants
+		\draw (0+\curx,0) rectangle (6+\curx,6);
+		\draw (0+\curx,3) -- (6+\curx,3);
+		\draw (3+\curx,0) -- (3+\curx,6);
+		
+		%Conditional action
+		\ifnum\n=0\relax%
+			% label 
+			\node[] (n1) at (3+\curx,7) {\fontsize{20}{20}$A$};
+			%grid
+			\draw (0+\curx,0) grid(3+\curx,3)[];
+			%affected area
+			\filldraw[opacity=0.2] (0+\curx,0) -- (0+\curx,3) -- (1+\curx,3) -- (1+\curx,2) -- (2+\curx,2) -- (2+\curx,1)-- (3+\curx,1) -- (3+\curx,0) -- (0+\curx,0);
+		\else%
+			%do that
+		\fi	
+		%	
+		\ifnum\n=1\relax%
+			% label 
+			\node[] (n1) at (3+\curx,7) {\fontsize{20}{20}$B$};
+			% affected area
+			\filldraw[opacity=0.2] (\curx,0) -- (0.577*6+\curx,0) -- (\curx,0.577*6) --(\curx,0);
+			% section border
+			\draw[thick, dotted] (0.577*6+\curx,0) -- (\curx,0.577*6);
+		\fi
+		%		
+		\ifnum\n=2\relax%
+			% label 
+			\node[] (n1) at (3+\curx,7) {\fontsize{20}{20}$C$};
+			% affected area
+			\filldraw[opacity=0.2] (\curx,0) -- (6+\curx,0) -- (6+\curx,1)-- (0+\curx,1) --(\curx,0);
+			% section border
+			\draw[thick, dotted] (\curx,1) -- (6+\curx,1);
+		\fi		
+		%
+		\ifnum\n=3\relax%
+			% label 
+			\node[] (n1) at (3+\curx,7) {\fontsize{20}{20}$D$};
+			% affected area
+			\filldraw[opacity=0.2] (\curx,0) -- (6+\curx,0) -- (6+\curx,2)--(\curx,0);
+			% arc
+			\draw[thick, dotted] (6+\curx,0) arc [start angle=0, end angle=90,radius=6];
+			% radial
+			\draw[thick, dotted] (\curx,0) -- (6+\curx,2);
+		\fi		
+	}
+
+	\end{tikzpicture}
+	\label{fig:zetaaffectedareaconfig}
+	{Some $\frac{1}{6}$ affected area configurations}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%	

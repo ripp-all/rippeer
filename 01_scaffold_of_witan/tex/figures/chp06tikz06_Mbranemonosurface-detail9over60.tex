@@ -1,0 +1,95 @@
+	%\clip (-0.2,-0.15) rectangle (1.1,0.7);
+	%\clip (-0.8,-0.30) rectangle (1,1);
+	
+	%Intersection at ({0.5*cos(atan(1/3))},{0.5*sin(atan(1/3))});
+	\def\fs{18};%fontsize
+	\def\isectx{{0.5*cos(atan(1/3))}};
+	\def\isecty{{0.5*sin(atan(1/3))}};
+	\def\istan{{0.5*tan(atan(1/3)}};
+	
+	% coordinates
+	\coordinate (A) at (0,0);
+	\coordinate (B) at (0.5,0);
+	\coordinate (C) at (0.5,\istan);
+	\coordinate (D) at (\isectx,\isecty);
+	\coordinate (E) at (\isectx,0);
+	\coordinate (F) at (0,0.5);
+	\coordinate (A1) at (-0.02,0.08);
+	\coordinate (A2) at (-0.04,0.16);
+	\coordinate (A3) at (0,-0.1);
+	\coordinate (C1) at ($(C) + (-0.05,0.15)$);%1:3
+	\coordinate (D1) at ($(D) + (-0.025,0.075)$);%1:3
+	\coordinate (E1) at ($(E) + (0,-0.1)$);%1:3
+	
+	%helplines
+	%Dotted sidelines
+	\draw[orange, thick, dotted] (A) -- (A2);  
+	\draw[red,thick, dotted] (D) -- (D1);
+	\draw[blue,thick, dotted] (C) -- (C1);
+	\draw[blue,thick, dotted] (A) -- (A3);
+	\draw[blue,thick, dotted] (E) -- (E1);
+	
+	%indicate xy V:SA intersection
+	\node[thick,below right=0.3, align=left] at (F) {\fontsize{12}{12}\begin{tabular}{l}$Equilibrium$\\
+		$\overline{SA:V\rightarrow1:\frac{1}{9}}$		\\
+		$\overline{360^{\circ}\times T_{\hbar}=400^{\circ}\rightarrow\frac{9}{10}}$		\\
+		$\overline{Area\,\triangle AED=\frac{9}{60}=\frac{3.6}{24}=0.15}$		\\
+		$\rightarrow\frac{360}{24}:\frac{400}{24}\rightarrow15^{\circ}:\left(16\frac{2}{3}\right)^{\circ}$\\
+		$\overline{\triangle AED\,+\square BCDE=\frac{9}{60}+\frac{1}{60}=\frac{1}{6}}$\\
+		$\rightarrow\left(60\propto360\right)\rightarrow\left(\frac{1}{6}\propto1\right)$
+		\end{tabular}};
+	%angle theta text
+	\node[below right] at (A) {$\angle\theta=tan^{-1}\left(\frac{1}{3}\right)\approx18.4349488^{\circ}\rightarrow cos\left(tan^{-1}\left(\frac{1}{3}\right)\right)\approx\frac{1}{\hbar}$};
+	
+	%Area text
+	\node[above left=1.0] (etxt) at (E) {\fontsize{14}{14}$\triangle AED=\frac{9}{60}=\frac{3.6}{24}=0.15$};
+	%\node[above left=.0351] (btxt) at (B) {\fontsize{16}{16}$\frac{1}{60}$};
+	
+	\node [pin=60:{$\square BCDE$}] at (0.487,0.063) {$\frac{1}{60}$};
+	
+	\tkzMarkAngle[fill= blue,size=0.1cm,opacity=.25](B,A,C)
+	\tkzLabelAngle[pos = 0.08](B,A,C){\fontsize{14}{14}$\theta$}
+	
+	%length AD
+	\draw[red,thick, dashed] (A1) -- (D1) node[black, pos=.5, above,sloped]{\fontsize{12}{12}$a=1$};
+	%length AC
+	\draw[blue,thick, dashed] (A2) -- (C1)node[black, pos=.5,above,sloped]{\fontsize{12}{12}$\sqrt{1^2+\left(\frac{1}{3}\right)^2}=\sqrt{\frac{10}{9}}\propto\hbar$};		
+	%length AE
+	\draw[blue,thick, dashed] (A3) -- (E1)node[black, pos=.5,above,sloped]{\fontsize{12}{12}$\left(\sqrt{1^2+\left(\frac{1}{3}\right)^2}\right)^{-1}=\left(\sqrt{\frac{10}{9}}\right)^{-1}\propto\hbar^{\,-1}$};		
+	
+	%dots
+	\fill [](A) circle(0.1pt);
+	\fill [](B) circle(0.1pt);
+	\fill [](C) circle(0.1pt);
+	\fill [](D) circle(0.1pt);
+	\fill [](E) circle(0.1pt);
+	%dots helplines
+	\fill [red](A1) circle(0.1pt);
+	\fill [blue](A2) circle(0.1pt);
+	\fill [red](D1) circle(0.1pt);
+	\fill [blue](A3) circle(0.1pt);
+	\fill [blue](C1) circle(0.1pt);
+	\fill [blue](E1) circle(0.1pt);
+	%nodes
+	\node[below left=0.5] at (A) {$A$};
+	\node[right=0.5] at (B) {$B$};
+	\node[right=0.5] at (C) {$C$};
+	\node[above=0.5] at (D) {{\fs}$D$};
+	\node[below=0.5] at (E) {$E$};
+	% Equilibrium surfaces
+	\filldraw[blue,opacity=0.25] (A) -- (E) -- (D) -- (A); 
+	\filldraw[green,opacity=0.25] (E) -- (B) -- (C) -- (D) --(E); 
+	%perpendicular x-axis
+	%\draw[blue,dashed] ({\isectx},0.3) -- ({\isectx},-0.05);
+	%perpendicular y-axis
+	%\draw[blue,dashed] (0.30,{\isecty}) -- (0.55,{\isecty});
+	
+	%Squares
+	\filldraw[rotate=0,lightgray,rectangle,opacity=0.2] (A) rectangle (0.5,0.5);
+	
+	% border
+	draw[black,very thick] (A) rectangle (0.5,0.5); 
+	
+	% arc
+	\draw[name path=contractArc, very thick,blue,dotted] (F) arc [start angle=90, end angle=0,radius=0.5];
+	
