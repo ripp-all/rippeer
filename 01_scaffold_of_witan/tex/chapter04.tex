@@ -176,5 +176,86 @@ Remarkably, the geometric architecture of the Giza plateau also encodes a spatia
 
 Connecting these two antipodal projections across the $11^\circ$ polar offset intersects Earth's surface at $86\%$ of the chord span ($5{,}345.4\text{ km}$) directly along \textbf{$66^\circ\text{ N}$}---the Arctic Circle latitude of Greenland and the northern Laurentide Ice Sheet---entering at an oblique grazing angle of $\approx 17.2^\circ$. This low-angle northern trajectory aligns closely with the Younger Dryas Impact Hypothesis proposed by Firestone et al.~\cite{firestone2007}, which attributes the abrupt $12{,}900\text{ yr BP}$ cooling and megafaunal extinctions to a fragmented extraterrestrial body striking the northern ice sheet at an oblique angle.
 
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}[scale=0.80, line cap=round, line join=round]
+		% ======================================================================
+		% LINKERPANEEL: HET 45-GRADEN DREMPELPRINCIPE
+		% ======================================================================
+		\begin{scope}[shift={(-4.3, 0)}]
+			% Aardcirkel (straal 2.1) & omgeschreven 45-graden vierkant
+			\draw[thick, black, fill=blue!5] (0,0) circle (2.1);
+			\draw[dashed, gray!70, thin] (-2.1,-2.1) rectangle (2.1,2.1);
+			\draw[gray!50, thin] (-2.4,0) -- (2.4,0);
+			\draw[gray!50, thin] (0,-2.4) -- (0,2.5);
+			
+			% 1) theta > 45 deg (Gizeh): punt boven oppervlak
+			\draw[thick, red!80!black] (-2.1,0) -- (0,2.75) -- (2.1,0);
+			\fill[red!80!black] (0,2.75) circle (2pt);
+			\node[red!80!black, font=\scriptsize\bfseries, above] at (0,2.78) {$\theta > 45^\circ$ (Above)};
+			
+			% 2) theta = 45 deg: exact op cirkelrand
+			\draw[dashed, black!75, thin] (-2.1,0) -- (0,2.1) -- (2.1,0);
+			\node[font=\tiny, fill=white, inner sep=1pt] at (0,1.72) {$\theta = 45^\circ$ (Surface)};
+			
+			% 3) theta < 45 deg (Piramide v/d Zon): punt onder oppervlak
+			\draw[thick, green!55!black] (-2.1,0) -- (0,1.15) -- (2.1,0);
+			\fill[green!55!black] (0,1.15) circle (2pt);
+			\node[green!55!black, font=\scriptsize\bfseries, below] at (0,1.10) {$\theta < 45^\circ$ (Sub-surface)};
+			
+			\node[font=\small\bfseries, align=center, text width=4.6cm] at (0,-2.95) {(a) The $45^\circ$ Threshold Rule};
+		\end{scope}
+		
+		% ======================================================================
+		% RECHTERPANEEL: TRIANGULATIE NAAR DE 66° N INSLAGLIJN
+		% ======================================================================
+		\begin{scope}[shift={(3.5, 0)}]
+			% Binnenste aardcirkel (R = 2.1) & buitenste projectiesfeer (R_out = 2.85)
+			\draw[thick, black, fill=blue!5] (0,0) circle (2.1);
+			\draw[dotted, gray!75, thin] (0,0) circle (2.85);
+			\draw[gray!45, thin] (-3.1,0) -- (3.1,0);
+			\draw[gray!45, thin] (0,-2.6) -- (0,3.15);
+			
+			% 11-graden poolverschuiving
+			\draw[dashed, orange!80!black, thin] (0,0) -- (79:3.0);
+			\node[orange!80!black, font=\tiny\bfseries] at (84:2.65) {$11^\circ$};
+			
+			% Antipodale basislijnen door (0,0)
+			% Piramide van de Zon (19.69° NB links -> 160.31° & 340.31°)
+			\draw[thick, red!80!black] (160.31:2.1) -- (340.31:2.1);
+			% Grote Piramide Gizeh (29.98° NB rechts -> 29.98° & 209.98°)
+			\draw[thick, green!55!black] (29.98:2.1) -- (209.98:2.1);
+			
+			% Toppunt boven oppervlak (r = 8,722.3 km -> schaal 2.88) & ondergronds punt (r = 6,074.8 km -> 1.98)
+			\coordinate (TopPt) at (114.5:2.88);
+			\coordinate (ImpPt) at (66:2.1);
+			\coordinate (SubPt) at (79:1.98);
+			
+			% Projectiedriehoeken
+			\draw[thin, red!75!black] (160.31:2.1) -- (TopPt) -- (340.31:2.1);
+			\draw[thin, green!55!black] (29.98:2.1) -- (ImpPt) -- (209.98:2.1);
+			
+			% Oranje schuine inslaglijn door TopPt, SubPt en ImpPt (86% -> 100%)
+			\draw[very thick, orange!85!black, -{Stealth[length=2.2mm]}]
+			($(TopPt)!-0.25!(ImpPt)$) -- ($(TopPt)!1.18!(ImpPt)$);
+			
+			% Markeerpunten & labels
+			\fill[red!80!black] (TopPt) circle (2pt);
+			\fill[green!55!black] (SubPt) circle (2pt);
+			\fill[black] (ImpPt) circle (2.3pt);
+			
+			\node[red!80!black, font=\tiny\bfseries, above left] at (TopPt) {$+2{,}352\text{ km}$};
+			\node[black, font=\scriptsize\bfseries, right] at ($(ImpPt)+(0.08,0.12)$) {$66^\circ\text{ N}$ ($86\%$)};
+			\node[green!50!black, font=\tiny, below right] at (29.98:2.1) {Giza ($30^\circ\text{ N}$)};
+			\node[red!80!black, font=\tiny, left] at (160.31:2.1) {Sun ($20^\circ\text{ N}$)};
+			
+			\node[font=\small\bfseries, align=center, text width=5.6cm] at (0,-2.95) {(b) Great-Circle Trajectory ($17.2^\circ$ Grazing Angle)};
+		\end{scope}
+	\end{tikzpicture}
+	\caption{Spatial triangulation of the Younger Dryas impact trajectory: (a) slope angles above or below $45^\circ$ project vertices above or below Earth's surface; (b) pairing Giza ($30^\circ\text{ N}$, $\theta > 45^\circ$) and the Pyramid of the Sun ($20^\circ\text{ N}$, $\theta < 45^\circ$) across the $11^\circ$ offset locks a low-angle grazing trajectory intersecting Earth's surface at $86\%$ of its span along $66^\circ\text{ N}$.}
+	\label{fig:spatial_66n_trajectory}
+\end{figure}
+
+
 This result fulfills the \enquote{Show, Don't Tell} criterion from Chapter~\ref{ch:introduction}. In the next chapter, we step behind the mathematical curtain to visualize the underlying physical mechanics that connect discrete rational proportions to continuous spacetime.
 
