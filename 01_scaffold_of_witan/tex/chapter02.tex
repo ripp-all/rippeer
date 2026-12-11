@@ -61,4 +61,63 @@ Comparing the two areas reveals why this construction is so effective:
 \end{equation}
 In practical metrological terms, equating $A_5$ and $A_4$ corresponds to the classical Mesopotamian quadrature approximation $\pi \approx \frac{25}{8} = 3.125$, capturing the true area of the circle to within $0.53\%$ using nothing more than pure integer bisection. A geometric interpretation of the quadrature constant thus aligns directly with a coordinate transformation between $\mathbb{Q}$ and $\mathbb{R}$.
 
+
+\section{The Unit Square Rational Distance Problem}
+
+A classic open question in Euclidean geometry---the \textbf{Unit Square Rational Distance Problem}---asks whether a point $p$ exists in the plane of a square such that its distance to all four corners is a rational number. In standard coordinates, the Pythagorean diagonal $\sqrt{2}$ immediately blocks a rational solution.
+
+Within the Quadrature Geometric Frame, however, we can invert the framing by setting the side length of the square $dbce$ to the irrational value $a = \frac{\pi}{\sqrt{2}}$ (Figure~\ref{fig:unit_square_rational}). Both diagonals ($bc$ and $de$) then equal $\pi$, and the distance from each corner to the central intersection $p$ equals $\frac{\pi}{2}$. Scaling these lengths by the Quadrature Constant $\qc = \frac{2\pi}{2.5^2}$ transforms the transcendental geometry into exact rational coordinates:
+\begin{equation}
+	\frac{bc}{\qc} = \frac{\pi}{2\pi / 2.5^2} = \mathbf{3.125}, \qquad
+	\frac{bp}{\qc} = \frac{pc}{\qc} = \mathbf{1.5625},
+	\label{eq:unit_square_rational}
+\end{equation}
+anchoring the central symmetry point $p$ at the exact relative midpoint $\frac{1}{2}$ of the diagonal.
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}[scale=0.82, line cap=round, line join=round]
+		% Vierkant d (linksonder), b (linksboven), c (rechtsonder), e (rechtsboven)
+		\draw[thick, black] (0,0) rectangle (4.2,4.2);
+		
+		% Diagonalen bc en de
+		\draw[thick, black!80] (0,4.2) -- (4.2,0);
+		\draw[thick, black!80] (0,0) -- (4.2,4.2);
+		
+		% Gestippelde pijlen langs de diagonalen richting oneindig
+		\draw[dashed, -{Stealth[length=2mm]}, black!65] (0,4.2) -- (-0.75,4.95) node[above left, font=\scriptsize] {$\infty$};
+		\draw[dashed, -{Stealth[length=2mm]}, black!65] (4.2,4.2) -- (4.95,4.95) node[above right, font=\scriptsize] {$\infty$};
+		\draw[dashed, -{Stealth[length=2mm]}, black!65] (0,0) -- (-0.75,-0.75) node[below left, font=\scriptsize] {$\infty$};
+		\draw[dashed, -{Stealth[length=2mm]}, black!65] (4.2,0) -- (4.95,-0.75) node[below right, font=\scriptsize] {$\infty$};
+		
+		% Middelpunt p (rode stip)
+		\fill[red!80!black] (2.1,2.1) circle (2.6pt);
+		\node[red!80!black, font=\small\bfseries, below] at (2.1,1.92) {$p$};
+		
+		% Hoekpuntlabels d, b, c, e en eenheidswaarden 0 / 1
+		\node[font=\small, below left] at (-0.05,0.05) {$d$};
+		\node[font=\scriptsize, left] at (-0.15,0.35) {$0$};
+		\node[font=\small, above left] at (-0.05,4.15) {$b$};
+		\node[font=\scriptsize, left] at (-0.15,3.85) {$1$};
+		\node[font=\small, below right] at (4.25,0.05) {$c$};
+		\node[font=\scriptsize, left] at (4.05,0.22) {$1$};
+		\node[font=\small, above right] at (4.25,4.15) {$e$};
+		
+		% Zijdelabel links
+		\node[font=\small, left] at (-0.25,2.1) {$a \stackrel{\text{def}}{=} \frac{\pi}{\sqrt{2}}$};
+		
+		% Afleiding rechts (ruim binnen de paginamarge)
+		\node[font=\scriptsize, align=left, text width=5.4cm] at (8.2, 2.1) {
+			\textbf{Irrational ($\mathbb{R}$) $\rightarrow$ Rational ($\mathbb{Q}$):}\\[4pt]
+			$\qc \stackrel{\text{def}}{=} \frac{2\pi}{2.5^2} \approx 1.005309649$ (irrational)\\[4pt]
+			$bc = de = a\sqrt{2} = \pi$\\[3pt]
+			$\dfrac{bc}{\qc} = \dfrac{\pi}{\qc} = \mathbf{3.125}$ \quad (rational)\\[5pt]
+			$\dfrac{bp}{\qc} = \dfrac{pc}{\qc} = \mathbf{1.5625}$ \quad (rational)\\[5pt]
+			Relative midpoint: $\dfrac{de}{2} \equiv \dfrac{bc}{2} \equiv \mathbf{\dfrac{1}{2}}$
+		};
+	\end{tikzpicture}
+	\caption{QGF transformation of the Unit Square Rational Distance Problem: setting side $a = \frac{\pi}{\sqrt{2}}$ yields transcendental diagonals $bc = de = \pi$, which map under $\qc = \frac{2\pi}{2.5^2}$ to exact rational intervals ($3.125$ and $1.5625$) centered on $p$.}
+	\label{fig:unit_square_rational}
+\end{figure}
+
 In the next chapter, we will see that the Egyptians, Babylonians, and megalithic builders of northwestern Europe were working inside this very same convex geometric frame.
