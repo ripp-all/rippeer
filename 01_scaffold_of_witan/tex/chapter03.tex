@@ -9,6 +9,59 @@ In ancient Egypt, long before Euclid codified geometry into axioms, royal survey
 
 As mathematician S.~S.~Kutateladze observed in his historical analysis of convexity~\cite{kutateladze2008}, pulling a closed loop of rope taut around fixed stakes is an experimental realization of a \textbf{complete convex set}. A stretched cord naturally minimizes perimeter for a given boundary, automatically forming straight segments and circular arcs without algebraic calculation. When the \textit{Harpedonaptae} laid out squares, diagonals ($\sqrt{2}$), and overlapping circular arcs (\textit{Vesica Piscis}) on the ground, they were physically executing the exact construction shown in Figure~\ref{fig:figure33quadrature}.
 
+In practical Egyptian land surveying, the standard unit of agricultural area was the \textbf{Setat} (\textit{aroura}), defined as a square of $1\;\text{khet} \times 1\;\text{khet} = 100\;\Rc \times 100\;\Rc = 10{,}000\;\Rc^2$. Because the \textit{Harpedonaptae} subdivided square plots by folding half-diagonals ($\frac{1}{\sqrt{2}}$) to halve the area at each step, binary subdivision of the Setat produces a natural sequence of Egyptian unit fractions:
+\begin{equation}
+	10{,}000 \;\xrightarrow{\frac{1}{2}}\; 5{,}000 \;\xrightarrow{\frac{1}{4}}\; 2{,}500 \;\xrightarrow{\frac{1}{8}}\; 1{,}250 \;\xrightarrow{\frac{1}{16}}\; 625 \;\xrightarrow{\frac{1}{32}}\; 312.5 \;\xrightarrow{\frac{1}{64}}\; 156.25 \;\xrightarrow{\frac{1}{128}}\; \mathbf{78.125}\;\Rc^2.
+	\label{eq:setat_halving}
+\end{equation}
+At the seventh halving ($\frac{1}{128}\;\text{Setat}$), the square reaches a side length of $6.25\sqrt{2}\;\Rc = 2.5^2\sqrt{2}\;\Rc$ and an area of exactly \textbf{$78.125\;\Rc^2$}---identical to the quadrature square $A_4 = 78.125$ constructed in Equation~\eqref{eq:area_square_a4} (Figure~\ref{fig:setat_halving}).
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}[scale=0.82, line cap=round, line join=round]
+		% Geneste kwadraten vanuit rechtsboven (0,0) naar linksonder (-5.6,-5.6)
+		\def\L{5.4}
+		\draw[thick, black] (0,0) rectangle (-\L,-\L);
+		\draw[dashed, black!65] (0,0) -- (-\L,-\L);
+		
+		% Stappen 1 t/m 7 (elk 1/sqrt(2) van de vorige zijde)
+		\foreach \k/\s/\lbl in {
+			1/3.818/{$\frac{1}{2}$ Setat ($5{,}000$)},
+			2/2.700/{$\frac{1}{4}$ Setat ($2{,}500$)},
+			3/1.909/{$\frac{1}{8}$ Setat ($1{,}250$)},
+			4/1.350/{$\frac{1}{16}$ Setat ($625$)},
+			5/0.955/{$\frac{1}{32}$ ($312.5$)},
+			6/0.675/{$\frac{1}{64}$ ($156.25$)}
+		} {
+			\draw[thin, black!75] (0,0) rectangle (-\s,-\s);
+			\draw[dashed, red!70!black, thin] (-\s,0) arc (180:270:\s);
+		}
+		
+		% Stap 7: 1/128 Setat = 78.125 Rc^2 (rood gemarkeerd)
+		\fill[red!18] (0,0) rectangle (-0.477,-0.477);
+		\draw[thick, red!80!black] (0,0) rectangle (-0.477,-0.477);
+		
+		% Labels buiten het kader
+		\node[font=\scriptsize, left] at (-\L, -0.35) {$1\;\text{Setat} = 1\;\text{khet}^2 = 10{,}000\;\Rc^2$};
+		\node[font=\scriptsize, below] at (-0.5*\L, -\L) {$100\;\Rc$ ($1\;\text{khet}$)};
+		\node[font=\scriptsize, rotate=45, above] at (-0.62*\L, -0.62*\L) {Diagonal $\times \frac{1}{\sqrt{2}}$};
+		
+		% Rechts: overzicht van de exacte reeks
+		\node[font=\scriptsize, align=left, text width=5.2cm] at (3.2, -2.7) {
+			\textbf{Binary Setat Subdivision:}\\[4pt]
+			$1\;\text{Setat} = 10{,}000\;\Rc^2$ ($100\;\Rc$)\\[2pt]
+			$\frac{1}{4}\;\text{Setat} = 2{,}500\;\Rc^2$ ($50\;\Rc$)\\[2pt]
+			$\frac{1}{16}\;\text{Setat} = 625\;\Rc^2$ ($25\;\Rc$)\\[2pt]
+			$\frac{1}{64}\;\text{Setat} = 156.25\;\Rc^2$ ($12.5\;\Rc$)\\[4pt]
+			\textcolor{red!80!black}{\textbf{$\frac{1}{128}\;\text{Setat} = 78.125\;\Rc^2$ ($6.25\sqrt{2}\;\Rc$)}}\\[3pt]
+			Matches $A_4 = 78.125$ in Ch.~\ref{ch:squaring_circle}.
+		};
+	\end{tikzpicture}
+	\caption{Successive $\frac{1}{\sqrt{2}}$ diagonal halving of the Egyptian Setat ($10{,}000\;\Rc^2$) down to $\frac{1}{128}\;\text{Setat} = 78.125\;\Rc^2$, directly matching the QGF quadrature square.}
+	\label{fig:setat_halving}
+\end{figure}
+
+
 \section{Babylonian Cuneiform, Triangular Grids, and the \texorpdfstring{$9^\circ$}{9-degree} Arc}
 
 Moving east to Mesopotamia, we encounter the sexagesimal (base-$60$) system of ancient Babylon. Why base $60$, and why did Babylonian scribes represent numbers using only two wedge-shaped impressions---the vertical unit wedge (\texttt{I} for $1$) and the corner wedge (\texttt{<} for $10$)?
