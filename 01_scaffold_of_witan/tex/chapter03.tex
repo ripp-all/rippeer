@@ -145,7 +145,7 @@ When we combine the $40$-chord megalithic wheel with Babylonian sexagesimal divi
 
 \begin{figure}[htbp]
 	\centering
-	% Hulpmacro's voor rechtopstaand Babylonisch spijkerschrift (1 = wig, 10 = hoekhaak <)
+	% Hulpmacro's voor Babylonisch spijkerschrift (1 = verticale wig, 10 = hoekhaak <)
 	\newcommand{\babOne}[2]{%
 		\fill[blue!80!black] (#1-0.022,#2+0.065) -- (#1+0.022,#2+0.065) -- (#1,#2+0.025) -- cycle;
 		\draw[blue!80!black, line width=0.45pt] (#1,#2+0.035) -- (#1,#2-0.060);
@@ -153,134 +153,172 @@ When we combine the $40$-chord megalithic wheel with Babylonian sexagesimal divi
 	\newcommand{\babTen}[2]{%
 		\fill[blue!80!black] (#1-0.030,#2) -- (#1+0.026,#2+0.042) -- (#1+0.004,#2) -- (#1+0.026,#2-0.042) -- cycle;
 	}
-	\begin{tikzpicture}[scale=0.78, line cap=round, line join=round]
+	\begin{tikzpicture}[scale=0.76, line cap=round, line join=round]
 		% === 1. CONCENTRISCHE RINGEN A, B, C ===
 		\draw[thick, black] (0,0) circle (2.15);
 		\draw[thick, black] (0,0) circle (3.00);
-		\draw[thick, black] (0,0) circle (4.15);
+		\draw[thick, black] (0,0) circle (4.10);
 		
 		% 40 radiale sectoren (elke 9 graden)
 		\foreach \k in {0,1,...,39} {
 			\pgfmathsetmacro{\ang}{\k * 9}
-			\draw[gray!45, thin] (\ang:2.15) -- (\ang:4.15);
+			\draw[gray!45, thin] (\ang:2.15) -- (\ang:4.10);
 		}
 		
-		% Hoofdassen (verticaal: Sunrise onder -> Sunset boven; horizontaal: Culmination rechts)
-		\draw[dashed, black!70, thin] (-4.7,0) -- (5.2,0);
-		\draw[dashed, black!70, thin] (0,-4.9) -- (0,4.9);
+		% Hoofdassen (0, 90, 180, 270 graden)
+		\draw[dashed, black!70, thin] (-4.75,0) -- (4.75,0);
+		\draw[dashed, black!70, thin] (0,-4.55) -- (0,4.85);
 		
-		% === 2. RODE 36-GRADEN SECTOR ONDERAAN (stappen 1..4: -90 tot -54 graden) ===
-		\fill[red!12] (0,0) -- (-90:2.15) arc (-90:-54:2.15) -- cycle;
-		\draw[thick, red!80!black] (0,0) -- (-90:2.15);
-		\draw[thick, red!80!black] (0,0) -- (-54:2.15);
-		\node[red!80!black, font=\scriptsize\bfseries] at (-72:1.35) {$36^\circ$};
-		\node[blue!80!black, font=\scriptsize, align=center] at (-32:1.30) {$\frac{90}{36}=2.5$\\$0.81$};
+		% === 2. RODE 36-GRADEN SECTOR (stappen 1..4 rechtsboven: 54 tot 90 graden) ===
+		\fill[red!12] (0,0) -- (54:2.15) arc (54:90:2.15) -- cycle;
+		\draw[thick, red!80!black] (0,0) -- (54:2.15);
+		\draw[thick, red!80!black] (0,0) -- (90:2.15);
+		\node[red!80!black, font=\scriptsize\bfseries] at (72:1.35) {$36^\circ$};
+		\node[blue!80!black, font=\scriptsize, align=center] at (32:1.30) {$\frac{90}{36}=2.5$\\$0.81$};
 		
-		% === 3. RING A (1..10 & 40) EN RING B (9..90 deg) TEGEN DE KLOK IN VANAF ONDER (-90 deg) ===
+		% === 3. RING A (1..10 & 40) EN RING B (9..90 deg) ===
 		\foreach \k/\deg in {
 			1/9, 2/18, 3/27, 4/36, 5/45,
 			6/54, 7/63, 8/72, 9/81, 10/90
 		} {
-			\pgfmathsetmacro{\midang}{-90 + (\k - 0.5)*9}
+			\pgfmathsetmacro{\midang}{90 - (\k - 0.5)*9}
 			\node[font=\tiny] at (\midang:2.38) {\k};
 			\node[font=\tiny\bfseries] at (\midang:2.78) {\deg};
 		}
-		\node[font=\tiny] at (-94.5:2.38) {40};
+		\node[font=\tiny] at (94.5:2.38) {40};
 		
-		% === 4. RING C: RECHTOPSTAAND BABYLONISCH SPIJKERSCHRIFT (stappen 1..10) ===
-		% Stap 1 (-85.5 deg): 9
-		\begin{scope}[shift={(-85.5:3.58)}]
+		% === 4. RING C: BABYLONISCHE HOEKWAARDEN IN SPIJKERSCHRIFT (9..90 deg) ===
+		% Stap 1 (85.5 deg): 9
+		\begin{scope}[shift={(85.5:3.55)}]
 			\foreach \x in {-0.07,0,0.07} { \babOne{\x}{0.13} \babOne{\x}{0.0} \babOne{\x}{-0.13} }
 		\end{scope}
-		% Stap 2 (-76.5 deg): 18
-		\begin{scope}[shift={(-76.5:3.58)}]
+		% Stap 2 (76.5 deg): 18
+		\begin{scope}[shift={(76.5:3.55)}]
 			\babTen{-0.11}{0.0}
 			\foreach \x in {0.01,0.07,0.13} { \babOne{\x}{0.13} \babOne{\x}{0.0} }
 			\babOne{0.01}{-0.13} \babOne{0.07}{-0.13}
 		\end{scope}
-		% Stap 3 (-67.5 deg): 27
-		\begin{scope}[shift={(-67.5:3.58)}]
+		% Stap 3 (67.5 deg): 27
+		\begin{scope}[shift={(67.5:3.55)}]
 			\babTen{-0.13}{0.05} \babTen{-0.07}{0.05}
 			\foreach \x in {0.02,0.08,0.14} { \babOne{\x}{0.13} \babOne{\x}{0.0} }
 			\babOne{0.02}{-0.13}
 		\end{scope}
-		% Stap 4 (-58.5 deg): 36
-		\begin{scope}[shift={(-58.5:3.58)}]
+		% Stap 4 (58.5 deg): 36
+		\begin{scope}[shift={(58.5:3.55)}]
 			\babTen{-0.15}{0.06} \babTen{-0.09}{0.06} \babTen{-0.03}{0.06}
 			\foreach \x in {0.04,0.10,0.16} { \babOne{\x}{0.10} \babOne{\x}{-0.04} }
 		\end{scope}
-		% Stap 5 (-49.5 deg): 45
-		\begin{scope}[shift={(-49.5:3.58)}]
+		% Stap 5 (49.5 deg): 45
+		\begin{scope}[shift={(49.5:3.55)}]
 			\babTen{-0.15}{0.07} \babTen{-0.09}{0.07} \babTen{-0.03}{0.07}
 			\babTen{-0.12}{-0.05}
 			\foreach \x in {0.04,0.10,0.16} { \babOne{\x}{0.10} }
 			\babOne{0.04}{-0.04} \babOne{0.10}{-0.04}
 		\end{scope}
-		% Stap 6 (-40.5 deg): 54
-		\begin{scope}[shift={(-40.5:3.58)}]
+		% Stap 6 (40.5 deg): 54
+		\begin{scope}[shift={(40.5:3.55)}]
 			\babTen{-0.15}{0.07} \babTen{-0.09}{0.07} \babTen{-0.03}{0.07}
 			\babTen{-0.13}{-0.05} \babTen{-0.07}{-0.05}
 			\foreach \x in {0.04,0.10,0.16} { \babOne{\x}{0.10} }
 			\babOne{0.04}{-0.04}
 		\end{scope}
-		% Stap 7 (-31.5 deg): 63 = 1,3
-		\begin{scope}[shift={(-31.5:3.58)}]
+		% Stap 7 (31.5 deg): 63 = 1,3
+		\begin{scope}[shift={(31.5:3.55)}]
 			\babOne{-0.13}{0.0}
 			\babOne{0.02}{0.0} \babOne{0.08}{0.0} \babOne{0.14}{0.0}
 		\end{scope}
-		% Stap 8 (-22.5 deg): 72 = 1,12
-		\begin{scope}[shift={(-22.5:3.58)}]
+		% Stap 8 (22.5 deg): 72 = 1,12
+		\begin{scope}[shift={(22.5:3.55)}]
 			\babOne{-0.15}{0.0}
 			\babTen{-0.03}{0.0}
 			\babOne{0.07}{0.0} \babOne{0.13}{0.0}
 		\end{scope}
-		% Stap 9 (-13.5 deg): 81 = 1,21
-		\begin{scope}[shift={(-13.5:3.58)}]
+		% Stap 9 (13.5 deg): 81 = 1,21
+		\begin{scope}[shift={(13.5:3.55)}]
 			\babOne{-0.16}{0.0}
 			\babTen{-0.06}{0.0} \babTen{0.00}{0.0}
 			\babOne{0.11}{0.0}
 		\end{scope}
-		% Stap 10 (-4.5 deg): 90 = 1,30
-		\begin{scope}[shift={(-4.5:3.58)}]
+		% Stap 10 (4.5 deg): 90 = 1,30
+		\begin{scope}[shift={(4.5:3.55)}]
 			\babOne{-0.15}{0.0}
 			\babTen{-0.04}{0.0} \babTen{0.02}{0.0} \babTen{0.08}{0.0}
 		\end{scope}
 		
-		% Ring-aanduidingen A, B, C (linksboven, net als in de schets)
-		\node[font=\scriptsize\bfseries, fill=white, inner sep=1pt] at (45:2.38) {A};
-		\node[font=\scriptsize\bfseries, fill=white, inner sep=1pt] at (45:2.78) {B};
-		\node[font=\scriptsize\bfseries, blue!80!black, fill=white, inner sep=1pt] at (45:3.58) {C};
+		% Ring-aanduidingen A, B, C
+		\node[font=\scriptsize\bfseries, fill=white, inner sep=1pt] at (135:2.38) {A};
+		\node[font=\scriptsize\bfseries, fill=white, inner sep=1pt] at (135:2.78) {B};
+		\node[font=\scriptsize\bfseries, blue!80!black, fill=white, inner sep=1pt] at (135:3.55) {C};
 		
-		% === 5. BUITENBOOG D: ZONNEBOOG VAN ONDER (Sunrise) NAAR RECHTS (Culmination) NAAR BOVEN (Sunset) ===
-		\draw[-{Stealth[length=2.2mm]}, thick, orange!85!black] (0,-4.55) arc (-90:90:4.55);
-		\fill[orange!85!black] (0,-4.55) circle (2.5pt) node[below, font=\scriptsize, black] {Sunrise ($0^\circ$)};
-		\fill[orange!85!black] (4.55,0) circle (2.5pt) node[right, font=\scriptsize\bfseries, black] {Culmination ($90^\circ$)};
-		\fill[orange!85!black] (0,4.55) circle (2.5pt) node[above, font=\scriptsize, black] {Sunset ($180^\circ$)};
+		% === 5. BUITENBOOG D + TELLING 1..9 EN < (10), <| (11), <|| (12) ===
+		\draw[-{Stealth[length=2.2mm]}, thick, orange!85!black] (-4.45,0) arc (180:0:4.45);
+		\fill[orange!85!black] (-4.45,0) circle (2.5pt) node[left, font=\scriptsize, black] {Sunrise ($0^\circ$)};
+		\fill[orange!85!black] (0,4.45) circle (2.5pt) node[above, font=\scriptsize\bfseries, black] {Culmination ($90^\circ$)};
+		\fill[orange!85!black] (4.45,0) circle (2.5pt) node[right, font=\scriptsize, black] {Sunset ($180^\circ$)};
 		
-		% Buitenste spijkerschrift-telling langs boog D (1..10 tot Culmination, 11..14 erboven)
-		\begin{scope}[shift={(-85.5:4.92)}] \babOne{0}{0} \end{scope}
-		\begin{scope}[shift={(-76.5:4.92)}] \babOne{-0.03}{0} \babOne{0.03}{0} \end{scope}
-		\begin{scope}[shift={(-67.5:4.92)}] \babOne{-0.06}{0} \babOne{0}{0} \babOne{0.06}{0} \end{scope}
-		\begin{scope}[shift={(-4.5:4.92)}] \babTen{0}{0} \end{scope}
-		\begin{scope}[shift={(4.5:4.98)}] \babTen{-0.04}{0} \babOne{0.04}{0} \end{scope}
-		\begin{scope}[shift={(13.5:4.98)}] \babTen{-0.06}{0} \babOne{0.01}{0} \babOne{0.07}{0} \end{scope}
-		\begin{scope}[shift={(22.5:4.98)}] \babTen{-0.08}{0} \babOne{-0.01}{0} \babOne{0.05}{0} \babOne{0.11}{0} \end{scope}
+		% Buitentelling stap 1..9 (|, ||, |||, ||||, |||||, ||||||, |||||||, ||||||||, |||||||||) en stap 10 (<)
+		% 1
+		\begin{scope}[shift={(85.5:4.85)}] \babOne{0}{0} \end{scope}
+		% 2
+		\begin{scope}[shift={(76.5:4.85)}] \babOne{-0.03}{0} \babOne{0.03}{0} \end{scope}
+		% 3
+		\begin{scope}[shift={(67.5:4.85)}] \babOne{-0.06}{0} \babOne{0}{0} \babOne{0.06}{0} \end{scope}
+		% 4 (3 + 1)
+		\begin{scope}[shift={(58.5:4.88)}]
+			\babOne{-0.06}{0.06} \babOne{0}{0.06} \babOne{0.06}{0.06}
+			\babOne{-0.06}{-0.07}
+		\end{scope}
+		% 5 (3 + 2)
+		\begin{scope}[shift={(49.5:4.88)}]
+			\babOne{-0.06}{0.06} \babOne{0}{0.06} \babOne{0.06}{0.06}
+			\babOne{-0.06}{-0.07} \babOne{0}{-0.07}
+		\end{scope}
+		% 6 (3 + 3)
+		\begin{scope}[shift={(40.5:4.88)}]
+			\babOne{-0.06}{0.06} \babOne{0}{0.06} \babOne{0.06}{0.06}
+			\babOne{-0.06}{-0.07} \babOne{0}{-0.07} \babOne{0.06}{-0.07}
+		\end{scope}
+		% 7 (3 + 3 + 1)
+		\begin{scope}[shift={(31.5:4.92)}]
+			\babOne{-0.06}{0.11} \babOne{0}{0.11} \babOne{0.06}{0.11}
+			\babOne{-0.06}{-0.01} \babOne{0}{-0.01} \babOne{0.06}{-0.01}
+			\babOne{-0.06}{-0.13}
+		\end{scope}
+		% 8 (3 + 3 + 2)
+		\begin{scope}[shift={(22.5:4.92)}]
+			\babOne{-0.06}{0.11} \babOne{0}{0.11} \babOne{0.06}{0.11}
+			\babOne{-0.06}{-0.01} \babOne{0}{-0.01} \babOne{0.06}{-0.01}
+			\babOne{-0.06}{-0.13} \babOne{0}{-0.13}
+		\end{scope}
+		% 9 (3 + 3 + 3)
+		\begin{scope}[shift={(13.5:4.92)}]
+			\babOne{-0.06}{0.11} \babOne{0}{0.11} \babOne{0.06}{0.11}
+			\babOne{-0.06}{-0.01} \babOne{0}{-0.01} \babOne{0.06}{-0.01}
+			\babOne{-0.06}{-0.13} \babOne{0}{-0.13} \babOne{0.06}{-0.13}
+		\end{scope}
+		% 10 (<)
+		\begin{scope}[shift={(4.5:4.88)}] \babTen{0}{0} \end{scope}
+		% 11 (< |) en 12 (< ||) net onder de as ter illustratie van de doortelling
+		\begin{scope}[shift={(-4.5:4.88)}] \babTen{-0.04}{0} \babOne{0.04}{0} \end{scope}
+		\begin{scope}[shift={(-13.5:4.88)}] \babTen{-0.06}{0} \babOne{0.01}{0} \babOne{0.07}{0} \end{scope}
 		
 		% === 6. LEGENDA NETJES BINNEN DE PAGINABREEDTE ===
-		\node[font=\scriptsize, align=left, text width=0.94\textwidth] at (0, -6.55) {
+		\node[font=\scriptsize, align=left, text width=0.94\textwidth] at (0, -6.25) {
 			\textbf{Unified $40$-Sector Architecture:}
 			\textbf{Ring A ($1$--$40$):} $40$ chords of $1\;\My$ ($r = 6.4\;\My$). \quad
 			\textbf{Ring B ($40 \times 9^\circ = 360^\circ$):} Ten steps reach the $90^\circ$ meridian. \quad
-			\textbf{Ring C (Cuneiform):} Sexagesimal wedges ($54 \rightarrow 1,3 \rightarrow 1,30$).\\[3pt]
+			\textbf{Ring C (Cuneiform):} Sexagesimal angles ($54 \rightarrow 1,3 \rightarrow 1,30$), paired with the outer $1$--$9 \rightarrow 10$ ($<$) step tally.\\[3pt]
 			\textbf{Solar Day:} $\frac{40}{24}\times 9^\circ = 15^\circ/\text{hr}$; $24\times 3600 = 86{,}400\text{ s}$. \quad
 			\textbf{Precession:} $86{,}400 = 40 \times 2{,}160\text{ yr}$, linked via $40 = 3\frac{1}{3}\times 12$ to $12 \times 2{,}160 = 25{,}920\text{ yr}$.\\[3pt]
 			\textbf{Distance:} $7\text{ NM} \approx 12.96\text{ km}$ (Babylonian \textit{b\={e}ru}). \quad
 			\textbf{Lattice:} $\left(\cos(\arctan\frac{1}{3})\right)^4 = \left(\frac{9}{10}\right)^2 = 0.81$.
 		};
 	\end{tikzpicture}
-	\caption{The unified $40$-sector dial linking megalithic surveying (Ring A), $9^\circ$ angular steps (Ring B), Babylonian cuneiform sexagesimal notation (Ring C), solar time ($86{,}400\text{ s}$), terrestrial distance ($12.96\text{ km}$), and the precessional cycle ($25{,}920\text{ yr}$).}
+	\caption{The unified $40$-sector dial linking megalithic surveying (Ring A), $9^\circ$ angular steps (Ring B), Babylonian cuneiform sexagesimal notation (Ring C and outer $1$--$9 \rightarrow 10$ tally), solar time ($86{,}400\text{ s}$), terrestrial distance ($12.96\text{ km}$), and the precessional cycle ($25{,}920\text{ yr}$).}
 	\label{fig:unified_40_dial}
 \end{figure}
+
 
 
 	\caption{The unified $40$-sector dial linking megalithic surveying (Ring A), $9^\circ$ angular steps (Ring B), Babylonian sexagesimal notation (Ring C), solar time ($86{,}400\text{ s}$), terrestrial distance ($12.96\text{ km}$), and the precessional cycle ($25{,}920\text{ yr}$).}
