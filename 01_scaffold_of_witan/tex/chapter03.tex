@@ -89,7 +89,7 @@ When we combine the $40$-chord megalithic wheel with Babylonian sexagesimal divi
 
 \begin{figure}[htbp]
 	\centering
-	\begin{tikzpicture}[scale=0.82, line cap=round, line join=round]
+	\begin{tikzpicture}[scale=0.78, line cap=round, line join=round]
 		% === 1. CONCENTRISCHE RINGEN A, B, C ===
 		\draw[thick, black] (0,0) circle (2.2);
 		\draw[thick, black] (0,0) circle (3.1);
@@ -112,7 +112,7 @@ When we combine the $40$-chord megalithic wheel with Babylonian sexagesimal divi
 		\node[red!80!black, font=\scriptsize\bfseries] at (72:1.35) {$36^\circ$};
 		\node[blue!75!black, font=\scriptsize, align=center] at (32:1.25) {$\frac{90}{36}=2.5$\\$0.81$};
 		
-		% === 3. LABELS IN RING A (Stappen 1..10 & 40) EN RING B (9..90 deg) ===
+		% === 3. LABELS IN RING A (Stappen 1..10 & 40) EN RING B/C (9..90 deg) ===
 		\foreach \k/\deg/\sex in {
 			1/9/9, 2/18/18, 3/27/27, 4/36/36, 5/45/45,
 			6/54/54, 7/63/{1,3}, 8/72/{1,12}, 9/81/{1,21}, 10/90/{1,30}
@@ -135,15 +135,15 @@ When we combine the $40$-chord megalithic wheel with Babylonian sexagesimal divi
 		\fill[orange!85!black] (0,4.35) circle (2.5pt) node[above, font=\scriptsize\bfseries, black] {Culmination ($90^\circ$)};
 		\fill[orange!85!black] (4.35,0) circle (2.5pt) node[right, font=\scriptsize, black] {Sunset ($180^\circ$)};
 		
-		% === 5. RECHTS: SAMENVATTEND OVERZICHT VAN DE KOPPELINGEN ===
-		\node[font=\scriptsize, align=left, text width=5.4cm] at (8.1, 0.2) {
-			\textbf{Unified $40$-Sector Architecture:}\\[4pt]
-			\textbf{Ring A (Steps $1$--$40$):} $40$ chords of $1\;\My$ ($r = 6.4\;\My$).\\[3pt]
-			\textbf{Ring B ($40 \times 9^\circ = 360^\circ$):} Ten steps reach the $90^\circ$ meridian.\\[3pt]
+		% === 5. LEGENDA NETJES ONDER HET WIEL (ruimschoots binnen de bladspiegel) ===
+		\node[font=\scriptsize, align=left, text width=11.5cm] at (0, -6.35) {
+			\textbf{Unified $40$-Sector Architecture:}
+			\textbf{Ring A ($1$--$40$):} $40$ chords of $1\;\My$ ($r = 6.4\;\My$). \quad
+			\textbf{Ring B ($40 \times 9^\circ = 360^\circ$):} Ten steps reach the $90^\circ$ meridian. \quad
 			\textbf{Ring C (Sexagesimal):} Base-$60$ readout ($54 \rightarrow 1,3 \rightarrow 1,30$).\\[3pt]
-			\textbf{Solar Day:} $\frac{40}{24}\times 9^\circ = 15^\circ/\text{hr}$; $24\times 3600 = 86{,}400\text{ s}$.\\[3pt]
+			\textbf{Solar Day:} $\frac{40}{24}\times 9^\circ = 15^\circ/\text{hr}$; $24\times 3600 = 86{,}400\text{ s}$. \quad
 			\textbf{Precession:} $86{,}400 = 40 \times 2{,}160\text{ yr}$, linked via $40 = 3\frac{1}{3}\times 12$ to $12 \times 2{,}160 = 25{,}920\text{ yr}$.\\[3pt]
-			\textbf{Distance:} $7\text{ NM} \approx 12.96\text{ km}$ (Babylonian \textit{b\={e}ru}).\\[3pt]
+			\textbf{Distance:} $7\text{ NM} \approx 12.96\text{ km}$ (Babylonian \textit{b\={e}ru}). \quad
 			\textbf{Lattice:} $\left(\cos(\arctan\frac{1}{3})\right)^4 = \left(\frac{9}{10}\right)^2 = 0.81$.
 		};
 	\end{tikzpicture}
