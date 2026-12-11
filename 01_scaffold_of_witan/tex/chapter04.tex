@@ -3,15 +3,62 @@
 
 A geometric framework becomes science the moment it makes a falsifiable prediction about the physical world. If the Quadrature Geometric Frame (QGF) and its precessional keys represent an authentic operational instruction set, applying them to Earth's axial precession should reproduce measurable geophysical events without empirical curve-fitting.
 
-\section{The Giza Anchor and the Precessional Window}
+\section{The Giza Anchor and the Baseline Convention}
 
 In classical astronomical reckoning, a full precessional cycle spans $360^\circ$, with each degree corresponding to $72$ years ($360 \times 72 = 25{,}920$ years, divided into twelve Great Months of $2{,}160$ years). To project angular displacements onto a historical timeline, the framework requires a physical zero-point ($t_0$).
 
-That anchor is not chosen arbitrarily from myth, but taken directly from the monument that houses the measurements: the Great Pyramid of Giza. Radiocarbon dating of organic mortar samples places its completion between $2620\text{ BCE}$ and $2484\text{ BCE}$, while the star-shaft alignments from the King's Chamber (targeting Thuban to the north and Alnitak to the south) lock the architectural plan to \textbf{$2450\text{ BCE} \pm 25\text{ years}$}. Calibrated to the modern paleoclimatic baseline ($1950\text{ CE} = 0\text{ yr BP}$), this architectural anchor sits at:
+That anchor is not chosen arbitrarily from myth, but taken directly from the monument that houses the measurements: the Great Pyramid of Giza. Radiocarbon dating of organic mortar samples places its completion between $2620\text{ BCE}$ and $2484\text{ BCE}$, while the star-shaft alignments from the King's Chamber (targeting Thuban to the north and Alnitak to the south) lock the architectural plan to \textbf{$2450\text{ BCE} \pm 25\text{ years}$}.
+
+In paleoclimatology, standard datasets are anchored by international convention to the reference year \textbf{$1950\text{ CE} = 0\text{ yr BP}$} (Before Present) so that dates never shift with the year of publication. Measured against this fixed baseline, the Giza architectural anchor sits at exactly:
 \begin{equation}
 	t_0 = 2450\text{ BCE} = 4400\text{ yr BP}.
 	\label{eq:giza_anchor}
 \end{equation}
+
+\section{Folding the $120^\circ$ Arc into the $90^\circ$ Quadrant (Scale 3)}
+
+Why does the algorithm divide uncompressed angles by multiples of ten and fold them by a factor of three? Geometrically, a $120^\circ$ precessional arc spans $120 \times 72 = 8{,}640\text{ years}$ (four Great Months, matching the span from Aries at $2450\text{ BCE}$ back to Leo at $11{,}090\text{ BCE}$). By applying a \textbf{Scale 3} compression ($3 \times 12 = 36$, mapping a $21{,}600\text{ year} = 300^\circ$ span through $\frac{300^\circ}{10} \times 3 = 90^\circ$), this extended precessional arc folds cleanly inside a single $90^\circ$ quadrant (Figure~\ref{fig:scale3_quadrant}).
+
+This discrete $\hbar^{-1}$ grid is governed by the elementary $1:3$ right triangle ($\theta = \arctan(1/3) \approx 18.435^\circ$), whose squared secant defines the exact lattice step factor:
+\begin{equation}
+	\left(\cos\!\left(\arctan\tfrac{1}{3}\right)\right)^{-2} = 1 + \left(\frac{1}{3}\right)^2 = \frac{10}{9} = 1.\overline{1}.
+	\label{eq:secant_grid}
+\end{equation}
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}[scale=0.82]
+		% Discrete hbar^-1 grid (10x10 inside quadrant)
+		\draw[step=0.55cm, gray!30, thin] (0,0) grid (5.5,5.5);
+		\draw[-{Stealth[length=2.2mm]}, thick] (0,0) -- (6.2,0) node[right, font=\small] {$\Upsilon\; (0^\circ)$};
+		\draw[-{Stealth[length=2.2mm]}, thick] (0,0) -- (0,6.2) node[above, font=\small] {$90^\circ$};
+		
+		% Quarter circle (radius = 5.5)
+		\draw[thick, red!75!black] (5.5,0) arc (0:90:5.5);
+		
+		% Precessional rays (Scale 3 folded quadrant)
+		\draw[dashed, black!65] (0,0) -- (18.435:5.5) node[right, font=\scriptsize] {$\arctan(1/3) \approx 18.4^\circ$};
+		\draw[thick, blue!75!black] (0,0) -- (34.196:5.5) node[above right, font=\scriptsize] {$f^\circ(11.17) = 34.20^\circ$};
+		\draw[dashed, purple!80!black] (0,0) -- (34.742:5.5);
+		\draw[dashed, black!55] (0,0) -- (54:5.5);
+		\draw[dashed, black!55] (0,0) -- (72:5.5);
+		
+		% Small 1:3 triangle callout
+		\draw[thick, navy] (0,0) -- (3.3,0) -- (3.3,1.1) -- cycle;
+		\node[navy, font=\scriptsize, below] at (1.65,0) {$3$};
+		\node[navy, font=\scriptsize, right] at (3.3,0.55) {$1$};
+		
+		% Annotations
+		\node[font=\scriptsize, align=left, text width=4.6cm] at (8.7, 3.6) {
+			\textbf{Scale 3 Quadrant Folding:}\\
+			$\bullet$ $120^\circ$ arc ($8{,}640\text{ yr}$) folded into $90^\circ$\\
+			$\bullet$ $\sec^2(\arctan\frac{1}{3}) = \frac{10}{9} = 1.\overline{1}$ lattice\\
+			$\bullet$ Chamber angle ($34.20^\circ$) aligns within $\Delta = 0.55^\circ$ ($130.9\text{ yr}$) of $\arctan\frac{1-0.9^{10}}{0.9^{10}} = 34.74^\circ$
+		};
+	\end{tikzpicture}
+	\caption{Geometric folding of the precessional arc into a $90^\circ$ quadrant under Scale 3, governed by the $1:3$ right triangle ($\sec^2\theta = 10/9$) and the King's Chamber calibration ray at $34.20^\circ$.}
+	\label{fig:scale3_quadrant}
+\end{figure}
 
 \section{The Witan Algorithm}
 
@@ -30,7 +77,7 @@ Given a rational input length $q \in \mathbb{Q}$ measured in Egyptian Royal Cubi
 \end{equation}
 with the absolute paleoclimatic date given by $t(q) = 4400 + f(q)\text{ yr BP}$.
 
-Because the floor reduction $f_{\hbar}$ folds every uncompressed value $f^{\circ}(q) \ge 20$ back into the interval $[10, 20\rangle$, the algorithm maps the entire positive rational domain $q \in (0, \infty)$ onto a bounded \textbf{convex window} spanning exactly $200^\circ \times 72 = 14{,}400\text{ years}$---stretching from $4400\text{ yr BP}$ ($2450\text{ BCE}$) back to $18{,}800\text{ yr BP}$ ($16{,}850\text{ BCE}$). Crucially, within the human architectural scale ($0 < q < 30\;\Rc$), this mapping produces rich, non-trivial temporal resolution without requiring monumental dimensions.
+Because the floor reduction $f_{\hbar}$ folds every uncompressed value $f^{\circ}(q) \ge 20$ back into the interval $[10, 20\rangle$, the algorithm maps the entire positive rational domain $q \in (0, \infty)$ onto a bounded \textbf{convex window} spanning exactly $200^\circ \times 72 = 14{,}400\text{ years}$---stretching from $4400\text{ yr BP}$ ($2450\text{ BCE}$) back to $18{,}800\text{ yr BP}$ ($16{,}850\text{ BCE}$). Within the human architectural scale ($0 < q < 30\;\Rc$), this mapping yields dense, non-trivial temporal resolution without requiring monumental dimensions.
 
 \section{Locking the Window: The King's Chamber Handshake}
 
@@ -40,7 +87,7 @@ Before feeding multi-dimensional structures into the algorithm, the system self-
 	\begin{equation}
 		t(1) = 4400 + 7237.36 = 11{,}637.36\text{ yr BP}.
 	\end{equation}
-	\item \textbf{Chamber Height Lock ($q = 11.17\;\Rc$):} Evaluating the vertical height of the King's Chamber ($11.17\;\Rc$) yields $f(11.17) \approx 8207.09\text{ ybo}$, locking onto:
+	\item \textbf{Chamber Height Lock ($q = 11.17\;\Rc$):} Evaluating the vertical height of the King's Chamber ($11.17\;\Rc$) yields $f^{\circ}(11.17) \approx 34.19623^\circ$, $f_{\hbar} = 3$, and $f(11.17) = 720 \times \frac{34.19623}{3} \approx 8207.09\text{ ybo}$, locking onto:
 	\begin{equation}
 		t(11.17) = 4400 + 8207.09 = 12{,}607.09\text{ yr BP}.
 	\end{equation}
@@ -81,39 +128,4 @@ In paleoclimatology, the \textbf{Younger Dryas} (Greenland Stadial 1, GS-1) repr
 \end{figure}
 
 \section{The Five Seed Values of the First Passage}
-
-To test whether the monument encodes a multi-point climate record rather than two isolated coincidences, we extract the complete set of unique rational measurements from the \textbf{First Passage} (the horizontal granite corridor connecting the Great Step at the top of the Grand Gallery to the Antechamber). Measuring $2.88\text{ m}$ ($5.5\;\Rc$) in total length, subdivided at the masonry joint into $1.32\text{ m}$ ($2.52\;\Rc$) and $1.56\text{ m}$ ($2.98\;\Rc$), with a height of $2\;\Rc$ and width of $2.02\;\Rc$, this three-dimensional volume yields five interdependent rational seed values:
-\begin{equation}
-	D_s = \{a, b, c, d, e\} = \{2,\; 2.02,\; 2.52,\; 2.98,\; 5.5\}\;\Rc,
-	\label{eq:first_passage_seeds}
-\end{equation}
-where the longitudinal partition satisfies the exact additive identity $2.52 + 2.98 = 5.5\;\Rc$.
-
-Because physical structures store information in one, two, or three spatial dimensions (length, area, and volume), we restrict combinations to at most three seed values ($\dim \le 3$, yielding $\binom{5}{1} + \binom{5}{2} + \binom{5}{3} = 25$ combinations, or $21$ distinct subsets) rather than unrestricted $5! = 120$ permutations. Applying elementary arithmetic operations (addition, multiplication, squaring, and square roots) alongside the closed metrological scaling factors $\sqrt{2}$ (Royal Cubit) and $\sqrt{5}$ (Megalithic Yard) expands these seeds into structured coordinate sets.
-
-\section{Latitude Transect and Statistical Significance}
-
-To avoid cherry-picking a single favorable climate curve, we evaluate the combined coordinate distribution across a pole-to-pole paleoclimatic transect archived by NOAA/NCEI: Antarctica (EPICA Dome C, $75^\circ\text{ S}$), the tropical Atlantic ITCZ (Cariaco Basin, $10.7^\circ\text{ N}$), the Levant directly adjacent to Giza (Soreq Cave, $31.5^\circ\text{ N}$), and Greenland (GISP2, $72^\circ\text{ N}$). While high-latitude Antarctica leads the deglaciation out of phase, the northern and low-latitude records (Cariaco, Soreq Cave, and GISP2) exhibit sharp, synchronous step transitions at the onset and termination of the Younger Dryas.
-
-Testing the combined set distribution ($N = 126$ points across Sets 1--6) against $10{,}000$ uniform Monte Carlo simulations inside the same $[4400,\; 18{,}151]\text{ yr BP}$ window confirms that the clustering is overwhelmingly non-random (Table~\ref{tab:younger_dryas}):
-
-\begin{table}[htbp]
-	\centering
-	\small
-	\setlength{\tabcolsep}{4.5pt}
-	\caption{Monte Carlo Density Analysis Across Paleoclimatic and Historical Markers ($N = 126$, $\pm 200\text{ yr}$ Window)}
-	\label{tab:younger_dryas}
-	\begin{tabular}{@{}lrrrrl@{}}
-		\toprule
-		\textbf{Target Event} & \textbf{Ref. (yr BP)} & \textbf{Hits} & \textbf{Exp.} & \textbf{Ratio} & \textbf{$p$-value} \\
-		\midrule
-		\textbf{Younger Dryas Termination} & $11{,}637.4$ & \textbf{46} & $4.36$ & \textbf{$10.54\times$} & $< 0.0001\text{ (**)}$ \\
-		\textbf{Younger Dryas Onset (GS-1)} & $12{,}800.0$ & \textbf{15} & $4.36$ & \textbf{$3.44\times$} & $< 0.0001\text{ (**)}$ \\
-		Giza / King's Chamber Era & $4{,}550.0$ & $3$ & $3.82$ & $0.79\times$ & $0.7377$ \\
-		Heinrich Event H1 & $16{,}800.0$ & $1$ & $4.36$ & $0.23\times$ & $0.9881$ \\
-		B\o lling--Aller\o d Warming & $14{,}700.0$ & $0$ & $4.36$ & $0.00\times$ & $1.0000$ \\
-		$8.2\text{ ka}$ Cold Event & $8{,}200.0$ & $0$ & $4.36$ & $0.00\times$ & $1.0000$ \\
-		\bottomrule
-	\end{tabular}
-\end{table}
 
