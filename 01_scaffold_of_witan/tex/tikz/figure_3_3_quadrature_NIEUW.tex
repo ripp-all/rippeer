@@ -1,0 +1,48 @@
+%\begin{figure}[htbp]
+%	\centering
+	\begin{tikzpicture}[scale=0.38, line cap=round, line join=round]
+		
+		% 01 - Willekeurige rechte A
+		\draw[dashed, black!75, line width=0.55pt] (-16.0, 0) -- (16.0, 0);
+		% 02 - Orthogonaal op willekeurig punt B richting G
+		\draw[dashed, black!75, line width=0.55pt] (0, -10.2) -- (0, 10.6);
+		 G) ===
+		
+		% === 3. GROTE VESICA PISCIS CIRKELS (r = 10, zwarte stippellijn) ===
+		\draw[dotted, black!70, line width=0.55pt] (-5, 0) circle (10);
+		\draw[dotted, black!70, line width=0.55pt] ( 5, 0) circle (10);
+		
+		% === 4. BASISCIRKEL ROND B (r = 5, doorgetrokken) ===
+		\draw[solid, black, line width=0.95pt] (0, 0) circle (5);
+		
+		
+		% === 5. BLAUWE PASSERCONSTRUCTIE VOOR E = 2.5 EN F = 6.25 ===
+		% Grote blauwe cirkel (r = 5) gecentreerd op het rechter snijpunt (5, 0)
+		\draw[dotted, blue!85!black, line width=0.65pt] (5, 0) circle (5);
+		
+		% === 6 Twee kleinere blauwe cirkels (r = 2.5) rond (5, 0) en (7.5, 0) voor halvering tot 6.25
+		\draw[dotted, blue!85!black, line width=0.65pt] (5.0, 0) circle (2.5);
+		\draw[dotted, blue!85!black, line width=0.65pt] (7.5, 0) circle (2.5);
+		
+		% === 5. CONSTRUCTIELIJNEN E (x = 2.5) EN F (x = 6.25) ===
+		\draw[dashed, black!75, line width=0.55pt] (2.5, -5.6) -- (2.5, 5.6);
+		\draw[dashed, black!75, line width=0.55pt] (6.25, -3.2) -- (6.25, 3.2);
+		
+		% === 3. CIRKEL hoekpunten ROND B (r = 6.25, doorgetrokken) ===
+		\draw[dotted, black!70, line width=0.55pt] (0, 0) circle (6.25);
+		
+		% === 6. GEDRAAID VIERKANT (hoekpunten op +-6.25, oppervlakte 78.125) ===
+		\draw[solid, black, line width=0.95pt]
+		(6.25, 0) -- (0, 6.25) -- (-6.25, 0) -- (0, -6.25) -- cycle;
+		
+		% === 7. LABELS (A, B, E, F, G en straal 5) ===
+		\node[font=\itshape\large] at (-14.6, -0.85) {A};
+		\node[font=\itshape\large] at (-0.75, -0.85) {B};
+		\node[font=\normalfont\large] at (4.35, -0.85) {5};
+		\node[font=\itshape\large] at (2.5, 6.45) {E};
+		\node[font=\itshape\large] at (6.25, -4.15) {F};
+		\node[font=\itshape\large] at (0, 11.45) {G};
+	\end{tikzpicture}
+%	\caption{Squaring the Circle}
+%	\label{fig:squaring_circle}
+%\end{figure}
