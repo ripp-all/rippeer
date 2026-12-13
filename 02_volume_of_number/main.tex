@@ -1,0 +1,89 @@
+\documentclass[a4paper,12pt]{book}
+%ArXiv pdf output = 1
+%\pdfoutput=1
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage[normalem]{ulem}
+
+%Tikz\left 
+\usepackage{tikz,fp}
+\usepackage{tkz-euclide}
+\usetikzlibrary{math}
+\usetikzlibrary{intersections}
+\usetikzlibrary{angles}
+\usetikzlibrary{quotes}
+\usetikzlibrary{calc}
+\usetikzlibrary{babel}
+\usetikzlibrary{arrows.meta}
+%enlarge
+\usetikzlibrary{spy}
+
+%pgf
+\usepackage{pgffor}
+\usepackage{pgfplots}
+%running in backwards compatibility mode (unsuitable tick labels; missing features). Consider writing \pgfplotsset{compat=1.16} into your preamble.
+\pgfplotsset{compat=1.16}
+
+\usetikzobj{all}
+\usepackage{textcomp}
+\usepackage{grffile}
+
+%for tables
+\usepackage{siunitx}
+\usepackage{booktabs,multirow}
+
+%For list of 
+%\usepackage{fancyref}
+
+%program logic
+\usepackage{ifthen}
+
+%multiline text options
+\usetikzlibrary{shapes.multipart}
+
+%float side by side
+%\usepackage{floatrow}
+%hyperref advised to load last?
+\usepackage{hyperref}
+\numberwithin{figure}{chapter}
+%%packages on hold
+%\usepackage{newunicodechar}
+%\newunicodechar{ﬁ}{fi}
+%\usepackage{marvosym} %solve unknown unicode characters
+
+\begin{document}
+%on hold
+%solves \tikz\<var> not recognized
+%\tcbuselibrary{listings,breakable}
+
+%commands
+\newcommand{\round}[2]{\num[round-mode=places,round-precision=#1]{#2}}
+
+\author{JH - GeometricRH@gmail.com}
+\title{On the volume of number, $\zeta$ zero's and particle repulsion}
+
+\date{28 January 2020}
+
+\frontmatter
+\maketitle
+\tableofcontents
+
+\mainmatter
+\include{./TeX_files/chapter01}
+\include{./TeX_files/chapter02}
+\include{./TeX_files/chapter03}
+\include{./TeX_files/chapter04}
+\include{./TeX_files/chapter05}
+\include{./TeX_files/chapter06}
+\include{./TeX_files/chapter07}
+\include{./TeX_files/chapter08}
+
+\backmatter
+% bibliography, glossary and index would go here.
+
+\listoftables
+\listoffigures
+\end{document}
