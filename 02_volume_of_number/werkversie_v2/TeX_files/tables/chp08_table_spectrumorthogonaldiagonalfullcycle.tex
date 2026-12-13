@@ -1,0 +1,63 @@
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{tikz,fp}
+\usetikzlibrary{math}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage[normalem]{ulem}
+\usetikzlibrary{math}
+\usetikzlibrary{intersections}
+\usetikzlibrary{angles}
+\usetikzlibrary{quotes}
+\usepackage{tikz,fp}
+\usetikzlibrary{calc}
+\usepackage{pgffor}
+\usepackage{pgfplots}
+\usepackage{tkz-euclide}
+\usetkzobj{all}
+\usepackage{siunitx}
+\usepackage{textcomp}
+\usepackage{newunicodechar}
+\newunicodechar{ﬁ}{fi}
+\usepackage{graphicx}
+\usepackage{grffile}
+\usetikzlibrary{babel}
+\usepackage{hyperref}
+\usepackage{booktabs,multirow}
+%running in backwards compatibility mode (unsuitable tick labels; missing features). Consider writing \pgfplotsset{compat=1.16} into your preamble.
+\pgfplotsset{compat=1.16}
+\begin{document}
+	
+\begin{table}
+	\centering
+	\caption{Spectrum orthogonal diagonal full cycle}
+	\label{tab:spectrumorthogonaldiagonalfullcycle}
+	%reduce intercolumn spacing if needed
+	%\setlength{\tabcolsep}{4pt}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+		\toprule
+		$$ & $U_{arc}=\angle7.2\text{°}$ & \multicolumn{7}{c|}{ $Spectrum\,50\, periods\,for\,q$ } \\
+		\midrule
+		$q$ & $q\left(n\angle7.2\text{°}\right)$ & $n$ & $1$ & $2$ & $3$ & $4$ & $5$ & $\dots,50$ \\
+		\toprule\toprule
+		$1$ & $7.2\text{°}$ & $1$ & $7.2\text{°}$ & $14.4\text{°}$ & $21.6\text{°}$ & $28.8\text{°}$ & $36\text{°}$ & $\dots$ \\
+		$1$ & $14.4\text{°}$ & $2$ & $14.4\text{°}$ & $28.8\text{°}$ & $43.2\text{°}$ & $57.6\text{°}$ & $72\text{°}$ & $\dots$ \\
+		$1$ & $21.6\text{°}$ & $3$ & $21.6\text{°}$ & $43.2\text{°}$ & $64.8\text{°}$ & $86.4\text{°}$ & $108\text{°}$ & $\dots$ \\
+		$1$ & $28.8\text{°}$ & $4$ & $28.8\text{°}$ & $57.6\text{°}$ & $86.4\text{°}$ & $115.2\text{°}$ & $144\text{°}$ & $\dots$ \\
+		$1$ & $36\text{°}$ & $5$ & $36\text{°}$ & $72\text{°}$ & $108\text{°}$ & $144\text{°}$ & $180\text{°}$ & $\dots$ \\
+		$1$ & $43.2\text{°}$ & $6$ & $43.2\text{°}$ & $86.4\text{°}$ & $129.6\text{°}$ & $172.8\text{°}$ & $216\text{°}$ & $\dots$ \\
+		$1$ & $50.4\text{°}$ & $7$ & $50.4\text{°}$ & $100.8\text{°}$ & $151.2\text{°}$ & $201.6\text{°}$ & $252\text{°}$ & $\dots$ \\
+		$1$ & $57.6\text{°}$ & $8$ & $57.6\text{°}$ & $115.2\text{°}$ & $172.8\text{°}$ & $230.4\text{°}$ & $288\text{°}$ & $\dots$ \\
+		$1$ & $64.8\text{°}$ & $9$ & $64.8\text{°}$ & $129.6\text{°}$ & $194.4\text{°}$ & $259.2\text{°}$ & $324\text{°}$ & $\dots$ \\
+		$1$ & $72\text{°}$ & $10$ & $72\text{°}$ & $144\text{°}$ & $216\text{°}$ & $288\text{°}$ & $0\text{°}$ & $\dots$ \\
+		\midrule
+		$\dots$ & $\dots$ & $\dots,50$ & $\dots$ & $\dots$ & $\dots$ & $\dots$ & $\dots$ & $\dots,50$ \\
+		\bottomrule
+	\end{tabular}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{table}
+\end{document}

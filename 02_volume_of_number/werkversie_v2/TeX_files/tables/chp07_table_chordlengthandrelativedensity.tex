@@ -1,0 +1,62 @@
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{tikz,fp}
+\usetikzlibrary{math}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage[normalem]{ulem}
+\usetikzlibrary{math}
+\usetikzlibrary{intersections}
+\usetikzlibrary{angles}
+\usetikzlibrary{quotes}
+\usepackage{tikz,fp}
+\usetikzlibrary{calc}
+\usepackage{pgffor}
+\usepackage{pgfplots}
+\usepackage{tkz-euclide}
+\usetkzobj{all}
+\usepackage{siunitx}
+\usepackage{textcomp}
+\usepackage{newunicodechar}
+\newunicodechar{ﬁ}{fi}
+\usepackage{graphicx}
+\usepackage{grffile}
+\usetikzlibrary{babel}
+\usepackage{hyperref}
+\usepackage{booktabs,multirow}
+%running in backwards compatibility mode (unsuitable tick labels; missing features). Consider writing \pgfplotsset{compat=1.16} into your preamble.
+\pgfplotsset{compat=1.16}
+\begin{document}
+	
+\begin{table}
+	\centering
+	\caption{Chord length and relative density}
+	\label{tab:chordlengthandrelativedensity}
+%reduce intercolumn spacing if needed
+\setlength{\tabcolsep}{4pt}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\begin{tabular}{|c|l|l|c|c|}
+		\toprule
+		$n$ & $x_{n}=2n\times sin\left(\frac{2\pi}{2n}\right)$ & $\rho_{n}=\frac{x_{n}}{x_{6}}$ & $\frac{1}{6}n$ & $surplus$ \\
+		\bottomrule\bottomrule
+		$6$ & $6$ & $1=\frac{6}{6}=\frac{24}{24}$ & $1=\frac{6}{6}$ & $0$ \\
+		$7$ & $6.0743723476$ & $1.012395391$ & $1\frac{1}{6}=\frac{7}{6}$ & $1$ \\
+		$8$ & $6.122934918$ & $1.020489153$ & $1\frac{2}{6}=\frac{8}{6}$ & $2$ \\
+		$9$ & $6.15636258$ & $1.02606043$ & $1\frac{3}{6}=\frac{9}{6}$ & $3$ \\
+		$10$ & $6.180339887$ & $1.030056648$ & $1\frac{4}{6}=\frac{10}{6}$ & $4$ \\
+		$11$ & $6.198116251$ & $1.033019375$ & $1\frac{5}{6}=\frac{11}{6}$ & $5$ \\
+		$12$ & $6.211657082$ & $1.03527618$ & $2=\frac{12}{6}$ & $6$ \\
+		$13$ & $6.2222072771$ & $1.037034545$ & $2\frac{1}{6}=\frac{13}{6}$ & $7$ \\
+		$14$ & $6.230586151$ & $1.038431025$ & $2\frac{2}{6}=\frac{14}{6}$ & $8$ \\
+		$15$ & $6.237350725$ & $1.039558454$ & $2\frac{3}{6}=\frac{15}{6}$ & $9$ \\
+		$16$ & $6.242890305$ & $1.040481717$ & $2\frac{4}{6}=\frac{16}{6}$ & $10$ \\
+		\bottomrule
+		$\infty$ & $2\pi$ & $\frac{\pi}{3}$ & $\frac{1}{6}$ & $\mathbb{N}$ \\
+		\bottomrule
+	\end{tabular}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{table}
+\end{document}

@@ -1,0 +1,169 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{tikz,fp}
+\usetikzlibrary{math}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage[normalem]{ulem}
+\usetikzlibrary{math}
+\usetikzlibrary{intersections}
+\usetikzlibrary{angles}
+\usetikzlibrary{quotes}
+\usepackage{tikz,fp}
+\usetikzlibrary{calc}
+\usepackage{pgffor}
+\usepackage{pgfplots}
+\usepackage{tkz-euclide}
+\usetkzobj{all}
+\usepackage{siunitx}
+\usepackage{textcomp}
+\usepackage{newunicodechar}
+\newunicodechar{ﬁ}{fi}
+\usepackage{graphicx}
+\usepackage{grffile}
+\usetikzlibrary{babel}
+\usepackage{hyperref}
+\usepackage{ifthen}
+
+%running in backwards compatibility mode (unsuitable tick labels; missing features). Consider writing \pgfplotsset{compat=1.16} into your preamble.
+\pgfplotsset{compat=1.16}
+
+\begin{document}
+	%commands
+	\newcommand{\round}[2]{\num[round-mode=places,round-precision=#1]{#2}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[ht] % Zeta affected area configurations
+	\centering
+	\begin{tikzpicture}[scale=0.35]
+	\def\xoffset{8};
+	
+	%draw 4 config area plots
+	\foreach \n in {0,...,4}{
+		%x coordinate	
+		\def\curx{\n*\xoffset};
+		
+		%framework 6x6, 4 quadrants
+		\draw (0+\curx,0) rectangle (6+\curx,6);
+		\draw (0+\curx,3) -- (6+\curx,3);
+		\draw (3+\curx,0) -- (3+\curx,6);
+		% draw dotted hypothenuse triangular plane 
+		\draw[dotted,black, thick] (0+\curx,3) -- (3+\curx,0);
+		%draw upper limit at inverse square root of 2
+		\draw[dotted, black, thick] (0+\curx,4.24264) -- (4.24264+\curx,0);
+		
+		% Use roman numerals for quadrants
+		%\newcommand{\RNum}[1]{\uppercase\expandafter{\romannumeral #1\relax}};
+		%\node [below left] at (6+\curx,6){\RNum{1}};
+		%\node [below left] at (3+\curx,6){\RNum{2}};
+		%\node [below left] at (3+\curx,3){\RNum{3}};
+		%\node [below left] at (6+\curx,3){\RNum{4}};
+		\node [below left] at (6.2+\curx,6.1){\fontsize{8}{8}${\tiny \text{I}}$};
+		\node [below left] at (3.2+\curx,6.1){\fontsize{8}{8}${\tiny \text{II}}$};
+		\node [below left] at (3.2+\curx,3.1){\fontsize{8}{8}${\tiny \text{III}}$};
+		\node [below left] at (6.2+\curx,3.1){\fontsize{8}{8}${\tiny \text{IV}}$};
+	%
+		%Conditional action
+		\ifnum\n=0\relax%
+			% label 
+			\node[] (n1) at (3+\curx,7) {\fontsize{9}{9}$\overset{\zeta\left(1\right)}{T_{n1}=1}$};
+			
+			%draw continuus projection plane for Tn=1
+			\draw[red, thin] (0+\curx,4.24264) -- (4.24264+\curx,0);
+			\filldraw[opacity=0.15, red] (\curx,0) -- (0+\curx,4.24264) -- (4.24264+\curx,0) -- (\curx,0) -- cycle;
+			%grid
+			\draw [step=3cm,black,thin](0+\curx,0) grid(3+\curx,3)[];
+			%affected area poligon (0,0) -- (0,3) -- (3,3) -- (3,0) -- (0,0);
+			\filldraw[opacity=0.1] (0+\curx,0) -- (0+\curx,3) -- (3+\curx,3) -- (3+\curx,0) -- cycle;
+
+		\else%
+			%do that
+		\fi	
+		%	
+		\ifnum\n=1\relax%
+			% label 
+			\node[] (n1) at (3+\curx,7) {\fontsize{9}{9}$\overset{}{T_{n2}=3}$};
+			
+			%draw continuus projection plane for Tn=2
+			\draw[red, thin] (0+\curx,3.6742) -- (3.6742+\curx,0);
+			\filldraw[opacity=0.15, red] (\curx,0) -- (0+\curx,3.6742) -- (3.6742+\curx,0) -- (\curx,0) -- cycle;
+			
+			%grid
+			%vertical	
+			\draw (1.50+\curx,0) -- (1.50+\curx,3);
+			%horizontal
+			\draw (\curx,1.50) -- (3+\curx,1.50);
+			
+			%affected area poligon (0,0) -- (0,3) -- (3,3) -- (3,0) -- (0,0);
+			\filldraw[opacity=0.1] (0+\curx,0) -- (0+\curx,3) -- (1.5+\curx,3) -- (1.5+\curx,1.5) -- (3+\curx,1.5) -- (3+\curx,0) -- cycle;
+		\fi
+	
+		%	
+		\ifnum\n=2\relax%
+			% label 
+			\node[] (n1) at (3+\curx,7) {\fontsize{9}{9}$\overset{\zeta\left(2\right)}{T_{n3}=6}$};
+
+			%draw continuus projection plane for Tn=3
+			\draw[red, thin] (0+\curx,3.4641) -- (3.4641+\curx,0);
+			\filldraw[opacity=0.15, red] (\curx,0) -- (0+\curx,3.4641) -- (3.4641+\curx,0) -- (\curx,0) -- cycle;
+
+			%grid
+			%\draw [step=1cm,black,thin](0+\curx,0) grid(3+\curx,3)[];
+			%vertical	
+			\draw (1+\curx,0) -- (1+\curx,3);
+			\draw (2+\curx,0) -- (2+\curx,2);
+			%horizontal
+			\draw (\curx,1) -- (3+\curx,1);
+			\draw (\curx,2) -- (2+\curx,2);
+
+			%affected area poligon (0,0) -- (0,3) -- (3,3) -- (3,0) -- (0,0);
+			\filldraw[opacity=0.1] (0+\curx,0) -- (0+\curx,3) -- (1+\curx,3) -- (1+\curx,2) -- (2+\curx,2) -- (2+\curx,1) -- (3+\curx,1) -- (3+\curx,0) -- cycle;
+		\fi
+		%		
+			\ifnum\n=3\relax%
+			% label 
+			\node[] (n1) at (3+\curx,7) {\fontsize{9}{9}$\overset{}{T_{n4}=10}$};
+			
+			%draw continuus projection plane for Tn=4
+			\draw[red, thin] (0+\curx,3.3541) -- (3.3541+\curx,0);
+			\filldraw[opacity=0.15, red] (\curx,0) -- (0+\curx,3.3541) -- (3.3541+\curx,0) -- (\curx,0) -- cycle;
+			
+			%grid
+			%vertical	
+			\draw (0.75+\curx,0) -- (0.75+\curx,3);
+			\draw (1.50+\curx,0) -- (1.50+\curx,2.25);
+			\draw (2.25+\curx,0) -- (2.25+\curx,1.5);
+			%horizontal
+			\draw (\curx,0.75) -- (3+\curx,0.75);
+			\draw (\curx,1.50) -- (2.25+\curx,1.50);
+			\draw (\curx,2.25) -- (1.50+\curx,2.25);
+			%\draw (2.25+\curx,1.50) -- (2.25+\curx,1.50);
+			%\draw (2.25+\curx,2.25) -- (2.25+\curx,2.25);
+			
+			%affected area poligon p1 -- p2 -- p3 -- pn  -- cycle;
+			\filldraw[opacity=0.1] (0+\curx,0) -- (0+\curx,3) -- (0.75+\curx,3) -- (0.75+\curx,2.25) -- (1.50+\curx,2.25) -- (1.50+\curx,1.50) -- (2.25+\curx,1.50) -- (2.25+\curx,0.75) -- (3.00+\curx,0.75) -- (3.00+\curx,0.00) -- cycle;
+		\fi		
+		%
+		\ifnum\n=4\relax%
+			% label 
+			\node[] (n1) at (3+\curx,7) {\fontsize{9}{9}$\underset{n\rightarrow\infty}{lim}T_{n}\sim\infty$};
+			
+			%draw continuus projection plane for Tn=5
+			\draw[red, thin] (0+\curx,3) -- (3+\curx,0);
+			\filldraw[opacity=0.15, red] (\curx,0) -- (0+\curx,3) -- (3+\curx,0) -- cycle;
+
+			%grid is infinite
+			%no drawing of grit
+			%affected area
+			\filldraw[opacity=0.1] (\curx,0) -- (0+\curx,3) -- (3+\curx,0) -- cycle;
+			
+		\fi		
+	}
+	
+	\end{tikzpicture}
+	\label{fig:triangularaffectedareaconfig}
+	{See Table 4.01, Projection- Triangular plane for $T_{n},\thinspace n\in\left\{1,2,3,4,\infty\right\}$}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%	
+\end{document}

@@ -1,0 +1,148 @@
+\chapter{The Basel problem}
+
+The focus in this document is not on the classic Riemann zeta function involving Complex Analysis, however, the results provide a solution for the distribution of the zeta zero's and consequently an answer to the Riemann hypothesis. 
+This thesis covers the problem that superseded the Riemann zeta function, ‘the Basel Problem’, called after the Swiss city. 
+At the university of Basel the Bernoulli brothers successively served as professor of mathematics (Jakob, 1687-1705, Johann, 1705-1748). Jakob Bernoulli stated the problem: Find a closed form for the infinite series
+\begin{equation}
+1+\frac{1}{2^{2}}+\frac{1}{3^{2}}+\frac{1}{4^{2}}+\frac{1}{5^{2}}+\dots
+\label{eq:sumofreciprocalsquares}
+\end{equation}
+This is the sum of the reciprocal squares of the natural numbers. This series is closely related to the harmonic series for which the Bernoulli brothers found proof for the divergence of the series 
+\begin{equation}
+1+\frac{1}{2}+\frac{1}{3}+\frac{1}{4}+\frac{1}{5}+\dots=\infty
+\label{eq:theharmonicseries}
+\end{equation}
+The Basel problem, as sum of the reciprocal squares of the natural numbers, is the foundation for what later became inquiry in the distribution of the prime numbers among the natural numbers. After 330 years there are still open questions to be answered . 
+\section{Why the Basel problem}
+In essence this paper starts in 1735, the year that Leonhard Euler in st. Petersburg found the answer to the Basel problem, he found the closed (exact) form surprisingly to add up to an irrational number
+\begin{equation}
+1+\frac{1}{2^{2}}+\frac{1}{3^{2}}+\frac{1}{4^{2}}+\frac{1}{5^{2}}+\dots=\frac{\pi^{2}}{6}
+\label{eq:baselproblemsolution}
+\end{equation}
+It proved beneficial to take a step back and just look at the problem without any accumulated baggage of prior investigations. 
+\subsection{The sum formula }
+The zeta function for s=2 is the infinite sum of reciprocal squares of the natural numbers : 
+\begin{equation}
+\zeta\left(2\right)=\sum_{n}^{\infty}n^{-s}=1+\frac{1}{2^{2}}+\frac{1}{3^{2}}+\dots=\frac{\pi^{2}}{6}
+\label{eq:zetaforsis2}
+\end{equation}
+%Figure sum formula
+\begin{figure}[ht]
+	\centering
+	\begin{tikzpicture}[scale=0.3]
+	\filldraw (1,0) rectangle (2,1);
+	
+	\node at (2.5,0.5) {$+$};
+	
+	\draw (3,0) rectangle (5,2);
+	\draw (3,0) grid(5,2);
+	\filldraw (3,0) rectangle (4,1);
+	
+	\node at (5.5,0.5) {$+$};
+	
+	\draw (6,0) rectangle (9,3);
+	\draw (6,0) grid(9,3);
+	\filldraw (6,0) rectangle (7,1);
+	
+	\node at (9.5,0.5) {$+$};
+	
+	\draw (10,0) rectangle (14,4);
+	\draw (10,0) grid(14,4);
+	\filldraw (10,0) rectangle (11,1);
+	
+	\node at (14.5,0.5) {$+$};
+	
+	\draw (15,0) rectangle (20,5);
+	\draw (15,0) grid(20,5);
+	\filldraw (15,0) rectangle (16,1);
+	
+	\node at (22.5,0.5) {$+\dots=$};
+	
+	\draw (25,0) rectangle (31,6);
+	\draw (25,0) grid(28,3);
+	\draw (25,3) -- (31,3);
+	\draw (28,0) -- (28,6);
+	\filldraw[opacity=0.4] (25,0) -- (25,3) -- (26,3) -- (26,2) -- (27,2) -- (27,1)-- (28,1) -- (28,0) -- (25,0);
+	
+	%text elements
+	\node[above] at (1.5,1) {$1$};
+	\node[above] at (4,2) {$2\times2$};    
+	\node[above] at (7.5,3) {$3\times3$};
+	\node[above] at (12,4) {$4\times4$};
+	\node[above] at (17.5,5) {$5\times5$};
+	\node[above right] at (28,6) {$\infty\times\infty$};
+	\node[above left] at (25,6) {$\pi$};
+	\node at (31,0)[below right] {$\pi$};
+	\end{tikzpicture}
+	\caption{The sum formula}
+	\label{fig:sumformula}
+\end{figure}
+The infinite sum of the shaded squares fig. \ref{fig:sumformula}, The sum formula adds up to $\frac{1}{6}\, of\, \pi^{2}$. Note that the closed form $\frac{\pi^{2}}{6}$ indicates that the rational squares add up to a fraction of an irrational surface with sides $\pi$. 
+\subsection{The product formula}
+The zeta function for s=2 can also be stated as product over the primes: 
+\begin{equation}
+\begin{split}
+\zeta\left(2\right)&=\prod_{p}^{\infty}\left(1-p^{-2}\right)^{-1}=\prod_{p}^{\infty}\frac{1}{1-\frac{1}{p^{2}}}\\
+&=1\times\frac{4}{3}\times\frac{9}{8}\times\frac{25}{24}\times\dots=\frac{\pi^{2}}{6}
+\end{split}
+\label{eq:productformula}
+\end{equation}
+This can be represented as a product of square area ratios 
+%Figure product formula
+\begin{figure}[ht]
+	\centering
+	\begin{tikzpicture}[scale=0.3]
+	%P=2
+	\draw (0,0) rectangle (2,2);
+	\draw (1,1) rectangle (3,-1);
+	\draw (0,0) grid(2,2);
+	\node at (3.5,0.5) {$\times$};
+	%P=3
+	\draw (4,0) rectangle (7,3);
+	\draw (6,1) rectangle (9,-2);
+	\draw (4,0) grid(7,3);
+	\node at (9.5,0.5) {$\times$};
+	%P=5
+	\draw (10,0) rectangle (15,5);
+	\draw (14,1) rectangle (19,-4);
+	\draw (10,0) grid(15,5);
+	\node at (21.4,0.5) {$\times\dots=$};
+	\draw (24,0) rectangle (30,6);
+	\draw (24,0) grid(27,3);
+	\draw (24,3) -- (30,3);
+	\draw (27,0) -- (27,6);
+	\filldraw (24,0) -- (24,3) -- (25,3) -- (25,2) -- (26,2) -- (26,1)-- (27,1) -- (27,0) -- (24,0);
+	%text elements
+	\node[above] at (1,2) {$\frac{4}{3}$};    
+	\node[above] at (5.5,3) {$\frac{9}{8}$};
+	\node[above] at (16.5,3) {$\frac{25}{24}$};
+	\node[above right] at (27,6) {$\infty\times\infty$};
+	
+	\node[above left] at (24,6) {$\pi$};
+	\node at (30,0)[below right] {$\pi$};
+	\end{tikzpicture}
+	\caption{The product formula}
+	\label{fig:prodformula}
+\end{figure}
+The infinite product of the factors equals $\frac{1}{6}\, of\, \pi^{2}$. E.g. Note that the ratio $\frac{16}{15}$ between $\frac{9}{8}$ and $\frac{25}{24}$ does not appear because 4 is not a prime number. The rational quotients multiply out to an irrational square with sides $\pi$. 
+\subsection{The sum/product equality}
+The sum/product equality: 
+\begin{equation}
+\sum_{n}^{\infty}n^{-s}=\prod_{p}^{\infty}\left(1-p^{-s}\right)^{-1}
+\label{eq:sumproductequality}
+\end{equation}
+The sum of the reciprocal squares of the natural numbers equals a infinite product of which the terms iterate over all prime numbers.
+The geometric projection of the sum and product formula shows the evolution of the formula to the result $\frac{\pi^{2}}{6}$ as a function of area. 
+It is in precisely this mapping that a alternative pathway for investigation presented itself.
+\section{Rational and Real numbers}
+\begin{quote}
+Wikipedia: Real numbers and topological properties \\
+The rationals are a dense subset of the real numbers: every real number has rational numbers arbitrarily close to it.	
+\end{quote} 
+A sum or product of Rational quantities should not add up, or multiply out, to a sum/product representing a Real number value.
+
+Is the result $\zeta\left(2\right)=\frac{\pi^{2}}{6}$ a Real number or an infinitely close rational approximation?
+
+The set of Real numbers $\mathbb{R}$ and the set of Rational numbers $\mathbb{Q}$ are diffusely interlaced on the Real axis, but never touch or share a coordinate. Or do they?
+
+ 

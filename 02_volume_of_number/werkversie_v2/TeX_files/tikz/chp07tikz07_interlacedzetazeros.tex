@@ -1,0 +1,153 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{tikz,fp}
+\usetikzlibrary{math}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage[normalem]{ulem}
+\usetikzlibrary{math}
+\usetikzlibrary{intersections}
+\usetikzlibrary{angles}
+\usetikzlibrary{quotes}
+\usepackage{tikz,fp}
+\usetikzlibrary{calc}
+\usepackage{pgffor}
+\usepackage{pgfplots}
+\usepackage{tkz-euclide}
+\usetkzobj{all}
+\usepackage{siunitx}
+\usepackage{textcomp}
+\usepackage{newunicodechar}
+\newunicodechar{ﬁ}{fi}
+\usepackage{graphicx}
+\usepackage{grffile}
+\usetikzlibrary{babel}
+%enlarge
+\usetikzlibrary{spy}
+\usepackage{hyperref}
+%running in backwards compatibility mode (unsuitable tick labels; missing features). Consider writing \pgfplotsset{compat=1.16} into your preamble.
+\pgfplotsset{compat=1.16}
+
+\begin{document}
+%commands
+\newcommand{\round}[2]{\num[round-mode=places,round-precision=#1]{#2}}
+%%%%%%%%%%%%%%%%%		
+\begin{figure} %Pair correlation proportional chord
+	\centering
+	\begin{tikzpicture}[scale=12,spy using outlines={circle, magnification=6, size=2cm, connect spies}]
+	
+	% Magnifying glass
+	%spy glass
+	\coordinate (spypoint) at (6.5,0); 
+	\coordinate (spyviewer) at (10,-7); 
+	%\spy[width=6cm,height=2cm] on (spypoint) in node [fill=white] at (spyviewer); 
+		\begin{scope}
+		%\clip (-0.7,-0.2) rectangle (2.25,2.25);
+		%\clip (-0.8,-0.30) rectangle (1.2,1.2);
+		
+		%coordinates cbox
+		\coordinate (cbox1) at (-0.05,1);
+		\coordinate (cbox2) at (-0.05,2);
+		\coordinate (cboxcenter) at (-0.05,1.5);
+		\fill[red] (cbox1) circle (.2pt) node[left] {$C_{box}=1$} ;		
+		\fill[red] (cboxcenter) circle (.2pt) node[left] {$C_{box}=1\frac{1}{2}$} ;		
+		\fill[red] (cbox2) circle (.2pt) node[left] {$C_{box}=2$} ;		
+		%projectie x-coordinate
+		\coordinate (l0) at (0.05,0) ;% node[below] (L0) at (l0){$L0$};
+		\coordinate (l1) at (0.1,0) ;% node[below] (L1) at (l1){$L1$};
+		\coordinate (l2) at (0.3,0) ;% node[below] (L2) at (l2){$L2$};
+		\coordinate (l3) at (0.5,0) ;% node[below] (L3) at (l3){$L3$};
+		\coordinate (l4) at (0.75,0) ;% node[below] (L4) at (l4){$L4$};
+
+		%zeta zeros
+		%Level 0
+		\coordinate (Z01) at ($(l0) +(0,1.939276457)$ node[below right] ($z_{1}L_{0} \,x=1.939276457$);
+		\coordinate (Z01r) at (0,1);
+		\filldraw[red, opacity=0.2] (Z01r) rectangle (Z01); 
+		%\draw[dashed] (Z01r) rectangle (Z01); 
+		\fill (Z01) circle (.1pt) node[right]{$Z_1\,L_0\,1.939276475$};
+		%Level 1
+		\coordinate (Z02r) at ($(0,0) +(0,1.070703948)$);
+		\coordinate (Z02) at ($(l1) +(0,1.070703948)$);
+		\coordinate (Z03) at ($(l1) +(0,1.11821121)$ );
+		\coordinate (Z04) at ($(l1) +(0,1.174334631)$);
+		\coordinate (Z05) at ($(l1) +(0,1.197835375)$);
+		\coordinate (Z06) at ($(l1) +(0,1.238045632)$);
+		\coordinate (Z07) at ($(l1) +(0,1.264615838)$);
+		\coordinate (Z08) at ($(l1) +(0,1.282823987)$);
+		\coordinate (Z09) at ($(l1) +(0,1.316127165)$);
+		\coordinate (Z10) at ($(l1) +(0,1.328084636)$);
+		\coordinate (Z11) at ($(l1) +(0,1.348910059)$);
+		\coordinate (Z12) at ($(l1) +(0,1.370512601)$);
+		\coordinate (Z13) at ($(l1) +(0,1.387789606)$);
+		\coordinate (Z14) at ($(l1) +(0,1.396388618)$);
+		\coordinate (Z15) at ($(l1) +(0,1.420330364)$);
+		\coordinate (Z16) at ($(l1) +(0,1.430938528)$);
+		\coordinate (Z17) at ($(l1) +(0,1.443914496)$);
+		\coordinate (Z18) at ($(l1) +(0,1.456823592)$);
+		\coordinate (Z19) at ($(l1) +(0,1.474867717)$);
+		\coordinate (Z20) at ($(l1) +(0,1.481832124)$);
+		\coordinate (Z21) at ($(l1) +(0,1.492250102)$);
+		\coordinate (Z21R) at ($(0,0) +(0,1.492250102)$);
+		\filldraw[green, opacity=0.2] (Z21) rectangle (Z02r); 
+		%\draw[dotted] (Z21) rectangle (Z02r); 
+		\fill (Z02) circle (.1pt) node[right] {$Z_{2}L_{1}x=1.070703948$};
+		\fill (Z03) circle (.1pt);
+		\fill (Z04) circle (.1pt);
+		\fill (Z05) circle (.1pt);
+		\fill (Z06) circle (.1pt);
+		\fill (Z07) circle (.1pt);
+		\fill (Z08) circle (.1pt);
+		\fill (Z09) circle (.1pt);
+		\fill (Z10) circle (.1pt) node[above right] {$_\swarrow Z_{10}L_{1}x=1.328084636$};
+		\fill (Z11) circle (.1pt);
+		\fill (Z12) circle (.1pt);
+		\fill (Z13) circle (.1pt);
+		\fill (Z14) circle (.1pt);
+		\fill (Z15) circle (.1pt);
+		\fill (Z16) circle (.1pt);
+		\fill (Z17) circle (.1pt);
+		\fill (Z18) circle (.1pt);
+		\fill (Z19) circle (.1pt);
+		\fill (Z20) circle (.1pt);
+		\fill (Z21) circle (.1pt) node[above right] {$_\swarrow Z_{21}L_{1}x=1.492250102$};
+		
+		%Level 2
+		\coordinate (Z22r) at ($(0,0) +(0,1.005849367)$);
+		\coordinate (Z22) at ($(l2) +(0,1.005849367)$);
+		\coordinate (Z33) at ($(l2) +(0,1.11821121)$);	
+		\coordinate (Z111) at ($(l2) +(0,1.332429741)$);
+		\filldraw[blue, opacity=0.2] (Z111) rectangle (Z22r); 
+		%\draw[dashed] (Z111) rectangle (Z22r); 
+		\fill (Z22) circle (.1pt) node[above right] {$_\swarrow Z_{22}L_{2}x=1.005849367$};
+		\fill (Z33) circle (.1pt) node[right] {$Z_{33}L_{2}x=1.072498831$};
+		\fill (Z111) circle (.1pt) node[below right] {$\nwarrow Z_{111}L_{2}x=1.332429741$};
+		
+		%Level 3
+		\coordinate (Z112r) at ($(0,0) +(0,1.000372059)$);
+		\coordinate (Z112) at ($(l3) +(0,1.000372059)$ node[right] ($z_{112}L_{3} \,x=1.000372059$);
+		\coordinate (Z359) at ($(l3) +(0,1.24963489)$ node[below right] ($z_{112}L_{3} \,x=1.24963489$);
+		\filldraw[orange, opacity=0.2] (Z359) rectangle (Z112r); 
+		%\draw[dashed] (Z359) rectangle (Z112r); 
+		\fill (Z112) circle (.1pt) node[below right] {$\nwarrow Z_{112}L_{3}$};
+		\fill (Z359) circle (.1pt) node[right] {$Z_{359}L_{3}$};
+		
+		%Level 4
+		\coordinate (Z360r) at ($(0,0) +(0,1.000407544)$);
+		\coordinate (Z360) at ($(l4) +(0,1.000407544)$ node[right] ($z_{2}L_{4} \,x=1.000407544$);
+		\coordinate (Z894) at ($(l4) +(0,1.199853089)$ node[right] ($z_{894}L_{4} \,x=1.199853089$);
+		\filldraw[gray, opacity=0.2] (Z894) rectangle (Z360r);
+		%\draw[dashed] (Z894) rectangle (Z360r);
+		\fill (Z360) circle (.1pt) node[right] {$Z_{360}L_{4}$};
+		\fill (Z894) circle (.1pt) node[right] {$Z_{894}L_{4}$};
+
+
+		\end{scope}
+	\end{tikzpicture}
+	\caption{Interlaced zeta zeros}
+	\label{fig:interlacedzetazeros}
+\end{figure}	
+%%%%%%%%%%%%%%%%%		
+\end{document}

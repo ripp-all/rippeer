@@ -1,0 +1,74 @@
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{tikz,fp}
+\usetikzlibrary{math}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage[normalem]{ulem}
+\usetikzlibrary{math}
+\usetikzlibrary{intersections}
+\usetikzlibrary{angles}
+\usetikzlibrary{quotes}
+\usepackage{tikz,fp}
+\usetikzlibrary{calc}
+\usepackage{pgffor}
+\usepackage{pgfplots}
+\usepackage{tkz-euclide}
+\usetkzobj{all}
+\usepackage{siunitx}
+\usepackage{textcomp}
+\usepackage{newunicodechar}
+\newunicodechar{ﬁ}{fi}
+\usepackage{graphicx}
+\usepackage{grffile}
+\usetikzlibrary{babel}
+\usepackage{hyperref}
+\usepackage{booktabs,multirow}
+%running in backwards compatibility mode (unsuitable tick labels; missing features). Consider writing \pgfplotsset{compat=1.16} into your preamble.
+\pgfplotsset{compat=1.16}
+\begin{document}
+	
+\begin{table}
+	\centering
+	\caption{Level 1 coordinate listing}
+	\label{tab:level1coordinatelisting}
+	%reduce intercolumn spacing if needed
+	\setlength{\tabcolsep}{3pt}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\begin{tabular}{|c|c|c|c|c|c|c|c|}
+		\toprule
+		\multirow{2}{*}{ $n$ } & $C_{unity}$ & $ngon$ & $chrd$ & $cos\left(\frac{idx}{ngon}2\pi\right)$ & $cl\times x$ & $sin\left(\frac{idx}{ngon}2\pi\right)$ & $cl\times y$ \\
+		& $cl=\frac{\sqrt[4]{\left|a\right|}}{\left\lfloor \sqrt[4]{\left|a\right|}\right\rfloor }$ & $idx$ & $idx$ & $x$ & $x^{\,\prime}$ & $y$ & $y^{\,\prime}$ \\
+		\toprule\toprule
+		$2$ & $1.070703984$ & $2$ & $1$ & $-1$ & $-1.070703984$ & $0$ & $0$ \\
+		$3$ & $1.11821121$ & $2$ & $2$ & $1$ & $1.11821121$ & $0$ & $0$ \\
+		\midrule
+		$4$ & $1.174334631$ & $3$ & $1$ & $-0.5$ & $-0.5871673155$ & $\sqrt{\frac{3}{4}}$ & $1.017003632$ \\
+		$5$ & $1.197835375$ & $3$ & $2$ & $-0.5$ & $-0.5989176875$ & $-\sqrt{\frac{3}{4}}$ & $-1.037355864$ \\
+		$6$ & $1.238045632$ & $3$ & $3$ & $1$ & $1.238045632$ & $0$ & $0$ \\
+		\midrule
+		$7$ & $1.264615838$ & $4$ & $1$ & $0$ & $0$ & $1$ & $1.264615838$ \\
+		$8$ & $1.282823987$ & $4$ & $2$ & $-1$ & $-1.282823987$ & $0$ & $0$ \\
+		$9$ & $1.316127165$ & $4$ & $3$ & $0$ & $0$ & $-1$ & $-1.316127165$ \\
+		$10$ & $1.328084636$ & $4$ & $4$ & $1$ & $1.328084636$ & $0$ & $0$ \\
+		\midrule
+		$11$ & $1.348910059$ & $5$ & $1$ & $0.3090169944$ & $0.4168361321$ & $0.9510565163$ & $1.282889702$ \\
+		$12$ & $1.370512601$ & $5$ & $2$ & $-0.8090169944$ & $-1.108767985$ & $0.58778522523$ & $0.855670579$ \\
+		$13$ & $1.387789606$ & $5$ & $3$ & $-0.8090169944$ & $-1.122745376$ & $-0.58778522523$ & $-0.8157222261$ \\
+		$14$ & $1.396388618$ & $5$ & $4$ & $0.3090169944$ & $0.4315078137$ & $-0.9510565163$ & $-1.328044494$ \\
+		$15$ & $1.420330364$ & $5$ & $5$ & $1$ & $1.420330364$ & $0$ & $0$ \\
+		\midrule
+		$16$ & $1.430938528$ & $6$ & $1$ & $0.5$ & $0.715469264$ & $\sqrt{\frac{3}{4}}$ & $1.239229117$ \\
+		$17$ & $1.443914496$ & $6$ & $2$ & $-0.5$ & $-0.721957248$ & $\sqrt{\frac{3}{4}}$ & $1.250466634$ \\
+		$18$ & $1.456823592$ & $6$ & $3$ & $-1$ & $-1.456823592$ & $0$ & $0$ \\
+		$19$ & $1.474867717$ & $6$ & $4$ & $-0.5$ & $-0.7374338585$ & $-\sqrt{\frac{3}{4}}$ & $-1.27727291$ \\
+		$20$ & $1.481832124$ & $6$ & $5$ & $0.5$ & $0.740916062$ & $-\sqrt{\frac{3}{4}} $ & $-1.283304264$ \\
+		$21$ & $1.492250102$ & $6$ & $6$ & $1$ & $1.492250102$ & $0$ & $0$ \\
+		\bottomrule
+	\end{tabular}	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{table}
+\end{document}

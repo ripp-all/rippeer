@@ -1,0 +1,74 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{tikz,fp}
+\usetikzlibrary{math}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage[normalem]{ulem}
+\usetikzlibrary{math}
+\usetikzlibrary{intersections}
+\usetikzlibrary{angles}
+\usetikzlibrary{quotes}
+\usepackage{tikz,fp}
+\usetikzlibrary{calc}
+\usepackage{pgffor}
+\usepackage{pgfplots}
+\usepackage{tkz-euclide}
+%\usetkzobj{all}
+\usepackage{siunitx}
+\usepackage{textcomp}
+\usepackage{newunicodechar}
+\newunicodechar{ﬁ}{fi}
+\usepackage{graphicx}
+\usepackage{grffile}
+\usetikzlibrary{babel}
+\usepackage{hyperref}
+%running in backwards compatibility mode (unsuitable tick labels; missing features). Consider writing \pgfplotsset{compat=1.16} into your preamble.
+\pgfplotsset{compat=1.16}
+
+\begin{document}
+	%commands
+	\newcommand{\round}[2]{\num[round-mode=places,round-precision=#1]{#2}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ 
+%Figure product formula
+\begin{figure}[ht]
+	\centering
+	\begin{tikzpicture}[scale=0.3]
+	%P=2
+	\draw (0,0) rectangle (2,2);
+	\draw (1,1) rectangle (3,-1);
+	\draw (0,0) grid(2,2);
+	\node at (3.5,0.5) {$\times$};
+	%P=3
+	\draw (4,0) rectangle (7,3);
+	\draw (6,1) rectangle (9,-2);
+	\draw (4,0) grid(7,3);
+	\node at (9.5,0.5) {$\times$};
+	%P=5
+	\draw (10,0) rectangle (15,5);
+	\draw (14,1) rectangle (19,-4);
+	\draw (10,0) grid(15,5);
+	\node at (21,0.5) {$\times\dots=$};
+	\draw (24,0) rectangle (30,6);
+	\draw (24,0) grid(27,3);
+	\draw (24,3) -- (30,3);
+	\draw (27,0) -- (27,6);
+	\filldraw (24,0) -- (24,3) -- (25,3) -- (25,2) -- (26,2) -- (26,1)-- (27,1) -- (27,0) -- (24,0);
+	%text elements
+	\node[above] at (1,2) {$\frac{4}{3}$};    
+	\node[above] at (5.5,3) {$\frac{9}{8}$};
+	\node[above] at (16.5,3) {$\frac{25}{24}$};
+	\node[above right] at (27,6) {$\infty\times\infty$};
+	
+	\node[above left] at (24,6) {$\pi$};
+	\node at (30,0)[below right] {$\pi$};
+	\end{tikzpicture}
+	\label{fig:prodformula}
+	\caption{The product formula}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%	
+\end{document}

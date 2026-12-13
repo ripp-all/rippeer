@@ -1,0 +1,312 @@
+\chapter{The spatial aspect of zeta}
+
+\begin{table}
+	\centering
+	\caption{Zeta function values}
+	\label{tab:zetafunctionvalues}
+	\begin{tabular}{|l|l|l|} 
+		\toprule
+		s & Closed exact                                                  & Calculated value  \\ 
+		\hline\hline
+		1 & no value                                                      & no value          \\ 
+		\hline
+		%2 & \begin{tabular}[c]{@{}l@{}}$\frac{\pi^{2}}{6}$\\\end{tabular} & 1.644934067...    \\ 
+		2 & $\frac{\pi^{2}}{6}$ & 1.644934067...    \\ 
+		\hline
+		3 & unknown                                                       & 1.202056903...    \\ 
+		\hline
+		4 & $\frac{\pi^{4}}{90}$                                          & 1.082323234...    \\ 
+		\hline
+		5 & unknown                                                       & 1.036927755...    \\ 
+		\hline
+		6 & $\frac{\pi^{6}}{945}$                                         & 1.017343062...    \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+Table \ref{tab:zetafunctionvalues} shows some known closed forms for the even values of ‘s’, the closed forms for the odd values of ‘s’ are unknown. Those for the even values have the form 
+\begin{equation}
+\frac{\pi^{s}}{x}
+\end{equation} 
+With respect to symmetry naively one expects that the closed form for all ‘s’ will be of the form:
+\begin{equation}
+	\zeta\left(s\right)=\frac{n\pi^{s}}{x<=n\pi^{s}}
+	\label{eq:expectedformat}
+\end{equation}  
+\section{Volume over zeta}
+\begin{quote}
+	Wikipedia The inverse square law\footnote{\href{https://en.wikipedia.org/wiki/Inverse-square_law}{Wikipedia: inverse square law}}\\
+	, in physics, is any physical law stating that a specified physical quantity or intensity is inversely proportional to the square of the distance from the source of that physical quantity. The fundamental cause for this can be understood as geometric dilution corresponding to point-source radiation into three-dimensional space 
+\end{quote}
+A similar proportional symmetry exists between the result $\zeta\left(2\right)=\frac{\pi^{2}}{6}$ and the spherical volume enclosed by a surface area $SA=\pi^{2}$, expressed as twice the radius of such a volume. 
+\begin{equation}
+\begin{split}
+Let\thinspace SA	&=\pi^{2}\\
+r_{sa}&=\sqrt{\frac{SA}{4\pi}}=\sqrt{\frac{\pi^{2}}{4\pi}}=\frac{\sqrt{\pi}}{2}	\cong0.8862269255\\
+V_{sa}&=\frac{4}{3}\pi\;r_{sa}^{3}=\frac{4}{3}\pi\left(\frac{\sqrt{\pi}}{2}\right)^{3}	\cong2.915569721\\
+\frac{V_{sa}}{\zeta\left(2\right)}	&=2r_{sa}
+\label{eq:volumeoverzeta}
+\end{split}
+\end{equation}
+
+\section{The structure of Volume over zeta}
+The value volume over zeta is exactly twice the radius calculated for a sphere with $SA=\pi^{2}$. The function value $\zeta\left(2\right)=\frac{\pi^{2}}{6}$ represents a ratio which seems to sit in the middle of some dynamic process involving the expansion of a sphere. This becomes clear if we dissect the structure. 
+The ratio $\frac{V_{sa}}{\zeta(2)}=2r_{sa}$ has the form 
+\begin{equation}
+\frac{V_{sa}}{\frac{1}{6}SA}=2\times r_{sa}
+\end{equation}
+Assume that $2\times r_{sa}$ is proportional to the radius of some next volume, the infinite sum of $\zeta\left(2\right)$ can be interpreted as the process that completes the inflation (by doubling of radius) from $V_{sa}$ up to $V_{next}$. The assumed inflation has to start from some initial volume. 
+\begin{equation}
+V_{sa}=\frac{4}{3}\pi \left(r_{sa}\right)^{3}=\frac{4}{3}\pi\left(\frac{\sqrt{\pi}}{2}\right)^{3}\approx2.915569721
+\label{eq:volumeafterzeta2}
+\end{equation} 
+This $V_{sa}$ is the volume after completion of $\zeta(2)$, therefore a division by 8 gives the initial volume: $V_{init}=\frac{V_{sa}}{8}\approx0.3644462151$ is the supposed start volume. This numerical result is not very informative, a better way is to use scale invariant ratios. 
+
+\begin{quote}
+	The scale invariant ratios\\
+	$V_{sa}$ itself is the end stage of a previous cycle\\
+	$V_{init}\overset{def}{=}1$ is the initial volume\\
+	Which makes $V_{sa}=8\times V_{init}=8$, the end-stage of $\zeta(2)$, thus relabel for clarity, $V_{sa}\rightarrow V_{end}$\\
+	$V_{end}$ is the stage before the next volume, therefore $V_{next}=8\times V_{end}=64$
+	\label{def:thescaleinvariantratios}
+\end{quote} 
+
+The interpretation of volume over zeta in light of the scale invariant ratios indicates a (snapshot of a) dynamic structure of 3 consecutive stages of inflation. Stages $V_{end}$ and $r_{end}$ represent the value for the middle volume that is reached at completion of the zeta function.
+
+\begin{equation}
+\begin{aligned}
+V_{init}	&=1\rightarrow V_{end}=8\rightarrow V_{next}=64\\
+r_{init}	&=1\rightarrow r_{end}=2\rightarrow r_{next}=4 
+\end{aligned}
+\end{equation}
+
+To emphasize: $r_{end}=2$, refers to twice the radius associated with $V_{end}$, \textit{and such a radius cannot belong to $V_{end}$ in the regular sense}. This means that $V_{init}$ by method of completing the pattern must have a relative radius of $r_{init}=\frac{1}{2}$, because under this scheme volume over zeta returns twice the relative radius of the sphere. Now by logic of ratio, 
+\begin{equation}
+sa_{end}=\frac{V_{end}(=8)}{r_{end}(=2)}=4
+\label{eq:v2vcommonratio4}
+\end{equation} 
+The surface area of a sphere grows with a factor 4 by doubling the radius. Thus the volume of the current iteration, $V_{end}$ divided by the radius of the consecutive volume $r_{end}$, which is in fact the double radius found with $V_{end}$, gives the proportional multiplication factor of surface area by doubling of radius. Observe that it simultaneously represents a \textit{growth factor of 4}, ass well the scale invariant size of the current surface area. 
+\begin{equation}
+sa_{init}=1\rightarrow sa_{end}=4\rightarrow sa_{next}=16
+\label{eq:geomseqsa}
+\end{equation}
+In equation \ref{eq:geomseqsa}, $sa_{end}=4$ does refer to the surface area of the second iteration., e.g. $\left\{1,4,16,64\right\}$ , but in equation \ref{eq:v2vcommonratio4}, $sa_{end}=4$, in context of the ratio where $2r_{sa}$ refers to the consecutive volume, \textit{refers to the constant rate of growth of surface area between iterations}. This aspect of a common ratio is also present for volume and radius, however, equation \ref{eq:v2vcommonratio4} as a ratio, will proof to be crucial. The ratio $\frac{V_{end}}{r_{end}}=4$ is a constant value by necessity in this scheme, as we will see shortly.
+
+\begin{equation}
+	\frac{V_{init}}{\left(\frac{V_{end}}{r_{end}}\right)}=\frac{1}{4}
+	\label{eq:relationnumanddenom}
+\end{equation}
+ 
+The intimate relation (eq. \ref{eq:relationnumanddenom}) between the numerator and denominator begs for an explanation. Taken in unison they both encode for spherical aspects, but do so following different sequences involving the presumed spatial properties. 
+
+A seemingly three dimensional structure hovers just below the surface of the zeta function. However, it concerns an abstract object, abstract objects do not take up space in a physical sense. And although clear spatial aspects are identified, there are no spatial aspects discernible in the infinite sum/product of the zeta function itself, nor is there any connection with 3-dimensional attributes in the zeta algorithm. 
+
+This lack of spatial properties might point to the outline of an abstract mathematical object that can be identified as a first principle under-laying the emergence of physical three dimensional structure. 
+\section{Geometric progression }
+Nothing in the abstraction of the zeta function indicates a connection to spherical geometry. The zeta function arrives at the same answer by two distinct procedures, the additive sum formula eq.\ref{eq:sumofreciprocalsquares} and the multiplicative product formula eq. \ref{eq:productformula}.
+At the core we find arithmetic and geometric sequences that outline spherical attributes interwoven in the set of rational numbers $\mathbb{Q}$. \textit{Such abstract sequences by themselves,however, are not sufficient to cause/project spherical attributes in physical sense.}
+
+\begin{quote}
+	Wikipedia
+	In mathematics, a geometric progression, also known as a geometric sequence, is a sequence of numbers where each term after the first is found by multiplying the previous one by a fixed, non-zero number called the common ratio. For example, the sequence 2, 6, 18, 54, ... is a geometric progression with common ratio 3. Similarly 10, 5, 2.5, 1.25, ... is a geometric sequence with common ratio 1/2. Examples of a geometric sequence are powers $r^{k}$ of a fixed number r, such as $2^{k}$ and $3^{k}$. The general form of a geometric sequence is $\{a,ar,ar^{2},ar^{3},ar^{4},\dots\}$ where $r\neq 0$ is the common ratio and a is a scale factor, equal to the sequence's start value.
+\end{quote}
+\subsection{Progression and common ratio's}
+The numerator of the general pattern (see equation \ref{eq:general-pattern-vol-over-zeta}), is simply expressed starting at $init\thinspace vol\thinspace\#0=\frac{1}{2}$ and then progresses with a common ratio of 2.
+
+\begin{equation}
+\frac{init\thinspace vol\thinspace\#0=\frac{1}{2}}{\left(\frac{v=1}{0.25}\right)},\frac{volume\thinspace\#1=1}{\left(\frac{v=8}{2}\right)},\frac{volume\thinspace\#2=2}{\left(\frac{v=64}{16}\right)},\frac{volume\thinspace\#3=4}{\left(\frac{v=512}{128}\right)}
+\label{eq:general-pattern-vol-over-zeta}
+\end{equation}
+Thus encoding an increasing volume as function of a doubling radius in a geometric progression with a common ratio 2,
+\begin{equation}
+\left\{ (V_{0}=\frac{1}{2}),(V_{1}=1),(V_{2}=2),(V_{3}=4),...\right\}
+\label{eq:radiusasfunctionofexpansion}
+\end{equation} 
+This given the context, is indeed a sequence to encode for an expanding sphere, but void of proper context it is an arbitrary, unwarranted, choice and should just be interpreted as some linear sequence. 
+The second part expressed in the denominator, is more specific and gives clues how to interpret the ratio as a whole. The value of the denominator is itself a ratio
+\begin{equation}
+\frac{\frac{1}{2}}{\left(\frac{v=1}{0.25}=4\right)},\frac{1}{\left(\frac{v=8}{2}=4\right)},\frac{2}{\left(\frac{v=64}{16}=4\right)},\frac{4}{\left(\frac{v=512}{128}=4\right)}
+\label{eq:numerator-vol-as-function-of-2r}
+\end{equation}
+Here the numerator starts at $v=1$ and progresses with a common ratio of 8, $\left\{1,8,64,512,\dots\right\}$. \textit{Note that this sequence is encoded as an 8-fold increase of volume} proportional to a doubling of the radius. Yet another linear expression to encode for an expanding sphere given the context in which it is found. In the denominator the value represents $\frac{1}{4}$ of the volume in the numerator. This simple property makes that whole ratio of the denominator for each instance equal to 4, and thus encodes a static measure of surface area. And this is however simple, just as it should be, because found is a spatial ratio that encodes a ratio of volume over surface area at the completion of the infinite sum/product $\zeta\left(2\right)$, 
+\begin{equation}
+S_{ratio}=\frac{V_{init}=1}{\left(\frac{V_{end}=8}{r_{end}3=2}\right)}=\frac{1}{4}
+\end{equation}
+This is the pattern recognized in the inverse square law and the geometric progression of surface area by a common factor of 4, for each consecutive doubling of radius. \textit{And yes, this $\frac{V_{end}=1}{SA_{end}=4}$ only holds for the infinite sum/product $\zeta\left(2\right)=\frac{\pi^2}{6}$}. 
+The challenge is therefore to provide a natural mechanism which independent of the abstraction, can be shown to necessarily emerge from some identifiable first condition and necessarily self organizes such that it reflects the abstraction.
+Equation \ref{eq:numerator-vol-as-function-of-2r} becomes, 
+\begin{equation}
+\frac{\left(\frac{1}{2}\right)}{4},\frac{1}{4},\frac{2}{4},\frac{4}{4},...\rightarrow\frac{1}{8},\frac{1}{4},\frac{1}{2},1,2,4,8,...
+\end{equation}
+
+The ratio as a whole reflects the same geometric sequence as the numerator $V_{init}$, it encodes an increasing volume as function of the radius being doubled in a geometric progression 
+\begin{equation}
+\left\{ (V_{0}=\frac{1}{2}),(V_{1}=1),(V_{2}=2),(V_{3}=4)\right\}
+\label{eq:naam}
+\end{equation}
+ the only difference is that the sequence lags two iterations behind. And in fact, both expressions (numerator and ratio overall) will proof to be sequences of increasing surface area:
+
+\begin{equation}
+\begin{split}
+\left\{ common\,ratio=4\right\} &\times\left\{ \frac{1}{(8)},\frac{1}{(4)},\frac{1}{(2)},1,2,4,8,...\right\}\\ &=sequence\,V_{init}\left\{ \frac{1}{2},1,2,4,8,...\right\} 
+\end{split}
+\end{equation}
+
+\section{Making sense of zeta}
+It makes sense to designate surface area as the primary expression of the zeta function because it is present as common ratio of the combined expression in numerator and denominator.
+
+\begin{quote}
+	Apparently the zeta function expresses a continuous increment in surface area that does not ‘enclose’ a volume, but IS the volume.
+\end{quote}
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.25\linewidth]{TeX_files/figures/mbrane_monosheet}
+	\caption{SA as a Volume}
+	\label{fig:volumembranemonosheet}
+\end{figure}
+
+Fact is that in the geometric sequences any sense of continuous curvature is absent. It is the structure of the numerator and denominator of \[SA_{ratio}=\frac{V_{init}=1}{\left(\frac{V_{end}=8}{r_{end}3=2}\right)}=\frac{1}{4}\] that allows us to envision the trace of a spherical object shaped like a 3d spiral of surface area (fig. \ref{fig:volumembranemonosheet}).  
+It seems that the abstract sum exposes aspects that are spatial in nature, \textit{as if the algorithm $\zeta\left(2\right)$ actually traces some 3d object} while traversing the infinite series. 
+The proposed hypothesis is the exact opposite such that the 3d structural aspects observed in nature, the tangible spatial aspects of 'space', might be merely an illusion. This presumed illusory aspect of 3-dimensional spatial aspect is also recognized in the holographic principle\footnote{\href{https://en.wikipedia.org/wiki/Holographic_principle}{wikipedia:Holographic principle}}.
+
+Once again the topological argument:
+\begin{quote}
+	Wikipedia: Real numbers and topological properties \\
+	The rationals are a dense subset of the real numbers: every real number has rational numbers arbitrarily close to it.\\
+	... The rationals are a dense subset of the real numbers: every real number has rational numbers arbitrarily close to it. A related property is that rational numbers are the only numbers with finite expansions as regular continued fractions
+\end{quote} 
+
+In light of the topological argument, sec based on the sum of reciprocal squares of the natural numbers, one would not suspect such a sum to produce anything else but a rational value. Continuity as property of the Real numbers will be exposed as an illusion caused by topological projection, whereby the sets $\mathbb{Q}$ and $\mathbb{R}$ are merely distinguished by choice of perspective.
+
+\subsection{Contrasting discrete and continuous aspects} 
+\begin{equation}
+spatial\thinspace ratio\rightarrow\frac{(initial\thinspace volume)}{\frac{(end\thinspace volume}{end\thinspace radius)}}\rightarrow\frac{V_{init}=1}{\frac{(V_{end}=8)}{r_{end}=2}}\rightarrow\frac{1}{4}
+\label{eq:spatialratio}
+\end{equation}
+
+The spatial ratio, (equation \ref{eq:spatialratio}) is discrete, consists of rational values which describe scale invariant ratios. This structure of scale invariant ratios can be interpreted in terms of spherical geometry. 
+
+The structure $\frac{V_{sa}}{\zeta(2)}\equiv 2r_{sa}$ as limit of the product $\zeta\left(2\right)=\frac{\pi^2}{6}$, indicates that $V_{sa}$ refers to an end volume, and that $\frac{\pi^{2}}{6}$ refers to $\frac{1}{6}$ the surface area of this volume $sa=\pi^{2}$. This leaves the impression that the infinite product of the zeta function represents a complete cycle during which some volume expands by doubling of its radius, from the first term of the infinite series to the last. 
+
+Abstract concepts do not have spatial properties nor do they exhibit dynamic behavior in any physical sense, so what does '\textit{some volume expands by doubling of its radius}' in essence mean? 
+Postulated is an abstract spatial object under-laying the nature of numbers. This abstraction exposes spherical properties like radius, circumference and volume \textit{detached from any apparent physical context}.
+The detachment from spatial dimensions is clear because the zeta algorithm does not operate on a data set obtained from a spatial context, be it sampled from nature or derived from some abstract model of nature. 
+All that is derived from the function value $\zeta\left(2\right)=\frac{\pi^2}{6}$ are patterns that match geometric sequences and a apparently Real number function value that might be a infinitely close rational approximation.
+
+The conjecture is that discrete accumulation, be it abstract numerically or wave/particle like as observed in physics, follows a first principle that might be described as 'pre-mathematical'. 
+This first principle forces both numerical abstract models and/or physical reality to emerge such that the structure of both systems are clearly of common descent but not necessarily contingent on each other.
+
+In other words, this first principle must be self evidently present in abstract numerical models and physical systems such that it has explanatory power for the effectiveness of mathematics in modeling natural systems, or reversely, the ability to gain new mathematical insight from observing nature.
+
+The hypothesized 'pre-mathematical' first principle, as will be presented, follows from the theory of convex sets and is surprisingly simple to recognize in context of physical reality. It is in the physical implementation that we find the bridge to the Riemann zeta function and the proof for the conjecture 'all zeros have real part one half'. This means that a model for the distribution of the zeta zeros and the source for particle repulsion will be known from first principle and likewise rooted in basic mathematical principles.
+
+As stated in chapter 1, we will not use complex analysis, we will arrive at the zeta zeros from another angle. For this build a new analytic tool and start by contrasting the mathematical abstraction of the sum of reciprocal squares and its supposed spatial attributes against spatial attributes of spherical geometry as observed in natural systems. 
+
+\subsection{From ‘abstract spatial’ to ‘observed continuity’ }
+
+\begin{equation}
+\begin{split}
+\zeta(s)&=\prod_{p}^{\infty}\left(1-p^{-s}\right)^{-1}=\frac{1}{1-\frac{1}{2^{2}}}\times\frac{1}{1-\frac{1}{3^{2}}}\times\frac{1}{1-\frac{1}{5^{2}}}\times...\\
+&=\frac{4}{3}\times\frac{9}{8}\times\frac{25}{24}\times...=\frac{\pi^{2}}{6}\rightarrow\frac{surface\thinspace area}{some\thinspace value}
+\end{split}
+\end{equation}
+The zeta function value seems to indicate the inflation of a volume with respect to an initial volume. It does so because it has in it the radius for the successive cycle of inflation. 
+Clearly any numerical quantity derived from appropriate context can be interpreted to represent length, area, volume, time, any applicable dimensional quality. \textit{Such a context is for the zeta function, an infinite product over the primes (all primes) or infinite sum over the natural numbers (all numbers) not obvious at all}. 
+
+Why do we find a relation to the inverse square law and spherical geometry?
+Numerically a ‘volume’ has inflated, and the process expresses this in a value that encodes a spatial ratio (see equation \ref{eq:spatialratio}). The ratio $\frac{\pi^{2}}{6}$ appears to be based on a surface area $\pi^{2}$ and must thus be proportional to the volume it encloses. 
+The first aspect to take note of is that the zeta function expresses no elements of spherical geometry, i.e. Only rational numerical values, line segments if you will, are the sole constituents of the function value. 
+
+Because spatial aspects, if at all present, do not follow from the zeta algorithm, care has to be taken not to inadvertently introduce spatial aspects. How to prevent erroneous introduction of those aspects?
+\begin{quote}
+Consider the following formulas\\
+$V=\frac{4}{3}\pi r^{3}$ yields the volume of a sphere\\
+$r=\sqrt[3]{\frac{V}{(\frac{4}{3}\pi)}}$ yields the radius from a given volume.\\
+$SA=4\pi r^{2}$ yields the surface area of a sphere\\
+$r=\sqrt{\frac{SA}{4\pi}}$ yields the radius from a given surface area
+\end{quote}
+
+In each case the spatial aspect is represented by either raising the radius to a power, or reversely, taking the $n_{th}root$ of the value $r^3=\frac{V}{(\frac{4}{3}\pi)}$ for volume or $r^2=\frac{SA}{4\pi}$ for surface area. The factors ($\frac{4}{3}\pi$) and $\left(4\pi\right)$ represent the curvature detached from spatial aspects. 
+
+As \textit{the subject of investigation is why} the Real number value of $\zeta\left(2\right)=\frac{\pi^2}{6}$ follows from, in essence, a rational context. We do assume however that spatial attributes like volume,surface and length are illusory aspects of reality. So when contrasting the apparent spatial aspects of the sum of reciprocal squares we have to take care not to unwittingly introduce spatial aspects like $V=l\times h\times w$ when the assumption is there are no analogues to tangible spatial aspects represented in the sum of reciprocal squares.
+
+For instance if we cube a radius we define a volume, and reversely, if we apply the formula $r=\sqrt[3]{\frac{V}{(\frac{4}{3}\pi)}}$ the assumption is that $|\frac{4}{3}\pi r^{3}|$ represents a volume, be it derived from some model with spatial properties, or from measurements obtained from some spatial context. 
+The function $\zeta\left(2\right)=\frac{\pi^2}{6}$ represents neither the former nor the latter, therefor, to take a cube root in this context, for instance $r=\sqrt[3]{x}$, \textit{is in essence an operation that presupposes volume}, and thus \textit{introduces a spatial context in the results}. A context not present in the zeta function algorithm to begin with. 
+Therefore the correct action is to obtain the initial- and end-radius conform the formula $r=\sqrt[3]{\frac{V}{(\frac{4}{3}\pi)}}$, \textit{but omit reducing spatial aspects as if they represent volume}. This simply means to stop short of reducing the cubic root in order to obtain the regular 1-dimensional radius, but in stead work with the cubed value as is: $r^{3}=\frac{V}{(\frac{4}{3}\pi)}$. 
+Simply put, if the question “who or what cubed that value?”, can not be answered, then assume it is not cubed at all, after all, the function $\zeta\left(2\right)$ is nothing more then a sum/product of rational values which as such has no relation to any spatial context.
+
+The cubed radius $r^{3}=\frac{V}{(\frac{4}{3}\pi)}$ can be approached alternatively and has a deep connection to $\frac{V_{sa}}{\zeta\left(2\right)}=2r_{sa}$. This connection leads to a two dimensional model that, like holographic models, causes an illusion/projection of three dimensional space. 
+To confirm this conjecture of the illusory aspect of spatial properties a model is needed to explain how it is that we experience a 3 dimensional reality. 
+
+\section{Spherical scale-invariant proportion}
+Assuming the zeta function encodes a scale-invariant proportion of surface area (SA), a rather naive approach provides more insight. Mapping any value for $\zeta\left(s\right)=\frac{\pi^{s}}{x}$ to a circumference, surface area or for instance cubic value, can be achieved by using the appropriate numerator and retain proportionality in the denominator, $\frac{\pi^{s}}{\pi^{s}\zeta\left(2\right)^{-1}}>=1$.
+A mapping of zeta for $\pi^{2}$ gives 
+\begin{equation}
+\zeta(2)=\frac{\pi^{2}}{6},\zeta\left(3\right)=\frac{\pi^{2}}{8.210596...},\zeta\left(4\right)=\frac{\pi^{2}}{9.118906528...}
+\label{eq:mappingzetapisquared}
+\end{equation}
+\subsection{Mapping to a circumference}
+Scaling to $\zeta\left(2\right)=\frac{2\pi}{x}$ a circumference over a radius. Calculate the (s-1) derivative of the numerator and preserve proportionality with respect to that derivative in the denominator. e.g. for $\zeta\left(2\right)$ where s=2, it takes the first derivative to map $\pi^{2}$ to $2\pi^{1}$: $f\left(\pi\right)=\pi^{2}\rightarrow f^{\,\prime}\left(\pi\right)=2\pi$:
+\begin{equation}
+\begin{split}
+\zeta^{\,\prime}\left(2\right)&=\frac{2\pi}{\left(2\pi\right)\left(\frac{\pi^{2}}{6}\right)^{-1}}=\frac{2\pi}{3.819718634}=\frac{2\pi}{\left(\frac{24}{2\pi}\right)}\\
+&\rightarrow\frac{circumference}{radius} 
+\end{split}
+\label{eq:mappingtocircumference}
+\end{equation}
+Obviously the function value for $\zeta\left(2\right)$ must be known in order to feed back in this formula, however, it is the mapping that will provide insight into the inner structure of the zeta function. 
+\begin{equation}
+\begin{split}
+\zeta^{\,\prime}\left(s\right)&=\frac{n\pi}{\left(n\pi\right)\left(\frac{\pi^{s}}{\pi^{s}-\varepsilon}\right)^{-1}}=\frac{n\pi}{\left(n\pi\right)-\varepsilon}>=1\\
+&\rightarrow\frac{circumference\propto2\pi}{\left|radius\right|<=2\pi}
+\end{split}
+\label{eq:numeratorscaledenomenatorscalar}
+\end{equation}
+This pattern will hold for all ‘s’. Because 's' is the exponent of the numerator, the algorithm can be generalized for all ‘s’ by application of the factorial function. For s=5, 
+\begin{equation} 
+\begin{split}
+f^{\,\prime\prime\prime\prime\prime}\left(x^{5}\right)&=sx^{s-1}\rightarrow x^{5}\rightarrow5x^{4}\rightarrow20x^{3}\rightarrow60x^{2}\rightarrow120x^{1}\\
+f^{\,\prime\prime\prime\prime\prime}\left(\pi^{5}\right)&=5!\pi=5\times4\times3\times2\times1\pi=120\pi
+\end{split}
+\end{equation}
+The (s-1) derivative of $\pi^{s}$ translates to $s!\pi$ and allows for the following closed formula for all s: 
+\begin{equation}
+\frac{\pi^{s}}{\left(\pi^{s}\right)\left(\zeta\left(s\right)\right)^{-1}}\rightarrow\frac{1}{\left(1\right)\left(\zeta\left(s\right)\right)^{-1}}\rightarrow\frac{s!\pi}{\left(s!\pi\right)\left(\zeta\left(s\right)\right)^{-1}}
+\label{eq:factorialreductionforalls}
+\end{equation}
+And because this is a ratio, proceed by simplifying to the first derivative of $\zeta\left(s\right)$ by multiplying the ratio with 2 over ‘s’ factorial, and map all $\zeta\left(s\right)$ to the radius $r=2\pi$: 
+\begin{equation}
+\frac{2}{\left(s!\right)}\times\frac{s!\pi}{x}=\frac{2\pi}{(s!)x}
+\end{equation}
+The general pattern: the denominator for all 's' is smaller than the numerator, the quotient will approach 1 in the limit, i.e. the denominator will approach $2\pi$: 
+\begin{equation}
+\frac{s!\pi}{\left(s!\pi\right)\left(\zeta\left(s\right)\right)^{-1}}\rightarrow\frac{x}{x-\varepsilon}>1
+\end{equation}
+\subsection{Mapping to a surface area}
+\begin{table}
+\centering
+\caption{Zeta as a scale invariant proportion}
+\label{tab:zetascaleinvarprop}
+\begin{tabular}{|c|c|c|c|c|c|} 
+	\toprule
+	s & value            & \multicolumn{2}{c|}{$preserving\,\propto$ } & $ratio\,\propto2\pi$ &$ratio\propto\pi^2$   \\ 
+	\hline
+	&   $\zeta\left(s\right)$               &$\frac{s!\pi}{\left(s!\pi\right)\left(\zeta\left(s\right)\right)^{-1}}$  &$\frac{s!\pi}{x}$  & $\frac{2}{s!}\times\frac{s!\pi}{x}$ &$\frac{\pi^2}{\left(\pi^2\right)\left(\zeta\left(s\right)^{-1}\right)}$    \\ 
+	\hline\hline
+	1 & no value yet&  &  &  &  \\ 
+	\hline
+	2 & \begin{tabular}[c]{@{}l@{}}$\frac{\pi^{2}}{6}$\\\end{tabular} & $\frac{2\pi}{\left(2\pi\right)\left(1.644934066848\right)^{-1}}$ &$\frac{2\pi}{3.819718634}$&$\frac{2\pi}{3.819718634}$ &$\frac{\pi^{2}}{6}$\\ 
+	\hline
+	3 &1.202056903159& $\frac{6\pi}{\left(6\pi\right)\left(1.202056903159\right)^{-1}}$ &$\frac{6\pi}{15.68108454}$&$\frac{2\pi}{5.22702818}$  &$\frac{\pi^{2}}{8.210596}$\\  
+	\hline
+	4 &  \begin{tabular}[c]{@{}l@{}}$\frac{\pi^{4}}{90}$\\\end{tabular} & $\frac{24\pi}{\left(24\pi\right)\left(1.082323233711\right)^{-1}}$ &$\frac{24\pi}{69.66331438}$&$\frac{2\pi}{5.80276198}$  &$\frac{\pi^{2}}{9.118906528}$\\  
+	\hline
+	5 & $1.036927755143$ & $\frac{120\pi}{\left(120\pi\right)\left(1.036927755143\right)^{-1}}$ &$\frac{120\pi}{363.5654621}$&$\frac{2\pi}{6.059424368}$  &$\frac{\pi^{2}}{9.518121539}$\\  
+	\hline
+	6 & \begin{tabular}[c]{@{}l@{}}$\frac{\pi^{6}}{945}$\\\end{tabular} &  $\frac{720\pi}{\left(720\pi\right)\left(1.017343061984\right)^{-1}}$ &$\frac{720\pi}{2223.386383}$&$\frac{2\pi}{6.176073286}$    &$\frac{\pi^{2}}{9.7013553231}$\\ 
+	\hline
+	$\infty$& \begin{tabular}[c]{@{}l@{}}$\frac{\pi^{\infty}}{\infty}$\\\end{tabular} &  & &$\frac{2\pi}{2\pi}$  &$\frac{\pi^{2}}{\pi^{2}}$\\
+	\bottomrule
+\end{tabular}
+\end{table}
+
+Table \ref{tab:zetascaleinvarprop} lists the first 6 values for s showing the mapping to $2\pi$. The last column in this table shows the shorthand version for mapping the zeta function to $SA=\pi^{2}$, or to any $\pi n$. For the purpose of this thesis we continue with the values proportional to $\pi^{2}$ as shown in the rightmost column, $ratio\propto\pi^{2}$. 

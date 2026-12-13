@@ -1,0 +1,132 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{tikz,fp}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage[normalem]{ulem}
+\usepackage{pgffor}
+\usepackage{pgfplots}
+\usepackage{tkz-euclide}
+\usepackage{siunitx}
+\usepackage{textcomp}
+\usepackage{graphicx}
+\usepackage{grffile}
+\usepackage{hyperref}
+\usepackage{newunicodechar}
+
+\newunicodechar{ﬁ}{fi}
+
+\usetikzlibrary{babel}
+\usetikzlibrary{math}
+\usetikzlibrary{intersections}
+\usetikzlibrary{angles}
+\usetikzlibrary{quotes}
+\usetikzlibrary{calc}
+
+\usetkzobj{all}
+
+
+%running in backwards compatibility mode (unsuitable tick labels; missing features). Consider writing \pgfplotsset{compat=1.16} into your preamble.
+\pgfplotsset{compat=1.16}
+
+\begin{document}
+%commands
+\newcommand{\round}[2]{\num[round-mode=places,round-precision=#1]{#2}}
+
+%\include{./TeX_files/chp05tikz06}
+%% Tikz figure %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[ht] %Root 2 equilibrium
+	\centering
+	\begin{tikzpicture}[scale=10]
+	\begin{scope}
+	\clip (-1.2,-0.15) rectangle (0.1,1.2);
+	%coordinates
+	\coordinate (O) at (-1,0);
+	\coordinate (A) at (-0.5,0);
+	\fill[] (A) circle (0.35pt) node[below] {$A=\frac{1}{2}$};
+	\coordinate (B) at (0,0);
+	\fill[] (B) circle (0.45pt) node[below right] {B};
+	\coordinate (C) at (-0.5,{sqrt(3/4)});
+	\fill[] (C) circle (0.35pt) node[left] {$r_{q}=\sqrt{\frac{3}{4}}\rightarrow C\thickspace$};
+
+%%%%\coordinate (D) at ({-1*(sqrt(1.25)/2},{1-(sqrt(1.25)*sqrt(3/4))});
+	\coordinate (E) at (-0.5,1);
+	\fill[blue] (E) circle (0.35pt) node[left] {$r_{q}=1\rightarrow E\thickspace$};
+	
+	%draw delta zeta 2
+	\draw[very thick,red] (C) -- (E) node[pos=.5, right] {$\thinspace \longleftarrow\Delta\zeta\left(2\right)$} ;
+	
+	%axis
+	\draw[red, dotted] (B) -- (-1,0) ;
+	\draw[red, dotted] (-1,0) -- (-1,1);
+	\fill[gray] (O) circle (0.35pt) node[below left] {O};
+
+	%
+	\draw[blue, dotted] (-1,0) -- (C);
+
+	%arc
+	\draw[thick,blue, dotted] (B) circle [start angle=90, end angle=190,radius=1];
+	\draw[thick,green, dotted] (B) circle [start angle=0, end angle=360,radius={sqrt(1.25)}]; 
+
+	%calculated coordinates
+	%%%%%%%%%%%%%%%%%%%%%%%%%
+	%% Angle  D
+	%\pgfmathparse{2.966/7}
+	%\let\myresult\pgfmathresult
+	%%
+	\tkzFindAngle(E,B,C);
+	\tkzGetAngle{angleBCA};
+
+	%Calculate angle arc point D
+	\pgfmathparse{(180-\angleBCA)}
+	\let\myangle\pgfmathresult
+
+	%Calculate radius arc point D
+	\pgfmathparse{(sqrt(1.25)/2)}
+	\let\myradius\pgfmathresult	
+
+	%Set (polar) coordinate
+	%\coordinate (D) at (canvas polar cs:angle={{\angleBCA}},radius={\myradius});
+	\coordinate (D) at ({\myangle}:{\myradius});
+	\coordinate (Dx) at ({\myangle}:{2*\myradius});
+
+	%for right angle indicator
+	\coordinate (Aang) at (0.93*-0.5,0);
+	\draw[thick] (Aang) --++(0,{0.07*0.5}) --++(-{0.07*0.5},0);
+
+	%for right angle indicator
+	\coordinate (Dang) at ({\myangle}:{0.94*\myradius});
+	\fill[gray] (Dang) circle (0.05pt) node[below left] {};
+	\draw[very thick] (Dang) --++(0,{0.07*\myradius}) --++(-{0.06*\myradius},0);
+
+	%Root 2 regres coord
+	\coordinate (Dx) at ({\myangle}:{2*\myradius});
+
+	%Indicate point D(x)
+	%\fill[blue] (D) circle (0.5pt) node[above right] {$\round{4}{\myangle}^{\circ}\,{\myradius}$};
+	\fill[blue] (D) circle (0.35pt) node[below left] {D};
+	\fill[gray] (Dx) circle (0.35pt) node[below left] {Dx};	
+
+	%Draw root 2 regression
+	\draw[dashed, gray] (D) -- (Dx) -- (E);
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%$\round{4}{\angleBCA}^{\circ}$
+	%draw triangles
+	\draw[very thick, blue,dashed] (B) -- (D);
+	\draw[very thick, blue,dashed] (D) -- (E);
+	\draw[very thick, blue,dashed] (E) -- (B) node[pos=.5, right] {$\thinspace\leftarrow c_{\hbar}=\frac{\sqrt{5}}{2}$};
+	
+	
+	\draw[thick] (A) -- (B) node[pos=.5, below] {$a_{n=2}=\sqrt{\frac{1}{2}}$} ;
+	\draw[thick] (B) -- (C) node[pos=.7, right] {$\thinspace \leftarrow c_{n=2}=1$} ;
+	\draw[thick] (C) -- (A) node[pos=.7, right] {$\thinspace \leftarrow\,b_{n=2}=\sqrt{\frac{3}{4}}$} ;
+		
+	\end{scope}
+	\end{tikzpicture}
+	\label{fig:root2equilibrium}
+	\caption{Root 2 equilibrium}
+\end{figure}
+\end{document}
