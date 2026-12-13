@@ -1,0 +1,809 @@
+\chapter{Chords}
+\section{Hexagonal chords and Planck}
+A hexagonal chord has the same dimensions as the radius for the circle it inscribes, $a=cos\left(\frac{\pi}{3}\right)=\frac{1}{2},b=\sin\left(\frac{\pi}{3}\right)\rightarrow c=\sqrt{a^{2}+b^{2}}=1$ (figure \ref{fig:primorialhexagon}, page \pageref{fig:primorialhexagon}). In table \ref{tab:discretetriangularcontinuesprojectionplane}, page \pageref{tab:discretetriangularcontinuesprojectionplane}, we find $x\rightarrow a$ and $y\rightarrow r_{q}$, where $y\rightarrow r_{q}$ by the closed formula: 
+\begin{equation}
+ r_{q}=\forall n\,\sqrt{\frac{n}{n+1}}\rightarrow\left\{ \sqrt{\frac{1}{2}},\sqrt{\frac{2}{3}},\sqrt{\frac{3}{4}},\dots\right\}
+\end{equation}
+
+%% Tikz figure %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[ht] %fig Hexagonal chord versus c=hbar
+	\centering
+	\begin{tikzpicture}[scale=6]
+	%fig Hexagonal chord versus c=hbar
+	%coordinates
+	\coordinate (A) at (1/2,0);
+	\coordinate (B) at (1,0);
+	\coordinate (C) at (1/2,{sqrt(3/4)});
+	\coordinate (D) at (1/2,1);
+	\coordinate (E) at (0,0);
+	
+	%Node
+	\node[below left] (a) at (A) {A};
+	\node[below right] (b) at (B) {B=1};
+	\node[left] (c) at (C) {$r_q=\sqrt{\frac{3}{4}}\rightarrow\space C \hspace{5pt}$};
+	\node[above right] (d) at (D) {D $\rightarrow r_q=1$};
+	\node[below left] (e) at (E) {E=0};
+	
+	%sides
+	\draw[thick] (A)--(B) node[pos=0.5,below]{$a=\frac{1}{2}$};
+	\draw[thick] (A)--(C) node[pos=0.5,left]{b};
+	\draw[thick] (B)--(C) node[pos=0.5,left]{$c_{vesica}$};
+	\draw[thick] (B)--(D) node[pos=0.5,right]{$c_{\hbar}\approx1.118033991$};
+	\draw[thin] (C)--(D);
+	\draw[thin, dotted] (E)--(C);
+	\draw[thin, dotted] (A)--(E);
+	
+	%dots
+	\fill[red] (A) circle [radius=0.3pt];
+	\fill[red] (B) circle [radius=0.3pt];
+	\fill[red] (C) circle [radius=0.3pt];
+	\fill[red] (D) circle [radius=0.3pt];
+	\fill[red] (E) circle [radius=0.3pt];
+	
+	%draw (0,0) circle[radius=0.5];
+	\draw[dashed] (1,0) arc[start angle=0, end angle=90, radius=1];
+	\draw[dashed] (E) arc[start angle=180, end angle=90, radius=1];
+	
+	\end{tikzpicture}
+	\caption{Hexagonal chord versus $\hbar$}
+	\label{fig:hexchordvshbar}
+\end{figure}
+
+Figure \ref{fig:hexchordvshbar}, page \pageref{fig:hexchordvshbar}, shows two chords:
+\begin{enumerate}
+	\item Chord $c_{vesica}$ is a hexagonal chord and related to the triangular projection by the proportion of side b. 
+	In table \ref{tab:discretetriangularcontinuesprojectionplane} we find $n=3\rightarrow r_{q}=\left|\sqrt{\frac{3}{4}}\right|$. 
+	However, because here we find $a\ne\frac{1}{2}\rightarrow a=0.5773502692$, the tuple for $n=3$ does not represent $\triangle ABC$. 
+	Calculating $\overline{BC}$ with this value produces $\sqrt{\left(a\right)^{2}+\left(r_{q}\right)^{2}}=1.040833\ne1$. 
+	Side b is interesting because the absolute value $r_{q=}\left|\sqrt{\frac{3}{4}}\right|$ conforms to the scale invariant value $b=sin\left(\frac{\pi}{3}\right)$ present in $90^{\circ}\,60^{\circ}\,30^{\circ}$ hexagonal triangles.
+	
+	\item $\triangle ABD$, with chord $c_{\hbar}$, has side b extended to $b=1$. This triangle matches the last tuple in the table, but $\triangle ABD$ does not conform to a $90^{\circ}\,60^{\circ}\,30^{\circ}$ triangle. See table \ref{tab:discretetriangularcontinuesprojectionplane} on page \pageref{tab:discretetriangularcontinuesprojectionplane}, where we find $n=\infty\rightarrow r_{q}=1$ and $a=0.5\rightarrow cos\left(\frac{\pi}{3}\right)=0.5$.
+\end{enumerate}
+
+\section{Unity chords}
+In the following we will abuse the Pythagorean theorem to suite our needs. The experimentally deduced value of Planck’s constant is $h=6.62607015\times10^{-34}J.s.$.
+%% Tikz figure %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[ht] %Planck base - Unity chord
+	\centering
+	\begin{tikzpicture}[scale=4]
+	%fig Hexagonal chord versus c=hbar
+	%coordinates
+	\coordinate (A) at (1/2,0);
+	\coordinate (B) at (1,0);
+	\coordinate (C) at (1/2,{sqrt(3/4)});
+	\coordinate (D) at (1/2,1);
+	\coordinate (E) at (0,0);
+	\coordinate (F) at (-{sqrt(3/4)+0.5},0);
+	\coordinate (G) at (-{sqrt(3/4)+0.5},{sqrt(3/4)});
+	\coordinate (H) at (0.5,-0.5);
+	\coordinate (I) at (1,-0.5);
+	\coordinate (J) at ({sqrt(3/4)+1},0.5);
+	\coordinate (K) at ({sqrt(3/4)+0.5},{sqrt(3/4)+0.5});
+	\coordinate (L) at (-0.5,0);
+	\coordinate (M) at (-0.5,1);
+	\coordinate (N) at (2,0.5);
+	\coordinate (O) at (1.5,1.5);
+	
+	%special coordinates Tn 1 to 3
+	\coordinate (aTn1) at ({sqrt(0.5)+0.5},0);
+	\coordinate (aTn2) at ({sqrt(1/2.66666)+0.5},0);
+	\coordinate (aTn3) at ({sqrt(1/3)+0.5},0);
+	\fill[] (aTn1) circle [radius=0.35pt];
+	\fill[] (aTn2) circle [radius=0.35pt];
+	\fill[] (aTn3) circle [radius=0.35pt];
+	\draw[] (B)--(aTn1);
+	%Special Node Tn
+	\node[below right] (tn1) at (aTn1) {$T_{n=1}\propto\sqrt{2}^{-1}$};
+	%\node[above right] (tn2) at (aTn2) {$T_{n=2}$};
+	%\node[above right] (tn3) at (aTn3) {$T_{n=3}$};
+	
+	%Node
+	\node[below] (a) at (A) {$A=\frac{1}{2}$};
+	\node[below left] (b) at (B) {B=1};
+	\node[left] (c) at (C) {$T_{n=3}=\sqrt{\frac{3}{4}}\rightarrow\space C\hspace{5pt}$};
+	\node[above left] (d) at (D) {$T_{n=\infty}\rightarrow\thinspace lim\thinspace r_q$=D};
+	\node[below left] (e) at (E) {E=0};
+	
+	%sides
+	%ABC
+	\draw[thick,red] (A)--(C) node[pos=0.5,left]{b};
+	\draw[thick,green] (A)--(B) node[pos=0.5,above]{a};
+	\draw[thick,red] (B)--(C) node[pos=0.5,left]{$c_{1}$};
+	\fill[red] (A) circle [radius=0.75pt];
+	\fill[red] (B) circle [radius=0.75pt];
+	\fill[red] (C) circle [radius=0.75pt];
+	
+	%ABD
+	\draw[thick,blue] (B)--(D) node[pos=0.5,right] {$c_{\hbar}=\sqrt{1\frac{1}{4}}$}; 
+	\draw[thick,blue] (C)--(D);
+	\fill[blue] (D) circle [radius=0.75pt];
+	
+	%AB Square
+	\draw[thick,dashed, green] (A)--(H)--(I)--(B);
+	
+	%AC and AB Square
+	\draw[thick, dashed,red] (A)--(F)--(G)--(C);
+	\draw[thick, dashed,red] (B)--(J)--(K)--(C);
+	
+	%AD and BD Square
+	\draw[thick,dashed,blue] (A)--(L)--(M)--(D);
+	\draw[thick,dashed,blue] (B)--(N)--(O)--(D);
+	
+	%draw arc
+	\draw[very thick, dotted] (1,0) arc[start angle=0, end angle=120, radius=1];
+	\fill[] (E) circle [radius=0.75pt];
+	
+	%Angle indicator
+	%\tkzMarkAngle[arc=l, size=1](A,B,C)
+	%\tkzDrawArc[delta=10](O,A)(B)
+	%\tkzDrawArc[rotate](O,A)(90)
+	%\tkzDrawArc[R](O,2 cm)(30,90)
+	%\tkzDrawArc[R with nodes](O,2 cm)(A,B)
+	
+	\end{tikzpicture}
+	\caption{Planck base - Unity chord}
+	\label{fig:planckbaseunitychord}
+\end{figure}
+Observe that if we counter intuitively apply the Pythagoras theorem by assuming $\overline{BC}$ as if $\overline{AC}$, then any $\angle ABC=\frac{\pi}{3}=60^{\circ}$ right angled triangle has a ratio $\sqrt{1\frac{1}{4}}=\frac{\sqrt{5}}{2}$ derived by $c_{\hbar}=\sqrt{\left(BC\right)^{2}+\left(AB\right)^{2}}=\sqrt{1^{2}+0.5^{2}}=\sqrt{1\frac{1}{4}}=\frac{\sqrt{5}}{2}$.
+We find Planck’s constant by: $h=\frac{\sqrt{c_{\hbar}}\times2\pi}{\sqrt{\looparrowright}}\approx6.626091764...\rightarrow\Delta h\sim2.1728\times10^{-5}$. This is not just a mathematical coincidence and can be placed in a rigid meaningful context labeled 'Unity chords' which justifies the abuse of the Pythagorean theorem. Equation \ref{eq:pythagorasunitychord} on page \pageref{eq:pythagorasunitychord} gives the associated values as found in table \ref{tab:discretetriangularcontinuesprojectionplane}, page \pageref{tab:discretetriangularcontinuesprojectionplane}.
+\begin{equation}
+\label{eq:pythagorasunitychord}
+\begin{split}
+\overline{BC}^2+\overline{AB}^2&=1\frac{1}{4} \rightarrow c_{\hbar}= \sqrt {\left({BC} \right)^2+\left({AB}\right)^2}\\
+n=4\rightarrow a&=\left[\sqrt{2}^{\,-1},\frac{1}{2}\times\left(\sqrt{\frac{4}{5}}\right)^{-1}\right]\rightarrow\left[\sqrt{2}^{\,-1},\sqrt{\frac{10}{32}}\right]\\
+n=3\rightarrow r_{q}&=\left[\sqrt{\frac{3}{4}},1\right]
+\end{split}
+\end{equation}
+
+In figure \ref{fig:planckbaseunitychord} on page \pageref{fig:planckbaseunitychord}, this principle “Unity chord” is shown as a function of area for $T_{n}\,$ where $n\in\left\{3,\infty\right\}$. The extended part of side b, $\overline{CD}=\Delta\zeta\left(2\right)$ starts at $n=3\rightarrow r_{q=}\sqrt{\frac{3}{4}}$. 
+Before the extension the area $A_{\overline{AC}}=\overline{AC}^{2}=\sqrt{\frac{3}{4}}^{2}=\sin\left(\frac{\pi}{3}\right)^{2}=\frac{3}{4}$. 
+Then after extension $A_{\overline{AD}}=\overline{AD}^{2}=1^{2}=\frac{4}{4}$. The square area in figure \ref{fig:planckbaseunitychord} defined by $A_{\overline{AD}}=\frac{4}{5}$ of the square area defined by $A_{\overline{BD}}$. 
+Extending side b from $\overline{AC}=\sqrt{\frac{3}{4}}\rightarrow \overline{AD}=1$ has the net effect $Area\, \frac{3}{4}:1$, a growth factor of $1\frac{1}{3}$.
+That same extension for side c from $\overline{BC}=1\rightarrow \overline{BD}=\sqrt{1^2+\left(\frac{1}{2}\right)^2}$ has the net effect $Area\, \frac{3}{4}:1$, a growth factor of $1\frac{1}{4}$.
+
+The unity chords are defined by the hypotenuses in a specific range and the associated right angled triangles are \emph{all assumed to represent a distorted representation of a hexagonal triangle}, $\angle 60^{\circ}30^{\circ}90^{\circ}$. In figure \ref{fig:planckbaseunitychord} the projection of $T_{n}\rightarrow a$ for $n\in\{1,2,3\}$ (the three dots to the right of coordinate 'B') seem not to fit the schema. This figure \ref{fig:planckbaseunitychord} is not the whole picture. The chords on the x-axis project in the range $a\rightarrow\left[\sqrt{2}^{\,-1},\frac{1}{2}\right]$ while in figure \ref{fig:planckbaseunitychord} they all radiate from $\angle ABC$. This is however not the case in the triangular projection, see table \ref{tab:discretetriangularcontinuesprojectionplane}, the values for the y-axis slide down to up, and the values for the x-axis slide right to left.
+This results, plugging in the values $a$ and $r_q$ for each tuple $\angle\theta=tan\left(\frac{r_q}{a}\right)$, in chords angled between $45^{\circ}$ and $63.43^{\circ}$ varying in length between $\sqrt{0.5 + 0.5}=1\,to\,\sqrt{1 + 0.25}\approx\hbar^2$.
+
+\subsection{Like a ladder up the wall}
+The triangular projection (tbl. \ref{tab:discretetriangularcontinuesprojectionplane}) for $n=\infty$ lists the values $a=\sqrt{2A}=0.5$ and $r_{q}=\frac{0.5}{a}=1$. In fig. \ref{fig:plottriangularn1andn2} two ranges are projected.
+\begin{enumerate}
+	\item Range x-axis $a\rightarrow\left[\sqrt{2}^{\thinspace-1},0.5\right]$ 
+	\item Range y-axis $r_{q}\rightarrow\left[\sqrt{2}^{\thinspace-1},1\right]$
+\end{enumerate}
+This sliding ratio defines a range for modeling the triangular projection as a succession of chord's ranging between length $\sqrt{\left(\sqrt{2}^{-1}\right)^{2}+\left(\sqrt{2}^{-1}\right)^{2}}=1$ and $\sqrt{\left(\frac{1}{2}\right)^{2}+1^{2}}=\frac{\sqrt{5}}{2}$. Figure \ref{fig:plottriangularrange} shows both extremes and their intersection at $\sim54.74^{\circ}$. The gradient shows the chord density for $n\rightarrow[1,...,80]$ and the migration of the intersection point along the arc, which in the limit, approaches $90^{\circ}$.  
+%%% Tikz picture %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[ht] %Triangular numbers - $\left(a,R_{q}\right)$ chord density
+	\centering
+	\begin{tikzpicture}[scale=7]
+	%macro
+	
+	%fig Planck base total range
+	%variables 
+	\def\offsetaxis{-0.2};
+	\def\offsetaxis{-0.2};
+	%var y-zeta
+	\def\yzeta1{{sqrt(0.5)}};
+	\def\yzeta2{sqrt(3/4)};
+	\def\yzeta3{1.136630193};
+	%var current slider
+	\def\rqslide{sqrt(4/5)};
+	\def\aslide{sqrt(10/32)};
+	
+	%coordinates
+	\coordinate (Origin) at (0,0);
+	\coordinate (xmax) at (1,0);
+	\coordinate (ymax) at (0,1);
+	\coordinate (yside) at (-0.2,0);
+	\coordinate (xside) at (0,-0.2);
+	%Rq
+	\coordinate (initrq) at (0,{sqrt(0.5)});
+	\coordinate (limitrq) at (ymax);
+	%a
+	\coordinate (inita) at ({sqrt(0.5)},0);
+	\coordinate (limita) at (0.5,0);
+	
+	%Framework
+	%draw x and y axis
+	\draw[thick,dashed] (Origin) -- (xmax);
+	\draw[thick,dashed] (Origin) -- (ymax);
+	%draw shadow axis
+	\draw[thick,dashed] ($(Origin) + (-0.2,0)$) -- ($(ymax) + (-0.2,0)$);
+	\draw[thick,dashed] ($(Origin) + (0,-0.2)$) -- ($(xmax) + (0,-0.2)$);
+	%draw arc
+	\draw[thick, dotted] (0.5,0) arc[start angle=0, end angle=90, radius=0.5];
+	\draw[thick, dotted] ({sqrt(0.5)},0) arc[start angle=0, end angle=90, radius={sqrt(0.5)}];
+	\draw[thick, dotted] (1,0) arc[start angle=0, end angle=90, radius=1];
+	
+	%Shaded areas
+	\filldraw[lightgray,opacity=0.4] (initrq)--(limitrq)--(inita)--(limita)--(initrq);
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	% Set up scenarios
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%Always show    
+	%coordinates chords and length
+	%Zeta 2
+	\coordinate (az2) at ({sqrt(1/3)},0);
+	\coordinate (rqz2) at (0,{sqrt(3/4)});
+	%zeta < 2 rectangle
+	\draw[dashed] (rqz2) rectangle(-0.2,{sqrt(0.5)}) node[pos=0.5]{$\zeta\left(<2\right)$};
+	%zeta = 2 rectangle
+	\draw[dashed] (rqz2) rectangle(-0.2,1) node[pos=0.5]{$\zeta\left(2\right)$};
+	\draw [thick,name path=topline] (limitrq)--(limita);
+	%node and texts
+	\node[below left] at (initrq) {$r_q=\sqrt{2}^{\, -1\nearrow}$};
+	\node[below right] at (inita) {$^{\nwarrow}\sqrt{2}^{\,-1}$};
+	\node[below right] at (limita) {$\frac{1}{2}$};
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%% Conditional
+	\newif\ifexecute;
+	\executetrue;
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%% Bottom line
+	%\executefalse;
+	\ifexecute
+	%draw chords
+	\draw [very thick, name path=bottomline] ({initrq})--(inita);
+	%Chord length
+	\def\bottomlineLength{1};
+	\def\bottomlinehbar{1};
+	%Intersection points
+	\fill [red, name intersections={of=topline and         bottomline}] (intersection-1) circle (0.3pt);
+	\filldraw[gray,opacity=0.25] (limitrq)--(limita)--(initrq)--(inita)--(limitrq);
+	%%%%%%%%%%%%%%%%%%%%%%%%%
+	%% Angle intersection
+	%% Gives degrees offset deg X -1
+	% Second method
+	\tkzFindAngle(xmax,Origin,intersection-1);
+	\tkzGetAngle{angleBCA};    
+	%\node[] (<name>) (canvas polar cs:angle=-\angleBCA,radius=2cm);
+	\node[right] (isectangle) at (canvas polar cs:angle={\angleBCA},radius=1cm) {};
+	\fill[blue] (isectangle) circle (0.35pt) node [above right]{$\round{4}{\angleBCA}^{\circ}$};
+	\draw[blue, dotted] (Origin) -- (isectangle);
+	\fi
+	\executetrue;
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%% scenario n1 triangular table
+	\def\tnn{1};
+	\def\tnnp{2};
+	\coordinate (atn) at ({0.5/sqrt(\tnn/\tnnp)},0);
+	\coordinate (rqtn) at (0,{sqrt(\tnn/\tnnp)});
+	%\executefalse;
+	\ifexecute
+	\def\tn4lineLength{1.1125};
+	\def\tn4hbar{{sqrt(1.1125)}};
+	%%%%%%%%
+	%% Loop (81 max)
+	\foreach \n in {1,2,...,81}{
+		\coordinate (atn) at ({0.5/sqrt(\n/(\n+1))},0);
+		\coordinate (rqtn) at (0,{sqrt(\n/(\n+1))});
+		\draw [red,thin, dotted, name path=tn4line] (atn)--(rqtn);
+		\filldraw[red,opacity=0.10] (rqtn) rectangle(-0.2,1);
+		\fill [red ,name intersections={of=topline and tn4line}] (intersection-1) circle (0.1pt);
+		\filldraw[red,opacity=0.1] (limitrq)--(limita)--(atn)--(rqtn)--(limitrq);
+		%%%%%%%%%%%%%%%%%%%%%%%%%
+		%% Angle intersection
+		%% Gives degrees offset deg X -1
+		% Second method
+		\tkzFindAngle(xmax,Origin,intersection-1);
+		\tkzGetAngle{angleBCA};
+		%\node[] (<name>) (canvas polar cs:angle=-\angleBCA,radius=2cm);
+		\node[right] (isectangle) at (canvas polar cs:angle={\angleBCA},radius=1cm) {};
+		\fill[blue] (isectangle) circle (0.1pt) node[above right]{};
+		%$\round{4}{\angleBCA}^{\circ}$
+		\draw[blue, dotted] (Origin) -- (isectangle);
+	};
+	\fill[blue] (isectangle) circle (0.35pt) node[above right] {$\round{4}{\angleBCA}^{\circ}$};
+	%63.2976
+	%$\round{4}{\angleBCA}^{\circ}$
+	\executetrue;
+	%Slider rq and a
+	%Slider rq
+	\draw[very thick,-stealth] (initrq) -- (limitrq); 
+	\draw[very thick,-stealth] ($(initrq) + (-0.2,0)$)  -- ($(limitrq) + (-0.2,0)$) node[pos=0.5,left=1cm,text width=0.2cm]{$r_q=\sqrt{\frac{n}{n+1}}$}; 
+	%Slider a
+	\draw[very thick,-stealth] (inita) -- (limita);
+	\draw[very thick,-stealth] ($(inita) + (0,-0.2)$) -- ($(limita) + (0,-0.2)$)  node[pos=0.5,above]{$a$}; 
+	%Top zeta 2 box
+	\draw[] (-0.2,1) -- (limitrq) node[pos=0.5,above]{$\zeta\left(>2\right)$};
+	%redraw topline
+	\draw [thin,name path=topline] (limitrq)--(limita);
+	\end{tikzpicture}
+	\caption{Triangular numbers - $\left(a,R_{q}\right)$ chord density}
+	\label{fig:plottriangularrange}
+\end{figure}
+
+%%Triangular plot
+%% Tikz figure %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[ht] %Triangular plot
+	\centering
+	\begin{tikzpicture}[scale=7]
+	%macro
+	
+	%fig Planck base total range
+	%variables 
+	\def\offsetaxis{-0.2};
+	\def\offsetaxis{-0.2};
+	%var y-zeta
+	\def\yzeta1{{sqrt(0.5)}};
+	\def\yzeta2{sqrt(3/4)};
+	\def\yzeta3{1.136630193};
+	%var current slider
+	\def\rqslide{sqrt(4/5)};
+	\def\aslide{sqrt(10/32)};
+	
+	%coordinates
+	\coordinate (Origin) at (0,0);
+	\coordinate (xmax) at (1,0);
+	\coordinate (ymax) at (0,1);
+	\coordinate (yside) at (-0.2,0);
+	\coordinate (xside) at (0,-0.2);
+	%Rq
+	\coordinate (initrq) at (0,{sqrt(0.5)});
+	\coordinate (limitrq) at (ymax);
+	%a
+	\coordinate (inita) at ({sqrt(0.5)},0);
+	\coordinate (limita) at (0.5,0);
+	
+	%Framework
+	%draw x and y axis
+	\draw[thick,dashed] (Origin) -- (xmax);
+	\draw[thick,dashed] (Origin) -- (ymax);
+	%draw shadow axis
+	\draw[thick,dashed] ($(Origin) + (-0.2,0)$) -- ($(ymax) + (-0.2,0)$);
+	\draw[thick,dashed] ($(Origin) + (0,-0.2)$) -- ($(xmax) + (0,-0.2)$);
+	%draw arc
+	\draw[thick, dotted] (0.5,0) arc[start angle=0, end angle=90, radius=0.5];
+	\draw[thick, dotted] ({sqrt(0.5)},0) arc[start angle=0, end angle=90, radius={sqrt(0.5)}];
+	\draw[thick, dotted] (1,0) arc[start angle=0, end angle=90, radius=1];
+	
+	%Shaded areas
+	\filldraw[lightgray,opacity=0.4] (initrq)--(limitrq)--(inita)--(limita)--(initrq);
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	% Set up scenarios
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%Always show    
+	%coordinates chords and length
+	%Zeta 2 T n=3
+	\coordinate (az2) at ({sqrt(1/3)},0);
+	\coordinate (rqz2) at (0,{sqrt(3/4)});
+	%zeta < 2 rectangle
+	\draw[dashed] (rqz2) rectangle(-0.2,{sqrt(0.5)}) node[pos=0.5]{$\zeta\left(<2\right)$};
+	%zeta = 2 rectangle
+	\draw[dashed] (rqz2) rectangle(-0.2,1) node[pos=0.5]{$\zeta\left(2\right)$};
+	\draw [thick,name path=topline] (limitrq)--(limita);
+	%node and texts
+	\node[below left] at (initrq) {$r_q=\sqrt{2}^{\, -1\nearrow}$};
+	\node[below right] at (inita) {$^{\nwarrow}\sqrt{2}^{\,-1}$};
+	\node[below right] at (limita) {$\frac{1}{2}$};
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%% Conditional
+	\newif\ifexecute;
+	\executetrue;
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%% Bottom line
+	%\executefalse;
+	\ifexecute
+	%draw chords
+	\draw [very thick, name path=bottomline] ({initrq})--(inita);
+	%Chord length
+	\def\bottomlineLength{1};
+	\def\bottomlinehbar{1};
+	%Intersection points
+	\fill [red, name intersections={of=topline and         bottomline}] (intersection-1) circle (0.3pt);
+	\filldraw[gray,opacity=0.25] (limitrq)--(limita)--(initrq)--(inita)--(limitrq);
+	%%%%%%%%%%%%%%%%%%%%%%%%%
+	%% Angle intersection
+	%% Gives degrees offset deg X -1
+	% Second method
+	\tkzFindAngle(intersection-1,Origin,xmax);
+	\tkzGetAngle{angleBCA};    
+	%\node[] (<name>) (canvas polar cs:angle=-\angleBCA,radius=2cm);
+	\node[right] (isectangle) at (canvas polar cs:angle=-{\angleBCA},radius=1cm) {};
+	% \fill[blue] (isectangle) circle (0.35pt) node [above right]{$54.7397^{\circ}$};
+	%$((-1)*\round{4}{\angleBCA})^{\circ}$
+	\draw[blue, dotted] (Origin) -- (isectangle);
+	\fi
+	\executetrue;
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%% scenario n1 triangular table
+	\def\tnn{1};
+	\def\tnnp{2};
+	\coordinate (atn) at ({0.5/sqrt(\tnn/\tnnp)},0);
+	\coordinate (rqtn) at (0,{sqrt(\tnn/\tnnp)});
+	%\executefalse;
+	\ifexecute
+	\def\tn4lineLength{1.1125};
+	\def\tn4hbar{{sqrt(1.1125)}};
+	%%%%%%%%
+	%% Loop (81 max)
+	\foreach \n in {1,2}{
+		\coordinate (atn) at ({0.5/sqrt(\n/(\n+1))},0);
+		\coordinate (rqtn) at (0,{sqrt(\n/(\n+1))});
+		\draw [red,thin, dotted, name path=tn4line] (atn)--(rqtn);
+		\filldraw[red,opacity=0.25] (rqtn) rectangle(-0.2,1);
+		\fill [red ,name intersections={of=topline and tn4line}] (intersection-1) circle (0.3pt);
+		\filldraw[red,opacity=0.25] (limitrq)--(limita)--(atn)--(rqtn)--(limitrq);
+		%%%%%%%%%%%%%%%%%%%%%%%%%
+		%% Angle intersection
+		%% Gives degrees offset deg X -1
+		% Second method
+		\tkzFindAngle(intersection-1,Origin,xmax);
+		\tkzGetAngle{angleBCA};
+		%\node[] (<name>) (canvas polar cs:angle=-\angleBCA,radius=2cm);
+		\node[right] (isectangle) at (canvas polar cs:angle=-{\angleBCA},radius=1cm) {};
+		
+		\fill[blue] (isectangle) circle (0.3pt) node[above right]{${\round{4}{\angleBCA}^{\circ}}$};
+		%$\round{4}{\angleBCA}^{\circ}$
+		\draw[blue, dotted] (Origin) -- (isectangle);
+	} %error undefined control sequence. } (if /round not defined)
+	%\fill[blue] (isectangle) circle (0.35pt) node[above right]{${\round{4}{\angleBCA}^{\circ}}^{\circ}$};
+	%$\round{4}{\angleBCA}^{\circ}$
+	\executetrue;
+	%Slider rq and a
+	%Slider rq
+	\draw[very thick,-stealth] (initrq) -- (limitrq); 
+	\draw[very thick,-stealth] ($(initrq) + (-0.2,0)$)  -- ($(limitrq) + (-0.2,0)$) node[pos=0.5,left=1cm,text width=0.2cm]{$r_q=\sqrt{\frac{n}{n+1}}$}; 
+	%Slider a
+	\draw[very thick,-stealth] (inita) -- (limita);
+	\draw[very thick,-stealth] ($(inita) + (0,-0.2)$) -- ($(limita) + (0,-0.2)$)  node[pos=0.5,above]{$a$}; 
+	%Top zeta 2 box
+	\draw[] (-0.2,1) -- (limitrq) node[pos=0.5,above]{$\zeta\left(>2\right)$};
+	\end{tikzpicture}
+	\caption{Plot Triangular $T_{n=1}\,and\,T_{n=2}$}
+	\label{fig:plottriangularn1andn2}
+\end{figure}
+
+Because we assume a distorted representation of a hexagonal triangle in each case, geometrically the unity chords must have $\angle ABC=\frac{\pi}{3}=60^{\circ}$ and be part of right angled triangles with a hypotenuse $\sqrt{1\frac{1}{4}}=\frac{\sqrt{5}}{2}$, by counter intuitively application of the Pythagoras theorem by treating $\overline{BC}$ as if $\overline{AC}$ of course. The range in which the unity chords project is wedged between $\left(a=\sqrt{2}^{\thinspace-1}, r_{q}=\sqrt{2}^{\thinspace-1}\right)\rightarrow\, T_n=1$ and $\left(a=\frac{1}{2},r_{q}=1\right)\rightarrow T_{n=\infty}$. Observe that the only natural occurring hexagonal chord wedged between $a=0.5$ and $r_q=\sqrt{\frac{3}{4}}$ does not occur in the triangular projection as discrete interval, see table \ref{tab:discretetriangularcontinuesprojectionplane}. 
+Note that the area enclosed for all tuples in table \ref{tab:discretetriangularcontinuesprojectionplane} comes to $\forall n\rightarrow \frac{a\times r_q}{2}=\frac{1}{4}$.
+An infinite set of coordinates in between can accommodate such a chord, and therefore unity chords must exist such that; $$\forall x\in\,\mathbb{R}\,\exists\,U_{chord}\rightarrow y=\sqrt{\frac{3}{4}}\leq r_{q}\leq1\,and\,x=\frac{0.5}{y}$$
+%%Triangular plot rq and a density
+%% Tikz figure %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[ht] %Planck base - Transition $T_{n=3}\,to\,T_{n=4}$
+	\centering
+	\begin{tikzpicture}[scale=7]
+	%fig Planck base transition tn=3 to tn=4
+	%variables 
+	\def\offsetaxis{-0.2};
+	\def\offsetaxis{-0.2};
+	%var y-zeta
+	\def\yzeta1{{sqrt(0.5)}};
+	\def\yzeta2{sqrt(3/4)};
+	\def\yzeta3{1.136630193};
+	%var current slider
+	\def\rqslide{sqrt(4/5)};
+	\def\aslide{sqrt(10/32)};
+	
+	%coordinates
+	\coordinate (Origin) at (0,0);
+	\coordinate (xmax) at (1,0);
+	\coordinate (ymax) at (0,1);
+	\coordinate (yside) at (-0.2,0);
+	\coordinate (xside) at (0,-0.2);
+	%Rq
+	\coordinate (initrq) at (0,{sqrt(0.5)});
+	\coordinate (limitrq) at (ymax);
+	%a
+	\coordinate (inita) at ({sqrt(0.5)},0);
+	\coordinate (limita) at (0.5,0);
+	
+	%Framework
+	%draw x and y axis
+	\draw[thick,dashed] (Origin) -- (xmax);
+	\draw[thick,dashed] (Origin) -- (ymax);
+	%draw shadow axis
+	\draw[thick,dashed] ($(Origin) + (-0.2,0)$) -- ($(ymax) + (-0.2,0)$);
+	\draw[thick,dashed] ($(Origin) + (0,-0.2)$) -- ($(xmax) + (0,-0.2)$);
+	%draw arc
+	\draw[thick, dotted] (0.5,0) arc[start angle=0, end angle=90, radius=0.5];
+	\draw[thick, dotted] ({sqrt(0.5)},0) arc[start angle=0, end angle=90, radius={sqrt(0.5)}];
+	\draw[thick, dotted] (1,0) arc[start angle=0, end angle=90, radius=1];
+	%Slider rq and a
+	%Slider rq
+	\draw[very thick,-stealth] (initrq) -- (limitrq); 
+	\draw[very thick,-stealth] ($(initrq) + (-0.2,0)$)  -- ($(limitrq) + (-0.2,0)$) node[pos=0.5,left=1cm,text width=0.2cm]{$r_q=\sqrt{\frac{n}{n+1}}$}; 
+	%Slider a
+	\draw[very thick,-stealth] (inita) -- (limita);
+	\draw[very thick,-stealth] ($(inita) + (0,-0.2)$) -- ($(limita) + (0,-0.2)$)  node[pos=0.5,above]{$a$}; 
+	%Top zeta 2 box
+	\draw[] (-0.2,1) -- (limitrq) node[pos=0.5,above]{$\zeta\left(>2\right)$};
+	%Shaded areas
+	\filldraw[lightgray,opacity=0.4] (initrq)--(limitrq)--(inita)--(limita)--(initrq);
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	% Set up scenarios
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%Always show    
+	%coordinates chords and length
+	%Zeta 2 t n=3
+	\coordinate (az2) at ({sqrt(1/3)},0);
+	\coordinate (rqz2) at (0,{sqrt(3/4)});
+	%zeta < 2 rectangle
+	\draw[dashed] (rqz2) rectangle(-0.2,{sqrt(0.5)}) node[pos=0.5]{$\zeta\left(<2\right)$};
+	%zeta = 2 rectangle
+	\draw[dashed] (rqz2) rectangle(-0.2,1) node[pos=0.5]{$\zeta\left(2\right)$};
+	
+	\draw [thick,name path=topline] (limitrq)--(limita);
+	\def\toplineLength{1.118033989};
+	\def\toplinehbar{1.057371264};
+	%node and texts
+	\node[below left] at (initrq) {$r_q=\sqrt{2}^{\, -1\nearrow}$};
+	\node[below right] at (inita) {$^{\nwarrow}\sqrt{2}^{\,-1}$};
+	\node[below right] at (limita) {$\frac{1}{2}$};
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%% Conditional
+	\newif\ifexecute;
+	\executetrue;
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%% Bottom line
+	\executefalse;
+	\ifexecute
+	%draw chords
+	\draw [very thick, name path=bottomline] ({initrq})--(inita);
+	%Chord length
+	\def\bottomlineLength{1};
+	\def\bottomlinehbar{1};
+	%Intersection points
+	\fill [name intersections={of=topline and         bottomline}] (intersection-1) circle (0.3pt);
+	\filldraw[gray,opacity=0.25] (limitrq)--(limita)--(initrq)--(inita)--(limitrq);
+	%%%%%%%%%%%%%%%%%%%%%%%%%
+	%% Angle intersection
+	%% Gives degrees offset deg X -1
+	% Second method
+	\tkzFindAngle(xmax,Origin,intersection-1);
+	\tkzGetAngle{angleBCA};    
+	%\node[] (<name>) (canvas polar cs:angle=\angleBCA,radius=2cm);
+	\node[right] (isectangle) at (canvas polar cs:angle={\angleBCA},radius=1cm) {};
+	\fill[] (isectangle) circle (0.35pt) node [above right]{$T_{n=1}\rightarrow\round{4}{\angleBCA}^{\circ}$};
+	%\round{4}{\angleBCA} 54.7397
+	\draw[dashed] (Origin) -- (isectangle);
+	\fi
+	\executetrue;
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%% scenario zeta 2 Tn 3
+	%\executefalse;
+	\ifexecute
+	\def\zeta2lineLength{1.030776};
+	\def\zeta2hbar{{sqrt(1.030776)}};
+	\draw [thick, blue, name path=zeta2line] (az2)--(rqz2);
+	\filldraw[blue,opacity=0.25] (rqz2) rectangle(-0.2,1);
+	\fill [blue,name intersections={of=topline and zeta2line}] (intersection-1) circle (0.3pt);
+	\filldraw[blue,opacity=0.25] (limitrq)--(limita)--(az2)--(rqz2)--(limitrq);
+	%%%%%%%%%%%%%%%%%%%%%%%%%
+	%% Angle intersection
+	%% Gives degrees offset deg X -1        % Second method
+	\tkzFindAngle(xmax,Origin,intersection-1);
+	\tkzGetAngle{angleBCA};    
+	%\node[] (<name>) (canvas polar cs:angle=\angleBCA,radius=2cm);
+	\node[right] (isectangle) at (canvas polar cs:angle={\angleBCA},radius=1cm) {};
+	\fill[blue] (isectangle) circle (0.3pt) node[above right]{$\round{4}{\angleBCA}^{\circ}\,T_{n=3}$};
+	%\round{4}{\angleBCA}  60.0581
+	\draw[blue, dashed] (Origin) -- (isectangle);
+	\fi
+	\executetrue;
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%% scenario zeta 2 Tn 4
+	\coordinate (atn4) at ({sqrt(10/32)},0);
+	\coordinate (rqtn4) at (0,{sqrt(4/5)});
+	%\executefalse;
+	\ifexecute
+	\def\tn4lineLength{1.1125};
+	\def\tn4hbar{{sqrt(1.1125)}};
+	
+	\draw [thick, red, name path=tn4line] (atn4)--(rqtn4);
+	\filldraw[red,opacity=0.25] (rqtn4) rectangle(-0.2,1);
+	\fill [red,name intersections={of=topline and tn4line}] (intersection-1) circle (0.3pt);
+	\filldraw[red,opacity=0.25] (limitrq)--(limita)--(atn4)--(rqtn4)--(limitrq);
+	%%%%%%%%%%%%%%%%%%%%%%%%%
+	%% Angle intersection
+	%% Gives degrees offset deg X -1        % Second method
+	\tkzFindAngle(intersection-1,Origin,xmax);
+	\tkzGetAngle{angleBCA};    
+	%\node[] (<name>) (canvas polar cs:angle=-\angleBCA,radius=2cm);
+	\node[right] (isectangle) at (canvas polar cs:angle=-{\angleBCA},radius=1cm) {};
+	\fill[red] (isectangle) circle (0.3pt) node[above left]{$60.8385^{\circ}\,T_{n=4}$};
+	%\round{4}{\angleBCA} 60.8385
+	\draw[red, dashed] (Origin) -- (isectangle);
+	\fi
+	\executetrue;
+	%%% tot hier ok %%%
+	
+	\end{tikzpicture}
+	\caption{Planck base - Transition $T_{n=3}\,to\,T_{n=4}$}
+	\label{fig:planckbasettransitionn3to4}
+\end{figure}
+
+For any pair of coordinates $\left(a,r_{q}\right)$ a hypotenuse exists, but only those that occur in the triangular projection, see table \ref{tab:discretetriangularcontinuesprojectionplane} on page \pageref{tab:discretetriangularcontinuesprojectionplane} conform to the spatial ratio $S_{ratio}=\frac{V_{init}}{\left(\frac{V_{end}}{r_{end}}\right)}=\frac{1}{4}$, see equation \ref{eq:spatialratio}, page \pageref{eq:spatialratio}. 
+
+The triangular projection defines a discrete point of equilibrium between Cartesian area and spherical surface where $A=\frac{T_n}{4n^2}\rightarrow\frac{a}{b}\pi^2$ and $A=\frac{a\times r_q}{2}=\frac{1}{4}$.
+One observation is the area of the 1 by 2 rectangle and its diagonal $\sqrt{5}$. Let $c=\frac{\sqrt{5}}{2}\approx\hbar^2$ be the circumference of a sphere. Then the surface area of that sphere is $r=\frac{c}{2\pi}\rightarrow SA=4\pi r^2=\frac{4}{10\looparrowright}=\left(2.5\looparrowright\right)^{-1}$. 
+In this reference frame we have an infinite series of chords $c\propto\sqrt{1\frac{1}{4}}=\frac{\sqrt{5}}{2}$, each marking an iterative step in a cycle projecting the triangular numbers, of which the third iteration marks of the conclusion of $\zeta\left(2\right)=\frac{\pi^2}{6}$ , see figure \ref{fig:sumformulachap4}, page \pageref{fig:sumformulachap4}. 
+\section{Root 2 equilibrium}
+The ratio $\sqrt{1\frac{1}{4}}=\frac{\sqrt{5}}{2}$ means that for every hexagonal chord the proportionality to Planck’s constant holds. Which makes this occurrence of Planck’s constant kind of a banality. 
+This will be proven a feature, not a bug. In context of a $\sqrt{2}^{\thinspace-1}$ power series we find quite a unique occurrence for the unity chord. In figure \ref{fig:root2equilibrium} the tuple for n=2 in table \ref{tab:hexagonalequilibrium}, page \pageref{tab:hexagonalequilibrium}, is depicted. 
+From the triangles $\triangle ABC$ and $\triangle DBE$, $\triangle ABC$ does not occur in table \ref{tab:discretetriangularcontinuesprojectionplane} as a triangular projection, but we used it in figures \ref{fig:hexchordvshbar}, page \pageref{fig:hexchordvshbar} and \ref{fig:planckbaseunitychord}, page \pageref{fig:planckbaseunitychord}. 
+Now in figure \ref{fig:root2equilibrium} the “Unity” aspect that integrates triangle $\triangle ABC$ in the set of periodic chords as depicted in figure \ref{fig:planckbaseunitychord} comes to light by the association with triangle $\triangle DBE$.
+Here the first thing to take note of, is that both triangles in this configuration are indeed hexagonal. The angles $\angle CAB\,\,and\,\,\angle EDB$ are both $90^{\circ}$ and $\angle ABC\,\,and\,\,\angle EBD$ are both $60^{\circ}$. Further, the point of origin for both triangles is B.
+It is easy to see that by decreasing segment $\overline{CE}$, labeled $\Delta\zeta\left(2\right)$, will map both triangles in one to one correspondence. 
+We recognize the chord $\overline{BC}$ in a somewhat peculiar place for a hexagonal chord in figure \ref{fig:planckbaseunitychord}, page \pageref{fig:planckbaseunitychord}, namely it is the chord $h_{init}$ between $r_{q}=\sqrt{2}^{\thinspace-1}$ and $a=\sqrt{2}^{\thinspace-1}$ that corresponds with the hypotenuse in figure \ref{fig:projectionplaneextendedzeta}, page \pageref{fig:projectionplaneextendedzeta}, at the extend of $\zeta\left(1\right)$. This indicates that triangle $\angle ABC$ is the end phase of a cycle, in this model the hypotenuse at $\zeta\left(1\right)$ indicates a 4-fold decrement in surface area.
+\begin{table}
+	\centering
+	\caption{Hexagonal equilibrium}
+	\label{tab:hexagonalequilibrium}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%reduce intercolumn spacing
+	\setlength{\tabcolsep}{3.5pt}
+	\begin{tabular}{|c|c|c|c|c|c|c|c|}
+		\toprule
+		\multirow{4}{*}{ $n$ } & \multirow{4}{*}{ $\left(\sqrt{2}\right)^{-n}$ } & $a$ & $\left|b\right|$ & $c$ & $c_{\hbar}$ & $360^{\circ}$ & $\pi\,rad$ \\
+		\bottomrule
+		& & $\left(\sqrt{2}\right)^{-n}$ & \multirow{3}{*}{ $\sqrt{\frac{3}{2^{n}}}$ } & $\sqrt{a^{2}+b^{2}}$ & $\sqrt{a^{2}+c^{2}}$ & \multirow{3}{*}{ $\left(\frac{b_{n}}{b_{2}}\right)\cdot60^{\circ}$ } & \multirow{3}{*}{ $\left(\frac{b_{n}}{b_{2}}\right)\cdot\left|\sqrt{\frac{3}{4}}\right|$ } \\
+		& & \multirow{2}{*}{ $\rightarrow\sqrt{\frac{1}{2^{n}}}$ } & & $\sqrt{\frac{1}{2^{n}}+\frac{3}{2^{n}}}$ & \multirow{2}{*}{ $a\times\sqrt{5}$ } & & \\
+		& & & & $\rightarrow a_{n-2}$ & & & \\
+		\bottomrule\bottomrule
+		$0$ & $1$ & $1$ & $\sqrt{\frac{3}{1}}$ & $\sqrt{\frac{4}{1}}$ & $1\cdot\sqrt{5}$ & $120^{\circ}$ & $\frac{2\pi}{3}$ \\
+		$1$ & $0.70710...$ & $\sqrt{\frac{1}{2}}$ & $\sqrt{\frac{3}{2}}$ & $\sqrt{\frac{4}{2}}$ & $\sqrt{\frac{1}{2}}\cdot\sqrt{5}$ & $84.8528^{\circ}$ & $\frac{2\pi}{3\times\sqrt{2}}$ \\
+		$2^{\,\bigstar}$ & $0.5$ & $\sqrt{\frac{1}{4}}$ & $\sqrt{\frac{3}{4}}$ & $1$ & $\sqrt{\frac{1}{4}}\cdot\sqrt{5}$ & $60^{\circ}$ & $\frac{2\pi}{6}^{\,\bigstar}$ \\
+		$3$ & $0.35355...$ & $\sqrt{\frac{1}{8}}$ & $\sqrt{\frac{3}{8}}$ & $\sqrt{\frac{1}{2}}$ & $\sqrt{\frac{1}{8}}\cdot\sqrt{5}$ & $42.4264^{\circ}$ & $\frac{2\pi}{6\times\sqrt{2}}$ \\
+		$4$ & $0.25$ & $\sqrt{\frac{1}{16}}$ & $\sqrt{\frac{3}{16}}$ & $\sqrt{\frac{1}{4}}$ & $\sqrt{\frac{1}{16}}\cdot\sqrt{5}$ & $30^{\circ}$ & $\frac{2\pi}{12}$ \\
+		$5$ & $0.17678...$ & $\sqrt{\frac{1}{32}}$ & $\sqrt{\frac{3}{32}}$ & $\sqrt{\frac{1}{8}}$ & $\sqrt{\frac{1}{32}}\cdot\sqrt{5}$ & $21.2132^{\circ}$ & $\frac{2\pi}{12\times\sqrt{2}}$ \\
+		$6$ & $0.125$ & $\sqrt{\frac{1}{64}}$ & $\sqrt{\frac{3}{64}}$ & $\sqrt{\frac{1}{16}}$ & $\sqrt{\frac{1}{64}}\cdot\sqrt{5}$ & $15^{\circ}$ & $\frac{2\pi}{24}$ \\
+		$7$ & $0.08839...$ & $\sqrt{\frac{1}{128}}$ & $\sqrt{\frac{3}{128}}$ & $\sqrt{\frac{1}{32}}$ & $\sqrt{\frac{1}{128}}\cdot\sqrt{5}$ & $10.6066^{\circ}$ & $\frac{2\pi}{24\times\sqrt{2}}$ \\
+		$8$ & $0.0625$ & $\sqrt{\frac{1}{256}}$ & $\sqrt{\frac{3}{256}}$ & $\sqrt{\frac{1}{64}}$ & $\sqrt{\frac{1}{256}}\cdot\sqrt{5}$ & $7.5^{\circ}$ & $\frac{2\pi}{48}$ \\
+		$9$ & $0.04419...$ & $\sqrt{\frac{1}{512}}$ & $\sqrt{\frac{3}{512}}$ & $\sqrt{\frac{1}{128}}$ & $\sqrt{\frac{1}{512}}\cdot\sqrt{5}$ & $5.3033^{\circ}$ & $\frac{2\pi}{48\times\sqrt{2}}$ \\
+		$10$ & $0.03125$ & $\sqrt{\frac{1}{1024}}$ & $\sqrt{\frac{3}{1024}}$ & $\sqrt{\frac{1}{256}}$ & $\sqrt{\frac{1}{1024}}\cdot\sqrt{5}$ & $3.75^{\circ}$ & $\frac{2\pi}{96}$ \\
+		$11$ & $0.0221...$ & $\sqrt{\frac{1}{2048}}$ & $\sqrt{\frac{3}{2048}}$ & $\sqrt{\frac{1}{512}}$ & $\sqrt{\frac{1}{2048}}\cdot\sqrt{5}$ & $2.6517^{\circ}$ & $\frac{2\pi}{96\times\sqrt{2}}$ \\
+		$12$ & $0.015625$ & $\sqrt{\frac{1}{4096}}$ & $\sqrt{\frac{3}{4096}}$ & $\sqrt{\frac{1}{1024}}$ & $\sqrt{\frac{1}{4096}}\cdot\sqrt{5}$ & $1.875^{\circ}$ & $\frac{2\pi}{192}$ \\
+		\bottomrule
+		& \multicolumn{5}{c|}{ $\bigstar\rightarrow\left|b\right|=\sqrt{\frac{3}{4}}=\sin\left(\frac{\pi}{3}\right)\approx0.8660254038$ } & \multicolumn{2}{c|}{ $\bigstar\rightarrow\left(P\triangle\right)^{-1}\looparrowright$ } \\
+		\bottomrule
+	\end{tabular}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{table}
+The chord $\overline{BE}$ on the other hand does also associate with the end of a cycle, it is the limit of the triangular cycle. See $n=\infty$ in table \ref{tab:discretetriangularcontinuesprojectionplane}, page \pageref{tab:discretetriangularcontinuesprojectionplane}. The conclusion must be that both $\overline{BC}$ and $\overline{BE}$ are in fact one and the same, they stand back to back, occupy the same space, are merely separated by choice of perspective.
+One way of looking at it is to assume that both triangles $\triangle ABC$ and $\triangle DBC$ are conjoined along their chords and model a spherical triangle as depicted in figure \ref{fig:sphericaltriangle}, page \pageref{fig:sphericaltriangle}. 
+Together they can be envisioned to form $\triangle A^{\prime}B^{\prime}C^{\prime}$, but will encompass in fact the entire surface area because of the scale invariant property of volume. 
+This in turn will clarify again the surface area vs volume equilibrium as shown in figure \ref{fig:projectionplaneregression}, page \pageref{fig:projectionplaneregression}. The associated surface area ratio is $SA_{\propto\hbar}=\left(\sqrt{2}^{\thinspace-1}\times\frac{\sqrt{5}}{2}\right)^{2}=\left(1.6\right)^{-1}\rightarrow\Delta\frac{1+\sqrt{5}}{2}\sim\looparrowright^{2}$
+And the surface area of the final state confronts us with a beautiful factor 10,
+\begin{equation}
+\begin{split}
+SA_{c=1}&=\left(\sqrt{2}^{\thinspace-1}\times1\right)^{2}\times4\pi=2\pi\\
+&\rightarrow\left(SA_{\propto\hbar}\right)^{-1}\times SA_{c=1}=10\looparrowright
+\end{split}
+\label{eq:surface-2-area-beauty}
+\end{equation}
+%% Tikz figure %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[ht] %Root 2 equilibrium
+	\centering
+	\begin{tikzpicture}[scale=10]
+	\begin{scope}
+	\clip (-1.2,-0.15) rectangle (0.1,1.2);
+	%coordinates
+	\coordinate (O) at (-1,0);
+	\coordinate (A) at (-0.5,0);
+	\fill[] (A) circle (0.35pt) node[below] {$A=\frac{1}{2}$};
+	\coordinate (B) at (0,0);
+	\fill[] (B) circle (0.45pt) node[below right] {B};
+	\coordinate (C) at (-0.5,{sqrt(3/4)});
+	\fill[] (C) circle (0.35pt) node[left] {$r_{q}=\sqrt{\frac{3}{4}}\rightarrow C\thickspace$};
+	
+	%%%%\coordinate (D) at ({-1*(sqrt(1.25)/2},{1-(sqrt(1.25)*sqrt(3/4))});
+	\coordinate (E) at (-0.5,1);
+	\fill[blue] (E) circle (0.35pt) node[left] {$r_{q}=1\rightarrow E\thickspace$};
+	
+	%draw delta zeta 2
+	\draw[very thick,red] (C) -- (E) node[pos=.5, right] {$\thinspace \longleftarrow\Delta\zeta\left(2\right)$} ;
+	
+	%axis
+	\draw[red, dotted] (B) -- (-1,0) ;
+	\draw[red, dotted] (-1,0) -- (-1,1);
+	\fill[gray] (O) circle (0.35pt) node[below left] {O};
+	
+	%
+	\draw[blue, dotted] (-1,0) -- (C);
+	
+	%arc
+	\draw[thick,blue, dotted] (B) circle [start angle=90, end angle=190,radius=1];
+	\draw[thick,green, dotted] (B) circle [start angle=0, end angle=360,radius={sqrt(1.25)}]; 
+	
+	%calculated coordinates
+	%%%%%%%%%%%%%%%%%%%%%%%%%
+	%% Angle  D
+	%\pgfmathparse{2.966/7}
+	%\let\myresult\pgfmathresult
+	%%
+	\tkzFindAngle(E,B,C);
+	\tkzGetAngle{angleBCA};
+	
+	%Calculate angle arc point D
+	\pgfmathparse{(180-\angleBCA)}
+	\let\myangle\pgfmathresult
+	
+	%Calculate radius arc point D
+	\pgfmathparse{(sqrt(1.25)/2)}
+	\let\myradius\pgfmathresult	
+	
+	%Set (polar) coordinate
+	%\coordinate (D) at (canvas polar cs:angle={{\angleBCA}},radius={\myradius});
+	\coordinate (D) at ({\myangle}:{\myradius});
+	\coordinate (Dx) at ({\myangle}:{2*\myradius});
+	
+	%for right angle indicator
+	\coordinate (Aang) at (0.93*-0.5,0);
+	\draw[thick] (Aang) --++(0,{0.07*0.5}) --++(-{0.07*0.5},0);
+	
+	%for right angle indicator
+	\coordinate (Dang) at ({\myangle}:{0.94*\myradius});
+	\fill[gray] (Dang) circle (0.05pt) node[below left] {};
+	\draw[very thick] (Dang) --++(0,{0.07*\myradius}) --++(-{0.06*\myradius},0);
+	
+	%Root 2 regres coord
+	\coordinate (Dx) at ({\myangle}:{2*\myradius});
+	
+	%Indicate point D(x)
+	%\fill[blue] (D) circle (0.5pt) node[above right] {$\round{4}{\myangle}^{\circ}\,{\myradius}$};
+	\fill[blue] (D) circle (0.35pt) node[below left] {D};
+	\fill[gray] (Dx) circle (0.35pt) node[below left] {Dx};	
+	
+	%Draw root 2 regression
+	\draw[dashed, gray] (D) -- (Dx) -- (E);
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%$\round{4}{\angleBCA}^{\circ}$
+	%draw triangles
+	\draw[very thick, blue,dashed] (B) -- (D);
+	\draw[very thick, blue,dashed] (D) -- (E);
+	\draw[very thick, blue,dashed] (E) -- (B) node[pos=.5, right] {$\thinspace\leftarrow c_{\hbar}=\frac{\sqrt{5}}{2}$};
+	
+	
+	\draw[thick] (A) -- (B) node[pos=.5, below] {$a_{n=2}=\sqrt{\frac{1}{4}}$} ;
+	\draw[thick] (B) -- (C) node[pos=.7, right] {$\thinspace \leftarrow c_{n=2}=1$} ;
+	\draw[thick] (C) -- (A) node[pos=.7, right] {$\thinspace \leftarrow\,b_{n=2}=\sqrt{\frac{3}{4}}$} ;
+	
+	\end{scope}
+	\end{tikzpicture}
+	\caption{Root 2 equilibrium}
+	\label{fig:root2equilibrium}
+\end{figure}
+\section{Curvature and the plane}
+
+The ordening of triangular numbers in the triangular plane raises the question what a number precisely entails. 
+In the limit $\underset{n\rightarrow\infty}{lim}T_{n}\rightarrow a=\sqrt{2A}$ consists of all natural numbers counting of all triangular numbers. This is also the case for the hypotenuse c which has exactly as many members as the sides a and b by nature of their arrangement. This makes all sides of the triangle in count of represented numbers equally sized. 
+We identified chords $\overline{BC}$ and $\overline{BE}$ as two expressions of one and the same chord (fig. \ref{fig:root2equilibrium}) and the process in which segment $\overline{CE}$ decreases until in the limit both triangles are in a one to one correspondence.
+The moment that the chords $\overline{BC}$ and $\overline{BE}$ merge into 1, numerically a equilateral triangle $\triangle ADE$ is realized where $\overline{AE}=\overline{DE}=\overline{AD}\rightarrow\overline{AD}=\left(\overline{AB}+\overline{BD}=1\right)$.
+In numerical sense this configuration resembles a $90^{\circ}$ right angled polar triangle on a spherical surface (fig.\ref{fig:sphericaltriangle}), three angles that is, total $3\times90^{\circ}=270^{\circ}$ where the area itself represents the complete count of Natural numbers.
+\begin{figure}%Spherical triangle
+	\centering
+	\includegraphics[width=0.4\linewidth]{TeX_files/figures/IAS_QGF_SA_270deg_triangle}
+	\caption{Spherical triangle}
+	\label{fig:sphericaltriangle}
+\end{figure}
+ 
+Such a triangle fits 8 times on the surface of a sphere and this must mean that the Surface area is a scale invariant model of volume. This clearly is the point of equilibrium, the surface area is at the point of $V_{0}\rightarrow\frac{1}{8}V_{1}$ and in the configuration as depicted in figure \ref{fig:projectionplaneregression}. 
+This configuration can only be depicted as a square surface area $A=\pi^{2}$ because the moment this configuration is reached, the only measure in this new state of our mathematical universe is the size of the chords spanning the surface as great circles. And already established was that “The hypotenuse from $x=\sqrt{2}^{\thinspace-1}$ to $y=\sqrt{2}^{\thinspace-1}$ is off course $c=a\sqrt{2}=1$ and longer lines, that represent the root of a square area, do not exist in our universe.” (see subsection \ref{subsec:root-of-a-square-area}).
+\section{The root of curvature}
+The root of curvature, or at least the sense there is such a thing as curvature, is illustrated in figure \ref{fig:root2equilibrium}. At any given moment the universe is in a state where the chords $c_{1}\,and\,c_{\hbar}$ are simultaneously observable, measurable, but can only be recognized in there distinct identity as either Cartesian or part of spherical geometry. In this figure the spherical identity must be from chord $c_{\hbar}=\frac{\sqrt{5}}{2}$ because the length exceeds the maximum length feasible in our mathematical universe. 
+Conjoining both chords leaves us with two possible configurations to represent those chords. United in the hypotenuse $c=\pi\sqrt{2} $or as the great circle c=2pi, notably the equator, joining two hemispheres. The scale invariant ratios “square root of two” and the “circumference of a circle” are one and the same entity. 
+The projection plane measures $A_{\square}=\pi^{2}$ with a hypotenuse $c_{h}=\pi\sqrt{2}$. The unit surface area is $SA=\pi^{2}$ with an associated circumference of $c_{sa}=2\pi\sqrt{\frac{\pi^{2}}{4\pi}}=\sqrt{\pi^{3}}$, and yields a ratio $\Delta_{\propto}\overset{def}{=}c_{ratio}=\frac{c_{sa}}{c_{h}}=\frac{\sqrt{2\pi}}{2}=1\frac{1}{4}\times\sqrt{\looparrowright}$
+$\Delta_{\propto}\rightarrow\frac{2.5}{0.8}=\frac{\pi}{\looparrowright}\rightarrow\pi=\frac{2.5}{0.8}\looparrowright$
+Because a surface area is defined by $SA=4\pi r^{2}$ and this area is subdivided in 8 polar triangles the relative radius for a surface area $SA=8\pi^{2}$ is $r_{T\infty}=\sqrt{\frac{8\pi^{2}}{4\pi}}=\sqrt{2\pi}=2.5\times\sqrt{\looparrowright}$ , or with $\pi=1\rightarrow r_{T\infty}\sqrt{\frac{8}{4}}=\sqrt{2}^{\thinspace-1}$
+In table \ref{tab:hexagonalequilibrium} the schema is based on a root 2 power series $r_{x}\rightarrow\left\{ \cdot\cdot\cdot\times\sqrt{2}^{\thinspace-1}\times\sqrt{2}^{\thinspace-1}\times\sqrt{2}^{\thinspace-1}\times\sqrt{2}^{\thinspace-1}\times\cdot\cdot\cdot\right\}$and it is the triangular number cycle irrespective of coordinate system, reference frame, that iterates in continuous perpetuity through that cycle. 
+In table \ref{tab:discretetriangularcontinuesprojectionplane} the cycle starts with $a=\sqrt{2}^{\thinspace-1}$ and ends with $a=\frac{1}{2}$, in what seems a infinity of iterative steps reducing the radius.
+A perpetual reducing radius produces a surface area that has a unique radial length for each separate surface coordinate it intersects. For regular spherical surfaces this will mean a stack of identical x and y coordinates at each unique radial distance. 
+It is in the continuous regression of surface area that lays a clue hinting at a 2 dimensional surface structure that wraps around a singularity, the surface asymptote found earlier. 
+Figure \ref{fig:mbranemonosurface} is a model of one hemisphere of such a surface. A Cartesian flat version will be presented. The 2D surface itself stands model for a 3D space spiraling in on itself, any radius intersecting this spiral stands orthogonal on 3D space.
+M-brane hemisphere mono surface
+\begin{figure}
+	\centering
+	\includegraphics[width=0.4\linewidth]{TeX_files/figures/VON_illustration/mbrane_monosheet}
+	\caption{M-brane hemisphere mono surface}
+	\label{fig:mbranemonosurface}
+\end{figure}
+
+This is a M-brane mono surface with a bulk (void) separating the surface layers wrapping over and over. The shape of the surface area of this (two hemisphere) structure, given the bulk infinitely thin and ignoring the subsurface spiral, is approaching that of a sphere. 
+With the singularity as center of this structure, any perfect sphere with fixed radius will cut as a ghost through this surface and only have two (2) coordinates in common with that surface, those are the conjoined surface coordinate(s) $\left\{ C,E\right\}$  and the coordinate at the absolute center B, see figure \ref{fig:root2equilibrium}.
+\subsection{Unity orthogonal to the sphere}
+\label{subsec:Unity-orthogonal-to-the-sphere}
+Taking another look at figure \ref{fig:root2equilibrium} it becomes clear what is represented. As $\overline{CE}$ shortens $\overline{BE}$ approaches the point at which $\overline{BC}$ stands orthogonal to the surface of the sphere. As that point is reached then $\overline{BC}$ and $\overline{BE}$ share the same radius.
+There is one aspect to take note of and that is the angle. $\overline{BC}$ and $\overline{BE}$ are at that point orthogonal to the surface of the sphere, however, no radius can be orthogonal to the surface of the M-brane.
+A better way to look at it is that because the sphere only intersects the spiral at one point, a continuous decreasing radius will visit each coordinate at the spiral without exception.
+At certain radial distances it must be the case that the shared coordinate is at the point of equilibrium, see figure \ref{fig:projectionplaneregression} and table \ref{tab:zetathesavolumeequilibrium}. In principle the decreasing radius paints the surface of the spiral as a space filling curve, linear and missing no spot.
+This is what we see expressed in figure \ref{fig:root2equilibrium}, only from that perspective it is the spheres surface being painted, after all, we are dealing with an infinite set of orthogonal unity chords, see figure \ref{fig:planckbaseunitychord} for $h_{init}=h_{lim}=\frac{\sqrt{5}}{2}$. The question to ask is however, “did you not notice your radius decreasing?”
