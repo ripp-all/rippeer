@@ -1,0 +1,166 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage[normalem]{ulem}
+
+%Tikz
+\usepackage{tikz,fp}
+\usepackage{tkz-euclide}
+\usetikzlibrary{math}
+\usetikzlibrary{intersections}
+\usetikzlibrary{angles}
+\usetikzlibrary{quotes}
+\usetikzlibrary{calc}
+\usetikzlibrary{babel}
+\usetikzlibrary{arrows.meta}
+
+%pgf
+\usepackage{pgffor}
+\usepackage{pgfplots}
+%running in backwards compatibility mode (unsuitable tick labels; missing features). Consider writing \pgfplotsset{compat=1.16} into your preamble.
+\pgfplotsset{compat=1.16}
+
+\usetkzobj{all}
+\usepackage{textcomp}
+\usepackage{grffile}
+
+%for tables
+\usepackage{siunitx}
+\usepackage{booktabs,multirow}
+
+%For list of 
+%\usepackage{fancyref}
+
+%program logic
+\usepackage{ifthen}
+
+%multiline text options
+\usetikzlibrary{shapes.multipart}
+%enlarge
+\usetikzlibrary{spy}
+%hyperref advised to load last?
+\usepackage{hyperref}
+
+%%packages on hold
+%\usepackage{newunicodechar}
+%\newunicodechar{ﬁ}{fi}
+%\usepackage{marvosym} %solve unknown unicode characters
+
+\begin{document}
+%commands
+\newcommand{\round}[2]{\num[round-mode=places,round-precision=#1]{#2}}
+%%%%%%%%%%%%%%%%%		
+\begin{figure} %QGF natural state
+	\centering
+	\begin{tikzpicture}[scale=.75,spy using outlines={circle, magnification=4, size=0.5cm, connect spies}]
+
+	% Magnifying glass
+	%spy glass pole section
+	\coordinate (spypolepoint) at (6.125,0); 
+	\coordinate (spypoleviewer) at (3.25,-3.1); 
+	\spy[width=3cm,height=2cm] on (spypolepoint) in node [fill=white] at (spypoleviewer); 
+	
+	%
+	\node[below right] at (5.6,-2) {\fontsize{12}{12}\begin{tabular}{l}$All\,chorts\,2n\times sin\left(\frac{2\pi}{2n}\right> >2\pi $\\$are\,compressed\,in\,the\,range$\\$x=\left<6,2\pi\right>\,under\,\angle60^{\circ}$\end{tabular}};
+
+	\begin{scope}
+	
+	%Clip The pole
+	\clip (-3,-5) rectangle (18,11);
+	
+
+	%Coordinates
+	\coordinate (O) at (0,0);
+	
+	%draw hexagon		
+	\filldraw[thin, blue, opacity=0.15] (0:6) -- (60:6) --(120:6) --(180:6) --(240:6) --(300:6) --(0:6);
+	%draw x y axis
+	\draw [very thin, dashed] (-11,0) -- (16,0);
+	\draw [very thin, dashed] (0,-11) -- (0,11);
+
+	%Draw max chord
+	\draw [thin, red] (0:{2*pi}) to (60:{2*pi});
+	\filldraw[red,opacity=0.15] (0:{2*pi}) -- (60:{2*pi}) -- (60:6) -- (0:6) -- (0:{2*pi});
+
+	%Draw pole normalized chord
+	\draw [thin, red] (0:{pi/3.125}) to (60:{pi/3.125});
+	\filldraw[red,opacity=0.15] (0:{pi/3.125}) -- (60:{pi/3.125}) -- (60:1) -- (0:1) -- (0:{pi/3.125});
+	
+	%Draw qpole circle
+	\draw[thick, blue] (O) circle(6.25);
+	%Draw max chord
+	\draw [thin, red] (0:{2*pi}) to (60:{2*pi});
+	\filldraw[red,opacity=0.15] (0:{2*pi}) -- (60:{2*pi}) -- (60:6) -- (0:6) -- (0:{2*pi});
+	%Draw ppole circle
+	\draw[thick,dashed,red] (O) circle({(2*pi)});
+	
+	%Draw intrusion section
+	\coordinate (A) at  (60:6.25);
+	\coordinate (B) at (60:{((2*pi)/sin(60))});
+	\coordinate (C) at (15,{(2*pi)});
+	\coordinate (D) at (15,{6.25*sin(60)});
+	\coordinate (r1) at (60:13);
+	\coordinate (r2) at (45:14);
+	\coordinate (r3) at (30:16);
+	\draw[dashed] (O) -- (r1) node[right,pos=0.95]{$60^{\circ}$};
+	\draw[dashed] (O) -- (r2) node[right,pos=0.95]{$45^{\circ}$};
+	\draw[dashed] (O) -- (r3) node[right,pos=0.95]{$30^{\circ}$};
+	\fill [blue](A) circle(4pt);
+	\fill [blue](B) circle(4pt);
+	\fill [blue](C) circle(4pt);
+	\fill [blue](D) circle(4pt);
+	%	
+	\filldraw[red,opacity=0.15] (A) -- (B) -- (C) -- (D) -- (A);
+	\node[above right] at (B) {$Maximum\,height\,is\,chord\,length\,\underset{n\rightarrow\infty}{lim}2n\times sin\left(\frac{2\pi}{2n}\right)=2\pi$};	
+	
+	%draw ngon points
+	%polar implicit form  (<angle>:<radius>)
+	\foreach \ngon in {1,...,10}{
+		%draw x-coordinate label
+		\node[below] at ({\ngon},0){$\ngon$};
+		%draw dotted
+		\draw[thin,dotted] (O) circle(\ngon);
+		%Conditional action
+		\ifnum\ngon=1\relax%
+			%draw circle
+			\draw[red,thin] (O) circle(\ngon);
+		\fi
+		%6-circle
+		\ifnum\ngon=6\relax%
+		%draw circle
+			\draw[thick, blue] (O) circle(\ngon);
+		\fi
+
+		%draw ngon inflectionpoints
+		\foreach \a in {1,...,\ngon}{
+			%\draw node[red, below]	at ({\a*(360/\ngon)}:{\ngon}) {};
+			\fill []({\a*(360/\ngon)}:{\ngon}) circle(2pt);
+			%Conditional action
+			\ifnum\a=1\relax%
+			%chord
+				\draw [very thick] ({(\a-1)*(360/\ngon)}:{\ngon}) to ({\a*(360/\ngon)}:{\ngon});
+			\else
+				%\draw [thin] ({(\a-1)*(360/\ngon)}:{\ngon}) to ({\a*(360/\ngon)}:{\ngon});
+			\fi	
+			%	
+		}
+	}
+	
+	%Draw chord at infinity
+	\draw [very thick, red] (15,0) --(15,{(2*pi)});
+	\draw[very thick, red] (14.5,0) -- (14.5,.5) -- (15,.5);
+	\draw node[red, below left]	at  (15,0) {$Chord\,at\,\infty$};
+	\fill []  (15,0) circle(3pt);
+	\draw node[red, right] at  (15,{(2*pi)}) {};
+	\fill []  (15,{(2*pi)}) circle(3pt);
+
+	\end{scope}
+	\end{tikzpicture}
+	\caption{QGF natural state}
+	\label{fig:qgfnaturalstate}
+\end{figure}	
+%%%%%%%%%%%%%%%%%		
+\end{document}

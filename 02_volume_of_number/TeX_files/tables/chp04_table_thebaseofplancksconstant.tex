@@ -1,0 +1,53 @@
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{tikz,fp}
+\usetikzlibrary{math}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage[normalem]{ulem}
+\usetikzlibrary{math}
+\usetikzlibrary{intersections}
+\usetikzlibrary{angles}
+\usetikzlibrary{quotes}
+\usepackage{tikz,fp}
+\usetikzlibrary{calc}
+\usepackage{pgffor}
+\usepackage{pgfplots}
+\usepackage{tkz-euclide}
+\usetkzobj{all}
+\usepackage{siunitx}
+\usepackage{textcomp}
+\usepackage{newunicodechar}
+\newunicodechar{ﬁ}{fi}
+\usepackage{graphicx}
+\usepackage{grffile}
+\usetikzlibrary{babel}
+\usepackage{hyperref}
+\usepackage{booktabs,multirow}
+%running in backwards compatibility mode (unsuitable tick labels; missing features). Consider writing \pgfplotsset{compat=1.16} into your preamble.
+\pgfplotsset{compat=1.16}
+\begin{document}
+	
+\begin{table}
+	\centering
+	\caption{The base of Planck's constant}
+	\label{tab:thebaseofplancksconstant}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\begin{tabular}{|c|c|c|}
+		\toprule
+		$SA$ & $V$ & $$ \\
+		\toprule\toprule
+		$4\pi r^2$ & $\frac{4}{3}\pi r^2$ & $/ \pi$ \\
+		$4r^2$ & $\frac{4}{3}r^3$ & $/ 4$ \\
+		$r^2$ & $\frac{1}{3}r^3$ & $/ r^2$ \\
+		$1$ & $\frac{1}{3}r^1$ & $x^2$ \\
+		\bottomrule
+		$SA=1$ & $V=\frac{1}{9}$ & $SA\propto\left(\frac{1}{8}+\frac{1}{24}\right)\propto V$ \\
+		\bottomrule
+	\end{tabular}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{table}
+\end{document}

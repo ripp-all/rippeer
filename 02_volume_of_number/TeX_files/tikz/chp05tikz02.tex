@@ -1,0 +1,117 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{tikz,fp}
+\usetikzlibrary{math}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage[normalem]{ulem}
+\usetikzlibrary{math}
+\usetikzlibrary{intersections}
+\usetikzlibrary{angles}
+\usetikzlibrary{quotes}
+\usepackage{tikz,fp}
+\usetikzlibrary{calc}
+\usepackage{pgffor}
+\usepackage{pgfplots}
+\usepackage{tkz-euclide}
+\usetkzobj{all}
+\usepackage{siunitx}
+\usepackage{textcomp}
+\usepackage{newunicodechar}
+\newunicodechar{ﬁ}{fi}
+\usepackage{graphicx}
+\usepackage{grffile}
+\usetikzlibrary{babel}
+\usepackage{hyperref}
+%running in backwards compatibility mode (unsuitable tick labels; missing features). Consider writing \pgfplotsset{compat=1.16} into your preamble.
+\pgfplotsset{compat=1.16}
+
+\begin{document}
+	%commands
+	\newcommand{\round}[2]{\num[round-mode=places,round-precision=#1]{#2}};
+%\include{./TeX_files/chp05tikz02}
+
+\begin{figure}[ht] %Planck base - Unity chord
+	\centering
+	\begin{tikzpicture}[scale=6]
+	%fig Hexagonal chord versus c=hbar
+	%coordinates
+	\coordinate (A) at (1/2,0);
+	\coordinate (B) at (1,0);
+	\coordinate (C) at (1/2,{sqrt(3/4)});
+	\coordinate (D) at (1/2,1);
+	\coordinate (E) at (0,0);
+	\coordinate (F) at (-{sqrt(3/4)+0.5},0);
+	\coordinate (G) at (-{sqrt(3/4)+0.5},{sqrt(3/4)});
+	\coordinate (H) at (0.5,-0.5);
+	\coordinate (I) at (1,-0.5);
+	\coordinate (J) at ({sqrt(3/4)+1},0.5);
+	\coordinate (K) at ({sqrt(3/4)+0.5},{sqrt(3/4)+0.5});
+	\coordinate (L) at (-0.5,0);
+	\coordinate (M) at (-0.5,1);
+	\coordinate (N) at (2,0.5);
+	\coordinate (O) at (1.5,1.5);
+	
+	%special coordinates Tn 1 to 3
+	\coordinate (aTn1) at ({sqrt(0.5)+0.5},0);
+	\coordinate (aTn2) at ({sqrt(1/2.66666)+0.5},0);
+	\coordinate (aTn3) at ({sqrt(1/3)+0.5},0);
+	\fill[] (aTn1) circle [radius=0.35pt];
+	\fill[] (aTn2) circle [radius=0.35pt];
+	\fill[] (aTn3) circle [radius=0.35pt];
+	\draw[] (B)--(aTn1);
+	%Special Node Tn
+	\node[below right] (tn1) at (aTn1) {$T_{n=1}\propto\sqrt{2}^{-1}$};
+	%\node[above right] (tn2) at (aTn2) {$T_{n=2}$};
+	%\node[above right] (tn3) at (aTn3) {$T_{n=3}$};
+	
+	%Node
+	\node[below] (a) at (A) {$A=\frac{1}{2}$};
+	\node[below left] (b) at (B) {B=1};
+	\node[left] (c) at (C) {$T_{n=3}=\sqrt{\frac{3}{4}}\rightarrow\space C\hspace{5pt}$};
+	\node[above left] (d) at (D) {$T_{n=\infty}\rightarrow\thinspace lim\thinspace r_q$=D};
+	\node[below left] (e) at (E) {E=0};
+	
+	%sides
+	%ABC
+	\draw[thick,red] (A)--(C) node[pos=0.5,left]{b};
+	\draw[thick,green] (A)--(B) node[pos=0.5,above]{a};
+	\draw[thick,red] (B)--(C) node[pos=0.5,left]{$c_{1}$};
+	\fill[red] (A) circle [radius=0.75pt];
+	\fill[red] (B) circle [radius=0.75pt];
+	\fill[red] (C) circle [radius=0.75pt];
+	
+	%ABD
+	\draw[thick,blue] (B)--(D) node[pos=0.5,right] {$c_{\hbar}=\sqrt{1\frac{1}{4}}$}; 
+	\draw[thick,blue] (C)--(D);
+	\fill[blue] (D) circle [radius=0.75pt];
+	
+	%AB Square
+	\draw[thick,dashed, green] (A)--(H)--(I)--(B);
+	
+	%AC and AB Square
+	\draw[thick, dashed,red] (A)--(F)--(G)--(C);
+	\draw[thick, dashed,red] (B)--(J)--(K)--(C);
+	
+	%AD and BD Square
+	\draw[thick,dashed,blue] (A)--(L)--(M)--(D);
+	\draw[thick,dashed,blue] (B)--(N)--(O)--(D);
+	
+	%draw arc
+	\draw[very thick, dotted] (1,0) arc[start angle=0, end angle=120, radius=1];
+	\fill[] (E) circle [radius=0.75pt];
+	
+	%Angle indicator
+	%\tkzMarkAngle[arc=l, size=1](A,B,C)
+	%\tkzDrawArc[delta=10](O,A)(B)
+	%\tkzDrawArc[rotate](O,A)(90)
+	%\tkzDrawArc[R](O,2 cm)(30,90)
+	%\tkzDrawArc[R with nodes](O,2 cm)(A,B)
+	
+	\end{tikzpicture}
+	\label{fig:planckbaseunitychord}
+	\caption{Planck base - Unity chord}
+\end{figure}
+\end{document}

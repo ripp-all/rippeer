@@ -1,0 +1,60 @@
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{tikz,fp}
+\usetikzlibrary{math}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage[normalem]{ulem}
+\usetikzlibrary{math}
+\usetikzlibrary{intersections}
+\usetikzlibrary{angles}
+\usetikzlibrary{quotes}
+\usepackage{tikz,fp}
+\usetikzlibrary{calc}
+\usepackage{pgffor}
+\usepackage{pgfplots}
+\usepackage{tkz-euclide}
+\usetkzobj{all}
+\usepackage{siunitx}
+\usepackage{textcomp}
+\usepackage{newunicodechar}
+\newunicodechar{ﬁ}{fi}
+\usepackage{graphicx}
+\usepackage{grffile}
+\usetikzlibrary{babel}
+\usepackage{hyperref}
+\usepackage{booktabs,multirow}
+%running in backwards compatibility mode (unsuitable tick labels; missing features). Consider writing \pgfplotsset{compat=1.16} into your preamble.
+\pgfplotsset{compat=1.16}
+\begin{document}
+\begin{table}
+	\centering
+	\caption{Primorial root 2 approach}
+	\label{tab:primorialroot2approach}
+	\begin{tabular}{|c|c|c|c|c|c|}
+		\bottomrule
+		$P_n$ & $P_{n}\#$ & $\left(P_{n}\#\right)^{-1}$ & $P_{s}=\sum_{n=1}^{\infty}\left(\prod_{k=1}^{n-1}P_{k}\right)^{-1}$ & $\Delta P_{s}\rightarrow\left(\sqrt{2}\right)^{-1}$ & $\uparrow\downarrow$ \\
+		\toprule\toprule
+		2 & 2 & $\frac{1}{2}$ & $\frac{1}{2}$ & $\sqrt{2}$ & ub \\
+		3 & 6 & $\frac{1}{6}$ & $\frac{2}{3}$ & $\frac{\sqrt{2}^{-1}}{\frac{2}{3}}$ & lb \\
+		\midrule
+		5 & 30 & $\frac{1}{30}$ & $\frac{7}{10}$ & $\frac{\sqrt{2}^{-1}}{\frac{7}{10}}$ & ub \\
+		7 & 210 & $\frac{1}{210}$ & 0.7047619048 & 1.00332719 & lb \\
+		\midrule
+		11 & 2310 & $\frac{1}{2310}$ & 0.7051948052 & 1.002711274 & ub \\
+		13 & 30030 & $\frac{1}{30030}$ & 0.7052281052 & 1.002663927 & lb \\
+		\midrule
+		17 & 510510 & $\frac{1}{510510}$ & 0.7052300641 & 1.002661142 & ub \\
+		19 & 9699690 & $\frac{1}{9699690}$ & 0.7052301671 & 1.002660995 & lb \\
+		\midrule
+		23 & 223092870 & $\frac{1}{223092870}$ & 0.7052301716 & 1.002660989 & ub \\
+		29 & 6469693230 & $\frac{1}{6469693230}$ & 0.7052301718 & 1.002660989 & lb \\
+		\bottomrule
+		$\infty$ & & & $\sim\left(\sqrt{2}\right)^{-1}$ & $\sqrt{\looparrowright}=\sqrt{\frac{2\pi}{2.5^2}}$ & \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+\end{document}

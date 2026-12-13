@@ -1,0 +1,62 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{tikz,fp}
+\usetikzlibrary{math}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage[normalem]{ulem}
+\usetikzlibrary{math}
+\usetikzlibrary{intersections}
+\usetikzlibrary{angles}
+\usetikzlibrary{quotes}
+\usepackage{tikz,fp}
+\usetikzlibrary{calc}
+\usepackage{pgffor}
+\usepackage{pgfplots}
+\usepackage{tkz-euclide}
+\usetkzobj{all}
+\usepackage{siunitx}
+\usepackage{textcomp}
+\usepackage{newunicodechar}
+\newunicodechar{ﬁ}{fi}
+\usepackage{graphicx}
+\usepackage{grffile}
+\usetikzlibrary{babel}
+\usepackage{hyperref}
+%running in backwards compatibility mode (unsuitable tick labels; missing features). Consider writing \pgfplotsset{compat=1.16} into your preamble.
+\pgfplotsset{compat=1.16}
+
+\begin{document}
+	%commands
+	\newcommand{\round}[2]{\num[round-mode=places,round-precision=#1]{#2}};
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{figure}[ht]
+	\centering
+	\begin{tikzpicture}[scale=4]
+	\begin{scope}
+	%\clip (-0.1,-0.1) rectangle (0.65,0.65);
+	%draw fractal
+	%iteration 1   
+	\draw[help lines] (0,0) grid[step=1/3] (1,1);
+	\draw[thick] (0,0)--(0,1)--(1/3,1)--(1/3,2/3)--(2/3,2/3)--(2/3,1/3)--(1,1/3)--(1,0)--(0,0);
+	\filldraw[opacity=0.3] (0,0)--(0,1)--(1/3,1)--(1/3,2/3)--(2/3,2/3)--(2/3,1/3)--(1,1/3)--(1,0)--(0,0);
+	%iteration 2
+	\draw[help lines] (2/3+0,2/3+0) grid[step=1/3] (2/3+1,2/3+1);
+	\draw[thick] (2/3+0,2/3+0)--(2/3+0,2/3+1)--(2/3+1/3,2/3+1)--(2/3+1/3,2/3+2/3)--(2/3+2/3,2/3+2/3)--(2/3+2/3,2/3+1/3)--(2/3+1,2/3+1/3)--(2/3+1,2/3+0)--(2/3+0,2/3+0);
+	\filldraw[opacity=0.2] (2/3+0,2/3+0)--(2/3+0,2/3+1)--(2/3+1/3,2/3+1)--(2/3+1/3,2/3+2/3)--(2/3+2/3,2/3+2/3)--(2/3+2/3,2/3+1/3)--(2/3+1,2/3+1/3)--(2/3+1,2/3+0)--(2/3+0,2/3+0);
+	%iteration 3
+	\draw[help lines] (4/3+0,4/3+0) grid[step=1/3] (4/3+1,4/3+1);
+	\draw[thick] (4/3+0,4/3+0)--(4/3+0,4/3+1)--(4/3+1/3,4/3+1)--(4/3+1/3,4/3+2/3)--(4/3+2/3,4/3+2/3)--(4/3+2/3,4/3+1/3)--(4/3+1,4/3+1/3)--(4/3+1,4/3+0)--(4/3+0,4/3+0);
+	\filldraw[opacity=0.1] (4/3+0,4/3+0)--(4/3+0,4/3+1)--(4/3+1/3,4/3+1)--(4/3+1/3,4/3+2/3)--(4/3+2/3,4/3+2/3)--(4/3+2/3,4/3+1/3)--(4/3+1,4/3+1/3)--(4/3+1,4/3+0)--(4/3+0,4/3+0);
+	%legenda
+	\node [] at (1/2,-1/6){$Each\,cell=\frac{1}{9}\,or\,\frac{1}{6}$};       
+	\end{scope}
+	\end{tikzpicture}
+	\label{fig:fractalstack}
+	\caption{Fractal stack}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%	
+\end{document}

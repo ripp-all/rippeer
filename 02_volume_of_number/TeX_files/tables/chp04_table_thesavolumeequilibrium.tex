@@ -1,0 +1,54 @@
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{tikz,fp}
+\usetikzlibrary{math}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage[normalem]{ulem}
+\usetikzlibrary{math}
+\usetikzlibrary{intersections}
+\usetikzlibrary{angles}
+\usetikzlibrary{quotes}
+\usepackage{tikz,fp}
+\usetikzlibrary{calc}
+\usepackage{pgffor}
+\usepackage{pgfplots}
+\usepackage{tkz-euclide}
+\usetkzobj{all}
+\usepackage{siunitx}
+\usepackage{textcomp}
+\usepackage{newunicodechar}
+\newunicodechar{ﬁ}{fi}
+\usepackage{graphicx}
+\usepackage{grffile}
+\usetikzlibrary{babel}
+\usepackage{hyperref}
+\usepackage{booktabs,multirow}
+%running in backwards compatibility mode (unsuitable tick labels; missing features). Consider writing \pgfplotsset{compat=1.16} into your preamble.
+\pgfplotsset{compat=1.16}
+\begin{document}
+\begin{table}
+	\centering
+	\caption{Zeta, the SA/Volume equilibrium}
+	\label{tab:zetathesavolumeequilibrium}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\begin{tabular}{|c|c|c|c|c|c|}
+		\toprule
+		& \multicolumn{2}{c|}{ $\frac{1}{4}\propto A_{\Box}$ } & \multicolumn{2}{c|}{ $\frac{6}{9}\propto A_{\triangle}$ } & $ratio\propto\zeta\left(2\right)$ \\
+		\multirow{2}{*}{ $s$ } & $\#\Box\,cells $ & $\#\blacksquare\, cells$ & $\#\triangle\thinspace cells$ & $\#\blacktriangle\, cells$ & \multirow{2}{*}{ $\frac{\#\Box}{\#\blacktriangle}\rightarrow\frac{SA}{V}$ } \\
+		& $A_{\Box}$ & $A_{\blacksquare}$ & $A_{\triangle}$ & $A_{\blacktriangle}$ & \\
+		\bottomrule\bottomrule
+		$0$ & $6^{0}=1$ & $\frac{3^{0}}{6^{0}}=1$ & $3^{0}=1$ & $\frac{6}{9}\times3^{0}=\frac{6}{9}$ & $\frac{6^{0}}{\frac{6}{9}}=\frac{9}{6}$ \\
+		$1$ & $6^{1}=6$ & $\frac{3^{1}}{6^{1}}=\frac{1}{2}$ & $3^{1}=3$ & $\frac{6}{9}\times3^{1}=2$ & $\frac{6^{1}}{2}=3$ \\
+		$2^{\bigstar}$ & $6^{2}=36$ & $\frac{3^{2}}{6^{2}}=\frac{1}{4}$ & $3^{2}=9$ & $\frac{6}{9}\times3^{2}=6^{\,\bigstar}$ & $\frac{6^{2}}{6}=6^{\thinspace\bigstar}$ \\
+		$3$ & $6^{3}=216$ & $\frac{3^{3}}{6^{3}}=\frac{1}{8}$ & $3^{3}=27$ & $\frac{6}{9}\times3^{3}=18$ & $\frac{6^{3}}{18}=12$ \\
+		$4$ & $6^{4}=1296$ & $\frac{3^{4}}{6^{4}}=\frac{1}{16}$ & $3^{4}=81$ & $\frac{6}{9}\times3^{4}=54$ & $\frac{6^{4}}{54}=24$ \\
+		$5$ & $6^{5}=7776$ & $\frac{3^{5}}{6^{5}}=\frac{1}{32}$ & $3^{5}=243$ & $\frac{6}{9}\times3^{5}=162$ & $\frac{6^{5}}{162}=48$ \\
+		\bottomrule
+	\end{tabular}	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{table}
+\end{document}

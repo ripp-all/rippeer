@@ -1,0 +1,59 @@
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{tikz,fp}
+\usetikzlibrary{math}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage[normalem]{ulem}
+\usetikzlibrary{math}
+\usetikzlibrary{intersections}
+\usetikzlibrary{angles}
+\usetikzlibrary{quotes}
+\usepackage{tikz,fp}
+\usetikzlibrary{calc}
+\usepackage{pgffor}
+\usepackage{pgfplots}
+\usepackage{tkz-euclide}
+\usetkzobj{all}
+\usepackage{siunitx}
+\usepackage{textcomp}
+\usepackage{newunicodechar}
+\newunicodechar{ﬁ}{fi}
+\usepackage{graphicx}
+\usepackage{grffile}
+\usetikzlibrary{babel}
+\usepackage{hyperref}
+\usepackage{booktabs,multirow}
+%running in backwards compatibility mode (unsuitable tick labels; missing features). Consider writing \pgfplotsset{compat=1.16} into your preamble.
+\pgfplotsset{compat=1.16}
+\begin{document}
+	
+\begin{table}
+	\centering
+	\caption{Non trivial zeros - Levels}
+	\label{tab:nontrivialzerolevels}
+	%reduce intercolumn spacing if needed
+	%\setlength{\tabcolsep}{4pt}
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\begin{tabular}{|c|c|c|c|c|c|c|}
+		\toprule
+		& \multicolumn{3}{c|}{ $\zeta\,zero\,index$ } & $z_{max}\in T_{n}$ & \multicolumn{2}{c|}{ $z_{n}\propto chord$ } \\
+		$Level$ & $z_{min}$ & $z_{max}$ & $\Delta z$ & $n\in\mathbb{N}$ & $z_{min}$ & $z_{max}$ \\
+		\toprule\toprule
+		$0$ & $0$ & $1$ & $1$ & $1$ & $0$ & $1.939276475$ \\
+		$1$ & $1$ & $21$ & $20$ & $6$ & $1.070703984$ & $1.492250102$ \\
+		$2$ & $22$ & $111$ & $90$ & $14.41$ & $1.005849367$ & $1.332429741$ \\
+		$3$ & $112$ & $359$ & $258$ & $26.3$ & $1.000372059$ & $1.24963489$ \\
+		$4$ & $360$ & $894$ & $535$ & $41.79$ & $1.000407544$ & $1.199853089$ \\
+		$5$ & $895$ & $-$ & $-$ & $-$ & $1.000154518$ & $-$ \\
+		\midrule
+		$\infty$ & $$ & $$ & $$ & $\mathbb{N}$ & $1$ & $1$ \\
+		\bottomrule
+	\end{tabular}	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{table}
+\end{document}

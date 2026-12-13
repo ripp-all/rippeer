@@ -1,0 +1,88 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{tikz,fp}
+\usetikzlibrary{math}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage[normalem]{ulem}
+\usetikzlibrary{math}
+\usetikzlibrary{intersections}
+\usetikzlibrary{angles}
+\usetikzlibrary{quotes}
+\usepackage{tikz,fp}
+\usetikzlibrary{calc}
+\usepackage{pgffor}
+\usepackage{pgfplots}
+\usepackage{tkz-euclide}
+%\usetikzobj{all}
+\usepackage{siunitx}
+\usepackage{textcomp}
+\usepackage{newunicodechar}
+%\newunicodechar{ﬁ}{fi}
+\usepackage{graphicx}
+\usepackage{grffile}
+\usetikzlibrary{babel}
+\usepackage{hyperref}
+%running in backwards compatibility mode (unsuitable tick labels; missing features). Consider writing \pgfplotsset{compat=1.16} into your preamble.
+\pgfplotsset{compat=1.16}
+
+\begin{document}
+	%commands
+	\newcommand{\round}[2]{\num[round-mode=places,round-precision=#1]{#2}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%Figure sum formula
+\begin{figure}[ht]
+	\centering
+	\begin{tikzpicture}[scale=0.3]
+	\filldraw (1,0) rectangle (2,1);
+	
+	\node at (2.5,0.5) {$+$};
+	
+	\draw (3,0) rectangle (5,2);
+	\draw (3,0) grid(5,2);
+	\filldraw (3,0) rectangle (4,1);
+	
+	\node at (5.5,0.5) {$+$};
+	
+	\draw (6,0) rectangle (9,3);
+	\draw (6,0) grid(9,3);
+	\filldraw (6,0) rectangle (7,1);
+	
+	\node at (9.5,0.5) {$+$};
+	
+	\draw (10,0) rectangle (14,4);
+	\draw (10,0) grid(14,4);
+	\filldraw (10,0) rectangle (11,1);
+	
+	\node at (14.5,0.5) {$+$};
+	
+	\draw (15,0) rectangle (20,5);
+	\draw (15,0) grid(20,5);
+	\filldraw (15,0) rectangle (16,1);
+	
+	\node at (22.5,0.5) {$+\dots=$};
+	
+	\draw (25,0) rectangle (31,6);
+	\draw (25,0) grid(28,3);
+	\draw (25,3) -- (31,3);
+	\draw (28,0) -- (28,6);
+	\filldraw[opacity=0.4] (25,0) -- (25,3) -- (26,3) -- (26,2) -- (27,2) -- (27,1)-- (28,1) -- (28,0) -- (25,0);
+	
+	%text elements
+	\node[above] at (1.5,1) {$1$};
+	\node[above] at (4,2) {$2\times2$};    
+	\node[above] at (7.5,3) {$3\times3$};
+	\node[above] at (12,4) {$4\times4$};
+	\node[above] at (17.5,5) {$5\times5$};
+	\node[above right] at (28,6) {$\infty\times\infty$};
+	\node[above left] at (25,6) {$\pi$};
+	\node at (31,0)[below right] {$\pi$};
+	\end{tikzpicture}
+	\label{fig:sumformula}
+	\caption{The sum formula}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%	
+\end{document}
