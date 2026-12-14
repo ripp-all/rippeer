@@ -1,214 +1,157 @@
-\chapter{Spectrum of volume}
-That we arrived at the Archimedes spiral to model the volume of number might be labeled a “historic mathematical coincidence” , being Archimedes discovering the principle cause of buoyancy. But this aside, the patterns of figure \ref{fig:stackrhytmintheplane} are drawn on a Cartesian plane representing volume.
-Table \ref{tab:spectrumorthogonaldiagonalfullcycle} lays out a two dimensional array that extends to 50 rows and columns of $U_{arc}$. The $U_{arc}=7.2\text{°}$ ensures that 50 iterations suffice to complete a full cycle, $\angle U_{arc}\rightarrow\left[7.2\text{°,360°}\right]$. The variable $q\in\mathbb{Q}$ determines the value for which $50^{2}=2500$ data points represent intersecting radii. The radius subdivides into units $\frac{1}{2.5^{2}}=\frac{8}{50}$. The proportion $50^{2}\propto8^{2}$ models the reduction in volume as function of surface area.
-Table \ref{tab:spectrumorthogonaldiagonalfullcycle} represents just one out of an infinite number of gradients that represent a 8-fold increase in volume. 
-\begin{table}
-	\centering
-	\caption{Spectrum orthogonal diagonal full cycle}
-	\label{tab:spectrumorthogonaldiagonalfullcycle}
-	%reduce intercolumn spacing if needed
-	%\setlength{\tabcolsep}{4pt}
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
-		\toprule
-		$$ & $U_{arc}=\angle7.2\text{°}$ & \multicolumn{7}{c|}{ $Spectrum\,50\, periods\,for\,q$ } \\
-		\midrule
-		$q$ & $q\left(n\angle7.2\text{°}\right)$ & $n$ & $1$ & $2$ & $3$ & $4$ & $5$ & $\dots,50$ \\
-		\toprule\toprule
-		$1$ & $7.2\text{°}$ & $1$ & $7.2\text{°}$ & $14.4\text{°}$ & $21.6\text{°}$ & $28.8\text{°}$ & $36\text{°}$ & $\dots$ \\
-		$1$ & $14.4\text{°}$ & $2$ & $14.4\text{°}$ & $28.8\text{°}$ & $43.2\text{°}$ & $57.6\text{°}$ & $72\text{°}$ & $\dots$ \\
-		$1$ & $21.6\text{°}$ & $3$ & $21.6\text{°}$ & $43.2\text{°}$ & $64.8\text{°}$ & $86.4\text{°}$ & $108\text{°}$ & $\dots$ \\
-		$1$ & $28.8\text{°}$ & $4$ & $28.8\text{°}$ & $57.6\text{°}$ & $86.4\text{°}$ & $115.2\text{°}$ & $144\text{°}$ & $\dots$ \\
-		$1$ & $36\text{°}$ & $5$ & $36\text{°}$ & $72\text{°}$ & $108\text{°}$ & $144\text{°}$ & $180\text{°}$ & $\dots$ \\
-		$1$ & $43.2\text{°}$ & $6$ & $43.2\text{°}$ & $86.4\text{°}$ & $129.6\text{°}$ & $172.8\text{°}$ & $216\text{°}$ & $\dots$ \\
-		$1$ & $50.4\text{°}$ & $7$ & $50.4\text{°}$ & $100.8\text{°}$ & $151.2\text{°}$ & $201.6\text{°}$ & $252\text{°}$ & $\dots$ \\
-		$1$ & $57.6\text{°}$ & $8$ & $57.6\text{°}$ & $115.2\text{°}$ & $172.8\text{°}$ & $230.4\text{°}$ & $288\text{°}$ & $\dots$ \\
-		$1$ & $64.8\text{°}$ & $9$ & $64.8\text{°}$ & $129.6\text{°}$ & $194.4\text{°}$ & $259.2\text{°}$ & $324\text{°}$ & $\dots$ \\
-		$1$ & $72\text{°}$ & $10$ & $72\text{°}$ & $144\text{°}$ & $216\text{°}$ & $288\text{°}$ & $0\text{°}$ & $\dots$ \\
-		\midrule
-		$\dots$ & $\dots$ & $\dots,50$ & $\dots$ & $\dots$ & $\dots$ & $\dots$ & $\dots$ & $\dots,50$ \\
-		\bottomrule
-	\end{tabular}
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\end{table}
-The proportion $2500\propto64$ can also be stated as the circumference of a circle with radius $\left|2\pi\right|$, the limit of mapping the zeta function to a circumference, see table \ref{tab:zetascaleinvarprop}, $c=\frac{\left|2\pi\right|\times2\pi}{\looparrowright^{2}}=39\frac{1}{16}=\frac{2500}{64}$.
-
-\section{Interval, chaos and strange attractor}
-Projected as a $50\times50$ surface, enhanced with a gradient, the spectrum of the $50^{2}=2500$ possible intersections per unique value tells a story that culminates with a primorial connection.
-
-\begin{figure} %Spectrum core orthogonal diagonal
-	\centering
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/spectorthodiag/IAS_QGF_ps_50x50_set_q_001.00}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/spectorthodiag/IAS_QGF_ps_50x50_set_q_005.00}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/spectorthodiag/IAS_QGF_ps_50x50_set_q_007.00}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/spectorthodiag/IAS_QGF_ps_50x50_set_q_011.00}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/spectorthodiag/IAS_QGF_ps_50x50_set_q_013.00}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/spectorthodiag/IAS_QGF_ps_50x50_set_q_017.00}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/spectorthodiag/IAS_QGF_ps_50x50_set_q_019.00}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/spectorthodiag/IAS_QGF_ps_50x50_set_q_023.00}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/spectorthodiag/IAS_QGF_ps_50x50_set_q_025.00}
-	\caption{Spectrum core orthogonal diagonal}
-	\label{fig:spectrumcoreorthogonaldiagonal}
-\end{figure}
-
-Figure \ref{fig:spectrumcoreorthogonaldiagonal} shows the spectrum for each of the 7 primes on the orthogonal diagonal, the starting value 1, and the first composite in the sequence, 25.
-Where ever the color is absent the angle is 0, progressively the gradient lightens until $\angle n\thinspace mod\thinspace360=0$. 
-The set for q=1 is the baseline. The diagonal from lower right to upper left is the inverse of the orthogonal diagonal, the figure is symmetric over $180\text{°}$. The division in 4 quadrants is presents in all spectra, the least discernible in q=25. 
-There is an evolution visible in Cartesian patterns and patterns of spherical geometry. It seems that at the transition between q=23 and q=25 Descartes wins the fight. 
-This is the core set, A to D, eight transitions $\{1,5\},\{5,7\}, \{7,11\},\{11,13\}, \{13,17\},\{17,19\}, \{19,23\},\{23,25\}$, at transition $\frac{6}{9}\rightarrow\{13,17\}$ we find the clearest intermediate pattern between Cartesian and spherical features.
-Spectrum core orthogonal diagonal
-\section{Spectrum chain links}
-In the total stack, see figure~\ref{fig:primenumberstackingthecore}, we find 7 values $$\{25,49,55,85,91,115,(121)\}$$, that link between the $\frac{6}{9} blocks$. Those chain links are displayed in figure \ref{fig:spectrumcompositestacklinks}.
-\begin{figure} %Spectrum composite stack links
-	\centering
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/spectcompstacklinks/IAS_QGF_ps_50x50_set_q_025.00}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/spectcompstacklinks/IAS_QGF_ps_50x50_set_q_049.00}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/spectcompstacklinks/IAS_QGF_ps_50x50_set_q_055.00}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/spectcompstacklinks/IAS_QGF_ps_50x50_set_q_085.00}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/spectcompstacklinks/IAS_QGF_ps_50x50_set_q_091.00}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/spectcompstacklinks/IAS_QGF_ps_50x50_set_q_115.00}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/spectcompstacklinks/IAS_QGF_ps_50x50_set_q_121.00}
-	
-	\caption{Spectrum composite stack links}
-	\label{fig:spectrumcompositestacklinks}
-\end{figure}
-The spectrum for q=25 is familiar, $25+\left(n\times50\right)\rightarrow\angle180\text{°}$. 
-The next spectrum for q=49 looks similar to q=1 but is in fact rotated over $45\text{°}$, the diagonals are flipped and the whole configuration remains symmetrical over $180\text{°}$. It is as if we shifted perspective from above to underneath the plane.
-The sets for $q=[I\thinspace55,N85,S115]$ are member of the sets $\left[5,15,35\right]+\left(n\times50\right)$. They project on $55\times7.2\text{°}=\angle36\text{°}, 85\times7.2\text{°}=\angle252\text{°}, 115\times7.2\text{°}=\angle108\text{°}$
-The set for q=91 is from $7\times13=91$ or $41+\left(n\times50\right)\rightarrow\angle295.2\text{°}$, set 41 is in fact the midfield value for $\frac{6}{9}G$ in figure \ref{fig:primenumberstackingthecore}.
-In this we see that a loop occurs connecting two values $\{G41,P91\}$ both along the spiral, and orthogonal to the spiral, through the bulk.
-The same goes for $\{A5,I55\},\{B11,J61\},\{C17,K67\},\{D23,L73\}$, etc. Each represents an interval of 50 (8), which is significant as a function of volume, causing specific (surface) coordinates to line up, see figure \ref{fig:root2equilibrium} where chords merge forming a polar triangle, proportionally reducing $SA=1$ to $SA=\frac{1}{8}$ as function of volume.
-Spectrum composite stack links
-\section{Spectrum midfield composite}
-The sets for $q=\left[F35,K65,P95\right]$ are member of the sets $35+\left(n\times50\right)\rightarrow\angle252\text{°}, 15+\left(n\times50\right)\rightarrow\angle108\text{°}$ and $45+\left(n\times50\right)\rightarrow\angle324\text{°}$, and project accordingly.
-
-\begin{figure} %Spectrum composite stack midfield
-	\centering
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/spectcompstackmidfield/IAS_QGF_ps_50x50_set_q_035.00}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/spectcompstackmidfield/IAS_QGF_ps_50x50_set_q_065.00}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/spectcompstackmidfield/IAS_QGF_ps_50x50_set_q_077.00}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/spectcompstackmidfield/IAS_QGF_ps_50x50_set_q_095.00}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/spectcompstackmidfield/IAS_QGF_ps_50x50_set_q_119.00}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/spectcompstackmidfield/IAS_QGF_ps_50x50_set_q_125.00}
-	\caption{Spectrum composite stack midfield}
-	\label{fig:spectrumcompositestackmidfield}
-\end{figure}
-The midfields as shown, do not merely connect along the spiral, but share radii with the 9th $\frac{6}{9}block$ further up the stack. The midfield clearly ends a sequence of eighth $\frac{6}{9}block$, but does so scale independent, as chain link in a continuous flow. In principle the spiral represents a continuum, but comes prefixed with a rational set of coordinates enforced by units. Those units emerge from integer wavelength resonating in the repository of potential. 
-Mathematics follows nature in the sense that applying mathematics involves counting and manipulating units. Nature does not know math, it necessarily organizes by simple resonance patterns. 
-
-
-Figure \ref{fig:midfieldradialconnections} shows radial connections between midfields and start of other $\frac{6}{9}blocks$. All of those radial segments are of length 50 (8) as they connect arcs of the Archimedes spiral.
-Just like the QGF 2-gon chord, the radius of $50U_{arc}=8$ appears as a linear segment from a previous cycle. In an infinity of steps it completes a $720\text{°}$ cycle passing along the way all conceivable angles with the x-axis, until the radius stretched to x=16 at which point the doubling of radius indicates a completed cycle. 
-In the QGF representation, figure \ref{fig:quadraturegeometricframework}, the chord at infinity stands orthogonal to the x-axis after two triangular, or primorial cycles of $45\text{°}$. Here $90\text{°}$ is proportional to $\frac{90\text{°}}{288\text{°}}=\frac{\pi}{10\looparrowright}$. 
-\begin{figure} %Midfield radial connections
-	\centering
-	\includegraphics[width=0.7\linewidth]{TeX_files/figures/IAS_QGF_prime_spiral_project_stack_radials}
-	\caption{Midfield radial connections}
-	\label{fig:midfieldradialconnections}
-\end{figure}
-There are intermediate values that seem to be missing. These missing values represent nodes intersecting with diagonal $D_{1}\thinspace or\thinspace D_{2}$ and do not appear on the spiral, which of course represents diagonal $D_{0}$, see equation~\eqref{eq:block-stamp}.
-Note for instance $SP95\in[\xout{H45},P95,X145]$ and $SP113\in[C13,\xout{K63},S113]$. 
-Resp. $3\times3\times5=45$ and $3\times3\times7=63$, both on diagonal $D_{1}$. Some other examples,
-\begin{equation}
-\begin{split}
-D_{2}\thinspace96	&=\left\{ 2\times2\times2\times2\times2\right\} \times\left\{ 3\right\}\\ 
-D_{1}\thinspace99	&=\left\{ 3\times3\times3\right\} \times11\\
-D_{1}\thinspace105	&=\left\{ 3\right\} \times\left\{ 5\right\} \times\left\{ 7\right\} \\
-D_{2}\thinspace108	&=\left\{ 2\times2\times2\right\} \times23
-\end{split}
-\end{equation}
-The connection with 40 units, see section \ref{subsec:The forties}, re-emerges by $\frac{288}{U_{arc}}=40$ . 
-The model can be projected on $\frac{12.5}{40}=\frac{1.25}{4}\propto\frac{\pi}{10\looparrowright}$ which makes sense by a repetitive scale invariant projection of $pole\thinspace AD=180\text{°}$. A sub sequential repetition will result arithmetically in $\frac{\pi}{100}$, but in a physical implementation taken from a view of scale invariance, the observer will just measure two cycles $2\times180\text{°}=360\text{°}$. 
-In section \ref{subsec:Unity-orthogonal-to-the-sphere} the statement made was: “The question to ask is however, did you not notice your radius decreasing?”. This question implies that somehow the physical universe is in a state of continuous collapse, and thus a further statement keeps the energy flowing: “At which set of points does the energy of a blast project at any given point in time?”
-\section{At the edge of chaos, the primorial spectrum}
-Fractal recurrence in shape like the Mandelbrot set shows, does not cause motion, nor does it cause “time” or can it be equated to “energy”. It is however observable, measurable and can be modeled to produce beautiful images, preferably zoom-able on our computer screens. 
-The beauty disappears from the vantage of one particular point on some arbitrary line, nothing changes from the points perspective because non of its neighbors changes. 
-\subsection{25, primorial equilibrium}
-We are not in such a dire clueless state, but we are like such points nonetheless. If all changes in relation with all other things, then at first glance no change occurs.
-Taking a closer look at figure \ref{fig:orthogonalfractalstackzeta}, the set of diagonals $D_{0},D_{1},D_{2}$ provide some answers that connect the QGF intimately with the primorial function.
-In figure \ref{fig:theprimorialstack} each prime on the fractal core stack is amended with the quotient $\frac{P_{n}\#}{2\times3}=n$, and $n\thinspace mod\thinspace25=\frac{n}{5}$. The orthogonal diagonals subdivide the primorial product in two distinct factors, $D_{1}=2\times3=6 and D_{0}=5\times P_{n>5}\#...=n\rightarrow D_{0}\thinspace mod\thinspace5=0$.
+\chapter{Prime stretching in the projection plane}
+There are in total 30 primes involved in the mechanics of the projection plane model, see figure \ref{fig:primenumbercoreset}.
 \begin{figure}
 	\centering
-	\includegraphics[width=0.7\linewidth]{TeX_files/figures/IAS_QGF_prime_stretching_8x8_fractal_stack_1over5}
-	\caption{The primorial stack}
-	\label{fig:theprimorialstack}
+	\includegraphics[width=0.7\linewidth]{TeX_files/figures/IAS_QGF_prime_core_set}
+	\caption{Prime number triangular core set}
+	\label{fig:primenumbercoreset}
 \end{figure}
 
-The pole at $2.5^{2}$ and the subdivision in units of $\frac{1}{25}$ is the foundation under the QGF, in the stack prime 5 and composite 25 indicate a connection. In the fractal core stack we find in $D_{0}$ indications of a winding path along a continuous curve that at each prime interval finds a cusp of $\frac{n}{5}$. The “path along a continuous curve” must be true, because the prime after 23 is 29 and yields $\frac{223092870\times29}{6}=\frac{6469693230}{6}=1078282205\rightarrow\left\lfloor \frac{1078282205}{25}\right\rfloor =\frac{1}{5}$. 
-In stead the curve passes the composite $5\times5=25$ along the way, and $\frac{223092870\times25}{6}=\frac{5577321750}{6}=929553625\rightarrow\left\lfloor \frac{929553625}{25}\right\rfloor =0$, indicating a full cycle just occurred.
-This occurrence of some integer composite in this sequence can only be meaningful if the intermediate integer 24 has some profound reason not to appear on $D_{0}$ as the first next integer in line. Aside from the fact that division by 25 then would not yield an integer result, “24” would know neither decide not to be there because of that fact, as would $2,3,4,6,8,9,10,$ etc, no numerical consciousness present is the best guess. End of fun section.
-It does have one reason that is not immediately obvious but can be derived from the location of prime 23. Composite 24 appears to belong to $D_{1}$, above 23, but in fact it claims position at $\frac{24}{6}=4$, the 6th position of block number 4, $\frac{6}{9}block D$ on diagonal $D_{2}$, see figure \ref{fig:primenumberstackingthecore}.
-This condition of pattern was postulated in eq. [eq:block-stamp] and the primorial stack nails down the case for the fractal argument and might provide a pathway towards a closed formula for the number and location of primes $\prod\left(n\right)$.
-\subsection{The spectrum for the primorials}
-The primorial function is a product of primes, see table \ref{tab:primorialroot2approach} column $P_{n}\#=\{2,6,30,210,2310,\dots\}$, and those intermediate products have a spectrum, see figure \ref{fig:primorialspectrum}. The sets for $q=[2,6]$ are those residing on diagonal $D_{1}$, all the following lay on diagonal $D_{0}$ and those show a nice consistency in discrete cycles. 
-Primorial spectrum
-\begin{figure} %Primorial spectrum
-	\centering
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/primorialspectrum/IAS_QGF_Primorial_spectrum_n1}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/primorialspectrum/IAS_QGF_Primorial_spectrum_n2}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/primorialspectrum/IAS_QGF_Primorial_spectrum_n3}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/primorialspectrum/IAS_QGF_Primorial_spectrum_n4}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/primorialspectrum/IAS_QGF_Primorial_spectrum_n5}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/primorialspectrum/IAS_QGF_Primorial_spectrum_n6}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/primorialspectrum/IAS_QGF_Primorial_spectrum_n7}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/primorialspectrum/IAS_QGF_Primorial_spectrum_n8}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/primorialspectrum/IAS_QGF_Primorial_spectrum_n9}
-
-	\caption{Primorial spectrum}
-	\label{fig:primorialspectrum}
-\end{figure}
-However, from $\left(2\times3\right)\times5=30$ on, all following $P_{n}\#$ products are a factor of 10, and because the prime factors are odd, only the 4 spectra will be generated that end in $q=\left[10,30,70,90\right]$. 
-This does not take into account though, that these spectra, with exception of the first two, are the products of two orthogonal diagonals.
-\subsection{Factors on the orthogonal diagonal}
-To obtain the spectra of the factors on the orthogonal diagonal we use a simple quotient. Each factor on that diagonal is $\frac{P_{n}\#}{D_{1}}=\frac{1}{6}P_{n}\#$ which is a familiar pattern indicating proportionality with $\zeta\left(2\right)$ by $P_{n}\#\propto\pi^{2}$ as a function of area, and follows the pattern of expansion in figure \ref{fig:mbrangemonosurfacezetaequilibrium}. 
-By $\frac{P_{n}\#}{D_{1}}$ we find the spectra as shown in figure \ref{fig:primorialpnover6spectrum}. Depicted are the spectra of the first eight (8) $\frac{P_{n}\#}{D_{1}}=\frac{1}{6}P_{n}\#$ and for making the order clear, including the spectrum of $\frac{P_{9\rightarrow23}\#\times25}{D_{1}}$, found at position E1 in figure \ref{fig:primenumberstackingthecore}, the pole. 
-
-\begin{figure} %Primorial Pn over 6 spectrum
-	\centering
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/primorialpnover6spectrum/IAS_QGF_ps_50x50_set_q_005.00}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/primorialpnover6spectrum/IAS_QGF_ps_50x50_set_q_035.00}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/primorialpnover6spectrum/IAS_QGF_ps_50x50_set_q_385.00}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/primorialpnover6spectrum/IAS_QGF_ps_50x50_set_q_5005.00}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/primorialpnover6spectrum/IAS_QGF_ps_50x50_set_q_85085.00}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/primorialpnover6spectrum/IAS_QGF_ps_50x50_set_q_1616615.00}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/primorialpnover6spectrum/IAS_QGF_ps_50x50_set_q_37182145.00}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/primorialpnover6spectrum/IAS_QGF_ps_50x50_set_q_929553625.00}
-	\includegraphics[width=0.323\linewidth]{TeX_files/figures/primorialpnover6spectrum/IAS_QGF_ps_50x50_set_q_1078282205.00}
-	\caption{Primorial Pn over 6 spectrum}
-	\label{fig:primorialpnover6spectrum}
-\end{figure}
-\subsection{Equilibrium at the bow shock }
-In “QGF in its natural configuration” there was mention of a “repository of potential” needed for explaining the dynamic behavior we were about to invoke in describing dynamical behavior of the physical implementation of the QGF. 
-At this point we only have a first principle that might account for the emergence of a quantum harmonic oscillator in a complete convex set when the abstraction of the QGF is superimposed on that set. How does one account for a repository of potential that, by observation and experimentation, has real tactile properties, spatial and temporal qualities. 
-It is not sufficient to ‘declare’ such a space into existence and explain its properties in terms of (analogies to) the QGF.
-Wikipedia: Energy
-In physics, energy is the quantitative property that must be transferred to an object in order to perform work on, or to heat, the object. 
-Energy is a conserved quantity; the law of conservation of energy states that energy can be converted in form, but not created or destroyed. The SI unit of energy is the joule, which is the energy transferred to an object by the work of moving it a distance of 1 meter against a force of 1 newton.
-Spatial qualities are in fact non existent. The QGF models a dimensionless point that can neither expand nor collapse. But we observe both collapse and expansion at all conceivable scales, so how to account for spatial displacement if, as proposed, there are no such things as spatial qualities in the dimensionless point.
-There is no mystery here, looking out into the universe is receiving signals from times long gone. The M-brane mono surface stretches out in time, is in a excited state and is in a entropic process similar to a dampened oscillator eventually coming to absolute rest. 
-Yes, “absolute” in clear defiance of the zero point energy attributed to Heisenberg's uncertainty principle. The notion of what energy exactly is has a clear explanation under this framework. It is the nature of circumstances that led to the observation that energy evidently is conserved and must be some eternal quantity that can not be destroyed. The repository of potential that we occupy is structured such that observation must led to that conclusion. 
-Then what is it? The Planck constant represents the staccato transfer of potential from unity chord to unity chord at some point of equilibrium as if part of a zone of constant pressure in a shock wave. A continuous gradient of collapsing surface area.
-It is at the front of a shock wave that we envision the conditions that at first sight energy, and by extension information, is preserved. 
-The universe that we experience to be a spatial realm, expanding in time, is in fact an illusion of ever decreasing ‘surface area’. This surface area that we are part of close to atomic scale, has a cross section that stretches out from the Planck scale to the center of the great voids at universal scale. This thin layer of activity is the M-brane mono surface coming to rest by shifting potential from layer to layer, the absolute surface area of the bow shock reduces with the radius, and us observers are integral part of that surface. It is space that apparently expands in relation to that for the observer static surface area, but in fact is just an illusion caused by re-configuring potential. 
-Spatial qualities are an illusion of shifting potential traversing the zero dimensional point. This equilibrium at the bow shock is our universe, a phase transition akin to a boiling kettle of water, a constant $100\text{°}C$ until there is nothing to evaporate left. At which point the bow shock ran its course, Heisenberg's uncertainty principle is no more and the potential called “time” reduced to nothing. 
-Wikipedia: to interpret UN (the vibrational energy of N oscillators) not as a continuous, infinitely divisible quantity, but as a discrete quantity composed of an integral number of finite equal parts. Let us call each such part the energy element -- Planck, On the Law of Distribution of Energy in the Normal Spectrum
-\section{The size of the mathematical universe}
-Our mathematical universe, given the 8 units on $D_{0}$, has the definite size of $A=8\times8=64$. 
-Not every angle, line or pattern, no matter how appealing, has to have structural meaning in the context of this thesis. Humans are pattern seeking animals by evolutionary necessity and find patterns even where non exist.
-$D_{0}, D_{1}$ and $D_{2}$ represent areas by triangular projection. In the limit of the triangular projection we are left with a field of dimensionless points, a surface which only structure exists by the linear relation of the natural numbers, a line for short.
-In this context we are justified to interpret the sum of primes as a linear feature, one that exists on two diagonals. As shown in figure \ref{fig:midfieldradialconnections}, there exist a configuration at which those two diagonals line up, and in essence represent the diagonal $\overline{BHD}$ in figure \ref{fig:paircorrelationproportionalchord} at the point of equilibrium. In figure \ref{fig:mbrangemonosurfaceradiigroupIII}, line $\overline{AG}=\sqrt{2}$, the longest line in our universe is a diagonal of a square. All this we find sufficient corroboration to postulate the size of our (mathematical) universe. But then again, “64” is not that poetic standing there alongside “42”, no cult status just yet. So let us see what 64 has to offer, maybe a slice of history is possible. 
-Taken the sum of primes as line $\overline{AG}=\sqrt{2}$, the we find $A_{universe}=\left(\frac{100}{\sqrt{2}}\right)^{2}=5000$, and this provides us with a universal unit of area $A_{1}=\frac{1}{64}5000=78.125$, this all is a bit nondescript until we unlock some beautiful relation and take some time to ponder on the following.
+The prime number ‘5’ takes a pivotal role and presents itself in eighth identities, one in its original role as the prime number 5, and then consecutive as the multiples $5\times5=25,5\times7=35,5\times11=55,5\times13=65,5\times17=85,5\times19=95,5\times23=115$
+Also we see 5 extra identities for prime 7, of which $7\times5=35$ is just the same as $5\times7=35$, further $7\times11=77,7\times13=91,7\times17=119$ complete the range of composites for this section.
+Prime numbers triangular core set 
+The prime distribution for the triangular plane starts with the stacking of the familiar triangular plane $\frac{6}{9}$ occupied cells along the orthogonal diagonal, see figure \ref{fig:primenumberstackingthecore}. 
+stacking the core
 \begin{figure}
 	\centering
-	\includegraphics[width=0.7\linewidth]{TeX_files/figures/IAS_QGF_prime_QofC}
-	\caption{QGF Solution}
-	\label{fig:qgfsolution}
+	\includegraphics[width=0.7\linewidth]{TeX_files/figures/IAS_QGF_prime_stretching_full_stack}
+	\caption{Stacking the core}
+	\label{fig:primenumberstackingthecore}
 \end{figure}
 
+For the configuration inside the pole 4 such $\frac{6}{3\times3}=\frac{6}{9}$ blocks affected area, labeled A to D are stacked along the diagonal. The total affected area $A_{AD}=\frac{4\times\frac{6}{9}}{64}=\frac{1}{24}$. Each $\frac{6}{3\times3}=\frac{6}{9} block$ shows a upper right value that is there as chain link to the left lower cell of the following block, indicating the chain along the diagonal. 
+Thus a diagonal of 7 primes plus the initial lower left 1 is formed summing up to $1+5+7+11+13+17+19+23=96$. The total of primes in this $8\times8=64$ configuration sum op to 100 (excluding the lower left 1), including primes 2 and 3 not on the orthogonal diagonal. This gives a $\frac{96}{100}$ ratio that we register as the primorial delta $P\Delta=\frac{24}{25}$.
+The pattern follows figure \ref{fig:projectionplaneregression} in its stacking of affected area, 
+\begin{itemize}
+	\item $\left\{ \left[1\right],\left[2,3\right],\left[4,5,6\right]\right\} $
+	\item $\left\{ \left[7\right],\left[8,9\right],\left[10,11,12\right]\right\} $
+	\item $\left\{ \left[13\right],\left[14,15\right],\left[16,17,18\right]\right\} $
+	\item $\left\{ \left[19\right],\left[20,21\right],\left[22,23,24\right]\right\}$
+\end{itemize}
+and causes the primes $\left\{ 5,7,11,13,17,19,23\right\}$  to line up along the diagonal.
+In the next image, \ref{fig:primenumberorthogonalsuccession}, on the left the ordening of the zeta zeros is superimposed on the triangular plane. On the right we find numerically a bad fit for the stack of primes to the zeta zero indices, however, the affected area did not change, merely a swapping of square units occurred .
+Orthogonal succession
+\begin{figure}
+	\centering
+	\includegraphics[width=0.7\linewidth]{TeX_files/figures/IAS_QGF_prime_stretching_8x8_plane}
+	\caption{Orthogonal succession}
+	\label{fig:primenumberorthogonalsuccession}
+\end{figure}
+
+The zeta zeros are projected in their ‘natural’ n-gon position. The columns are numbered according to the n-gon diagonals and therefor map the zeta groups to individual natural numbers. The prime numbers in the index row below (shaded yellow) do not line up to the superimposed stack of primes. The index row is there to indicate the zeta groupings and have no direct relation to the stack of primes.
+We find the relation in the fractal argument for zeta, see section \ref{sec:The-fractal-argument-for-zeta}. The fractal stack , see figure \ref{fig:orthogonalfractalstackzeta} does project the zeros conform figure \ref{fig:primenumberstackingthecore} and as such matches the indices of specific zeta zero to either a prime number or composite without obvious relation to the associated n-gon. e.g. $z13\in\left\{ z11,z12,z13,z14,z15\right\} \rightarrow5-gon$. Notice that top right $z22,z24\thinspace and\thinspace z25$ project outside the $8\times8$ grid. Further notice that the accommodation for completing the diagonal requires expansion of the $6\times6$ grid by a factor $\frac{64}{36}=P\Delta\times1.6$. Equation [eq:surface-2-area-ratio] in relation to the hexagonal equilibrium indicates how the golden ratio appears in the root of curvature, and the curvature along lines of sight postulated in section \ref{subsec:Necessarily-convex}. 
+Orthogonal fractal stack zeta
+\begin{figure}
+	\centering
+	\includegraphics[width=0.4\linewidth]{TeX_files/figures/IAS_QGF_prime_stretching_8x8_fractal_stack_zeta}
+	\caption{Orthogonal fractal stack zeta}
+	\label{fig:orthogonalfractalstackzeta}
+\end{figure}
+
+The consequence of the stacking is a numerical additive sequence visiting primes and composites on the diagonal $1+4+2+4+2+4+2,\dots, \left\{ 1,5,7,11,13,17,19,23,\left(25\right)\dots\right\}$ , see equation [eq:stack-additive-sequence], indicated are the composites $\left(n\right)$ and how they break down.
 \begin{equation}
 \begin{split}
-\circ A_{5}	&=\pi5^{2}=78.53981634\\
-\diamond A_{4}	&=\left(2.5^{2}\sqrt{2}\right)^{2}=78.125\\
-\frac{\circ A_{5}}{\diamond A_{4}}	&=\looparrowright^{2}
+1\Delta5	&=4\rightarrow2=5\Delta7\\
+7\Delta11	&=4\rightarrow2=11\Delta13\\
+13\Delta17	&=4\rightarrow2=17\Delta19\\
+19\Delta23	&=4\rightarrow2=23\Delta\left(25\right)\rightarrow\left(5^{2}=25\right)\\
+\left(25\right)\Delta29	&=4\rightarrow2=29\Delta31\\
+31\Delta\left(35\right)	&=4\rightarrow2=\left(35\right)\Delta37\rightarrow\left(7\times5=35\right)
 \end{split}
+\label{eq:stack-additive-sequence}
 \end{equation}
+The initial $\frac{6}{9}block=A\begin{Bmatrix}4\\
+2 & 5\\
+1 & 3 & 6
+\end{Bmatrix}$ structure is replicated with each iteration, giving the pattern of (combinations of) numbers each cell can hold.
+\begin{equation}
+\begin{split}
+\begin{Bmatrix}4\\
+2 & 5\\
+1 & 3 & 6
+\end{Bmatrix}	&\rightarrow\begin{Bmatrix}2\\
+1 & \bigstar\\
+\bigstar & 1 & 2
+\end{Bmatrix}\rightarrow\begin{Bmatrix}2 &  & 0\\
+\bigstar & 0\\
+0 & \bigstar & 2
+\end{Bmatrix}\rightarrow\begin{Bmatrix}\bigstar\\
+1 & 0\\
+0 & 1 & \bigstar
+\end{Bmatrix} \\
+\begin{Bmatrix}+3\\
++1 & +4\\
+1 & +2 & +5
+\end{Bmatrix}	&\rightarrow\begin{Bmatrix}even\\
+even & odd\\
+odd & odd & even
+\end{Bmatrix}\rightarrow\begin{Bmatrix}\left(2\times e\right)\\
+\left(2\times e\right) & \left(o\times o\right)\\
+o & \left(3\times o\right) & \left(2\times o\right)
+\end{Bmatrix} \\
+\begin{Bmatrix}D_{2}\\
+D_{1} & D_{0}\\
+D_{0} & D_{1} & D_{2}
+\end{Bmatrix}	&\rightarrow\begin{cases}
+p_{n}\left(<5\right)\cap D_{0}=\emptyset & \rightarrow\{1+|4,2,4,2,\dots\}\\
+p_{n}\left(2\wedge3\right)\cap D_{1}=\emptyset & \rightarrow\{2+|1,5,1,5,\dots\}\\
+p_{n}\left(2\veebar3\right)\cap D_{2}=\emptyset & \rightarrow\{4+|2,4,2,4,\dots\}
+\end{cases}
+\end{split}
+\label{eq:block-stamp}
+\end{equation}
+All $n\in\mathbb{N}$ are represented in the stack therefore the clear areas in figure \ref{fig:orthogonalfractalstackzeta} is either compressed into the diagonal stack, or irrelevant. 
+\section{The size of the plane}
+
+The diagonal sets the size of the triangular plane at $A_{\triangle}=8\times8=64$, this gives us a measure for the size of the diagonal $d_{p}=\sqrt{64}\sqrt{2}=\sqrt{128}$, there is however another measure that we can follow. The sum of the values on the diagonal is $d_{p}=96$ or $12\times8$, the proportional area of a square with a diagonal $d_{p}=96\rightarrow A_{prop}=\left(96\sqrt{2}^{\thinspace-1}\right)^{2}=4608$. The ratio between both areas is $A_{r}=\frac{A_{prop}}{A_{\triangle}}=\frac{4608}{64}=72$ or $\frac{4608}{360}=12.8=\frac{80}{2.5^{2}}$ and $\frac{64}{360}=\frac{P\Delta}{2.5^{2}}=0.16\times P\Delta$ and thus of relevance for this model.
+Figure \ref{fig:orthogonaldiagonalascircumference} projects the sum of the first 9 primes on a circumference of 100 units. The x-axis is subdivided in units of $\frac{1}{2.5^{2}}=\frac{16}{100}$ conform the QGF standard for $n\in\mathbb{N}\propto n\frac{4}{25}$. 
+Orthogonal diagonal as circumference
+\begin{figure}
+	\centering
+	\includegraphics[width=0.7\linewidth]{TeX_files/figures/IAS_QGF_prime_stretching_spiral}
+	\caption{Orthogonal diagonal as circumference}
+	\label{fig:orthogonaldiagonalascircumference}
+\end{figure}
+
+The sectors are delimited by the 9 primes, labeled $(+2,+3,+5, +7,+11,+13,$$ +17,+19,+23)$. The circumference is subdivided in units of arc $U_{arc}=\frac{1}{50}360{^\circ}=7.2{^\circ}$, derived from the spread of prime 2. 
+By applying $U_{arc}$ the diagonal of 100 units is stretched over a Archimedes spiral\footnote{\href{https://en.wikipedia.org/wiki/Archimedeanspiral}{wikipedia: Archimedes spiral}} of $720{^\circ}$. In total 115 points are projected because $5\times23=115$ concludes the 38 unit orthogonal diagonal. 
+
+Within the $8 \times 8$ prime grid, the symmetry of the diagonal projection locks directly onto the hexagonal contraction ratio $P_{\Delta} = \frac{96}{100} = 0.96$, reinforcing the discrete boundaries of the Quadrature Geometric Frame without relying on external transcendental constants.\footnote{An exploratory numerical note from the original 2020 draft observed secondary angular coincidences near $828^\circ$ and approximate ratios involving Euler's number $e$; these are preserved in the unedited 2020 archive for completeness, though they are not required for the core QGF lattice derivation.}
+
+Back to figure \ref{fig:orthogonaldiagonalascircumference}, the inner arc labeled “$8\times8$ orthogonal diagonal” indicates the part of the spiral that defines the pole section. It covers x=0 to x=-4 , $\left(25\times-0.16=-4\right)$ radial units of $\frac{1}{2.5^{2}}$. This $180{^\circ}$ of arc holds the 9 primes under 25, $\left(2,3,5,7,11,13,17,19,23\right)$, see figure \ref{fig:primenumberstackingthecore}, pole section A1 to D25. 
+The outer arc labeled “$38\times38$ orthogonal diagonal” continues on to $108\text{°}$ for a total of $180{^\circ}+108{^\circ}=288{^\circ}$, covering the remainder of the stack E25 to T115. 
+The pole terminating at $180\text{°}$ is significant because $\frac{288\text{°}}{180\text{°}}=1.6\text{°}\rightarrow10\times\frac{1}{2.5^{2}}=\frac{1}{10}$ . By the factor $U_{arc}$ the radius gets stretched a factor 7.2, each 5 point displacement along the radius represents $5nU_{arc}=n\frac{360{^\circ}}{10}$, the model integrates the base 10 and 60 number system.
+\section{Spectrum}
+\subsection{Prime edges, vertices and 10}
+The minimum increment $U_{arc}=\frac{1}{50}360{^\circ}=7.2{^\circ}$, and $5U_{arc}=\frac{1}{10}360{^\circ}=36{^\circ}$ indicates there are 10 radii available for any distinct arithmetic sequence $n\left(x\times U_{arc}\right)$ to project on.
+This aspect causes a skeletal structure of five radii ($36\text{°}$ stretched to $72\text{°}$) where multiples of 5 land on. The radial distance between each projection is forced by $U_{arc}\times5=\frac{360\text{°}}{10}$, it takes 50 steps on the x-axis to project a full $360\text{°}$ further, this makes the radial distance a consistent $50\times U_{arc}=8$ and the spiral Archimedean. 
+Figure \ref{fig:orthogonaldiagonalascircumference} plots the complete stack A to T , see figure \ref{fig:primenumberstackingthecore}, as continuous succession of $\angle n=\left(n\times U_{arc}\right)\thinspace mod\thinspace360$. In bold face, indicated by the black diamond, the composites $25 , 35, 55, 65, 85, 95\, and\, 115$ project on 5 radii at $72\text{°}$ interval. 
+All values on the x-axis with an interval of 50 units project on the same radial, e.g. $180\text{°}=\left\{  0,25,75,125,175,\dots\right\} , 64.8\text{°}=\left\{ 0,9,59,109,159.\dots\right\}$  and $54.72\text{°}=\left\{ 0,7.6,57.6,107.6,157.6,\dots\right\}$ . 
+Projecting the stack
+\begin{figure}
+
+	\includegraphics[width=0.7\linewidth]{TeX_files/figures/IAS_QGF_prime_spiral_project_stack}
+	\caption{Projecting the stack}
+	\label{fig:projectingthestack}
+\end{figure}
+
+Figure \ref{fig:stackrhytmintheplane} shows the effect of plotting this sequence $n\left(x\times U_{arc}\right)$ on a 2-dimensional plane. When p=5 we find that all intersections represent integer angles and that each fifth value is either $\left(180\text{°}\rightarrow360\text{°}\right)$ or $\left(0\text{°}\rightarrow720\text{°}\right)$. With n=10 the same applies but consequently each fifth iteration projects at $\left(0\text{°}\rightarrow720\text{°}\right)$. 
+Stack rhythm in the plane
+\begin{figure}
+	\centering
+	\includegraphics[width=0.7\linewidth]{TeX_files/figures/IAS_QGF_Primorial_spectrum_4_frames}
+	\caption{Stack rhythm in the plane}
+	\label{fig:stackrhytmintheplane}
+\end{figure}
+
+Application of any other value preserves an integer angle for the fifth iteration because it will contain some factor of prime 5. The pattern for sums of five do not simply repeat. As seen in figure \ref{fig:stackrhytmintheplane} the values 5, 10, 25 and 50 generate distinct patterns. These patterns are the analogue of strange attractors in the QGF, the intermediate values vary considerably. 
+Figure \ref{fig:stackrhytmintheplane} depicts the two dimensional plot for the primes 7 and 11. 
+Prime rhythm in the plane
+\begin{figure}
+	\centering
+	\includegraphics[width=0.7\linewidth]{TeX_files/figures/IAS_QGF_Primorial_spectrum_p7_vs_p11}
+	\caption{Prime rhythm in the plane}
+	\label{fig:primerhytmintheplane}
+\end{figure}
+
+The result as seen in figure \ref{fig:orthogonaldiagonalascircumference} is that in the limit all prime numbers combined address the whole continuum $\frac{n\times7.2\text{°}}{7.2\text{°}}=n on \frac{7.2\text{°}}{720\text{°}}=\frac{1}{100}$ part of the circumference or simply put the surface collapses to $\frac{8\times8}{100}=0.64\propto\frac{50\times50}{100}=25$,the pole, or more illustrative perhaps, that simple beginnings at figure \ref{fig:primenumberstackingthecore} at the start of the orthogonal diagonal, n=1. 
