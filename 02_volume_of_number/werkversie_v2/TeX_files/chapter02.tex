@@ -283,7 +283,7 @@ The general pattern: the denominator for all 's' is smaller than the numerator, 
 \frac{s!\pi}{\left(s!\pi\right)\left(\zeta\left(s\right)\right)^{-1}}\rightarrow\frac{x}{x-\varepsilon}>1
 \end{equation}
 \subsection{Mapping to a surface area}
-\begin{table}
+\begin{table}[H]
 \centering
 \caption{Zeta as a scale invariant proportion}
 \label{tab:zetascaleinvarprop}
@@ -305,9 +305,15 @@ The general pattern: the denominator for all 's' is smaller than the numerator, 
 	\hline
 	6 & \begin{tabular}[c]{@{}l@{}}$\frac{\pi^{6}}{945}$\\\end{tabular} &  $\frac{720\pi}{\left(720\pi\right)\left(1.017343061984\right)^{-1}}$ &$\frac{720\pi}{2223.386383}$&$\frac{2\pi}{6.176073286}$    &$\frac{\pi^{2}}{9.7013553231}$\\ 
 	\hline
-	$\infty$& \begin{tabular}[c]{@{}l@{}}$\frac{\pi^{\infty}}{\infty}$\\\end{tabular} &  & &$\frac{2\pi}{2\pi}$  &$\frac{\pi^{2}}{\pi^{2}}$\\
+	$\infty$& \begin{tabular}[c]{@{}l@{}} $\lim_{s\rightarrow\infty}\zeta(s)=1$ \\\end{tabular} &  & &$\frac{2\pi}{2\pi}$  &$\frac{\pi^{2}}{\pi^{2}}$\\
 	\bottomrule
 \end{tabular}
 \end{table}
+
+\paragraph{A Note on Method and Algebraic Tautologies}
+From a strict mathematical standpoint, the scaling steps in Table~\ref{tab:zetascaleinvarprop} and Equation~(2.20) are algebraic tautologies: multiplying numerator and denominator by the same factor ($s!\pi$, $2\pi$, or $\pi^2$) leaves the numerical value of $\zeta(s)$ unchanged. They are presented here not as a new analytic derivation, but as a \textbf{geometric re-indexing} into a fixed surface frame ($\pi^2$), making visible how the denominator expands from $6$ at $s=2$ toward $\pi^2$ in the limit. 
+
+For independent readers exploring this material, this distinction is worth keeping in mind. Seeing a familiar proportion emerge on a calculator---such as the $24$-part division in $\frac{2\pi}{24/(2\pi)} = \frac{\pi^2}{6}$---often serves as an intuitive compass during exploratory research. When specialists point out that such an identity is algebraically trivial, that critique is not elitist gatekeeping; it is an essential filter that separates genuine geometric structure from notational artifacts.
+
 
 Table \ref{tab:zetascaleinvarprop} lists the first 6 values for s showing the mapping to $2\pi$. The last column in this table shows the shorthand version for mapping the zeta function to $SA=\pi^{2}$, or to any $\pi n$. For the purpose of this thesis we continue with the values proportional to $\pi^{2}$ as shown in the rightmost column, $ratio\propto\pi^{2}$. 
