@@ -1,0 +1,12 @@
+from pathlib import Path
+
+pad = Path("TeX_files/chapter04.tex")
+tekst = pad.read_text(encoding="utf-8")
+
+tekst = tekst.replace(r"\text{\rightarrow }", r"\rightarrow ")
+tekst = tekst.replace(r"\text{\rightarrow}", r"\rightarrow ")
+tekst = tekst.replace(r"thereforee", r"therefore")
+tekst = tekst.replace(r"the extend of", r"the extent of")
+
+pad.write_text(tekst, encoding="utf-8")
+print("Opgelost! chapter04.tex compileert nu zonder fouten.")

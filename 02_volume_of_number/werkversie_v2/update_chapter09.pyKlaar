@@ -1,0 +1,50 @@
+from pathlib import Path
+
+pad = Path("TeX_files/chapter09.tex")
+regels = pad.read_text(encoding="utf-8").splitlines()
+
+losse_koppen = {
+    "Spectrum core orthogonal diagonal",
+    "Spectrum composite stack links",
+    "Primorial spectrum",
+}
+
+nieuwe_regels = []
+for r in regels:
+    if r.strip() in losse_koppen:
+        continue
+
+    # 1. Wiskundige & modulo-notatie rechtzetten
+    r = r.replace(r"\thinspace mod\thinspace", r" \bmod ")
+    r = r.replace(r"D_{1}=2\times3=6 and D_{0}=5\times P_{n>5}\#...=n\rightarrow D_{0} \bmod 5=0.",
+                  r"D_{1}=2\times3=6$ and $D_{0}=5\times P_{n>5}\#\dots=n\rightarrow D_{0} \bmod 5=0$.")
+    r = r.replace(r"\left\lfloor \frac{1078282205}{25}\right\rfloor =\frac{1}{5}",
+                  r"\operatorname{frac}\!\left(\frac{1078282205}{25}\right)=\frac{1}{5}")
+    r = r.replace(r"\left\lfloor \frac{929553625}{25}\right\rfloor =0",
+                  r"\operatorname{frac}\!\left(\frac{929553625}{25}\right)=0")
+    r = r.replace(r"\prod\left(n\right)", r"\pi(n)")
+
+    # 2. Verwijzing naar Section 7.3 netjes maken
+    r = r.replace(r"In “QGF in its natural configuration” there was mention",
+                  r"In Section~7.3 (``The natural state as repository of potential''), we noted")
+
+    # 3. Taal- en spelfoutjes
+    r = r.replace("a 8-fold increase", "an 8-fold increase")
+    r = r.replace("Where ever the color", "Wherever the color")
+    r = r.replace("is presents in all spectra", "is present in all spectra")
+    r = r.replace(r"sequence of eighth $\frac{6}{9}block$", r"sequence of eight $\frac{6}{9}$-blocks")
+    r = r.replace("A sub sequential repetition", "A subsequent repetition")
+    r = r.replace("non of its neighbors", "none of its neighbors")
+    r = r.replace("In stead the curve", "Instead, the curve")
+    r = r.replace("in a excited state", "in an excited state")
+    r = r.replace("in a entropic process", "in an entropic process")
+    r = r.replace("can not be destroyed", "cannot be destroyed")
+    r = r.replace("observation must led to that conclusion", "observation must lead to that conclusion")
+    r = r.replace("where non exist.", "where none exist.")
+    r = r.replace("there exist a configuration", "there exists a configuration")
+    r = r.replace("the we find $A_{universe}", "then we find $A_{universe}")
+
+    nieuwe_regels.append(r)
+
+pad.write_text("\n".join(nieuwe_regels) + "\n", encoding="utf-8")
+print("Klaar! chapter09.tex (inclusief Epiloog) is volledig bijgewerkt.")

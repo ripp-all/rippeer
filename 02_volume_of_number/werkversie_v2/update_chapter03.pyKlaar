@@ -1,0 +1,60 @@
+from pathlib import Path
+
+pad = Path("TeX_files/chapter03.tex")
+tekst = pad.read_text(encoding="utf-8")
+
+vervangingen = [
+    # 1. Productgrens in vergelijking (3.1) en (3.3)
+    (r"P_{n}\#=\prod_{k=1}^{n}P_{k}=2\times3\times5\times7\times\dots\in\mathbb{N}",
+     r"P_{n}\#=\prod_{k=1}^{n}P_{k}=2\times3\times5\times7\times\dots\times P_n \in\mathbb{N}"),
+    (r"\sum_{n}^{\infty}n^{-s}=\prod_{p}^{\infty}\left(1-p^{-s}\right)^{-1}",
+     r"\sum_{n=1}^{\infty}n^{-s}=\prod_{p \in \mathbb{P}}\left(1-p^{-s}\right)^{-1}"),
+
+    # 2. Limietvergelijking na Tabel 3.1 eerlijk als 4-decimalen resonantie neerzetten
+    (r"The primorial delta $\Delta P_{s}$ is the discrepancy between $\left(\sqrt{2}\right)^{-1}$ and the limit of $P_{s}$ which has a closed form $\sqrt{\frac{2\pi}{2.5^{2}}}$ : ",
+     r"The primorial delta $\Delta P_{s}$ measures the relative discrepancy between $\left(\sqrt{2}\right)^{-1}$ and the partial sum $P_{s}$, converging to a value closely approximated to four decimal places by $\sqrt{\frac{2\pi}{2.5^{2}}}$:"),
+    (r"\underset{n\rightarrow\infty}{lim}&\,\Delta P_{s}=\frac{\left(\sqrt{2}\right)^{-1}}{P_{s}}=\sqrt{\frac{2\pi}{2.5^{2}}}\simeq1.00265131\dots\in\mathbb{R}",
+     r"\lim_{n\rightarrow\infty}\,\Delta P_{s}=\frac{\left(\sqrt{2}\right)^{-1}}{P_{s}} \approx 1.002660989\dots \approx \sqrt{\frac{2\pi}{2.5^{2}}}\simeq1.002651310\dots\in\mathbb{R}"),
+
+    # 3. Mapping Q <-> R zuiver formuleren (zonder verzamelingen-gelijkheid Q = R te suggereren)
+    (r"The quadrature constant $\looparrowright$ indicates that a one to one correspondence exist between the Rational numbers $\mathbb{Q}$, and Real numbers $\mathbb{R}$ such that: ",
+     r"Within the Quadrature Geometric Frame, the constant $\looparrowright$ defines a bijective scaling projection between the Rational grid $\mathbb{Q}$ and its circular image set $\looparrowright\mathbb{Q} \subset \mathbb{R}$ such that:"),
+    (r"\mathbb{Q}\looparrowright=\mathbb{R}\leftrightarrow\frac{\mathbb{R}}{\looparrowright}=\mathbb{Q}",
+     r"q \in \mathbb{Q} \;\xleftrightarrow{\;\times \looparrowright\;}\; x = q\looparrowright \in \looparrowright\mathbb{Q} \subset \mathbb{R}"),
+    (r"\left(\forall x\in\mathbb{R}\right)\left(\exists!q\in\mathbb{Q}\right)\left(x\left(\looparrowright\right)^{-1}=q\right)",
+     r"\left(\forall x\in\looparrowright\mathbb{Q}\right)\left(\exists!q\in\mathbb{Q}\right)\left(x\left(\looparrowright\right)^{-1}=q\right)"),
+    (r"Apparently distinct rational inputs map to distinct irrational outputs because intrinsically $\mathbb{Q}\equiv\mathbb{R}$.",
+     r"Apparently distinct rational inputs map to distinct transcendental outputs because, under this projective framing, the discrete grid $\mathbb{Q}$ and its circular horizon $\looparrowright\mathbb{Q}$ are projectively equivalent."),
+    (r"Assuming the hypothesis correct this is expressed by  \n\\begin{equation}\n\\mathbb{Q}\\looparrowright=\\mathbb{R}\\leftrightarrow\\frac{\\mathbb{R}}{\\looparrowright}=\\mathbb{Q}\n\\end{equation}",
+     r"Under this geometric framing, the correspondence is expressed by:\n\\begin{equation}\nq \\in \\mathbb{Q} \\;\\xleftrightarrow{\\;\\times \\looparrowright\\;}\\; x = q\\looparrowright \\in \\looparrowright\\mathbb{Q}\n\\end{equation}"),
+
+    # 4. Zelfverklarende captions voor Figure 3.1, 3.2 en 3.3
+    (r"\caption{Quadrature constant - leap}",
+     r"\caption{Quadrature constant leap: scaling a rational coordinate $q \in \mathbb{Q}$ by $\looparrowright = \frac{2\pi}{2.5^2}$ bridges the discrete pole $2.5^2$ directly onto the circular horizon $2\pi$.}"),
+    (r"\caption{Quadrature continuum}",
+     r"\caption{Quadrature continuum (not to scale): radial rays project angles from the inner rational reference circle ($r = \looparrowright^{-1}$, circumference $6.25$) onto the outer unit circle ($r = 1$, circumference $2\pi$).}"),
+    (r"\caption{Quadrature reference frame}",
+     r"\caption{Quadrature reference frame constructed with compass and unmarked straightedge: starting from unit segment $5$, nested \textit{Vesica Piscis} arcs locate $E = 2.5$ and $F = 2.5^2 = 6.25$, defining a rotated square of exact area $A_{\square} = 78.125$ alongside the circle of area $A_{\circ} = 25\pi$.}"),
+
+    # 5. Kleine taal- en spelfoutjes
+    (r"up til $P_{n}$", r"up to $P_{n}$"),
+    (r"step wise", r"stepwise"),
+    (r"between a upper and lower bound", r"between an upper and a lower bound"),
+    (r"between a lower and a upper bound", r"between a lower and an upper bound"),
+    (r"leap frogging", r"leapfrogging"),
+    (r"a intimate", r"an intimate"),
+    (r"There exist a observational limit at radius $2\pi$ which transforms any discrete interval in what seems",
+     r"There exists an observational limit at radius $2\pi$ which transforms any discrete interval into what seems"),
+    (r"in which the equality exist.", r"in which the equality holds."),
+    (r"wich makes the pole", r"which makes the pole"),
+    (r"this hypothesys.", r"this hypothesis."),
+]
+
+for oud, nieuw in vervangingen:
+    if oud in tekst:
+        tekst = tekst.replace(oud, nieuw)
+    else:
+        print(f"Let op, niet gevonden: {oud[:45]}...")
+
+pad.write_text(tekst, encoding="utf-8")
+print("Klaar! chapter03.tex is bijgewerkt.")

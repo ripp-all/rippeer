@@ -1,0 +1,54 @@
+
+from pathlib import Path
+
+pad = Path("TeX_files/chapter08.tex")
+tekst = pad.read_text(encoding="utf-8")
+
+vervangingen = [
+    # 1. Gebroken referenties & verkeerd figuurnummer herstellen
+    (r"section \ref{sec:The-fractal-argument-for-zeta}", r"Section~4.8"),
+    (r"Equation [eq:surface-2-area-ratio]", r"Equation~\eqref{eq:surface-2-area-beauty}"),
+    (r"Figure \ref{fig:stackrhytmintheplane} depicts the two dimensional plot for the primes 7 and 11.",
+     r"Figure~\ref{fig:primerhytmintheplane} depicts the two-dimensional plot for the primes $7$ and $11$."),
+    (r"\begin{figure}\n\n\t\includegraphics[width=0.7\linewidth]{TeX_files/figures/IAS_QGF_prime_spiral_project_stack}",
+     r"\begin{figure}\n\t\centering\n\t\includegraphics[width=0.7\linewidth]{TeX_files/figures/IAS_QGF_prime_spiral_project_stack}"),
+
+    # 2. Losse dubbele kopregels boven de figuren verwijderen
+    (r"Prime numbers triangular core set \nThe prime distribution", r"The prime distribution"),
+    (r"stacking the core\n\begin{figure}", r"\begin{figure}"),
+    (r"Orthogonal succession\n\begin{figure}", r"\begin{figure}"),
+    (r"Orthogonal fractal stack zeta\n\begin{figure}", r"\begin{figure}"),
+    (r"Orthogonal diagonal as circumference\n\begin{figure}", r"\begin{figure}"),
+    (r"Projecting the stack\n\begin{figure}", r"\begin{figure}"),
+    (r"Stack rhythm in the plane\n\begin{figure}", r"\begin{figure}"),
+    (r"Prime rhythm in the plane\n\begin{figure}", r"\begin{figure}"),
+
+    # 3. Reken- en eenheidsnotatie scherpstellen (§8.2 en §8.3.1)
+    (r"\frac{288\text{°}}{180\text{°}}=1.6\text{°}\rightarrow10\times\frac{1}{2.5^{2}}=\frac{1}{10}",
+     r"\frac{288^\circ}{180^\circ}=1.6=10\times\frac{1}{2.5^{2}}"),
+    (r"this makes the radial distance a consistent $50\times U_{arc}=8$",
+     r"this yields a radial spacing of $50 \times 0.16 = 8$ lattice units per $50 \times U_{arc} = 360^\circ$ turn"),
+    (r"\thinspace mod\thinspace360", r"\bmod 360"),
+
+    # 4. Taal- en spelfoutjes
+    (r"presents itself in eighth identities", r"presents itself in eight identities"),
+    (r"shows a upper right value", r"shows an upper right value"),
+    (r"configuration sum op to 100", r"configuration sum up to 100"),
+    (r"on the left the ordening of", r"on the left the ordering of"),
+    (r"and therefor map the zeta", r"and therefore map the zeta"),
+    (r"stretched over a Archimedes spiral\footnote{\href{https://wikipedia.org}{wikipedia: Archimedes spiral}}",
+     r"stretched over an Archimedean spiral\footnote{\href{https://wikipedia.org}{Wikipedia: Archimedean spiral}}"),
+    (r"clear areas in figure \ref{fig:orthogonalfractalstackzeta} is either",
+     r"clear areas in Figure~\ref{fig:orthogonalfractalstackzeta} are either"),
+    (r"The pattern for sums of five do not simply repeat.",
+     r"The pattern for multiples of five does not simply repeat."),
+]
+
+for oud, nieuw in vervangingen:
+    if oud in tekst:
+        tekst = tekst.replace(oud, nieuw)
+    else:
+        print(f"Let op, niet gevonden: {oud[:45]}...")
+
+pad.write_text(tekst, encoding="utf-8")
+print("Klaar! chapter08.tex is bijgewerkt.")

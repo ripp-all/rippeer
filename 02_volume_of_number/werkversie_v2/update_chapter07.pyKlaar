@@ -1,0 +1,70 @@
+from pathlib import Path
+
+pad = Path("TeX_files/chapter07.tex")
+tekst = pad.read_text(encoding="utf-8")
+
+vervangingen = [
+    # 1. Teken- en rekenfoutjes rechtzetten
+    (r"A_{\triangle}&=\frac{T_{n}}{n^{2}}=\frac{54}{100}=\frac{54}{10}=5.4\\",
+     r"A_{\triangle}&=\frac{T_{n}}{n^{2}}=0.54\\"),
+    (r"T_{n}	&=10\times5.4=54",
+     r"T_{n}	&=100\times0.54=54"),
+    (r"=\left(-0.5989176875,1.037355864\right)",
+     r"=\left(-0.5989176875,-1.037355864\right)"),
+
+    # 2. Wiskundige functies en SI-eenheden opschonen
+    (r"sin\left(", r"\sin\left("),
+    (r"cos\left(", r"\cos\left("),
+    (r"tan^{-1}\left(", r"\arctan\left("),
+    (r"\sum_{\rho}Li\left(x^{\rho}\right)", r"\sum_{\rho}\operatorname{Li}\left(x^{\rho}\right)"),
+    (r"1000$m^3$", r"$1{,}000\;\mathrm{m}^3$"),
+
+    # 3. Losse dubbele kopregels boven/onder figuren weghalen
+    (r"Zeta zero modulus as proportional chord \n\begin{figure}", r"\begin{figure}"),
+    (r"Interlaced zeta zeros\nThe progression of the levels", r"The progression of the levels"),
+
+    # 4. Zelfverklarende captions voor de figuren in Hoofdstuk 7
+    (r"\caption{Quadrature Geometric Framework}",
+     r"\caption{The Quadrature Geometric Framework (QGF): nested $n$-gon chords ($n=1\dots 10$) bounded by the rational pole at $2.5^2 = 6.25$ (blue) and the circular pole at $2\pi$ (red), with the orthogonal limit chord at $x=\infty$ of length $2\pi$.}"),
+    (r"\caption{QGF natural state}",
+     r"\caption{QGF natural state: all $n$-gon chords ($n > 6$) project into the harmonic compression zone $x \in [6, 2\pi]$ under $60^\circ$, bounded above by the limiting chord height $2\pi$.}"),
+    (r"\caption{QGF natural state normalized pole}",
+     r"\caption{Normalized QGF pole view (magnified): scaling by $2.5^2$ maps the rational pole to $1$ and the circular horizon to $\looparrowright = \frac{2\pi}{2.5^2}$, defining the harmonic interval $[1, \looparrowright]$.}"),
+    (r"\caption{Pair correlation proportional chord}",
+     r"\caption{Geometric representation of the Montgomery--Dyson pair-correlation function $P_{\text{cor}} = 1 - \left(\frac{\sin(\pi x)}{\pi x}\right)^2$ evaluated at the hexagonal equilibrium limit $\rho_{\infty} = \frac{\pi}{3}$.}"),
+    (r"\caption{Decent for Zeta N}", r"\caption{Descent of normalized chord bounds for groups of $n$ zeta zeros.}"),
+    (r"\caption{Decent for levels}", r"\caption{Descent of normalized chord bounds across consecutive triangular levels $L_0 \dots L_4$.}"),
+
+    # 5. Taal- en interpunctiepuntjes
+    (r"The QGF (figure \ref{fig:quadraturegeometricframework} has a pole",
+     r"The QGF (Figure~\ref{fig:quadraturegeometricframework}) has a pole"),
+    (r"a absolute coordinate", r"an absolute coordinate"),
+    (r"for a n-gon", r"for an $n$-gon"),
+    (r"therefor we assume", r"therefore we assume"),
+    (r"zeta zero's", r"zeta zeros"),
+    (r"into to n-6", r"into $n-6$"),
+    (r"a infinitely hard", r"an infinitely hard"),
+    (r"occupy there natural", r"occupy their natural"),
+    (r"in stead grouping", r"instead grouping"),
+    (r"in fact analogues to", r"in fact analogous to"),
+    (r"within a n-gon", r"within an $n$-gon"),
+    (r"by a n-gon", r"by an $n$-gon"),
+    (r"scientist wack those blobs", r"scientists probe those collisions"),
+    (r"consist off is", r"consist of is"),
+    (r"to and fro notably quantified in character", r"to and fro, quantized in character"),
+    (r"a upper bound", r"an upper bound"),
+    (r"and therefor all chords", r"and therefore all chords"),
+    (r"in the dessert.", r"in the desert."),
+    (r"there were its images appears", r"there where its image appears"),
+    (r"how many time one wonders", r"how many times one wonders"),
+    (r"a actively shrinking", r"an actively shrinking"),
+]
+
+for oud, nieuw in vervangingen:
+    if oud in tekst:
+        tekst = tekst.replace(oud, nieuw)
+    else:
+        print(f"Let op, niet gevonden: {oud[:45]}...")
+
+pad.write_text(tekst, encoding="utf-8")
+print("Klaar! chapter07.tex is bijgewerkt.")

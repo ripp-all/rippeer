@@ -1,0 +1,45 @@
+from pathlib import Path
+
+pad = Path("TeX_files/chapter02.tex")
+tekst = pad.read_text(encoding="utf-8")
+
+vervangingen = [
+    # 1. Symbolen <= en >= netjes maken
+    (r"x<=n\pi^{s}", r"x \le n\pi^{s}"),
+    (r">=1", r" \ge 1"),
+    (r"<=2\pi", r" \le 2\pi"),
+    
+    # 2. Subscript foutje r_{end}3=2 herstellen
+    (r"r_{end}3=2", r"r_{end}=2"),
+    
+    # 3. Dubbele Wikipedia-zin verwijderen
+    (
+        "The rationals are a dense subset of the real numbers: every real number has rational numbers arbitrarily close to it.\\\\\n\t... The rationals are a dense subset of the real numbers: every real number has rational numbers arbitrarily close to it.",
+        "The rationals are a dense subset of the real numbers: every real number has rational numbers arbitrarily close to it."
+    ),
+    
+    # 4. Rekenfoutje in Tabel 2.2 (s=4) en s=infinity herstellen
+    (r"5.80276198", r"5.805276198"),
+    (r"\frac{\pi^{\infty}}{\infty}", r"\lim_{s\rightarrow\infty}\zeta(s)=1"),
+    
+    # 5. Vereenvoudiging vergelijking (2.24)
+    (r"\frac{2}{(s!)}\times\frac{s!\pi}{x}=\frac{2\pi}{(s!)x}", r"\frac{2}{s!}\times\frac{s!\pi}{x}=\frac{2\pi}{x_{2\pi}}"),
+    
+    # 6. Kleine spelfoutjes
+    (r"ass well", r"as well"),
+    (r"will proof to be", r"will prove to be"),
+    (r"under-laying", r"underlying"),
+    (r"common ratio's", r"common ratios"),
+    (r"a apparently Real number function value that might be a infinitely close", r"an apparently Real number function value that might be an infinitely close"),
+    (r"as a illusion", r"as an illusion"),
+    (r"and the proof for the conjecture 'all zeros have real part one half'", r"and a geometric structural model for the conjecture 'all zeros have real part one half'"),
+]
+
+for oud, nieuw in vervangingen:
+    if oud in tekst:
+        tekst = tekst.replace(oud, nieuw)
+    else:
+        print(f"Let op, niet gevonden (mogelijk al aangepast): {oud[:40]}...")
+
+pad.write_text(tekst, encoding="utf-8")
+print("Klaar! chapter02.tex is bijgewerkt.")
