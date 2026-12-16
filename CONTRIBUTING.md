@@ -4,7 +4,7 @@ Welcome to **RipPeer** (*Review In Parts PEER*). Whether you are an independent 
 
 ---
 
-## 1. The Golden Rule: Keep It Human (*Vleeshersenen*)
+## 1. The Golden Rule: Keep It Human (*MeatBrains*), this is Silly-cone-vally.
 * **Write in your own voice:** Do not paste unedited AI-generated essays or generic summaries into discussions.
 * **Use AI and code as instruments, not ghostwriters:** Using Python, GeoGebra, or an AI assistant to verify an integral, check prime sequences, or test statistical significance is encouraged—just explain *what you tested* and *what you concluded* in your own words.
 * **Show your work:** Hand-drawn sketches, compass-and-straightedge photos, Python snippets, and honest doubts are valued just as highly as formal proofs.
@@ -13,9 +13,12 @@ Welcome to **RipPeer** (*Review In Parts PEER*). Whether you are an independent 
 
 ## 2. How to Review a "Part"
 To keep discussions productive and free of dogmatism:
-1. **Anchor your feedback:** Always reference the specific Volume, Chapter, Section, Equation, Table, or Figure you are examining (e.g., *Volume II, Chapter 3, Table 3.1*).
+1. **Anchor your feedback with a `partID`:** Click any paragraph, equation, table, or figure in the Interactive Reader to copy its unique `partID` (e.g., `V2-C03-T01` for Volume II, Chapter 3, Table 3.1) and include it in the title of your discussion thread.
 2. **Separate notation from intuition:** If an equation uses unconventional notation or an informal limit, point out the formal issue clearly while checking whether the underlying geometric or numerical pattern still holds.
-3. **Critique without gatekeeping:** Sharp, rigorous mathematical criticism is essential—dismissive tone is not. If something cannot hold mathematically, show *why* with a counterexample or derivation.
+3. **Plain human language first — critique without gatekeeping:** Understand before formalizing. Many discoveries in this work were made intuitively, using mathematical instruments before knowing their formal names. Sharp, rigorous criticism is essential, but dismissive jargon is not. When reviewing a `partID`, structure your explanation in plain language along three steps:
+   * **What was done intuitively:** Describe the underlying geometric or numerical move in everyday terms.
+   * **The formal equivalent:** Name the standard mathematical concept, theorem, or operator being used.
+   * **Verdict (valid, approximate, or flawed):** Explain clearly *why* it breaks down, or what specific context it is *good enough for*.
 
 ---
 
