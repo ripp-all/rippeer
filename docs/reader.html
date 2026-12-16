@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RipPeer — Interactive Companion Reader</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Georgia, serif; background: #f8fafc; color: #1e293b; display: flex; flex-direction: column; height: 100vh; }
+    nav { background: #0f172a; color: #fff; padding: 0.85rem 1.5rem; display: flex; justify-content: space-between; align-items: center; font-family: system-ui, sans-serif; }
+    nav a { color: #93c5fd; text-decoration: none; font-size: 0.9rem; }
+    .workspace { display: flex; flex: 1; overflow: hidden; }
+    .text-pane { flex: 1.3; padding: 2.5rem 3rem; overflow-y: auto; background: #ffffff; border-right: 1px solid #e2e8f0; line-height: 1.75; }
+    .context-pane { flex: 0.9; padding: 2rem; overflow-y: auto; background: #f1f5f9; }
+    .ref-link { background: #dbeafe; color: #1e40af; padding: 0.1rem 0.45rem; border-radius: 4px; cursor: pointer; font-family: system-ui, sans-serif; font-size: 0.88rem; font-weight: 600; border-bottom: 2px solid #3b82f6; transition: background 0.15s; }
+    .ref-link:hover, .ref-link.active { background: #1d4ed8; color: #ffffff; }
+    .context-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.5rem; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+    .context-card h3 { margin-top: 0; font-family: system-ui, sans-serif; color: #0f172a; }
+    .badge { font-family: system-ui, sans-serif; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; font-weight: 700; }
+    .reflection { margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed #cbd5e1; font-style: italic; color: #334155; }
+    svg { width: 100%; height: auto; margin-top: 1rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <strong>RipPeer Interactive Companion Reader — Volume II Prototype</strong>
+    <a href="index.html">&larr; Back to Portal</a>
+  </nav>
+
+  <div class="workspace">
+    <div class="text-pane">
+      <h2>Chapter 4 &amp; 6 Excerpt: Triangular Plane &amp; Sexagesimal Decomposition</h2>
+      <p>
+        Hover over or click any highlighted reference in the text to inspect the corresponding geometric diagram, table values, and author reflection in the live context sidebar on the right.
+      </p>
+      <p>
+        In the discrete case, triangular numbers <em>T<sub>n</sub></em> tile integer grid cells along the diagonal of Quadrant&nbsp;III (<span class="ref-link active" data-ref="fig45">Figure 4.5</span>). Setting <em>n</em> = 3 yields <em>T<sub>3</sub></em> = 6 cells out of 36 in the unit projection square, decomposing &zeta;(2) = &pi;&sup2;/6 into an inner triangle of area 1/8 and an overshoot strip of area 1/24.
+      </p>
+      <p>
+        Extending this mapping to general values <em>s</em> &ne; 2 (<span class="ref-link" data-ref="tab42">Table 4.2</span>) shows how the linear projection scale <em>a</em> = &radic;(2<em>A</em>) pinches inward from 0.57735 at <em>s</em> = 2 toward 0.45016 as <em>s</em> &rarr; &infin;, while the proportional surface area expands by a factor of &zeta;(2).
+      </p>
+      <p>
+        In Chapter&nbsp;6, rotating the 1/6 affected area into a 1:3 right triangle (<span class="ref-link" data-ref="fig66">Figure 6.6</span>) reveals an exact sexagesimal split: the radial arc partitions the 10/60 triangle into an inner triangle of 9/60 = 0.15 (15&deg;) and an outer wedge of 1/60.
+      </p>
+    </div>
+
+    <div class="context-pane">
+      <div class="context-card" id="context-box"></div>
+    </div>
+  </div>
+
+  <script>
+    const items = {
+      fig45: {
+        badge: "TikZ Diagram • Chapter 4",
+        title: "Figure 4.5: Exceeding the Bounds of the Triangular Plane",
+        desc: "Quadrant III has total area 1/4, divided by its diagonal into a lower-left triangle of area 1/8. The pink overshoot band adds 1/24 to complete 1/8 + 1/24 = 1/6 (&zeta;(2)), while the orange band adds 1/12 to reach the s = 1 saturation limit (1/4).",
+        svg: `<svg viewBox="0 0 295 220">
+                <rect x="40" y="20" width="160" height="160" fill="#eff6ff" stroke="#1e293b" stroke-width="2"/>
+                <polygon points="40,20 40,180 200,180" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5"/>
+                <polygon points="40,20 200,180 200,130 90,20" fill="#fbcfe8" stroke="#be185d" stroke-width="1.5"/>
+                <polygon points="90,20 200,130 200,75 145,20" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/>
+                <text x="65" y="145" font-size="13" font-weight="bold" fill="#1e3a8a">1/8</text>
+                <text x="115" y="92" font-size="12" font-weight="bold" fill="#9d174d">+1/24</text>
+                <text x="152" y="58" font-size="12" font-weight="bold" fill="#9a3412">+1/12</text>
+                <text x="40" y="202" font-size="11" fill="#475569">Total Quadrant III Area = 1/8 + 1/24 + 1/12 = 1/4</text>
+              </svg>`,
+        reflection: "Author Reflection: Separating the discrete staircase (1/8) from the continuous overshoot (1/24) makes visible why 6 appears in Euler's closed form &pi;&sup2;/6."
+      },
+      tab42: {
+        badge: "Reference Table • Chapter 4",
+        title: "Table 4.2: Projection Plane Range for All s",
+        desc: "Summary of key milestones across s = 1, 2, and &infin;: s = 1 (cutoff &pi;&sup2;/4, a = 0.70711, SA = 2/3 &pi;&sup2;); s = 2 (&zeta;(2) = &pi;&sup2;/6, a = 0.57735, SA = &pi;&sup2;); s &rarr; &infin; (&zeta;(&infin;) = 1, a = 0.45016, SA = (&pi;&sup2;/6)&pi;&sup2;).",
+        svg: "",
+        reflection: "Author Reflection: As s increases, the linear scale a pinches inward like a deflating balloon nozzle while the proportional surface area stretches by &zeta;(2)."
+      },
+      fig66: {
+        badge: "TikZ Diagram • Chapter 6",
+        title: "Figure 6.6: Sexagesimal Decomposition (9/60 + 1/60)",
+        desc: "In a 1:3 right triangle (&theta; = arctan(1/3), hypotenuse &radic;(10/9)), a unit-radius arc divides the 1/6 (= 10/60) triangle into inner sector/triangle 9/60 (0.15) and outer wedge 1/60.",
+        svg: `<svg viewBox="0 0 260 190">
+                <polygon points="30,150 210,150 210,90" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+                <path d="M 185,150 A 155,155 0 0,1 176,101" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
+                <text x="115" y="138" font-size="13" font-weight="bold" fill="#166534">9/60 = 0.15</text>
+                <text x="184" y="136" font-size="11" font-weight="bold" fill="#b91c1c">1/60</text>
+                <text x="30" y="174" font-size="11" fill="#475569">Total Triangle Area = 10/60 = 1/6 (1:3 Ratio)</text>
+              </svg>`,
+        reflection: "Author Reflection: This bridges Cartesian right-triangle geometry directly with base-60 sexagesimal divisions."
+      }
+    };
+
+    const box = document.getElementById("context-box");
+    const links = document.querySelectorAll(".ref-link");
+
+    function showItem(key) {
+      const item = items[key];
+      links.forEach(l => l.classList.toggle("active", l.dataset.ref === key));
+      box.innerHTML = `
+        <div class="badge">${item.badge}</div>
+        <h3>${item.title}</h3>
+        <p>${item.desc}</p>
+        ${item.svg}
+        <div class="reflection">${item.reflection}</div>
+      `;
+    }
+
+    links.forEach(link => {
+      link.addEventListener("mouseenter", () => showItem(link.dataset.ref));
+      link.addEventListener("click", () => showItem(link.dataset.ref));
+    });
+
+    showItem("fig45");
+  </script>
+</body>
+</html>

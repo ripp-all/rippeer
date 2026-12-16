@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RipPeer — Review In Parts PEER</title>
+  <style>
+    :root { --bg:#f8f9fb; --card:#ffffff; --ink:#1e293b; --muted:#475569; --accent:#1d4ed8; --border:#e2e8f0; }
+    body { font-family: Georgia, 'Times New Roman', serif; background: var(--bg); color: var(--ink); margin: 0; line-height: 1.65; }
+    header { background: #0f172a; color: #f8fafc; padding: 3.5rem 1.5rem; text-align: center; }
+    header h1 { margin: 0 0 0.5rem; font-size: 2.4rem; letter-spacing: 0.03em; }
+    header p { max-width: 680px; margin: 0 auto; color: #cbd5e1; font-style: italic; font-size: 1.1rem; }
+    main { max-width: 960px; margin: 2.5rem auto; padding: 0 1.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .card h2 { margin-top: 0; font-size: 1.25rem; color: #0f172a; }
+    .tag { display: inline-block; font-family: system-ui, sans-serif; font-size: 0.75rem; font-weight: 600; background: #eff6ff; color: var(--accent); padding: 0.2rem 0.6rem; border-radius: 999px; margin-bottom: 0.6rem; }
+    .btn { display: inline-block; margin-top: 0.8rem; padding: 0.55rem 1.1rem; background: var(--accent); color: #fff; text-decoration: none; border-radius: 6px; font-family: system-ui, sans-serif; font-size: 0.9rem; font-weight: 500; }
+    .btn.secondary { background: #334155; margin-left: 0.4rem; }
+    footer { text-align: center; padding: 2.5rem 1rem; color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>RipPeer</h1>
+    <p>Review In Parts PEER — "Show, Don't Tell. Curious minds exploring unconventional patterns, one verifiable piece at a time."</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <span class="tag">Human-First Research Network</span>
+      <h2>Welcome to RipPeer (Vleeshersenen)</h2>
+      <p>RipPeer is an open, modular research environment for independent autodidacts, educators, students, and academic specialists. Complex works are preserved in their original exploratory form alongside refined editions, broken down into addressable parts for focused peer verification.</p>
+      <a class="btn" href="reader.html">Open Interactive Companion Reader (Prototype)</a>
+    </section>
+
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Volume I</span>
+        <h2>The Scaffold of Witan</h2>
+        <p>Historical metrology, compass-and-straightedge quadrature (78.125 vs. 25&pi;), and Younger Dryas paleoclimate boundary analysis (11,637 yr BP).</p>
+        <a class="btn secondary" href="pdf/scaffold_of_witan.pdf">Read PDF (Place in docs/pdf/)</a>
+      </div>
+
+      <div class="card">
+        <span class="tag">Volume II — Independent</span>
+        <h2>On the Volume of Number</h2>
+        <p>Geometric decomposition of &zeta;(2), triangular lattices, non-trivial zeta-zero shells, and 50&times;50 phase spectra—standing entirely on its own mathematical merits.</p>
+        <a class="btn" href="reader.html">Interactive Guide</a>
+        <a class="btn secondary" href="pdf/volume_of_number_v2.pdf">Read PDF v2</a>
+      </div>
+
+      <div class="card">
+        <span class="tag">Community &amp; Working Groups</span>
+        <h2>Rip-palls, Schools &amp; Universities</h2>
+        <p>Join as a private researcher (<em>Rip-pall</em>), lead a secondary-school geometry project, or tackle one of the five Open Mathematical Questions.</p>
+        <a class="btn secondary" href="https://github.com">View Repository &amp; Guidelines</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    RipPeer Framework &bull; Preserving the exploratory trail alongside formal rigor.
+  </footer>
+</body>
+</html>
