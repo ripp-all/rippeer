@@ -1,0 +1,36 @@
+import json
+from pathlib import Path
+
+def harmoniseer(tekst: str) -> str:
+    tekst = tekst.replace(r"P_{\ast}", r"P_{\star}")
+    tekst = tekst.replace(r"P\triangle", r"P_{\Delta}")
+    tekst = tekst.replace(r"P\Delta", r"P_{\Delta}")
+    return tekst
+
+# 1. chapter03.tex bijwerken
+ch3_pad = Path("02_volume_of_number/werkversie_v2/TeX_files/chapter03.tex")
+if ch3_pad.exists():
+    oud = ch3_pad.read_text(encoding="utf-8")
+    nieuw = harmoniseer(oud)
+    ch3_pad.write_text(nieuw, encoding="utf-8")
+    print("chapter03.tex bijgewerkt met P_{\\star} en P_{\\Delta}.")
+
+# 2. manifest.json bijwerken
+manifest_pad = Path("docs/works/V2-VON/foundation/manifest.json")
+if manifest_pad.exists():
+    manifest = json.loads(manifest_pad.read_text(encoding="utf-8"))
+    for pid, p in manifest["parts"].items():
+        for veld in ("text", "latex", "caption"):
+            if veld in p and isinstance(p[veld], str):
+                p[veld] = harmoniseer(p[veld])
+    manifest_pad.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+    print("manifest.json bijgewerkt.")
+
+# 3. MathJax \looparrowright macro herstellen in docs/reader.html
+reader_pad = Path("docs/reader.html")
+if reader_pad.exists():
+    rhtml = reader_pad.read_text(encoding="utf-8")
+    rhtml = rhtml.replace("looparrowright: '\\\\circlearrowright',\n          ", "")
+    rhtml = rhtml.replace("qc: '\\\\circlearrowright'", "qc: '\\\\looparrowright'")
+    reader_pad.write_text(rhtml, encoding="utf-8")
+    print("docs/reader.html bijgewerkt met het originele \\looparrowright-symbool.")
