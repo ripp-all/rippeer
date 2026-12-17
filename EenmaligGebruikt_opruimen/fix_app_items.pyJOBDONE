@@ -1,0 +1,38 @@
+import json
+import re
+from pathlib import Path
+
+manifest_pad = Path("docs/works/V2-VON/foundation/manifest.json")
+app_tex = Path("02_volume_of_number/werkversie_v2/TeX_files/companion_guide.tex")
+
+manifest = json.loads(manifest_pad.read_text(encoding="utf-8"))
+
+# 1. Vervang \& en \S overal in manifest.json door & en §
+for pid, p in manifest["parts"].items():
+    for veld in ("title", "text", "caption"):
+        if veld in p and isinstance(p[veld], str):
+            p[veld] = p[veld].replace(r"\&", "&").replace(r"\S ", "§").replace(r"\S", "§")
+
+# 2. Haal de 5 \item-blokken uit companion_guide.tex en voeg ze toe onder V2-APP-S07
+raw_app = app_tex.read_text(encoding="utf-8")
+enum_m = re.search(r"\\begin\{enumerate\}(.*?)\\end\{enumerate\}", raw_app, re.DOTALL)
+
+if enum_m:
+    items = re.split(r"\\item\s+", enum_m.group(1).strip())
+    items = [it.strip() for it in items if it.strip()]
+    for idx, it in enumerate(items, start=1):
+        clean = re.sub(r"\\textbf\{([^}]+)\}", r"<strong>\1</strong>", it)
+        clean = re.sub(r"\\textit\{([^}]+)\}", r"<em>\1</em>", clean)
+        clean = clean.replace("---", "&mdash;").replace("``", "&ldquo;").replace("''", "&rdquo;")
+        clean = re.sub(r"\s+", " ", clean).strip()
+        pid = f"V2-APP-S07-P{idx:02d}"
+        manifest["parts"][pid] = {
+            "type": "paragraph",
+            "chapter": "APP",
+            "section": "V2-APP-S07",
+            "text": f"{idx}. {clean}",
+            "source_file": "companion_guide.tex"
+        }
+
+manifest_pad.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+print("Opgelost! Alle 5 Open Mathematical Questions en & / § staan nu netjes in APP.")

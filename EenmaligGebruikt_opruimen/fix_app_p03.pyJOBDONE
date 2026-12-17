@@ -1,0 +1,25 @@
+import json
+from pathlib import Path
+
+manifest_pad = Path("docs/works/V2-VON/foundation/manifest.json")
+manifest = json.loads(manifest_pad.read_text(encoding="utf-8"))
+
+# 1. Herstel V2-APP-S07-P03 met de geneste accolades in de titel
+if "V2-APP-S07-P03" in manifest["parts"]:
+    manifest["parts"]["V2-APP-S07-P03"]["text"] = (
+        r"3. <strong>Canonical Derivation of the $T_h = \frac{10}{9}$ Equilibrium:</strong> "
+        r"Across Chapters 4, 5, and 7, three distinct geometric paths&mdash;surface-to-volume scaling "
+        r"($T_h = 1 + \frac{1}{9}$), the unity chord ($c_{\hbar} = \frac{\sqrt{5}}{2}$), and the hexagonal "
+        r"pair-correlation limit ($\rho_{\infty} = \frac{\pi}{3}$)&mdash;converge closely on the dimensionless "
+        r"mantissa of Planck's constant ($6.626\dots$). Rigorous dimensional analysis and a unique variational "
+        r"principle are required to establish why these three projections cluster around the same constant and "
+        r"how the physical scale factor ($10^{-34}\;\mathrm{J\cdot s}$) emerges."
+    )
+
+# 2. Vervang overgebleven ~ door een gewone spatie in de Appendix
+for pid, p in manifest["parts"].items():
+    if pid.startswith("V2-APP") and "text" in p:
+        p["text"] = p["text"].replace("~", " ")
+
+manifest_pad.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+print("Opgelost! Vraag 3 en de ~-spaties in de Companion Reading Guide staan nu strak.")
