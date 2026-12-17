@@ -1,0 +1,14 @@
+import json
+from pathlib import Path
+
+pad = Path("docs/works/V2-VON/foundation/manifest.json")
+m = json.loads(pad.read_text(encoding="utf-8"))
+
+if "V2-C04-E09" in m["parts"]:
+    m["parts"]["V2-C04-E09"]["latex"] = m["parts"]["V2-C04-E09"]["latex"].replace(
+        r"Table~\ref{tab:projectionplanerangeforalls}, page~\pageref{tab:projectionplanerangeforalls}",
+        r"Table~4.2"
+    )
+
+pad.write_text(json.dumps(m, indent=2, ensure_ascii=False), encoding="utf-8")
+print("Opgelost! Equation (4.9) toont nu netjes Table 4.2.")

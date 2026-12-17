@@ -3,192 +3,220 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RipPeer — Interactive Companion Reader</title>
+  <title>RipPeer — Dynamic Companion Reader</title>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: Georgia, serif; background: #f8fafc; color: #1e293b; display: flex; flex-direction: column; height: 100vh; }
-    nav { background: #0f172a; color: #fff; padding: 0.85rem 1.5rem; display: flex; justify-content: space-between; align-items: center; font-family: system-ui, sans-serif; }
-    nav a { color: #93c5fd; text-decoration: none; font-size: 0.9rem; }
+    nav { background: #0f172a; color: #fff; padding: 0.8rem 1.5rem; display: flex; justify-content: space-between; align-items: center; font-family: system-ui, sans-serif; }
+    nav a { color: #93c5fd; text-decoration: none; font-size: 0.9rem; margin-left: 1rem; }
     .workspace { display: flex; flex: 1; overflow: hidden; }
-    .text-pane { flex: 1.3; padding: 2.2rem 2.8rem; overflow-y: auto; background: #ffffff; border-right: 1px solid #e2e8f0; line-height: 1.75; }
-    .context-pane { flex: 0.95; padding: 1.8rem; overflow-y: auto; background: #f1f5f9; }
-    .part-para { padding: 0.6rem 0.9rem; border-left: 3px solid transparent; border-radius: 4px; cursor: pointer; transition: background 0.15s, border-color 0.15s; margin-bottom: 0.9rem; }
-    .part-para:hover { background: #f8fafc; border-left-color: #94a3b8; }
-    .part-para.selected { background: #eff6ff; border-left-color: #2563eb; }
-    .ref-link { background: #dbeafe; color: #1e40af; padding: 0.1rem 0.45rem; border-radius: 4px; cursor: pointer; font-family: system-ui, sans-serif; font-size: 0.86rem; font-weight: 600; border-bottom: 2px solid #3b82f6; }
-    .ref-link:hover, .ref-link.active { background: #1d4ed8; color: #ffffff; }
+    .chapter-nav { width: 250px; background: #f1f5f9; border-right: 1px solid #cbd5e1; padding: 1.2rem 0.8rem; overflow-y: auto; font-family: system-ui, sans-serif; }
+    .chapter-nav h4 { margin: 0 0 0.8rem 0.5rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; }
+    .ch-btn { display: block; width: 100%; text-align: left; background: none; border: none; padding: 0.5rem 0.7rem; border-radius: 5px; cursor: pointer; font-size: 0.85rem; color: #1e293b; margin-bottom: 0.25rem; }
+    .ch-btn:hover { background: #e2e8f0; }
+    .ch-btn.active { background: #1d4ed8; color: #ffffff; font-weight: 600; }
+    .text-pane { flex: 1.3; padding: 2rem 2.5rem; overflow-y: auto; background: #ffffff; border-right: 1px solid #e2e8f0; line-height: 1.75; }
+    .context-pane { flex: 0.95; padding: 1.6rem; overflow-y: auto; background: #f8fafc; }
+    .part-block { padding: 0.65rem 0.95rem; border-left: 3px solid transparent; border-radius: 5px; cursor: pointer; margin-bottom: 0.85rem; transition: background 0.15s; }
+    .part-block:hover { background: #f1f5f9; border-left-color: #94a3b8; }
+    .part-block.selected { background: #eff6ff; border-left-color: #2563eb; }
+    .part-block.eq { font-family: ui-monospace, monospace; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 0.88rem; }
+    .part-block.fig, .part-block.tab { background: #f0fdf4; border: 1px solid #bbf7d0; font-family: system-ui, sans-serif; font-size: 0.9rem; }
+    .part-tag { font-family: ui-monospace, monospace; font-size: 0.72rem; color: #64748b; display: block; margin-bottom: 0.2rem; }
     .context-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.4rem; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
     .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.8rem; flex-wrap: wrap; }
     .part-pill { font-family: ui-monospace, monospace; font-size: 0.8rem; background: #e2e8f0; color: #0f172a; padding: 0.25rem 0.6rem; border-radius: 5px; border: 1px solid #cbd5e1; cursor: pointer; font-weight: 700; }
-    .part-pill:hover { background: #cbd5e1; }
     .explain-btn { font-family: system-ui, sans-serif; font-size: 0.82rem; font-weight: 600; background: #0f766e; color: #ffffff; border: none; padding: 0.35rem 0.8rem; border-radius: 5px; cursor: pointer; }
-    .explain-btn:hover { background: #115e59; }
-    .context-card h3 { margin: 0.3rem 0 0.6rem; font-family: system-ui, sans-serif; color: #0f172a; font-size: 1.1rem; }
     .explain-box { display: none; margin-top: 1rem; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 6px; padding: 1rem; font-family: system-ui, sans-serif; font-size: 0.88rem; line-height: 1.55; }
     .explain-box.open { display: block; }
-    .explain-box h4 { margin: 0 0 0.5rem; color: #0f766e; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.03em; }
     .explain-step { margin-bottom: 0.6rem; }
     .reflection { margin-top: 1rem; padding-top: 0.8rem; border-top: 1px dashed #cbd5e1; font-style: italic; color: #334155; font-size: 0.92rem; }
-    svg { width: 100%; height: auto; margin-top: 0.8rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; }
+    .ref-badge { font-family: system-ui, sans-serif; font-weight: 600; color: #1d4ed8; background: #eff6ff; padding: 0 0.35rem; border-radius: 4px; }
+    .fn-note { font-family: system-ui, sans-serif; font-size: 0.82rem; color: #475569; background: #f1f5f9; padding: 0.1rem 0.4rem; border-radius: 4px; }
   </style>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        macros: {
+          looparrowright: '\\circlearrowright',
+          qc: '\\circlearrowright',
+          Rc: '\\mathrm{Rc}',
+          thinspace: '\\,'
+        }
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
   <nav>
-    <strong>RipPeer Interactive Reader &mdash; Granular partID &amp; Plain-Language Explain</strong>
-    <a href="index.html">&larr; Back to Portal</a>
+    <strong id="nav-title">RipPeer Dynamic Reader</strong>
+    <div>
+      <a href="reader.html?work=V1-SOW">Volume I</a>
+      <a href="reader.html?work=V2-VON">Volume II</a>
+      <a href="index.html">&larr; Portal</a>
+    </div>
   </nav>
 
   <div class="workspace">
-    <div class="text-pane">
-      <h2>Chapter 4 &amp; 6 Excerpt: Triangular Plane &amp; Sexagesimal Split</h2>
-      <p style="font-family: system-ui, sans-serif; font-size: 0.88rem; color: #475569;">
-        Click any paragraph or highlighted reference to inspect its <code>partID</code> and open the <strong>Explain</strong> breakdown on the right.
-      </p>
+    <aside class="chapter-nav">
+      <h4>Chapters</h4>
+      <div id="chapter-list">Loading...</div>
+    </aside>
 
-      <div class="part-para selected" data-part="V2-C04-S06-P01">
-        In the discrete case, triangular numbers <em>T<sub>n</sub></em> tile integer grid cells along the diagonal of Quadrant&nbsp;III (<span class="ref-link" data-part="V2-C04-F05">Figure 4.5</span>). Setting <em>n</em> = 3 yields <em>T<sub>3</sub></em> = 6 cells out of 36 in the unit projection square, decomposing &zeta;(2) = &pi;&sup2;/6 into an inner triangle of area 1/8 and an overshoot strip of area 1/24.
+    <main class="text-pane" id="text-pane">
+      <p>Loading foundation manifest...</p>
+    </main>
+
+    <aside class="context-pane">
+      <div class="context-card" id="context-box">
+        <p style="font-family: system-ui, sans-serif; color: #64748b;">Select any paragraph, equation, figure, or table to inspect its <code>partID</code> and plain-language breakdown.</p>
       </div>
-
-      <div class="part-para" data-part="V2-C04-S07-P01">
-        Extending this mapping to general values <em>s</em> &ne; 2 (<span class="ref-link" data-part="V2-C04-T02">Table 4.2</span>) shows how the linear projection scale <em>a</em> = &radic;(2<em>A</em>) pinches inward from 0.57735 at <em>s</em> = 2 toward 0.45016 as <em>s</em> &rarr; &infin;, while the proportional surface area expands by a factor of &zeta;(2).
-      </div>
-
-      <div class="part-para" data-part="V2-C06-S02-P01">
-        In Chapter&nbsp;6, rotating the 1/6 affected area into a 1:3 right triangle (<span class="ref-link" data-part="V2-C06-F06">Figure 6.6</span>) reveals an exact sexagesimal split: the radial arc partitions the 10/60 triangle into an inner triangle of 9/60 = 0.15 (15&deg;) and an outer wedge of 1/60.
-      </div>
-    </div>
-
-    <div class="context-pane">
-      <div class="context-card" id="context-box"></div>
-    </div>
+    </aside>
   </div>
 
   <script>
-    const parts = {
-      "V2-C04-S06-P01": {
-        title: "Paragraph V2-C04-S06-P01: Discrete Staircase vs. Continuous Overshoot",
-        desc: "Maps the triangular number T3 = 6 onto a 6x6 projection square (36 cells), splitting the 1/6 area into a lower-left triangle (1/8) and a diagonal overshoot strip (1/24).",
-        svg: "",
-        intuitive: "Counting whole squares in a triangle gives 1/8 of the box, leaving a thin diagonal sliver of 1/24 needed to reach Euler's 1/6.",
-        formal: "Area integration of a step-function approximation versus a linear hypotenuse (Riemann sum remainder / trapezoidal excess).",
-        verdict: "Mathematically exact for s = 2 (1/8 + 1/24 = 1/6); serves as a valid geometric decomposition of the closed-form fraction.",
-        reflection: "Author Reflection: Separating the discrete staircase (1/8) from the continuous overshoot (1/24) makes visible why 6 appears in &pi;&sup2;/6."
-      },
-      "V2-C04-F05": {
-        title: "Figure 4.5: Exceeding the Bounds of the Triangular Plane",
-        desc: "Quadrant III has total area 1/4, divided by its diagonal into a lower-left triangle of area 1/8. The pink band adds 1/24 to complete 1/6 (&zeta;(2)), while the orange band adds 1/12 to reach the s = 1 saturation limit (1/4).",
-        svg: `<svg viewBox="0 0 295 220">
-                <rect x="40" y="20" width="160" height="160" fill="#eff6ff" stroke="#1e293b" stroke-width="2"/>
-                <polygon points="40,20 40,180 200,180" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5"/>
-                <polygon points="40,20 200,180 200,130 90,20" fill="#fbcfe8" stroke="#be185d" stroke-width="1.5"/>
-                <polygon points="90,20 200,130 200,75 145,20" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/>
-                <text x="65" y="145" font-size="13" font-weight="bold" fill="#1e3a8a">1/8</text>
-                <text x="115" y="92" font-size="12" font-weight="bold" fill="#9d174d">+1/24</text>
-                <text x="152" y="58" font-size="12" font-weight="bold" fill="#9a3412">+1/12</text>
-                <text x="20" y="202" font-size="11" fill="#475569">Total Quadrant III Area = 1/8 + 1/24 + 1/12 = 1/4</text>
-              </svg>`,
-        intuitive: "Stacking parallel diagonal strips inside a quarter-square until the box hits its saturation wall at 1/4.",
-        formal: "Piecewise polygonal partitioning of the unit sub-square [0, 1/2]^2 into nested trapezoidal regions.",
-        verdict: "Exact Euclidean area identity (3/24 + 1/24 + 2/24 = 6/24 = 1/4). Note: &zeta;(1) = &pi;&sup2;/4 here acts as a geometric boundary cap, not the divergent harmonic sum.",
-        reflection: "Author Reflection: Showing all three bands together keeps the boundary condition transparent."
-      },
-      "V2-C04-S07-P01": {
-        title: "Paragraph V2-C04-S07-P01: Continuous Diagonal Scaling a = &radic;(2A)",
-        desc: "Replaces discrete block-counting with an isosceles right triangle of area A = 1/2 a^2 so any real value &zeta;(s) maps smoothly onto coordinates (a, a).",
-        svg: "",
-        intuitive: "Instead of forcing non-integer areas into whole grid blocks, stretch a smooth right triangle until its area matches &zeta;(s).",
-        formal: "Inverse area mapping a(s) = &radic;(2 A(s)) projecting scalar Dirichlet series values onto a 1D diagonal parameter.",
-        verdict: "Well-defined continuous bijection for all s > 1; good enough for comparing relative scale compression across s.",
-        reflection: "Author Reflection: This removes the need to check whether a triangular number fits in integer blocks."
-      },
-      "V2-C04-T02": {
-        title: "Table 4.2: Projection Plane Range for All s",
-        desc: "Key milestones: s = 1 (cutoff &pi;&sup2;/4, a = 0.70711, SA = 2/3 &pi;&sup2;); s = 2 (&zeta;(2) = &pi;&sup2;/6, a = 0.57735, SA = &pi;&sup2;); s &rarr; &infin; (&zeta;(&infin;) = 1, a = 0.45016, SA = (&pi;&sup2;/6)&pi;&sup2;).",
-        svg: "",
-        intuitive: "Watching how the triangle base shrinks while the reciprocal spherical surface ratio grows as s increases.",
-        formal: "Parametric table evaluating monotonic transforms of &zeta;(s) for integer arguments s &ge; 2 and boundary limits.",
-        verdict: "Numerically accurate; the physical interpretation (spiral nozzle) is a heuristic analogy rather than a standard physical derivation.",
-        reflection: "Author Reflection: As s increases, the linear scale pinches inward like a deflating balloon nozzle."
-      },
-      "V2-C06-S02-P01": {
-        title: "Paragraph V2-C06-S02-P01: The 1:3 Triangle & Sexagesimal Split",
-        desc: "Transforms the 1/6 area into a right triangle with legs 1 and 1/3 (&theta; = arctan(1/3) &approx; 18.435&deg;) and intersects it with a radial arc.",
-        svg: "",
-        intuitive: "Reshaping a 1/6 slice into a 1-by-1/3 wedge and slicing it with a compass arc to see how base-60 fractions appear.",
-        formal: "Trigonometric area decomposition using &theta; = arctan(1/3), sec^2(&theta;) = 10/9, and circular sector subtraction.",
-        verdict: "Exact elementary trigonometry (9/60 + 1/60 = 10/60 = 1/6); good enough for demonstrating exact rational-to-sexagesimal partitioning.",
-        reflection: "Author Reflection: Bridges Cartesian right-triangle geometry directly with base-60 divisions."
-      },
-      "V2-C06-F06": {
-        title: "Figure 6.6: Sexagesimal Decomposition (9/60 + 1/60)",
-        desc: "In a 1:3 right triangle (area 1/6 = 10/60), the arc partitions the shape into an inner 9/60 (0.15) region and an outer 1/60 wedge.",
-        svg: `<svg viewBox="0 0 260 190">
-                <polygon points="30,150 210,150 210,90" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
-                <path d="M 185,150 A 155,155 0 0,1 176,101" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
-                <text x="115" y="138" font-size="13" font-weight="bold" fill="#166534">9/60 = 0.15</text>
-                <text x="184" y="136" font-size="11" font-weight="bold" fill="#b91c1c">1/60</text>
-                <text x="30" y="174" font-size="11" fill="#475569">Total Triangle Area = 10/60 = 1/6 (1:3 Ratio)</text>
-              </svg>`,
-        intuitive: "Splitting 10 parts of 60 into 9 parts inside the arc and 1 part outside.",
-        formal: "Comparison of right-triangle area (1/2 * 1 * 1/3 = 1/6) with inscribed circular arc coordinates.",
-        verdict: "Exact rational partition (0.15 + 0.0166... = 0.1666...).",
-        reflection: "Author Reflection: Visual proof that base-60 fractions emerge naturally from 1:3 right triangles."
-      }
-    };
-
-    const box = document.getElementById("context-box");
+    const params = new URLSearchParams(window.location.search);
+    const workID = params.get("work") || "V2-VON";
+    let manifestData = null;
+    let annotationsData = {};
+    let currentChapter = null;
     let explainOpen = false;
 
-    function showPart(id) {
-      const p = parts[id];
-      if (!p) return;
-      document.querySelectorAll(".part-para").forEach(el => el.classList.toggle("selected", el.dataset.part === id));
-      document.querySelectorAll(".ref-link").forEach(el => el.classList.toggle("active", el.dataset.part === id));
+    async function init() {
+      try {
+        const [mRes, aRes] = await Promise.all([
+          fetch(`works/${workID}/foundation/manifest.json`),
+          fetch(`works/${workID}/reviews/annotations.json`)
+        ]);
+        manifestData = await mRes.json();
+        const aJson = await aRes.json();
+        annotationsData = aJson.annotations || {};
 
-      box.innerHTML = `
-        <div class="top-bar">
-          <button class="part-pill" id="copy-btn" title="Click to copy partID">partID: ${id} (Copy)</button>
-          <button class="explain-btn" id="explain-toggle">${explainOpen ? "Hide Explain" : "Explain in Plain Language"}</button>
-        </div>
-        <h3>${p.title}</h3>
-        <p>${p.desc}</p>
-        ${p.svg}
-        <div class="explain-box ${explainOpen ? "open" : ""}" id="explain-panel">
-          <h4>Plain-Language Breakdown</h4>
-          <div class="explain-step"><strong>1. Done intuitively:</strong> ${p.intuitive}</div>
-          <div class="explain-step"><strong>2. Formal instrument:</strong> ${p.formal}</div>
-          <div class="explain-step"><strong>3. Verdict:</strong> ${p.verdict}</div>
-        </div>
-        <div class="reflection">${p.reflection}</div>
-      `;
+        document.getElementById("nav-title").textContent = `RipPeer Reader — ${manifestData.title}`;
+        renderChapterNav();
+        if (manifestData.chapters && manifestData.chapters.length > 0) {
+          selectChapter(manifestData.chapters[0].code);
+        }
+      } catch (err) {
+        document.getElementById("text-pane").innerHTML = `
+          <h3>Local Preview Note</h3>
+          <p>Could not load <code>works/${workID}/foundation/manifest.json</code> directly via <code>file://</code>.</p>
+          <p>Run <code>python -m http.server 8000</code> inside the <code>docs/</code> folder and open <strong>http://localhost:8000/reader.html?work=${workID}</strong>.</p>
+        `;
+      }
+    }
 
-      document.getElementById("copy-btn").addEventListener("click", () => {
-        navigator.clipboard.writeText(id);
-        document.getElementById("copy-btn").textContent = `Copied: ${id}!`;
-        setTimeout(() => { document.getElementById("copy-btn").textContent = `partID: ${id} (Copy)`; }, 1500);
-      });
-
-      document.getElementById("explain-toggle").addEventListener("click", () => {
-        explainOpen = !explainOpen;
-        document.getElementById("explain-panel").classList.toggle("open", explainOpen);
-        document.getElementById("explain-toggle").textContent = explainOpen ? "Hide Explain" : "Explain in Plain Language";
+    function renderChapterNav() {
+      const list = document.getElementById("chapter-list");
+      list.innerHTML = "";
+      manifestData.chapters.forEach(ch => {
+        const btn = document.createElement("button");
+        btn.className = "ch-btn";
+        btn.dataset.code = ch.code;
+        btn.textContent = `${ch.code}: ${ch.title}`;
+        btn.onclick = () => selectChapter(ch.code);
+        list.appendChild(btn);
       });
     }
 
-    document.querySelectorAll(".part-para").forEach(el => {
-      el.addEventListener("click", (e) => {
-        if (!e.target.classList.contains("ref-link")) showPart(el.dataset.part);
-      });
-    });
+    function selectChapter(code) {
+      currentChapter = code;
+      document.querySelectorAll(".ch-btn").forEach(b => b.classList.toggle("active", b.dataset.code === code));
+      const pane = document.getElementById("text-pane");
+      const chInfo = manifestData.chapters.find(c => c.code === code);
+      pane.innerHTML = `<h2>${chInfo ? chInfo.title : code}</h2>`;
 
-    document.querySelectorAll(".ref-link").forEach(el => {
-      el.addEventListener("click", (e) => {
-        e.stopPropagation();
-        showPart(el.dataset.part);
-      });
-    });
+      const entries = Object.entries(manifestData.parts).filter(([_, p]) => p.chapter === code);
+      if (entries.length === 0) {
+        pane.innerHTML += `<p>No granular parts parsed yet for this chapter.</p>`;
+        return;
+      }
 
-    showPart("V2-C04-F05");
+      entries.forEach(([pid, p]) => {
+        if (p.type === "section") {
+          const h3 = document.createElement("h3");
+          h3.textContent = p.title;
+          pane.appendChild(h3);
+          return;
+        }
+        const div = document.createElement("div");
+        div.className = `part-block ${p.type === "equation" ? "eq" : p.type === "figure" ? "fig" : p.type === "table" ? "tab" : ""}`;
+        div.dataset.pid = pid;
+
+        let body = "";
+        if (p.type === "paragraph") body = p.text;
+        if (p.type === "equation") body = `<strong>Equation (${p.number || ''})</strong>: $$${p.latex}$$`;
+        if (p.type === "figure") body = `<strong>Figure ${p.number || ''}</strong>: ${p.caption}`;
+        if (p.type === "table") body = `<strong>Table ${p.number || ''}</strong>: ${p.caption}`;
+
+        div.innerHTML = `<span class="part-tag">${pid}</span>${body}`;
+        div.onclick = () => selectPart(pid);
+        pane.appendChild(div);
+      });
+
+      if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([pane]);
+      pane.querySelectorAll('.ref-badge[data-target]').forEach(b => {
+        if (b.dataset.target) {
+          b.style.cursor = 'pointer';
+          b.onclick = (e) => { e.stopPropagation(); selectPart(b.dataset.target); };
+        }
+      });
+      pane.querySelectorAll('.ref-badge[data-target]').forEach(b => {
+        if (b.dataset.target) {
+          b.style.cursor = 'pointer';
+          b.onclick = (e) => { e.stopPropagation(); selectPart(b.dataset.target); };
+        }
+      });
+      const firstPart = entries.find(([_, p]) => p.type !== "section");
+      if (firstPart) selectPart(firstPart[0]);
+    }
+
+    function selectPart(pid) {
+      document.querySelectorAll(".part-block").forEach(el => el.classList.toggle("selected", el.dataset.pid === pid));
+      const p = manifestData.parts[pid];
+      const ann = annotationsData[pid] || {
+        intuitive: "Not yet annotated. Rip-palls and working groups can submit a plain-language summary for this part.",
+        formal: p.latex_label ? `LaTeX anchor: \label{${p.latex_label}} in ${p.source_file}` : `Source: ${p.source_file}`,
+        verdict: "Open for peer verification.",
+        reflection: ""
+      };
+
+      const box = document.getElementById("context-box");
+      box.innerHTML = `
+        <div class="top-bar">
+          <button class="part-pill" id="copy-btn">partID: ${pid} (Copy)</button>
+          <button class="explain-btn" id="explain-toggle">${explainOpen ? "Hide Explain" : "Explain in Plain Language"}</button>
+        </div>
+        <h3>${p.type.toUpperCase()} &bull; ${pid}</h3>
+        <p style="font-size:0.9rem; color:#475569;">Source: <code>${p.source_file}</code>${p.latex_label ? ` &bull; Label: <code>${p.latex_label}</code>` : ""}</p>
+        <p>${p.type === 'equation' ? `$$${p.latex}$$` : (p.caption || p.text || '')}</p>${p.rendered_img ? `<img src="${p.rendered_img}" alt="${pid}" style="width:100%; border:1px solid #cbd5e1; border-radius:6px; margin-top:0.6rem; background:#fff;" />` : ''}
+        <div class="explain-box ${explainOpen ? "open" : ""}" id="explain-panel">
+          <div class="explain-step"><strong>1. Done intuitively:</strong> ${ann.intuitive}</div>
+          <div class="explain-step"><strong>2. Formal instrument:</strong> ${ann.formal}</div>
+          <div class="explain-step"><strong>3. Verdict:</strong> ${ann.verdict}</div>
+        </div>
+        ${ann.reflection ? `<div class="reflection">${ann.reflection}</div>` : ""}
+      `;
+
+      if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([box]);
+      document.getElementById("copy-btn").onclick = () => {
+        navigator.clipboard.writeText(pid);
+        document.getElementById("copy-btn").textContent = `Copied: ${pid}!`;
+        setTimeout(() => { document.getElementById("copy-btn").textContent = `partID: ${pid} (Copy)`; }, 1500);
+      };
+
+      document.getElementById("explain-toggle").onclick = () => {
+        explainOpen = !explainOpen;
+        document.getElementById("explain-panel").classList.toggle("open", explainOpen);
+        document.getElementById("explain-toggle").textContent = explainOpen ? "Hide Explain" : "Explain in Plain Language";
+      };
+    }
+
+    init();
   </script>
 </body>
 </html>

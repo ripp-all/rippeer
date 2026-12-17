@@ -1,0 +1,221 @@
+import json
+from pathlib import Path
+
+# 1. Voorbeeld-annotaties klaarzetten in works/V2-VON/reviews/annotations.json
+ann_path = Path("docs/works/V2-VON/reviews/annotations.json")
+ann_path.parent.mkdir(parents=True, exist_ok=True)
+
+sample_annotations = {
+    "workID": "V2-VON",
+    "annotations": {
+        "V2-C01-S01-P01": {
+            "intuitive": "Euler showed that adding infinitely many shrinking square fractions (1 + 1/4 + 1/9 + ...) lands exactly on a slice of a circle-squared area: pi^2 / 6.",
+            "formal": "Evaluation of the Riemann zeta function at s = 2: zeta(2) = sum_{n=1}^infty n^{-2} = pi^2 / 6 (Basel Problem, 1735).",
+            "verdict": "Exact classical identity; serves as the foundational geometric anchor for the rest of Volume II.",
+            "reflection": "Author Reflection: Viewing pi^2 / 6 as a geometric tile rather than just a decimal invites a spatial interpretation."
+        },
+        "V2-C04-F05": {
+            "intuitive": "Stacking parallel diagonal strips inside a quarter-square (area 1/4) separates the discrete staircase (1/8) from the continuous overshoot (1/24) needed to reach 1/6.",
+            "formal": "Piecewise polygonal partitioning of the sub-square [0, 1/2]^2 into nested triangular and trapezoidal regions (1/8 + 1/24 + 1/12 = 1/4).",
+            "verdict": "Exact Euclidean area decomposition. Note: zeta(1) = pi^2 / 4 acts here as a geometric saturation cap, not the divergent harmonic sum.",
+            "reflection": "Author Reflection: Separating 1/8 and 1/24 makes visible why 6 appears in Euler's closed form."
+        }
+    }
+}
+ann_path.write_text(json.dumps(sample_annotations, indent=2, ensure_ascii=False), encoding="utf-8")
+
+# 2. Dynamische docs/reader.html schrijven
+reader_html = """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RipPeer — Dynamic Companion Reader</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Georgia, serif; background: #f8fafc; color: #1e293b; display: flex; flex-direction: column; height: 100vh; }
+    nav { background: #0f172a; color: #fff; padding: 0.8rem 1.5rem; display: flex; justify-content: space-between; align-items: center; font-family: system-ui, sans-serif; }
+    nav a { color: #93c5fd; text-decoration: none; font-size: 0.9rem; margin-left: 1rem; }
+    .workspace { display: flex; flex: 1; overflow: hidden; }
+    .chapter-nav { width: 250px; background: #f1f5f9; border-right: 1px solid #cbd5e1; padding: 1.2rem 0.8rem; overflow-y: auto; font-family: system-ui, sans-serif; }
+    .chapter-nav h4 { margin: 0 0 0.8rem 0.5rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; }
+    .ch-btn { display: block; width: 100%; text-align: left; background: none; border: none; padding: 0.5rem 0.7rem; border-radius: 5px; cursor: pointer; font-size: 0.85rem; color: #1e293b; margin-bottom: 0.25rem; }
+    .ch-btn:hover { background: #e2e8f0; }
+    .ch-btn.active { background: #1d4ed8; color: #ffffff; font-weight: 600; }
+    .text-pane { flex: 1.3; padding: 2rem 2.5rem; overflow-y: auto; background: #ffffff; border-right: 1px solid #e2e8f0; line-height: 1.75; }
+    .context-pane { flex: 0.95; padding: 1.6rem; overflow-y: auto; background: #f8fafc; }
+    .part-block { padding: 0.65rem 0.95rem; border-left: 3px solid transparent; border-radius: 5px; cursor: pointer; margin-bottom: 0.85rem; transition: background 0.15s; }
+    .part-block:hover { background: #f1f5f9; border-left-color: #94a3b8; }
+    .part-block.selected { background: #eff6ff; border-left-color: #2563eb; }
+    .part-block.eq { font-family: ui-monospace, monospace; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 0.88rem; }
+    .part-block.fig, .part-block.tab { background: #f0fdf4; border: 1px solid #bbf7d0; font-family: system-ui, sans-serif; font-size: 0.9rem; }
+    .part-tag { font-family: ui-monospace, monospace; font-size: 0.72rem; color: #64748b; display: block; margin-bottom: 0.2rem; }
+    .context-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.4rem; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.8rem; flex-wrap: wrap; }
+    .part-pill { font-family: ui-monospace, monospace; font-size: 0.8rem; background: #e2e8f0; color: #0f172a; padding: 0.25rem 0.6rem; border-radius: 5px; border: 1px solid #cbd5e1; cursor: pointer; font-weight: 700; }
+    .explain-btn { font-family: system-ui, sans-serif; font-size: 0.82rem; font-weight: 600; background: #0f766e; color: #ffffff; border: none; padding: 0.35rem 0.8rem; border-radius: 5px; cursor: pointer; }
+    .explain-box { display: none; margin-top: 1rem; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 6px; padding: 1rem; font-family: system-ui, sans-serif; font-size: 0.88rem; line-height: 1.55; }
+    .explain-box.open { display: block; }
+    .explain-step { margin-bottom: 0.6rem; }
+    .reflection { margin-top: 1rem; padding-top: 0.8rem; border-top: 1px dashed #cbd5e1; font-style: italic; color: #334155; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <strong id="nav-title">RipPeer Dynamic Reader</strong>
+    <div>
+      <a href="reader.html?work=V1-SOW">Volume I</a>
+      <a href="reader.html?work=V2-VON">Volume II</a>
+      <a href="index.html">&larr; Portal</a>
+    </div>
+  </nav>
+
+  <div class="workspace">
+    <aside class="chapter-nav">
+      <h4>Chapters</h4>
+      <div id="chapter-list">Loading...</div>
+    </aside>
+
+    <main class="text-pane" id="text-pane">
+      <p>Loading foundation manifest...</p>
+    </main>
+
+    <aside class="context-pane">
+      <div class="context-card" id="context-box">
+        <p style="font-family: system-ui, sans-serif; color: #64748b;">Select any paragraph, equation, figure, or table to inspect its <code>partID</code> and plain-language breakdown.</p>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const workID = params.get("work") || "V2-VON";
+    let manifestData = null;
+    let annotationsData = {};
+    let currentChapter = null;
+    let explainOpen = false;
+
+    async function init() {
+      try {
+        const [mRes, aRes] = await Promise.all([
+          fetch(`works/${workID}/foundation/manifest.json`),
+          fetch(`works/${workID}/reviews/annotations.json`)
+        ]);
+        manifestData = await mRes.json();
+        const aJson = await aRes.json();
+        annotationsData = aJson.annotations || {};
+
+        document.getElementById("nav-title").textContent = `RipPeer Reader — ${manifestData.title}`;
+        renderChapterNav();
+        if (manifestData.chapters && manifestData.chapters.length > 0) {
+          selectChapter(manifestData.chapters[0].code);
+        }
+      } catch (err) {
+        document.getElementById("text-pane").innerHTML = `
+          <h3>Local Preview Note</h3>
+          <p>Could not load <code>works/${workID}/foundation/manifest.json</code> directly via <code>file://</code>.</p>
+          <p>Run <code>python -m http.server 8000</code> inside the <code>docs/</code> folder and open <strong>http://localhost:8000/reader.html?work=${workID}</strong>.</p>
+        `;
+      }
+    }
+
+    function renderChapterNav() {
+      const list = document.getElementById("chapter-list");
+      list.innerHTML = "";
+      manifestData.chapters.forEach(ch => {
+        const btn = document.createElement("button");
+        btn.className = "ch-btn";
+        btn.dataset.code = ch.code;
+        btn.textContent = `${ch.code}: ${ch.title}`;
+        btn.onclick = () => selectChapter(ch.code);
+        list.appendChild(btn);
+      });
+    }
+
+    function selectChapter(code) {
+      currentChapter = code;
+      document.querySelectorAll(".ch-btn").forEach(b => b.classList.toggle("active", b.dataset.code === code));
+      const pane = document.getElementById("text-pane");
+      const chInfo = manifestData.chapters.find(c => c.code === code);
+      pane.innerHTML = `<h2>${chInfo ? chInfo.title : code}</h2>`;
+
+      const entries = Object.entries(manifestData.parts).filter(([_, p]) => p.chapter === code);
+      if (entries.length === 0) {
+        pane.innerHTML += `<p>No granular parts parsed yet for this chapter.</p>`;
+        return;
+      }
+
+      entries.forEach(([pid, p]) => {
+        if (p.type === "section") {
+          const h3 = document.createElement("h3");
+          h3.textContent = p.title;
+          pane.appendChild(h3);
+          return;
+        }
+        const div = document.createElement("div");
+        div.className = `part-block ${p.type === "equation" ? "eq" : p.type === "figure" ? "fig" : p.type === "table" ? "tab" : ""}`;
+        div.dataset.pid = pid;
+
+        let body = "";
+        if (p.type === "paragraph") body = p.text;
+        if (p.type === "equation") body = `Equation (${p.latex_label || pid}): ${p.latex}`;
+        if (p.type === "figure") body = `Figure (${p.latex_label || pid}): ${p.caption}`;
+        if (p.type === "table") body = `Table (${p.latex_label || pid}): ${p.caption}`;
+
+        div.innerHTML = `<span class="part-tag">${pid}</span>${body}`;
+        div.onclick = () => selectPart(pid);
+        pane.appendChild(div);
+      });
+
+      const firstPart = entries.find(([_, p]) => p.type !== "section");
+      if (firstPart) selectPart(firstPart[0]);
+    }
+
+    function selectPart(pid) {
+      document.querySelectorAll(".part-block").forEach(el => el.classList.toggle("selected", el.dataset.pid === pid));
+      const p = manifestData.parts[pid];
+      const ann = annotationsData[pid] || {
+        intuitive: "Not yet annotated. Rip-palls and working groups can submit a plain-language summary for this part.",
+        formal: p.latex_label ? `LaTeX anchor: \\label{${p.latex_label}} in ${p.source_file}` : `Source: ${p.source_file}`,
+        verdict: "Open for peer verification.",
+        reflection: ""
+      };
+
+      const box = document.getElementById("context-box");
+      box.innerHTML = `
+        <div class="top-bar">
+          <button class="part-pill" id="copy-btn">partID: ${pid} (Copy)</button>
+          <button class="explain-btn" id="explain-toggle">${explainOpen ? "Hide Explain" : "Explain in Plain Language"}</button>
+        </div>
+        <h3>${p.type.toUpperCase()} &bull; ${pid}</h3>
+        <p style="font-size:0.9rem; color:#475569;">Source: <code>${p.source_file}</code>${p.latex_label ? ` &bull; Label: <code>${p.latex_label}</code>` : ""}</p>
+        <p>${p.caption || p.text || p.latex || ""}</p>
+        <div class="explain-box ${explainOpen ? "open" : ""}" id="explain-panel">
+          <div class="explain-step"><strong>1. Done intuitively:</strong> ${ann.intuitive}</div>
+          <div class="explain-step"><strong>2. Formal instrument:</strong> ${ann.formal}</div>
+          <div class="explain-step"><strong>3. Verdict:</strong> ${ann.verdict}</div>
+        </div>
+        ${ann.reflection ? `<div class="reflection">${ann.reflection}</div>` : ""}
+      `;
+
+      document.getElementById("copy-btn").onclick = () => {
+        navigator.clipboard.writeText(pid);
+        document.getElementById("copy-btn").textContent = `Copied: ${pid}!`;
+        setTimeout(() => { document.getElementById("copy-btn").textContent = `partID: ${pid} (Copy)`; }, 1500);
+      };
+
+      document.getElementById("explain-toggle").onclick = () => {
+        explainOpen = !explainOpen;
+        document.getElementById("explain-panel").classList.toggle("open", explainOpen);
+        document.getElementById("explain-toggle").textContent = explainOpen ? "Hide Explain" : "Explain in Plain Language";
+      };
+    }
+
+    init();
+  </script>
+</body>
+</html>
+"""
+
+Path("docs/reader.html").write_text(reader_html, encoding="utf-8")
+print("Klaar! docs/reader.html en docs/works/V2-VON/reviews/annotations.json zijn bijgewerkt.")

@@ -1,0 +1,43 @@
+import json
+import fitz  # PyMuPDF
+from pathlib import Path
+
+manifest_pad = Path("docs/works/V2-VON/foundation/manifest.json")
+assets_dir = Path("docs/works/V2-VON/foundation/assets")
+pdf_pad = Path("docs/works/V2-VON/foundation/document.pdf")
+reader_pad = Path("docs/reader.html")
+
+# 1. Dubbele <img>-tag opruimen in docs/reader.html
+rhtml = reader_pad.read_text(encoding="utf-8")
+img_snippet = '${p.rendered_img ? `<img src="${p.rendered_img}" alt="${pid}" style="width:100%; border:1px solid #cbd5e1; border-radius:6px; margin-top:0.6rem; background:#fff;" />` : \'\'}'
+while img_snippet + img_snippet in rhtml:
+    rhtml = rhtml.replace(img_snippet + img_snippet, img_snippet)
+reader_pad.write_text(rhtml, encoding="utf-8")
+
+# 2. Tabellen uit document.pdf knippen (gebied ONDER "Table X.Y:")
+manifest = json.loads(manifest_pad.read_text(encoding="utf-8"))
+doc = fitz.open(pdf_pad)
+tab_count = 0
+
+for pid, p in manifest["parts"].items():
+    if p.get("type") != "table":
+        continue
+    num = p.get("number", "")
+    zoekterm = f"Table {num}:"
+    for page in doc:
+        hits = page.search_for(zoekterm)
+        if hits:
+            cap_rect = hits[0]
+            # Tabel staat direct ONDER het bijschrift (tot max 340pt eronder)
+            bot_y = min(page.rect.height - 45, cap_rect.y1 + 340)
+            clip = fitz.Rect(45, cap_rect.y1 + 2, page.rect.width - 45, bot_y)
+            if clip.height > 30:
+                pix = page.get_pixmap(clip=clip, dpi=180)
+                img_name = f"{pid}.png"
+                pix.save(assets_dir / img_name)
+                p["rendered_img"] = f"works/V2-VON/foundation/assets/{img_name}"
+                tab_count += 1
+            break
+
+manifest_pad.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+print(f"Klaar! Dubbele afbeelding hersteld en {tab_count} tabellen uit document.pdf geknipt.")

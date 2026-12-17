@@ -1,0 +1,17 @@
+{
+  "workID": "V2-VON",
+  "annotations": {
+    "V2-C01-S01-P01": {
+      "intuitive": "Euler showed that adding infinitely many shrinking square fractions (1 + 1/4 + 1/9 + ...) lands exactly on a slice of a circle-squared area: pi^2 / 6.",
+      "formal": "Evaluation of the Riemann zeta function at s = 2: zeta(2) = sum_{n=1}^infty n^{-2} = pi^2 / 6 (Basel Problem, 1735).",
+      "verdict": "Exact classical identity; serves as the foundational geometric anchor for the rest of Volume II.",
+      "reflection": "Author Reflection: Viewing pi^2 / 6 as a geometric tile rather than just a decimal invites a spatial interpretation."
+    },
+    "V2-C04-F05": {
+      "intuitive": "Stacking parallel diagonal strips inside a quarter-square (area 1/4) separates the discrete staircase (1/8) from the continuous overshoot (1/24) needed to reach 1/6.",
+      "formal": "Piecewise polygonal partitioning of the sub-square [0, 1/2]^2 into nested triangular and trapezoidal regions (1/8 + 1/24 + 1/12 = 1/4).",
+      "verdict": "Exact Euclidean area decomposition. Note: zeta(1) = pi^2 / 4 acts here as a geometric saturation cap, not the divergent harmonic sum.",
+      "reflection": "Author Reflection: Separating 1/8 and 1/24 makes visible why 6 appears in Euler's closed form."
+    }
+  }
+}

@@ -1,0 +1,50 @@
+from pathlib import Path
+
+pad = Path("docs/reader.html")
+html = pad.read_text(encoding="utf-8")
+
+# 1. MathJax configuratie + script in <head> plaatsen
+mathjax_head = """  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\\\(', '\\\\)']],
+        displayMath: [['$$', '$$'], ['\\\\[', '\\\\]']],
+        macros: {
+          looparrowright: '\\\\circlearrowright',
+          qc: '\\\\circlearrowright',
+          Rc: '\\\\mathrm{Rc}'
+        }
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://jsdelivr.net"></script>
+</head>"""
+
+html = html.replace("</head>", mathjax_head)
+
+# 2. Vergelijkingen in $$...$$ verpakken zodat ze als echte display-formules renderen
+html = html.replace(
+    "if (p.type === \"equation\") body = `Equation (${p.latex_label || pid}): ${p.latex}`;",
+    "if (p.type === \"equation\") body = `Equation (${p.latex_label || pid}): $$${p.latex}$$`;"
+)
+
+# 3. Contextkaart-tekst ook door MathJax laten renderen
+html = html.replace(
+    "<p>${p.caption || p.text || p.latex || \"\"}</p>",
+    "<p>${p.type === 'equation' ? `$$${p.latex}$$` : (p.caption || p.text || '')}</p>"
+)
+
+# 4. MathJax aanroepen bij wisselen van hoofdstuk en bij selecteren van een partID
+html = html.replace(
+    "const firstPart = entries.find(([_, p]) => p.type !== \"section\");",
+    "if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([pane]);\n      const firstPart = entries.find(([_, p]) => p.type !== \"section\");"
+)
+
+html = html.replace(
+    "document.getElementById(\"copy-btn\").onclick = () => {",
+    "if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([box]);\n      document.getElementById(\"copy-btn\").onclick = () => {"
+)
+
+pad.write_text(html, encoding="utf-8")
+print("Klaar! MathJax is toegevoegd aan docs/reader.html.")

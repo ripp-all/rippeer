@@ -1,0 +1,50 @@
+import json
+import re
+from pathlib import Path
+
+manifest_pad = Path("docs/works/V2-VON/foundation/manifest.json")
+reader_pad = Path("docs/reader.html")
+
+# 1. Voeg \thinspace macro toe aan MathJax in docs/reader.html
+rhtml = reader_pad.read_text(encoding="utf-8")
+if "thinspace:" not in rhtml:
+    rhtml = rhtml.replace(
+        "Rc: '\\\\mathrm{Rc}'",
+        "Rc: '\\\\mathrm{Rc}',\n          thinspace: '\\\\,'"
+    )
+    reader_pad.write_text(rhtml, encoding="utf-8")
+
+# 2. Schoon alle math-blokken en losse $-tekens op in manifest.json
+manifest = json.loads(manifest_pad.read_text(encoding="utf-8"))
+
+def schoon_alinea(tekst: str) -> str:
+    # Vervang \sout{...} netjes door <del>...</del>
+    tekst = re.sub(r"\\sout\{([^}]*)\}", r"<del>\1</del>", tekst)
+    # Verwijder losse trailing backslash voor witruimte/einde
+    tekst = re.sub(r"\\(?=\s|$)", "", tekst)
+
+    # Haal HTML-tags (<span ...>) weg BINNEN $...$ zodat MathJax niet breekt
+    def strip_html_in_math(m):
+        inhoud = re.sub(r"<[^>]+>", "", m.group(1))
+        return f"${inhoud}$"
+
+    tekst = re.sub(r"\$([^$]+)\$", strip_html_in_math, tekst)
+
+    # Controleer op oneven aantal $-tekens (voorkomt cursieve tekst-overloop)
+    if tekst.count("$") % 2 != 0:
+        # Verwijder het laatste ongepaarde $-teken
+        idx = tekst.rfind("$")
+        tekst = tekst[:idx] + tekst[idx + 1:]
+
+    return tekst
+
+hersteld = 0
+for pid, p in manifest["parts"].items():
+    if p.get("type") == "paragraph":
+        nieuw = schoon_alinea(p["text"])
+        if nieuw != p["text"]:
+            p["text"] = nieuw
+            hersteld += 1
+
+manifest_pad.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+print(f"Klaar! {hersteld} alinea's opgeschoond voor MathJax.")

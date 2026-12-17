@@ -1,0 +1,19 @@
+import json
+from pathlib import Path
+
+manifest_pad = Path("docs/works/V2-VON/foundation/manifest.json")
+manifest = json.loads(manifest_pad.read_text(encoding="utf-8"))
+
+if "V2-C04-S17-P01" in manifest["parts"]:
+    manifest["parts"]["V2-C04-S17-P01"]["text"] = (
+        'Not all hypotenuses are created equal. All values $\\zeta(s)\\,\\forall s \\in (1, \\infty)$ '
+        'are bounded as shown in Figure <span class="ref-badge" data-target="V2-C04-F07" '
+        'title="fig:projectionplanebulk">4.7</span>. '
+        '<del>The limit for the triangular projection in $A_{\\Delta}$, $c \\ge \\sqrt{2}^{-1}$, '
+        'is geometrically hard-coded by the premise that the triangular projection has to be a grid '
+        'of $n^2$ overlaid on $A_{\\Delta}$, such that it completely fills quadrant III of the '
+        'projection plane $A_{\\square}$:</del>'
+    )
+
+manifest_pad.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+print("Opgelost! V2-C04-S17-P01 is weer netjes gescheiden van de figuurlink.")

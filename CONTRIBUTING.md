@@ -35,3 +35,15 @@ To keep discussions productive and free of dogmatism:
 ## 4. Working Group Etiquette (Schools & Universities)
 * **Education Leads:** Keep student workspaces supportive and focused on reproducible verification (e.g., running Python scripts or replicating compass constructions).
 * **Academic Leads:** Feel free to claim any of the **Open Mathematical Questions** listed in the *Companion Reading Guide* and publish partial proofs, negative results, or formalizations back to the community.
+
+---
+
+## 5. LaTeX Pre-Flight Checklist ("Fix This First")
+If you submit a LaTeX `.zip` bundle directly, please run through these six checks before uploading so your work can be parsed cleanly into the Interactive Reader:
+
+1. **No cross-references inside math mode:** Never place `\ref{...}`, `\eqref{...}`, or `\pageref{...}` inside `$ ... $` or `\begin{equation}`. Place references in the surrounding prose instead.
+2. **Balanced `$` signs and safe inequalities:** Ensure every inline `$` is properly closed, and write `$<$`, `$>$`, `\le`, or `\ge` rather than raw `<` or `>` characters in prose so HTML parsers do not mistake them for tags.
+3. **Standard `\caption` + `\label` pairing:** Always place `\label{...}` immediately *below* `\caption{...}` inside `figure` and `table` environments, and avoid spaces in label names.
+4. **Avoid page-dependent references (`\pageref`):** Because web readers flow continuously without fixed page breaks, use section, figure, or equation labels instead of page numbers.
+5. **Self-contained relative asset paths:** Keep all external images inside a local `figures/` folder within your archive—avoid parent-directory traversals like `../../../../`.
+6. **Clean local compilation:** Verify that your manuscript compiles locally without `??` warnings or leftover `[eq:...]` placeholders.
