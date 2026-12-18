@@ -11,6 +11,7 @@ dist/
 venv/
 ENV/
 .ipynb_checkpoints/
+EenmaligGebruikt_opruimen/
 
 # === LATEX & TEXSTUDIO ===
 *.aux

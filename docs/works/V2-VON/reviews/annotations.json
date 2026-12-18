@@ -1,17 +1,38 @@
 {
   "workID": "V2-VON",
   "annotations": {
-    "V2-C01-S01-P01": {
+    "V2-C01-P-124c": {
       "intuitive": "Euler showed that adding infinitely many shrinking square fractions (1 + 1/4 + 1/9 + ...) lands exactly on a slice of a circle-squared area: pi^2 / 6.",
       "formal": "Evaluation of the Riemann zeta function at s = 2: zeta(2) = sum_{n=1}^infty n^{-2} = pi^2 / 6 (Basel Problem, 1735).",
       "verdict": "Exact classical identity; serves as the foundational geometric anchor for the rest of Volume II.",
-      "reflection": "Author Reflection: Viewing pi^2 / 6 as a geometric tile rather than just a decimal invites a spatial interpretation."
+      "reflection": "Author Reflection: Viewing pi^2 / 6 as a geometric tile rather than just a decimal invites a spatial interpretation.",
+      "foundation_version": "1.0",
+      "status": "open"
     },
-    "V2-C04-F05": {
+    "V2-C04-F-exceedindtriangularplane": {
       "intuitive": "Stacking parallel diagonal strips inside a quarter-square (area 1/4) separates the discrete staircase (1/8) from the continuous overshoot (1/24) needed to reach 1/6.",
       "formal": "Piecewise polygonal partitioning of the sub-square [0, 1/2]^2 into nested triangular and trapezoidal regions (1/8 + 1/24 + 1/12 = 1/4).",
       "verdict": "Exact Euclidean area decomposition. Note: zeta(1) = pi^2 / 4 acts here as a geometric saturation cap, not the divergent harmonic sum.",
-      "reflection": "Author Reflection: Separating 1/8 and 1/24 makes visible why 6 appears in Euler's closed form."
+      "reflection": "Author Reflection: Separating 1/8 and 1/24 makes visible why 6 appears in Euler's closed form.",
+      "foundation_version": "1.0",
+      "status": "open"
+    },
+    "V2-C09-P-a8b1": {
+      "intuitive": "Dividing primorial products P_n# by 6 and then checking the remainder against 25 always lands on an exact fifth (1/5, 2/5, 3/5, or 4/5) at prime steps, while multiplying by 25 resets the cycle cleanly to 0.",
+      "formal": "Modular arithmetic of square-free primorial quotients: for primes p >= 5, P_n# / 6 = 5 * M where gcd(M, 5) = 1, guaranteeing (P_n# / 6) mod 25 in {5, 10, 15, 20} (fractional remainders {1/5, 2/5, 3/5, 4/5}), whereas introducing a factor of 25 yields 125 * M = 0 (mod 25).",
+      "verdict": "Exact number-theoretic identity (verified for P_23# = 223,092,870 and P_29# = 6,469,693,230). Explains why prime primorial quotients cannot land on integer multiples of 25.",
+      "reflection": "Author Reflection: Watching 1,078,282,205 / 25 leave a crisp 1/5 remainder while the intermediate 25-step resets to 0 showed that the 1/25 quadrature grid and the primorial stack lock together.",
+      "foundation_version": "1.0",
+      "status": "open"
+    },
+    "V2-C09-S05-P03": {
+      "intuitive": "Composite 24 does not appear on the 5-multiple spiral D_0 because it naturally belongs to the 6-multiple grid structure (24 / 6 = 4) on diagonal D_2.",
+      "formal": "Residue class partitioning modulo 6 and 25: 24 = 4 * 6 lies in the 0 (mod 6) congruence class (block 4, 6th cell) rather than the 5 * M (mod 25) primorial trajectory.",
+      "verdict": "Exact modular classification; consistent with the block-stamp lattice in Equation (8.2).",
+      "reflection": "Author Reflection: Even without 'numerical consciousness', modular arithmetic routes every integer to its exact structural slot.",
+      "foundation_version": "1.0",
+      "status": "open"
     }
-  }
+  },
+  "foundation_version": "1.0"
 }
