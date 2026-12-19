@@ -57,7 +57,9 @@
           "pid": "V2-C09-S-09",
           "label": "4. Hfdst 9: Schaal & 10^40"
         }
-      ]
+      ],
+      "foundation_version": "1.0",
+      "status": "open"
     },
     "V2-C09-S-09": {
       "level": "section",
@@ -79,7 +81,9 @@
           "pid": "V2-C09-S-09",
           "label": "3. Hfdst 9: Schaalgrens"
         }
-      ]
+      ],
+      "foundation_version": "1.0",
+      "status": "open"
     }
   },
   "foundation_version": "1.0"

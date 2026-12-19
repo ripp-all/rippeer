@@ -86,7 +86,8 @@ def vervang_href(tekst: str) -> str:
     return tekst
 
 def latex_naar_html(tekst: str) -> str:
-    tekst = re.sub(r"%.*", "", tekst)
+    tekst = re.sub(r"(?<!\\)%.*", "", tekst).replace(r"\xout{", r"\cancel{")
+    tekst = re.sub(r"\$([^$]+)\$", lambda m: "$" + m.group(1).replace("<", " &lt; ").replace(">", " &gt; ") + "$", tekst)
     tekst = vervang_href(tekst)
     tekst = vervang_commando(tekst, "textbf", lambda s: f"<strong>{s}</strong>")
     tekst = vervang_commando(tekst, "textit", lambda s: f"<em>{s}</em>")
@@ -101,13 +102,20 @@ def latex_naar_html(tekst: str) -> str:
         badge = f'<span class="ref-badge" data-label="{lbl}" title="{lbl}">{num}</span>'
         return f"({badge})" if haakjes else badge
 
+    tekst = re.sub(r",?\s*(?:on\s+)?page(?:~|\s|\\,)*\\pageref\{[^}]+\}", "", tekst)
+    tekst = re.sub(r"\\pageref\{[^}]+\}", "", tekst)
     tekst = re.sub(r"\\eqref\{([^}]+)\}", lambda m: repl_ref(m, True), tekst)
     tekst = re.sub(r"\\ref\{([^}]+)\}", lambda m: repl_ref(m, False), tekst)
 
     tekst = tekst.replace("---", "&mdash;").replace("--", "&ndash;")
     tekst = tekst.replace("``", "&ldquo;").replace("''", "&rdquo;")
-    tekst = tekst.replace(r"\&", "&").replace(r"\S ", "§").replace(r"\S", "§")
+    tekst = tekst.replace(r"\%", "%").replace(r"\&", "&").replace(r"\S ", "§").replace(r"\S", "§")
     tekst = tekst.replace("~", " ")
+    tekst = re.sub(r"\\\\\s*", " ", tekst)
+    delen = re.split(r"(\$\$[\s\S]*?\$\$|\$[^$]+\$)", tekst)
+    for idx in range(0, len(delen), 2):
+        delen[idx] = re.sub(r"(?<!\\)\\,(?!\d)", " ", delen[idx])
+    tekst = "".join(delen)
     tekst = re.sub(r"\\(?:begin|end)\{(?:quote|itemize|enumerate|center|figure|tikzpicture|table|tabular)\}", "", tekst)
     tekst = re.sub(r"\\(?:item|centering|noindent|hline|toprule|bottomrule|midrule)\b", "", tekst)
     tekst = re.sub(r"\\label\{[^}]+\}", "", tekst)
@@ -239,8 +247,12 @@ for fname, c_code in bestanden:
             pid = schoon_label_id(f"V2-{c_code}-E", lbl_str, eq_nr)
             id_migratie[f"V2-{c_code}-E{eq_nr:02d}"] = pid
             eq_body = re.sub(r"\\begin\{equation\}|\\end\{equation\}|\\label\{[^}]+\}", "", b).strip()
+            eq_body = re.sub(r",?\s*(?:on\s+)?page(?:~|\s|\\,)*\\pageref\{[^}]+\}", "", eq_body)
+            eq_body = re.sub(r"\\ref\{([^}]+)\}", lambda m: aux_labels.get(m.group(1), "?"), eq_body)
+            eq_refs = re.findall(r"\\ref\{([^}]+)\}", b)
             manifest["parts"][pid] = {
                 "type": "equation",
+                "refs": eq_refs,
                 "chapter": c_code,
                 "section": cur_sec_id,
                 "number": aux_labels.get(lbl_str, str(eq_nr)),

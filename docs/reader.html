@@ -59,7 +59,9 @@
   </style>
   <script>
     window.MathJax = {
+      loader: {load: ['[tex]/cancel']},
       tex: {
+        packages: {'[+]': ['cancel']},
         inlineMath: [['$', '$'], ['\\(', '\\)']],
         displayMath: [['$$', '$$'], ['\\[', '\\]']],
         macros: {
@@ -164,7 +166,7 @@
       const tr = researchTracks[activeTrackIdx];
       if (!tr.steps.some(s => s.pid === pid)) {
         const item = manifestData.parts[pid];
-        tr.steps.push({
+        tr.steps.unshift({
           pid: pid,
           chapter: item ? item.chapter : (pid.split("-")[1] || ""),
           note: ""
@@ -281,9 +283,19 @@
 
         let body = "";
         if (p.type === "paragraph") body = p.text;
-        if (p.type === "equation") body = `<strong>Equation (${p.number || ''})</strong>: $$${p.latex}$$`;
-        if (p.type === "figure") body = `<strong>Figure ${p.number || ''}</strong>: ${p.caption}`;
-        if (p.type === "table") body = `<strong>Table ${p.number || ''}</strong>: ${p.caption}`;
+        if (p.type === "equation") {
+          const refPills = (p.refs || []).map(lbl => {
+            const m = Object.entries(manifestData.parts).find(([_, it]) => it.latex_label === lbl);
+            const num = m ? (m[1].number || "?") : "?";
+            return `<span class="ref-badge" data-label="${lbl}" title="${lbl}">Ref: ${num}</span>`;
+          }).join(" ");
+          body = `<strong>Equation (${p.number || ''})</strong> ${refPills}: $$${p.latex}$$`;
+        }
+        const inlineImg = p.rendered_img
+          ? `<div style="margin-top:0.65rem; text-align:center;"><img src="${p.rendered_img}" alt="${pid}" style="max-width:100%; max-height:440px; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff;" /></div>`
+          : "";
+        if (p.type === "figure") body = `<strong>Figure ${p.number || ''}</strong>: ${p.caption}${inlineImg}`;
+        if (p.type === "table") body = `<strong>Table ${p.number || ''}</strong>: ${p.caption}${inlineImg}`;
 
         hasAnn = Boolean(annotationsData[pid]);
         div.innerHTML = `<span class="part-tag">${pid}${hasAnn ? '<span class="ann-pill">Explain available</span>' : ''}</span>${body}`;
@@ -376,14 +388,20 @@
           return;
         }
         const tr = researchTracks[activeTrackIdx];
-        const stepsHtml = tr.steps.map((st, i) => `
-          <div class="track-step">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <button class="part-pill jump-track-step" data-pid="${st.pid}" data-ch="${st.chapter}" title="Navigate to this part">${i + 1}. ${st.pid} &rarr;</button>
+        const stepsHtml = tr.steps.map((st, i) => {
+          const existsNow = Boolean(manifestData.parts[st.pid]) || st.pid.split("-").length === 2;
+          const badgeHtml = existsNow
+            ? `<button class="part-pill jump-track-step" data-pid="${st.pid}" data-ch="${st.chapter}" title="Navigate to this part">${tr.steps.length - i}. ${st.pid} &rarr;</button>`
+            : `<span class="part-pill" style="background:#fef3c7; color:#92400e; border-color:#fcd34d; cursor:default;" title="Revised or removed in current version">${tr.steps.length - i}. ${st.pid} (Revised / v1.0)</span>`;
+          return `
+          <div class="track-step" style="${existsNow ? '' : 'border-color:#fcd34d; background:#fffbeb;'}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+              ${badgeHtml}
               <button class="del-track-step" data-idx="${i}" style="background:none;border:none;color:#dc2626;cursor:pointer;font-size:0.8rem;">Remove</button>
             </div>
             <textarea class="step-note-input" data-idx="${i}" rows="2" placeholder="Findings for ${st.pid}...">${st.note || ""}</textarea>
-          </div>`).join("");
+          </div>`;
+        }).join("");
 
         box.innerHTML = tabsHtml + `
           <div style="font-family:system-ui,sans-serif;">

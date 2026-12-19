@@ -110,6 +110,7 @@
     },
     "V2-C01-E-sumofreciprocalsquares": {
       "type": "equation",
+      "refs": [],
       "chapter": "C01",
       "section": "V2-C01-S00",
       "number": "1.1",
@@ -126,6 +127,7 @@
     },
     "V2-C01-E-theharmonicseries": {
       "type": "equation",
+      "refs": [],
       "chapter": "C01",
       "section": "V2-C01-S00",
       "number": "1.2",
@@ -155,6 +157,7 @@
     },
     "V2-C01-E-baselproblemsolution": {
       "type": "equation",
+      "refs": [],
       "chapter": "C01",
       "section": "V2-C01-S-01",
       "number": "1.3",
@@ -184,6 +187,7 @@
     },
     "V2-C01-E-zetaforsis2": {
       "type": "equation",
+      "refs": [],
       "chapter": "C01",
       "section": "V2-C01-S-02",
       "number": "1.4",
@@ -223,6 +227,7 @@
     },
     "V2-C01-E-productformula": {
       "type": "equation",
+      "refs": [],
       "chapter": "C01",
       "section": "V2-C01-S-03",
       "number": "1.5",
@@ -264,11 +269,12 @@
       "type": "paragraph",
       "chapter": "C01",
       "section": "V2-C01-S-04",
-      "text": "Combining both representations yields Euler's sum-product identity (valid for $\\operatorname{Re}(s) > 1$):",
+      "text": "Combining both representations yields Euler's sum-product identity (valid for $\\operatorname{Re}(s) &gt; 1$):",
       "source_file": "chapter01.tex"
     },
     "V2-C01-E-sumproductequality": {
       "type": "equation",
+      "refs": [],
       "chapter": "C01",
       "section": "V2-C01-S-04",
       "number": "1.6",
@@ -293,7 +299,7 @@
       "type": "paragraph",
       "chapter": "C01",
       "section": "V2-C01-S-05",
-      "text": "Wikipedia: Real numbers and topological properties \\\\ The rationals are a dense subset of the real numbers: every real number has rational numbers arbitrarily close to it. In standard analysis, an infinite sequence of rational partial sums can converge to an irrational limit in $\\mathbb{R}$&mdash;here, the transcendental area $\\zeta(2)=\\frac{\\pi^{2}}{6}$. Geometrically, however, this highlights a fundamental tension between discrete, countable steps in $\\mathbb{Q}$ and the continuous boundary they approach in $\\mathbb{R}$.",
+      "text": "Wikipedia: Real numbers and topological properties The rationals are a dense subset of the real numbers: every real number has rational numbers arbitrarily close to it. In standard analysis, an infinite sequence of rational partial sums can converge to an irrational limit in $\\mathbb{R}$&mdash;here, the transcendental area $\\zeta(2)=\\frac{\\pi^{2}}{6}$. Geometrically, however, this highlights a fundamental tension between discrete, countable steps in $\\mathbb{Q}$ and the continuous boundary they approach in $\\mathbb{R}$.",
       "source_file": "chapter01.tex"
     },
     "V2-C01-P-d6ea": {
@@ -329,6 +335,7 @@
     },
     "V2-C02-E-01": {
       "type": "equation",
+      "refs": [],
       "chapter": "C02",
       "section": "V2-C02-S00",
       "number": "1",
@@ -345,6 +352,7 @@
     },
     "V2-C02-E-expectedformat": {
       "type": "equation",
+      "refs": [],
       "chapter": "C02",
       "section": "V2-C02-S00",
       "number": "2.2",
@@ -362,11 +370,12 @@
       "type": "paragraph",
       "chapter": "C02",
       "section": "V2-C02-S-01",
-      "text": "Wikipedia The inverse square law <span class=\"fn-note\">[Note: <a href=\"https://en.wikipedia.org/wiki/Inverse-square_law\" target=\"_blank\" rel=\"noopener\">Wikipedia: inverse square law</a>]</span>\\\\ , in physics, is any physical law stating that a specified physical quantity or intensity is inversely proportional to the square of the distance from the source of that physical quantity. The fundamental cause for this can be understood as geometric dilution corresponding to point-source radiation into three-dimensional space A similar proportional symmetry exists between the result $\\zeta\\left(2\\right)=\\frac{\\pi^{2}}{6}$ and the spherical volume enclosed by a surface area $SA=\\pi^{2}$, expressed as twice the radius of such a volume.",
+      "text": "Wikipedia The inverse square law <span class=\"fn-note\">[Note: <a href=\"https://en.wikipedia.org/wiki/Inverse-square_law\" target=\"_blank\" rel=\"noopener\">Wikipedia: inverse square law</a>]</span> , in physics, is any physical law stating that a specified physical quantity or intensity is inversely proportional to the square of the distance from the source of that physical quantity. The fundamental cause for this can be understood as geometric dilution corresponding to point-source radiation into three-dimensional space A similar proportional symmetry exists between the result $\\zeta\\left(2\\right)=\\frac{\\pi^{2}}{6}$ and the spherical volume enclosed by a surface area $SA=\\pi^{2}$, expressed as twice the radius of such a volume.",
       "source_file": "chapter02.tex"
     },
     "V2-C02-E-volumeoverzeta": {
       "type": "equation",
+      "refs": [],
       "chapter": "C02",
       "section": "V2-C02-S-01",
       "number": "2.3",
@@ -389,6 +398,7 @@
     },
     "V2-C02-E-04": {
       "type": "equation",
+      "refs": [],
       "chapter": "C02",
       "section": "V2-C02-S-02",
       "number": "4",
@@ -405,6 +415,7 @@
     },
     "V2-C02-E-volumeafterzeta2": {
       "type": "equation",
+      "refs": [],
       "chapter": "C02",
       "section": "V2-C02-S-02",
       "number": "2.5",
@@ -423,7 +434,7 @@
       "type": "paragraph",
       "chapter": "C02",
       "section": "V2-C02-S-02",
-      "text": "The scale invariant ratios\\\\ $V_{sa}$ itself is the end stage of a previous cycle\\\\ $V_{init}\\overset{def}{=}1$ is the initial volume\\\\ Which makes $V_{sa}=8\\times V_{init}=8$, the end-stage of $\\zeta(2)$, thus relabel for clarity, $V_{sa}\\rightarrow V_{end}$\\\\ $V_{end}$ is the stage before the next volume, therefore $V_{next}=8\\times V_{end}=64$",
+      "text": "The scale invariant ratios $V_{sa}$ itself is the end stage of a previous cycle $V_{init}\\overset{def}{=}1$ is the initial volume Which makes $V_{sa}=8\\times V_{init}=8$, the end-stage of $\\zeta(2)$, thus relabel for clarity, $V_{sa}\\rightarrow V_{end}$ $V_{end}$ is the stage before the next volume, therefore $V_{next}=8\\times V_{end}=64$",
       "source_file": "chapter02.tex"
     },
     "V2-C02-P-8b54": {
@@ -435,6 +446,7 @@
     },
     "V2-C02-E-06": {
       "type": "equation",
+      "refs": [],
       "chapter": "C02",
       "section": "V2-C02-S-02",
       "number": "6",
@@ -451,6 +463,7 @@
     },
     "V2-C02-E-v2vcommonratio4": {
       "type": "equation",
+      "refs": [],
       "chapter": "C02",
       "section": "V2-C02-S-02",
       "number": "2.7",
@@ -467,6 +480,7 @@
     },
     "V2-C02-E-geomseqsa": {
       "type": "equation",
+      "refs": [],
       "chapter": "C02",
       "section": "V2-C02-S-02",
       "number": "2.8",
@@ -483,6 +497,7 @@
     },
     "V2-C02-E-relationnumanddenom": {
       "type": "equation",
+      "refs": [],
       "chapter": "C02",
       "section": "V2-C02-S-02",
       "number": "2.9",
@@ -546,6 +561,7 @@
     },
     "V2-C02-E-general-pattern-vol-over-zeta": {
       "type": "equation",
+      "refs": [],
       "chapter": "C02",
       "section": "V2-C02-S-04",
       "number": "2.10",
@@ -562,6 +578,7 @@
     },
     "V2-C02-E-radiusasfunctionofexpansion": {
       "type": "equation",
+      "refs": [],
       "chapter": "C02",
       "section": "V2-C02-S-04",
       "number": "2.11",
@@ -578,6 +595,7 @@
     },
     "V2-C02-E-numerator-vol-as-function-of-2r": {
       "type": "equation",
+      "refs": [],
       "chapter": "C02",
       "section": "V2-C02-S-04",
       "number": "2.12",
@@ -594,6 +612,7 @@
     },
     "V2-C02-E-13": {
       "type": "equation",
+      "refs": [],
       "chapter": "C02",
       "section": "V2-C02-S-04",
       "number": "13",
@@ -610,6 +629,7 @@
     },
     "V2-C02-E-14": {
       "type": "equation",
+      "refs": [],
       "chapter": "C02",
       "section": "V2-C02-S-04",
       "number": "14",
@@ -626,6 +646,7 @@
     },
     "V2-C02-E-naam": {
       "type": "equation",
+      "refs": [],
       "chapter": "C02",
       "section": "V2-C02-S-04",
       "number": "2.15",
@@ -642,6 +663,7 @@
     },
     "V2-C02-E-16": {
       "type": "equation",
+      "refs": [],
       "chapter": "C02",
       "section": "V2-C02-S-04",
       "number": "16",
@@ -690,7 +712,7 @@
       "type": "paragraph",
       "chapter": "C02",
       "section": "V2-C02-S-05",
-      "text": "Once again the topological argument: Wikipedia: Real numbers and topological properties \\\\ The rationals are a dense subset of the real numbers: every real number has rational numbers arbitrarily close to it. A related property is that rational numbers are the only numbers with finite expansions as regular continued fractions",
+      "text": "Once again the topological argument: Wikipedia: Real numbers and topological properties The rationals are a dense subset of the real numbers: every real number has rational numbers arbitrarily close to it. A related property is that rational numbers are the only numbers with finite expansions as regular continued fractions",
       "source_file": "chapter02.tex"
     },
     "V2-C02-P-3bc5": {
@@ -708,6 +730,7 @@
     },
     "V2-C02-E-spatialratio": {
       "type": "equation",
+      "refs": [],
       "chapter": "C02",
       "section": "V2-C02-S-06",
       "number": "2.17",
@@ -772,6 +795,7 @@
     },
     "V2-C02-E-18": {
       "type": "equation",
+      "refs": [],
       "chapter": "C02",
       "section": "V2-C02-S-07",
       "number": "18",
@@ -797,7 +821,7 @@
       "type": "paragraph",
       "chapter": "C02",
       "section": "V2-C02-S-07",
-      "text": "Because spatial aspects, if at all present, do not follow from the zeta algorithm, care has to be taken not to inadvertently introduce spatial aspects. How to prevent erroneous introduction of those aspects? Consider the following formulas\\\\ $V=\\frac{4}{3}\\pi r^{3}$ yields the volume of a sphere\\\\ $r=\\sqrt[3]{\\frac{V}{(\\frac{4}{3}\\pi)}}$ yields the radius from a given volume.\\\\ $SA=4\\pi r^{2}$ yields the surface area of a sphere\\\\ $r=\\sqrt{\\frac{SA}{4\\pi}}$ yields the radius from a given surface area",
+      "text": "Because spatial aspects, if at all present, do not follow from the zeta algorithm, care has to be taken not to inadvertently introduce spatial aspects. How to prevent erroneous introduction of those aspects? Consider the following formulas $V=\\frac{4}{3}\\pi r^{3}$ yields the volume of a sphere $r=\\sqrt[3]{\\frac{V}{(\\frac{4}{3}\\pi)}}$ yields the radius from a given volume. $SA=4\\pi r^{2}$ yields the surface area of a sphere $r=\\sqrt{\\frac{SA}{4\\pi}}$ yields the radius from a given surface area",
       "source_file": "chapter02.tex"
     },
     "V2-C02-P-a9a8": {
@@ -857,6 +881,7 @@
     },
     "V2-C02-E-mappingzetapisquared": {
       "type": "equation",
+      "refs": [],
       "chapter": "C02",
       "section": "V2-C02-S-08",
       "number": "2.19",
@@ -879,6 +904,7 @@
     },
     "V2-C02-E-mappingtocircumference": {
       "type": "equation",
+      "refs": [],
       "chapter": "C02",
       "section": "V2-C02-S-09",
       "number": "2.20",
@@ -895,6 +921,7 @@
     },
     "V2-C02-E-numeratorscaledenomenatorscalar": {
       "type": "equation",
+      "refs": [],
       "chapter": "C02",
       "section": "V2-C02-S-09",
       "number": "2.21",
@@ -911,6 +938,7 @@
     },
     "V2-C02-E-22": {
       "type": "equation",
+      "refs": [],
       "chapter": "C02",
       "section": "V2-C02-S-09",
       "number": "22",
@@ -927,6 +955,7 @@
     },
     "V2-C02-E-factorialreductionforalls": {
       "type": "equation",
+      "refs": [],
       "chapter": "C02",
       "section": "V2-C02-S-09",
       "number": "2.23",
@@ -943,6 +972,7 @@
     },
     "V2-C02-E-24": {
       "type": "equation",
+      "refs": [],
       "chapter": "C02",
       "section": "V2-C02-S-09",
       "number": "24",
@@ -959,6 +989,7 @@
     },
     "V2-C02-E-25": {
       "type": "equation",
+      "refs": [],
       "chapter": "C02",
       "section": "V2-C02-S-09",
       "number": "25",
@@ -1005,6 +1036,7 @@
     },
     "V2-C03-E-primorialfunction": {
       "type": "equation",
+      "refs": [],
       "chapter": "C03",
       "section": "V2-C03-S00",
       "number": "3.1",
@@ -1016,7 +1048,7 @@
       "type": "paragraph",
       "chapter": "C03",
       "section": "V2-C03-S00",
-      "text": "Table <span class=\"ref-badge\" data-label=\"tab:primorialroot2approach\" title=\"tab:primorialroot2approach\">3.1</span>, page \\pageref{tab:primorialroot2approach} lists:",
+      "text": "Table <span class=\"ref-badge\" data-label=\"tab:primorialroot2approach\" title=\"tab:primorialroot2approach\">3.1</span> lists:",
       "source_file": "chapter03.tex"
     },
     "V2-C03-P-6be8": {
@@ -1051,6 +1083,7 @@
     },
     "V2-C03-E-02": {
       "type": "equation",
+      "refs": [],
       "chapter": "C03",
       "section": "V2-C03-S-01",
       "number": "2",
@@ -1073,6 +1106,7 @@
     },
     "V2-C03-E-sumproductequality_2": {
       "type": "equation",
+      "refs": [],
       "chapter": "C03",
       "section": "V2-C03-S-02",
       "number": "3.3",
@@ -1084,7 +1118,7 @@
       "type": "paragraph",
       "chapter": "C03",
       "section": "V2-C03-S-02",
-      "text": "Table <span class=\"ref-badge\" data-label=\"tab:primoriallbuboscillation\" title=\"tab:primoriallbuboscillation\">3.2</span>, page \\pageref{tab:primoriallbuboscillation} lists the partial sum increment for each row in table <span class=\"ref-badge\" data-label=\"tab:primorialroot2approach\" title=\"tab:primorialroot2approach\">3.1</span> in the column $P_{s}\\:increment$. $P_{n}$, the consecutive primes $\\uparrow\\downarrow$, upper and lower bound alternating odd / even n $P_{s}\\:increment$, the stepwise increment in $P_{s}$ from previous to current row $\\frac{lb}{ub}$, the ratio between the $P_{s}\\:increment$ for grouped rows $\\frac{\\left(2n\\right)}{\\left(2n\\right)-1}$ $\\Delta\\frac{lb}{ub}$, the ratio between the first row and current row $\\frac{\\left(2n\\right)}{\\left(n=1\\right)}$",
+      "text": "Table <span class=\"ref-badge\" data-label=\"tab:primoriallbuboscillation\" title=\"tab:primoriallbuboscillation\">3.2</span> lists the partial sum increment for each row in table <span class=\"ref-badge\" data-label=\"tab:primorialroot2approach\" title=\"tab:primorialroot2approach\">3.1</span> in the column $P_{s}\\:increment$. $P_{n}$, the consecutive primes $\\uparrow\\downarrow$, upper and lower bound alternating odd / even n $P_{s}\\:increment$, the stepwise increment in $P_{s}$ from previous to current row $\\frac{lb}{ub}$, the ratio between the $P_{s}\\:increment$ for grouped rows $\\frac{\\left(2n\\right)}{\\left(2n\\right)-1}$ $\\Delta\\frac{lb}{ub}$, the ratio between the first row and current row $\\frac{\\left(2n\\right)}{\\left(n=1\\right)}$",
       "source_file": "chapter03.tex"
     },
     "V2-C03-T-primoriallbuboscillation": {
@@ -1119,6 +1153,7 @@
     },
     "V2-C03-E-04": {
       "type": "equation",
+      "refs": [],
       "chapter": "C03",
       "section": "V2-C03-S-03",
       "number": "4",
@@ -1149,6 +1184,7 @@
     },
     "V2-C03-E-05": {
       "type": "equation",
+      "refs": [],
       "chapter": "C03",
       "section": "V2-C03-S-03",
       "number": "5",
@@ -1158,6 +1194,7 @@
     },
     "V2-C03-E-06": {
       "type": "equation",
+      "refs": [],
       "chapter": "C03",
       "section": "V2-C03-S-03",
       "number": "6",
@@ -1198,6 +1235,7 @@
     },
     "V2-C03-E-07": {
       "type": "equation",
+      "refs": [],
       "chapter": "C03",
       "section": "V2-C03-S-03",
       "number": "7",
@@ -1214,6 +1252,7 @@
     },
     "V2-C03-E-08": {
       "type": "equation",
+      "refs": [],
       "chapter": "C03",
       "section": "V2-C03-S-03",
       "number": "8",
@@ -1225,7 +1264,7 @@
       "type": "paragraph",
       "chapter": "C03",
       "section": "V2-C03-S-03",
-      "text": "with a tiny residual difference of $\\Delta \\approx 9.68 \\times 10^{-6}$ (less than $0.001\\",
+      "text": "with a tiny residual difference of $\\Delta \\approx 9.68 \\times 10^{-6}$ (less than $0.001%$). Rather than claiming an exact algebraic identity, we treat this four-decimal resonance as a structural signpost: it shows how the discrete prime-reciprocal series naturally gravitates toward the rational-to-circular scaling ratio $\\looparrowright = \\frac{2\\pi}{2.5^2}$ that defines the Quadrature Geometric Frame.",
       "source_file": "chapter03.tex"
     },
     "V2-C03-S-04": {
@@ -1283,6 +1322,7 @@
     },
     "V2-C03-E-09": {
       "type": "equation",
+      "refs": [],
       "chapter": "C03",
       "section": "V2-C03-S-05",
       "number": "9",
@@ -1299,6 +1339,7 @@
     },
     "V2-C03-E-10": {
       "type": "equation",
+      "refs": [],
       "chapter": "C03",
       "section": "V2-C03-S-05",
       "number": "10",
@@ -1323,11 +1364,12 @@
       "type": "paragraph",
       "chapter": "C03",
       "section": "V2-C03-S-06",
-      "text": "The outline of that model starts with defining the geometry in which to place the quadrature constant $\\looparrowright$. The placement is almost derived in figure <span class=\"ref-badge\" data-label=\"fig:Quadraturereferenceframe\" title=\"fig:Quadraturereferenceframe\">3.3</span>, point $F=2.5^2$. In fact $F\\looparrowright=2\\pi$, which is in fact the horizon, or observational limit at radius $2\\pi$. Point 'F' functions as a pole at radius $x=2.5^2$ and is the reference point from which all $x\\in\\mathbb{Q}$ are calculated. The primorial delta $P_{\\Delta}=0.96$ (see table <span class=\"ref-badge\" data-label=\"tab:primoriallbuboscillation\" title=\"tab:primoriallbuboscillation\">3.2</span> page \\pageref{tab:primoriallbuboscillation}) defines the x-coordinate $P_{\\Delta}\\times2.5^2=6$ in figure <span class=\"ref-badge\" data-label=\"fig:primorialhexagon\" title=\"fig:primorialhexagon\">3.4</span>.",
+      "text": "The outline of that model starts with defining the geometry in which to place the quadrature constant $\\looparrowright$. The placement is almost derived in figure <span class=\"ref-badge\" data-label=\"fig:Quadraturereferenceframe\" title=\"fig:Quadraturereferenceframe\">3.3</span>, point $F=2.5^2$. In fact $F\\looparrowright=2\\pi$, which is in fact the horizon, or observational limit at radius $2\\pi$. Point 'F' functions as a pole at radius $x=2.5^2$ and is the reference point from which all $x\\in\\mathbb{Q}$ are calculated. The primorial delta $P_{\\Delta}=0.96$ (see table <span class=\"ref-badge\" data-label=\"tab:primoriallbuboscillation\" title=\"tab:primoriallbuboscillation\">3.2</span>) defines the x-coordinate $P_{\\Delta}\\times2.5^2=6$ in figure <span class=\"ref-badge\" data-label=\"fig:primorialhexagon\" title=\"fig:primorialhexagon\">3.4</span>.",
       "source_file": "chapter03.tex"
     },
     "V2-C03-E-11": {
       "type": "equation",
+      "refs": [],
       "chapter": "C03",
       "section": "V2-C03-S-06",
       "number": "11",
@@ -1344,6 +1386,7 @@
     },
     "V2-C03-E-12": {
       "type": "equation",
+      "refs": [],
       "chapter": "C03",
       "section": "V2-C03-S-06",
       "number": "12",
@@ -1360,6 +1403,7 @@
     },
     "V2-C03-E-13": {
       "type": "equation",
+      "refs": [],
       "chapter": "C03",
       "section": "V2-C03-S-06",
       "number": "13",
@@ -1381,11 +1425,12 @@
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S00",
-      "text": "Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Triangular_number\" target=\"_blank\" rel=\"noopener\">A triangular number</a> or triangle number counts objects arranged in an equilateral triangle, [...]. \\\\The nth triangular number is the number of dots in the triangular arrangement with n dots on a side and is equal the sum of the n natural numbers from 1 to n.",
+      "text": "Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Triangular_number\" target=\"_blank\" rel=\"noopener\">A triangular number</a> or triangle number counts objects arranged in an equilateral triangle, [...]. The nth triangular number is the number of dots in the triangular arrangement with n dots on a side and is equal the sum of the n natural numbers from 1 to n.",
       "source_file": "chapter04.tex"
     },
     "V2-C04-E-01": {
       "type": "equation",
+      "refs": [],
       "chapter": "C04",
       "section": "V2-C04-S00",
       "number": "1",
@@ -1433,7 +1478,7 @@
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-02",
-      "text": "Figure <span class=\"ref-badge\" data-label=\"fig:sumformulachap4\" title=\"fig:sumformulachap4\">4.1</span> showing the area $A=\\pi^{2}$ divided in 4 quadrants represents the mathematical universe, a complete convex set <span class=\"fn-note\">[Note: <a href=\"https://en.wikipedia.org/wiki/Convexset\" target=\"_blank\" rel=\"noopener\">Wikipedia:A complete convex set</a>]</span>. Figure <span class=\"ref-badge\" data-label=\"fig:sumformulachap4\" title=\"fig:sumformulachap4\">4.1</span> does not have explanatory power for the dynamic behavior, that will be handled in chapter 7. In this chapter the apparent fractal property of self-similarity and dynamic fingerprint will be identified, the lower left ($3^{\\text{rd}}$) quadrant will be shown to represent the end state of the area as a whole. \\\\",
+      "text": "Figure <span class=\"ref-badge\" data-label=\"fig:sumformulachap4\" title=\"fig:sumformulachap4\">4.1</span> showing the area $A=\\pi^{2}$ divided in 4 quadrants represents the mathematical universe, a complete convex set <span class=\"fn-note\">[Note: <a href=\"https://en.wikipedia.org/wiki/Convexset\" target=\"_blank\" rel=\"noopener\">Wikipedia:A complete convex set</a>]</span>. Figure <span class=\"ref-badge\" data-label=\"fig:sumformulachap4\" title=\"fig:sumformulachap4\">4.1</span> does not have explanatory power for the dynamic behavior, that will be handled in chapter 7. In this chapter the apparent fractal property of self-similarity and dynamic fingerprint will be identified, the lower left ($3^{\\text{rd}}$) quadrant will be shown to represent the end state of the area as a whole.",
       "source_file": "chapter04.tex"
     },
     "V2-C04-S-03": {
@@ -1480,6 +1525,7 @@
     },
     "V2-C04-E-02": {
       "type": "equation",
+      "refs": [],
       "chapter": "C04",
       "section": "V2-C04-S-05",
       "number": "2",
@@ -1507,7 +1553,7 @@
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-06",
-      "text": "See table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span>, page \\pageref{tab:discretetriangularcontinuesprojectionplane}. Each triangular number can be expressed as a set of discrete areas, e.g. the 6 filled squares in the $3\\times3$ grid contained in quadrant III for n=3. The total affected area can be expressed in relation to: The projection plane: $T_{n=3}\\rightarrow A_{\\square}=\\frac{6}{4\\times9}=\\frac{6}{36}=\\frac{1}{6}$ The triangular plane: $T_{n=3}\\rightarrow A_{\\Delta}=\\frac{6}{9}$",
+      "text": "See table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span>. Each triangular number can be expressed as a set of discrete areas, e.g. the 6 filled squares in the $3\\times3$ grid contained in quadrant III for n=3. The total affected area can be expressed in relation to: The projection plane: $T_{n=3}\\rightarrow A_{\\square}=\\frac{6}{4\\times9}=\\frac{6}{36}=\\frac{1}{6}$ The triangular plane: $T_{n=3}\\rightarrow A_{\\Delta}=\\frac{6}{9}$",
       "source_file": "chapter04.tex"
     },
     "V2-C04-S-07": {
@@ -1546,7 +1592,7 @@
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-09",
-      "text": "The area projected by square area units in the triangular plane $A_{\\Delta}$, can also be represented by a continuous triangular section of the projection plane $A_{\\square}$ as a whole <em>with right angle sides </em>(note the emphasis) $a=b=\\sqrt{2A_{\\Delta}}$.\\\\ Such a projection for the triangular numbers will exceed the bounds of quadrant III for all triangular numbers with exception for the limiting case which projects on the diagonal of quadrant III, see fig.<span class=\"ref-badge\" data-label=\"fig:triangular2projectionplane\" title=\"fig:triangular2projectionplane\">4.4</span>. The hypotenuse of $Area\\rightarrow T_{n=3}=6$ has length: $c_{n=3}=\\sqrt{2\\times Area}\\times\\sqrt{2}=\\sqrt{24}$. The hypotenuse at $T_{n=3}$ sections off exactly the affected area as shown in the triangular projection $\\frac{1}{6}=\\frac{1}{8}+\\frac{1}{24}$. In essence providing a continuous representation of the discrete triangular projection. By this procedure both $T_{n=3}$ and $\\zeta\\left(2\\right)=\\frac{\\pi^{2}}{6}$ are mapped to the projection plane.",
+      "text": "The area projected by square area units in the triangular plane $A_{\\Delta}$, can also be represented by a continuous triangular section of the projection plane $A_{\\square}$ as a whole <em>with right angle sides </em>(note the emphasis) $a=b=\\sqrt{2A_{\\Delta}}$. Such a projection for the triangular numbers will exceed the bounds of quadrant III for all triangular numbers with exception for the limiting case which projects on the diagonal of quadrant III, see fig.<span class=\"ref-badge\" data-label=\"fig:triangular2projectionplane\" title=\"fig:triangular2projectionplane\">4.4</span>. The hypotenuse of $Area\\rightarrow T_{n=3}=6$ has length: $c_{n=3}=\\sqrt{2\\times Area}\\times\\sqrt{2}=\\sqrt{24}$. The hypotenuse at $T_{n=3}$ sections off exactly the affected area as shown in the triangular projection $\\frac{1}{6}=\\frac{1}{8}+\\frac{1}{24}$. In essence providing a continuous representation of the discrete triangular projection. By this procedure both $T_{n=3}$ and $\\zeta\\left(2\\right)=\\frac{\\pi^{2}}{6}$ are mapped to the projection plane.",
       "source_file": "chapter04.tex"
     },
     "V2-C04-F-triangular2projectionplane": {
@@ -1606,11 +1652,12 @@
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-11",
-      "text": "The Bernoulli brothers found proof for the divergence of the harmonic series (eq. <span class=\"ref-badge\" data-label=\"eq:theharmonicseries\" title=\"eq:theharmonicseries\">1.2</span>, page \\pageref{eq:theharmonicseries}) $1+\\frac{1}{2}+\\frac{1}{3}+\\frac{1}{4}+\\dots=\\infty$.\\\\ Consider that the triangular number $T_{n=1}$ projects in a $1\\times1$ grid in the triangular plane and has $a=\\sqrt{2\\times\\frac{1}{4}}=\\sqrt{2}^{\\,-1}$, and furthermore that the harmonic series is equivalent to $\\zeta\\left(1\\right)=1+\\frac{1}{2^1}+\\frac{1}{3^1}+\\frac{1}{4^1}+\\dots$.\\\\ In table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span>, page \\pageref{tab:discretetriangularcontinuesprojectionplane} we find that the maximum affected area is $A_{\\square}=\\frac{1}{4}$. Table <span class=\"ref-badge\" data-label=\"tab:zetafunctionvalues\" title=\"tab:zetafunctionvalues\">2.1</span>, page \\pageref{tab:zetafunctionvalues}, \"Zeta function values\", lists “no value” for $\\zeta\\left(1\\right)$, the harmonic series. However, in this particular reference frame a definite closed value can be assigned to the harmonic series by completing the pattern:",
+      "text": "The Bernoulli brothers found proof for the divergence of the harmonic series (eq. <span class=\"ref-badge\" data-label=\"eq:theharmonicseries\" title=\"eq:theharmonicseries\">1.2</span>) $1+\\frac{1}{2}+\\frac{1}{3}+\\frac{1}{4}+\\dots=\\infty$. Consider that the triangular number $T_{n=1}$ projects in a $1\\times1$ grid in the triangular plane and has $a=\\sqrt{2\\times\\frac{1}{4}}=\\sqrt{2}^{\\,-1}$, and furthermore that the harmonic series is equivalent to $\\zeta\\left(1\\right)=1+\\frac{1}{2^1}+\\frac{1}{3^1}+\\frac{1}{4^1}+\\dots$. In table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span> we find that the maximum affected area is $A_{\\square}=\\frac{1}{4}$. Table <span class=\"ref-badge\" data-label=\"tab:zetafunctionvalues\" title=\"tab:zetafunctionvalues\">2.1</span>, \"Zeta function values\", lists “no value” for $\\zeta\\left(1\\right)$, the harmonic series. However, in this particular reference frame a definite closed value can be assigned to the harmonic series by completing the pattern:",
       "source_file": "chapter04.tex"
     },
     "V2-C04-E-03": {
       "type": "equation",
+      "refs": [],
       "chapter": "C04",
       "section": "V2-C04-S-11",
       "number": "3",
@@ -1629,7 +1676,7 @@
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-11",
-      "text": "Table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span>, page \\pageref{tab:discretetriangularcontinuesprojectionplane}, shows three sections, connecting Cartesian triangular projection and associated spherical geometry.",
+      "text": "Table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span>, shows three sections, connecting Cartesian triangular projection and associated spherical geometry.",
       "source_file": "chapter04.tex"
     },
     "V2-C04-T-discretetriangularcontinuesprojectionplane": {
@@ -1646,11 +1693,12 @@
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-11",
-      "text": "section $A_{\\Delta}Triangular\\,plane$: “Discrete” lists the area affected, “Continuous” lists the associated right angle sides $a=b$ for the projection (fig. <span class=\"ref-badge\" data-label=\"fig:triangular2projectionplane\" title=\"fig:triangular2projectionplane\">4.4</span>, onto the projection plane. section $A_{\\square}Projection\\,plane$: “Closed” lists the from “n” derived “intermediate radius” as the closed formula $r_{q}=\\sqrt{\\frac{n}{n+1}}$, the “Calculated” value for $r_{q}=\\sqrt{\\frac{n}{n+1}}$ is derived from the ratio to which the limit is approached, $r_{q}=\\frac{0.5}{\\sqrt{2\\times A}}$ (eq. <span class=\"ref-badge\" data-label=\"eq:primorial-relation-triangular-spherical\" title=\"eq:primorial-relation-triangular-spherical\">4.4</span>, page \\pageref{eq:primorial-relation-triangular-spherical}) section $Proportional\\,SA$: the conversion of the “intermediate radius” using the primorial structure. Listed is the proportional surface area associated with the radius $r_{x}=\\frac{r_{q}}{\\sqrt{P\\Delta\\left(\\looparrowright^{-1}\\right)}}$. By ratio $SA\\propto\\frac{4\\pi\\left(r_{x}\\right)^{2}}{\\pi^{2}}$ we find that the mapping for $T_{n=3}$ relates to $SA=\\pi^{2}$ by application of the primorial ratios $P\\Delta$ and $\\looparrowright$.",
+      "text": "section $A_{\\Delta}Triangular\\,plane$: “Discrete” lists the area affected, “Continuous” lists the associated right angle sides $a=b$ for the projection (fig. <span class=\"ref-badge\" data-label=\"fig:triangular2projectionplane\" title=\"fig:triangular2projectionplane\">4.4</span>, onto the projection plane. section $A_{\\square}Projection\\,plane$: “Closed” lists the from “n” derived “intermediate radius” as the closed formula $r_{q}=\\sqrt{\\frac{n}{n+1}}$, the “Calculated” value for $r_{q}=\\sqrt{\\frac{n}{n+1}}$ is derived from the ratio to which the limit is approached, $r_{q}=\\frac{0.5}{\\sqrt{2\\times A}}$ (eq. <span class=\"ref-badge\" data-label=\"eq:primorial-relation-triangular-spherical\" title=\"eq:primorial-relation-triangular-spherical\">4.4</span>) section $Proportional\\,SA$: the conversion of the “intermediate radius” using the primorial structure. Listed is the proportional surface area associated with the radius $r_{x}=\\frac{r_{q}}{\\sqrt{P\\Delta\\left(\\looparrowright^{-1}\\right)}}$. By ratio $SA\\propto\\frac{4\\pi\\left(r_{x}\\right)^{2}}{\\pi^{2}}$ we find that the mapping for $T_{n=3}$ relates to $SA=\\pi^{2}$ by application of the primorial ratios $P\\Delta$ and $\\looparrowright$.",
       "source_file": "chapter04.tex"
     },
     "V2-C04-E-primorial-relation-triangular-spherical": {
       "type": "equation",
+      "refs": [],
       "chapter": "C04",
       "section": "V2-C04-S-11",
       "number": "4.4",
@@ -1662,7 +1710,7 @@
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-11",
-      "text": "The progression from $a=\\sqrt{2}^{\\thinspace-1}$ to the limit a=0.5 can be, evidently, expressed as a ratio $r_{q}=\\frac{0.5}{a}$, which has as closed form $r_{q}=\\sqrt{\\frac{n}{n+1}}$. Table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span>, shows that the primorial ratios reflect some intimate connection between two distinct worlds, the flat Cartesian triangular projection and the curved surface area of spherical geometry.\\\\ At $n=3$, table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span>, we find that the affected triangular area amounts to $A=\\frac{A_{\\square}}{6}$, and that the proportional surface area is $\\pi^2$. Assumed spatial aspect of $\\zeta\\left(2\\right)=\\frac{\\pi^{2}}{6}$ is closely related to $T_{n=3}$ by $P\\Delta$ and $\\looparrowright$, which follow from the primorial function, and therefore from the prime numbers.\\\\ Is this merely a mathematical coincidence for $\\zeta\\left(2\\right)$?",
+      "text": "The progression from $a=\\sqrt{2}^{\\thinspace-1}$ to the limit a=0.5 can be, evidently, expressed as a ratio $r_{q}=\\frac{0.5}{a}$, which has as closed form $r_{q}=\\sqrt{\\frac{n}{n+1}}$. Table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span>, shows that the primorial ratios reflect some intimate connection between two distinct worlds, the flat Cartesian triangular projection and the curved surface area of spherical geometry. At $n=3$, table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span>, we find that the affected triangular area amounts to $A=\\frac{A_{\\square}}{6}$, and that the proportional surface area is $\\pi^2$. Assumed spatial aspect of $\\zeta\\left(2\\right)=\\frac{\\pi^{2}}{6}$ is closely related to $T_{n=3}$ by $P\\Delta$ and $\\looparrowright$, which follow from the primorial function, and therefore from the prime numbers. Is this merely a mathematical coincidence for $\\zeta\\left(2\\right)$?",
       "source_file": "chapter04.tex"
     },
     "V2-C04-S-12": {
@@ -1685,14 +1733,14 @@
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-12",
-      "text": "Table <span class=\"ref-badge\" data-label=\"tab:projectionplanerangeforalls\" title=\"tab:projectionplanerangeforalls\">4.2</span> tabulates the values for $s=\\{1,\\dots,6,\\infty\\}$, where for $s=1$ the proposed value $\\frac{\\pi^2}{4}$ is used.\\\\",
+      "text": "Table <span class=\"ref-badge\" data-label=\"tab:projectionplanerangeforalls\" title=\"tab:projectionplanerangeforalls\">4.2</span> tabulates the values for $s=\\{1,\\dots,6,\\infty\\}$, where for $s=1$ the proposed value $\\frac{\\pi^2}{4}$ is used.",
       "source_file": "chapter04.tex"
     },
-    "V2-C04-P-a53b": {
+    "V2-C04-P-1cfa": {
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-12",
-      "text": "The values for $\\zeta\\left(s>2\\right)$ in column $a=\\sqrt{2A}$ all calculate to a value $\\sqrt{2A}<0.5$. This means that none of the $\\zeta\\left(s>2\\right)$ will be expressed in the infinite range of triangular numbers $T_n \\left(a\\right)=\\left[\\sqrt{2}^{-1},0.5\\right]$, as if they do not exist at all. they do, however, have a limit at $\\frac{1}{\\pi}\\sqrt{2}$\\\\ The value for $\\zeta\\left(s=1\\right)$ in column $SA\\propto\\pi^2$ lists $SA\\propto\\frac{6}{9}\\pi^{2}$, this result hints at the fractal property if interpreted as a result of dynamic behavior, but does not confirm conclusively that $\\zeta\\left(1\\right)=\\frac{\\pi^2}{4}$ is valid.",
+      "text": "The values for $\\zeta\\left(s &gt; 2\\right)$ in column $a=\\sqrt{2A}$ all calculate to a value $\\sqrt{2A} &lt; 0.5$. This means that none of the $\\zeta\\left(s &gt; 2\\right)$ will be expressed in the infinite range of triangular numbers $T_n \\left(a\\right)=\\left[\\sqrt{2}^{-1},0.5\\right]$, as if they do not exist at all. they do, however, have a limit at $\\frac{1}{\\pi}\\sqrt{2}$ The value for $\\zeta\\left(s=1\\right)$ in column $SA\\propto\\pi^2$ lists $SA\\propto\\frac{6}{9}\\pi^{2}$, this result hints at the fractal property if interpreted as a result of dynamic behavior, but does not confirm conclusively that $\\zeta\\left(1\\right)=\\frac{\\pi^2}{4}$ is valid.",
       "source_file": "chapter04.tex"
     },
     "V2-C04-P-11b6": {
@@ -1706,11 +1754,12 @@
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-12",
-      "text": "The interpretation of $A_{\\square}=\\frac{6}{9}\\pi^{2}$ is that it indicates <em>a previous cycle of $\\zeta\\left(2\\right)=\\frac{\\pi^{2}}{6}$ when the ratio affected cells for the triangular plane reached $A_{\\Delta}=\\frac{6}{9}$</em>. The fraction $\\frac{6}{9}$ is associated with the affected area of the triangular plane $A_{\\Delta}$ in the third quadrant of the projection plane $A_{\\square}$ resulting from $\\zeta\\left(2\\right)=\\frac{\\pi^2}{6}$, <em>and here we find this configuration superimposed on the projection plane</em> $A_{\\square}=\\frac{6}{9}\\pi^{2}$ as if it is the triangular plane. At $\\zeta\\left(1\\right)$ the affected area of the projection plane $A_{\\square}$ is $\\frac{6}{9}$, mirroring the triangular plane $A_{\\Delta}$ at $\\zeta\\left(2\\right)$. The value $\\zeta\\left(2\\right)=\\frac{\\pi^{2}}{6}$, indicates that both projection plane and triangular plane are projections of the same area $\\pi^2$ <em>at two distinct moments of some recursive process</em>.\\\\ The configuration/function value $\\zeta\\left(2\\right)=\\frac{\\pi^2}{6}$ seems to represent some equilibrium, see equation <span class=\"ref-badge\" data-label=\"eq:projectiontriangularequilibrium\" title=\"eq:projectiontriangularequilibrium\">4.5</span>.",
+      "text": "The interpretation of $A_{\\square}=\\frac{6}{9}\\pi^{2}$ is that it indicates <em>a previous cycle of $\\zeta\\left(2\\right)=\\frac{\\pi^{2}}{6}$ when the ratio affected cells for the triangular plane reached $A_{\\Delta}=\\frac{6}{9}$</em>. The fraction $\\frac{6}{9}$ is associated with the affected area of the triangular plane $A_{\\Delta}$ in the third quadrant of the projection plane $A_{\\square}$ resulting from $\\zeta\\left(2\\right)=\\frac{\\pi^2}{6}$, <em>and here we find this configuration superimposed on the projection plane</em> $A_{\\square}=\\frac{6}{9}\\pi^{2}$ as if it is the triangular plane. At $\\zeta\\left(1\\right)$ the affected area of the projection plane $A_{\\square}$ is $\\frac{6}{9}$, mirroring the triangular plane $A_{\\Delta}$ at $\\zeta\\left(2\\right)$. The value $\\zeta\\left(2\\right)=\\frac{\\pi^{2}}{6}$, indicates that both projection plane and triangular plane are projections of the same area $\\pi^2$ <em>at two distinct moments of some recursive process</em>. The configuration/function value $\\zeta\\left(2\\right)=\\frac{\\pi^2}{6}$ seems to represent some equilibrium, see equation <span class=\"ref-badge\" data-label=\"eq:projectiontriangularequilibrium\" title=\"eq:projectiontriangularequilibrium\">4.5</span>.",
       "source_file": "chapter04.tex"
     },
     "V2-C04-E-projectiontriangularequilibrium": {
       "type": "equation",
+      "refs": [],
       "chapter": "C04",
       "section": "V2-C04-S-12",
       "number": "4.5",
@@ -1723,7 +1772,7 @@
       "chapter": "C04",
       "section": "V2-C04-S-12",
       "number": "4.6",
-      "caption": "Extended projection range for $\\zeta(s > 2)$: values beyond $s=2$ map to hypotenuses below the $T_{n=\\infty}$ limit ($a = 0.5$), bounded at $s \\to \\infty$ by $\\zeta(\\infty)$ at $a = \\frac{\\sqrt{2}}{\\pi} \\approx 0.4502$.",
+      "caption": "Extended projection range for $\\zeta(s &gt; 2)$: values beyond $s=2$ map to hypotenuses below the $T_{n=\\infty}$ limit ($a = 0.5$), bounded at $s \\to \\infty$ by $\\zeta(\\infty)$ at $a = \\frac{\\sqrt{2}}{\\pi} \\approx 0.4502$.",
       "latex_label": "fig:projectionplaneextendedzeta",
       "rendered_img": "works/V2-VON/foundation/assets/V2-C04-F06.png",
       "source_file": "chapter04.tex"
@@ -1738,7 +1787,7 @@
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-13",
-      "text": "The triangular cycle $T_{n\\{1,\\dots,\\infty\\}}$ only holds $\\zeta\\left(s\\right)$ for $s\\in\\{1,2\\}$, values for $\\zeta\\left(s>2\\right)$ are not represented within the triangular cycle. Those values cannot be mapped as triangular number grid in quadrant III, however, the values can be mapped as affected area in the mathematical universe of $A_{\\square}$.\\\\ In table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span>, page \\pageref{tab:discretetriangularcontinuesprojectionplane} we find that the value for $\\zeta\\left(2\\right)$ coincides with $n=3\\rightarrow a=\\sqrt{2\\times\\frac{1}{6}}$ and a proportional $SA=\\pi^2$. At the start of the triangular cycle we find $T_{n=1}\\rightarrow r_{x}\\propto SA=\\frac{6}{9}\\pi^{2}$, the total increment in the range $\\zeta\\left(1\\right)\\rightarrow\\zeta\\left(2\\right)$ is therefore $\\left(\\frac{A_{\\square}}{A_{\\Delta}}\\right)\\times\\left(\\frac{\\pi^{2}}{\\frac{6}{9}\\pi^{2}}\\right)=4\\times\\frac{3}{2}=6$. The projection for $\\zeta\\left(\\infty\\right)$ (see table <span class=\"ref-badge\" data-label=\"tab:projectionplanerangeforalls\" title=\"tab:projectionplanerangeforalls\">4.2</span>, page \\pageref{tab:projectionplanerangeforalls}) yields the radius for a sphere with $SA\\propto\\left(\\frac{\\pi^{2}}{6}\\times\\pi^{2}\\right)$ which is an increment in surface area by a factor $\\zeta\\left(2\\right)=\\frac{\\pi^{2}}{6}$ in the range $\\zeta\\left(2\\right)\\rightarrow\\zeta\\left(\\infty\\right)$. However, because the values for $\\zeta\\left(s>2\\right)$ fall outside the bounds of the triangular projection, we established that the mapping to $A_\\Delta$ does not apply. Instead, those values indicate the projection to some future state in a continuous collapse of surface area.\\\\ The values for $s>2$ for the Projection plane/Triangular plane assembly can be interpreted as <em>reflecting a relative position/distance removed from the current equilibrium at value $\\zeta\\left(2\\right)$</em>. In this sense the triangular numbers projected onto the projection plane $A_{\\square}$ can be interpreted as <em>a scale invariant snapshot of any stage in hypothesized state of continuous collapse</em>. Which, of course, implies that for this to be true, also the natural numbers $n\\in\\mathbb{N}$ must be interpreted as a set of labels attached to relative positions on a gliding scale.\\\\ For now we assume this dynamical aspect as a given, and proceed under the assumption that this geometric model represents a phase shift in the mathematical universe that, during hypothesized collapse, geometrically fixates the relative positions of those labels.\\\\",
+      "text": "The triangular cycle $T_{n\\{1,\\dots,\\infty\\}}$ only holds $\\zeta\\left(s\\right)$ for $s\\in\\{1,2\\}$, values for $\\zeta\\left(s &gt; 2\\right)$ are not represented within the triangular cycle. Those values cannot be mapped as triangular number grid in quadrant III, however, the values can be mapped as affected area in the mathematical universe of $A_{\\square}$. In table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span> we find that the value for $\\zeta\\left(2\\right)$ coincides with $n=3\\rightarrow a=\\sqrt{2\\times\\frac{1}{6}}$ and a proportional $SA=\\pi^2$. At the start of the triangular cycle we find $T_{n=1}\\rightarrow r_{x}\\propto SA=\\frac{6}{9}\\pi^{2}$, the total increment in the range $\\zeta\\left(1\\right)\\rightarrow\\zeta\\left(2\\right)$ is therefore $\\left(\\frac{A_{\\square}}{A_{\\Delta}}\\right)\\times\\left(\\frac{\\pi^{2}}{\\frac{6}{9}\\pi^{2}}\\right)=4\\times\\frac{3}{2}=6$. The projection for $\\zeta\\left(\\infty\\right)$ (see table <span class=\"ref-badge\" data-label=\"tab:projectionplanerangeforalls\" title=\"tab:projectionplanerangeforalls\">4.2</span>) yields the radius for a sphere with $SA\\propto\\left(\\frac{\\pi^{2}}{6}\\times\\pi^{2}\\right)$ which is an increment in surface area by a factor $\\zeta\\left(2\\right)=\\frac{\\pi^{2}}{6}$ in the range $\\zeta\\left(2\\right)\\rightarrow\\zeta\\left(\\infty\\right)$. However, because the values for $\\zeta\\left(s &gt; 2\\right)$ fall outside the bounds of the triangular projection, we established that the mapping to $A_\\Delta$ does not apply. Instead, those values indicate the projection to some future state in a continuous collapse of surface area. The values for $s &gt; 2$ for the Projection plane/Triangular plane assembly can be interpreted as <em>reflecting a relative position/distance removed from the current equilibrium at value $\\zeta\\left(2\\right)$</em>. In this sense the triangular numbers projected onto the projection plane $A_{\\square}$ can be interpreted as <em>a scale invariant snapshot of any stage in hypothesized state of continuous collapse</em>. Which, of course, implies that for this to be true, also the natural numbers $n\\in\\mathbb{N}$ must be interpreted as a set of labels attached to relative positions on a gliding scale. For now we assume this dynamical aspect as a given, and proceed under the assumption that this geometric model represents a phase shift in the mathematical universe that, during hypothesized collapse, geometrically fixates the relative positions of those labels.",
       "source_file": "chapter04.tex"
     },
     "V2-C04-S-14": {
@@ -1751,18 +1800,19 @@
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-14",
-      "text": "The phase shift projects within static bounds on the projection plane $A_{\\square}$. We find values for $SA\\propto\\frac{6}{9}\\times \\pi^2,SA=1\\times\\pi^2,\\,and\\,SA\\propto\\frac{\\pi^2}{6}\\times\\pi^2$ (see table <span class=\"ref-badge\" data-label=\"tab:projectionplanerangeforalls\" title=\"tab:projectionplanerangeforalls\">4.2</span>, page \\pageref{tab:projectionplanerangeforalls}). As found previously, the scale factor $\\left(\\frac{A_{\\square}}{A_{\\Delta}}\\right)=4$ is key because the triangular plane, or rather quadrant III it projects in, is clearly the scale invariant continuation of the projection plane $A_\\square$. We see that with respect to scale, $\\left(\\frac{A_{\\square}}{A_{\\Delta}}\\right)\\times\\frac{\\pi^2}{6}\\propto\\frac{6}{9}\\pi^2$. The apparent increment in surface area from $\\pi^2$ to $\\frac{\\pi^{2}}{6}\\times\\pi^2$ between $s=2$ and $s=\\infty$ is, however, a dynamical interpretation imposed on what essentially is a mathematical abstraction, so there must be some real world context in which proposed phase shift can be identified as part of some dynamical process in space/time reality. In chapter 8 a proposal to explain the nature of this phase shift will be formulated, and a relation will be identified between the conservation laws, the nature of vacuum energy and the cosmological constant $\\Lambda$.",
+      "text": "The phase shift projects within static bounds on the projection plane $A_{\\square}$. We find values for $SA\\propto\\frac{6}{9}\\times \\pi^2,SA=1\\times\\pi^2,\\,and\\,SA\\propto\\frac{\\pi^2}{6}\\times\\pi^2$ (see table <span class=\"ref-badge\" data-label=\"tab:projectionplanerangeforalls\" title=\"tab:projectionplanerangeforalls\">4.2</span>). As found previously, the scale factor $\\left(\\frac{A_{\\square}}{A_{\\Delta}}\\right)=4$ is key because the triangular plane, or rather quadrant III it projects in, is clearly the scale invariant continuation of the projection plane $A_\\square$. We see that with respect to scale, $\\left(\\frac{A_{\\square}}{A_{\\Delta}}\\right)\\times\\frac{\\pi^2}{6}\\propto\\frac{6}{9}\\pi^2$. The apparent increment in surface area from $\\pi^2$ to $\\frac{\\pi^{2}}{6}\\times\\pi^2$ between $s=2$ and $s=\\infty$ is, however, a dynamical interpretation imposed on what essentially is a mathematical abstraction, so there must be some real world context in which proposed phase shift can be identified as part of some dynamical process in space/time reality. In chapter 8 a proposal to explain the nature of this phase shift will be formulated, and a relation will be identified between the conservation laws, the nature of vacuum energy and the cosmological constant $\\Lambda$.",
       "source_file": "chapter04.tex"
     },
     "V2-C04-P-77ca": {
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-14",
-      "text": "First identify the static numerical pattern that seems to occur at the point of equilibrium for the ratio affected area: For the projection plane $A_{\\square}$, numerator and denominator are $A_{\\square}\\rightarrow\\frac{6^{n}}{6}$ For the triangular plane $A_{\\Delta}$, numerator and denominator are $A_{\\Delta}\\rightarrow\\frac{6^{n+1}}{9}$ Thus the increase of the affected area progresses in a $1:4$ ratio (see eq. <span class=\"ref-badge\" data-label=\"eq:spatialratio\" title=\"eq:spatialratio\">2.17</span>, page \\pageref{eq:spatialratio}),",
+      "text": "First identify the static numerical pattern that seems to occur at the point of equilibrium for the ratio affected area: For the projection plane $A_{\\square}$, numerator and denominator are $A_{\\square}\\rightarrow\\frac{6^{n}}{6}$ For the triangular plane $A_{\\Delta}$, numerator and denominator are $A_{\\Delta}\\rightarrow\\frac{6^{n+1}}{9}$ Thus the increase of the affected area progresses in a $1:4$ ratio (see eq. <span class=\"ref-badge\" data-label=\"eq:spatialratio\" title=\"eq:spatialratio\">2.17</span>),",
       "source_file": "chapter04.tex"
     },
     "V2-C04-E-06": {
       "type": "equation",
+      "refs": [],
       "chapter": "C04",
       "section": "V2-C04-S-14",
       "number": "6",
@@ -1774,7 +1824,7 @@
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-14",
-      "text": "which indicates the total affected area of $A_{\\Delta}$ must be $\\frac{6}{6}A_{\\square}=1A_{\\square}$ or corrected for scale invariance $\\frac{A_{\\Delta}}{A_{\\square}}A_{\\square}=\\frac{1}{4}A_{\\square}=A_{\\Delta}$ for each iteration. The total affected area of $A_{\\Delta}$ is therefore $A_{\\Delta}=\\frac{A_{\\square}}{4}=100\\",
+      "text": "which indicates the total affected area of $A_{\\Delta}$ must be $\\frac{6}{6}A_{\\square}=1A_{\\square}$ or corrected for scale invariance $\\frac{A_{\\Delta}}{A_{\\square}}A_{\\square}=\\frac{1}{4}A_{\\square}=A_{\\Delta}$ for each iteration. The total affected area of $A_{\\Delta}$ is therefore $A_{\\Delta}=\\frac{A_{\\square}}{4}=100%$ and therefore justifies $\\zeta\\left(1\\right)=\\frac{\\pi^2}{4}$.",
       "source_file": "chapter04.tex"
     },
     "V2-C04-S-15": {
@@ -1783,11 +1833,11 @@
       "title": "Longest root of a square area",
       "source_file": "chapter04.tex"
     },
-    "V2-C04-P-cb72": {
+    "V2-C04-P-3493": {
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-15",
-      "text": "The affected area $A_{\\Delta}=100\\ The hypotenuse from $a=\\sqrt{2}^{\\thinspace-1}$ to $b=\\sqrt{2}^{\\thinspace-1}$ is of course $c=a\\sqrt{2}=1$, the hypotenuse of the mathematical universe $A_{\\square}=\\pi^2$. <em>Longer lines that represent the root of a square area, do not exist in our mathematical universe</em>. Further in this chapter a connection is made between this longest line and Planck's constant, $\\hbar\\approx\\sqrt{\\frac{\\sqrt{\\pi^2}\\sqrt{2}}{4}}2\\pi\\approx6.621895274$. Longer lines representing the root of a square area would imply that the count of elements $\\underset{n\\rightarrow\\infty}{lim}\\, T_{n}\\rightarrow\\#n\\in\\mathbb{N}>\\infty$, which is nonsensical. The maximum right angled side value for the affected area projection is $\\underset{n\\rightarrow\\infty}{lim}T_n\\rightarrow\\, A_{\\Delta}=\\frac{1}{2}\\rightarrow a=\\sqrt{A_{\\Delta}}=\\sqrt{2\\left(\\frac{1}{4}\\right)}=\\sqrt{2}^{-1}\\approx0.707$.",
+      "text": "The affected area $A_{\\Delta}=100%$ gives the maximum value for the right angled side of the projection plane $A_{\\square}$; $a=\\sqrt{2\\left(\\frac{1}{4}\\right)}=\\sqrt{\\frac{1}{2}}=\\sqrt{2}^{\\thinspace-1}$. The hypotenuse from $a=\\sqrt{2}^{\\thinspace-1}$ to $b=\\sqrt{2}^{\\thinspace-1}$ is of course $c=a\\sqrt{2}=1$, the hypotenuse of the mathematical universe $A_{\\square}=\\pi^2$. <em>Longer lines that represent the root of a square area, do not exist in our mathematical universe</em>. Further in this chapter a connection is made between this longest line and Planck's constant, $\\hbar\\approx\\sqrt{\\frac{\\sqrt{\\pi^2}\\sqrt{2}}{4}}2\\pi\\approx6.621895274$. Longer lines representing the root of a square area would imply that the count of elements $\\underset{n\\rightarrow\\infty}{lim}\\, T_{n}\\rightarrow\\#n\\in\\mathbb{N} &gt; \\infty$, which is nonsensical. The maximum right angled side value for the affected area projection is $\\underset{n\\rightarrow\\infty}{lim}T_n\\rightarrow\\, A_{\\Delta}=\\frac{1}{2}\\rightarrow a=\\sqrt{A_{\\Delta}}=\\sqrt{2\\left(\\frac{1}{4}\\right)}=\\sqrt{2}^{-1}\\approx0.707$.",
       "source_file": "chapter04.tex"
     },
     "V2-C04-P-873b": {
@@ -1799,6 +1849,7 @@
     },
     "V2-C04-E-back-to-start-of-infinity": {
       "type": "equation",
+      "refs": [],
       "chapter": "C04",
       "section": "V2-C04-S-15",
       "number": "4.7",
@@ -1823,7 +1874,7 @@
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-16",
-      "text": "The maximum size of the right angled side is $a=\\sqrt{2}^{\\thinspace-1}$. In the limit $\\underset{n\\rightarrow\\infty}{lim}\\rightarrow T_{n}\\rightarrow\\#n\\in\\mathbb{N}$ the right angled sides contain each $\\#n\\in\\mathbb{N}$, but also the hypotenuse $c=\\#n\\in\\mathbb{N}$ (see subsection <span class=\"ref-badge\" data-label=\"subsec:Triangular_projection_to_Surface_Area\" title=\"subsec:Triangular_projection_to_Surface_Area\">4.5</span>, Triangular projection to surface area). All 3 sides count $\\#n\\in\\mathbb{N}$ elements of equal area. Application of the multiplication factor $\\sqrt{2}$ to account for “absolute size” measured over the $45^\\circ$ hypotenuse makes no sense, this because in the limit both the straight angled sides and the hypotenuse consist of an equal number of dimensionless points and therefore represent lines of equal length, i.e. forming a distorted equilateral triangle.\\\\ There is a limit beyond $\\underset{n\\rightarrow\\infty}{lim}\\rightarrow T_{n}$, out of reach for the window provided by $T_{n}$, see table <span class=\"ref-badge\" data-label=\"tab:projectionplanerangeforalls\" title=\"tab:projectionplanerangeforalls\">4.2</span> - 'Projection plane range for all s'. There for s=2 we find that $\\sqrt{2\\times\\frac{1}{6}}=\\sqrt{\\frac{2}{3}}=0.5773502692$ and we know that the limit for the triangular projection is: $a=\\sqrt{2\\times\\frac{1}{8}}=0.5$ i.e. the length of triangular plane $A_{\\Delta}$ sides a and b, effectively the lower limit reached by the triangular projection. For all $\\zeta\\left(s>2\\right)$ the values for $a=\\sqrt{2A}$ overshoot the lower limit $\\underset{n\\rightarrow\\infty}{lim}\\,T_{n}\\rightarrow a=0.5\\rightarrow A_{\\square}=\\frac{1}{8}$ e.g. $\\zeta\\left(3\\right)\\rightarrow\\sqrt{2\\times\\frac{1}{8.210596}}=0.4935460224\\rightarrow\\frac{A_{\\Delta}}{A_{\\square}}=\\frac{1}{8.210596}$. This can be understood as a function of volume, $\\frac{1}{8}$ affected area as limit implies the reduction of a volume by cutting its radius in half, $V_{1}\\times\\frac{1}{8}=V_{0}$. To find values in the range $\\frac{\\pi^{2}}{8.210596}\\rightarrow\\frac{1}{8.210596}<\\frac{1}{8}$ must, by completing the pattern, imply this fraction is addressing a volume that is part of a secondary cycle, one that further reduces to $V_{0}\\times\\frac{1}{8}=V_{-1}=\\left(\\frac{1}{8}\\right)^{2}=\\frac{1}{64}$. However, in the limit the current cycle resets numerically back to the start of infinity, see eq.<span class=\"ref-badge\" data-label=\"eq:back-to-start-of-infinity\" title=\"eq:back-to-start-of-infinity\">4.7</span>. This occurs because, as hypothesized, the frame of reference presented by the zeta function consists of a static numerical pattern of affected surface area at the point of equilibrium $\\zeta\\left(2\\right)=\\frac{\\pi^2}{6}$.",
+      "text": "The maximum size of the right angled side is $a=\\sqrt{2}^{\\thinspace-1}$. In the limit $\\underset{n\\rightarrow\\infty}{lim}\\rightarrow T_{n}\\rightarrow\\#n\\in\\mathbb{N}$ the right angled sides contain each $\\#n\\in\\mathbb{N}$, but also the hypotenuse $c=\\#n\\in\\mathbb{N}$ (see subsection <span class=\"ref-badge\" data-label=\"subsec:Triangular_projection_to_Surface_Area\" title=\"subsec:Triangular_projection_to_Surface_Area\">4.5</span>, Triangular projection to surface area). All 3 sides count $\\#n\\in\\mathbb{N}$ elements of equal area. Application of the multiplication factor $\\sqrt{2}$ to account for “absolute size” measured over the $45^\\circ$ hypotenuse makes no sense, this because in the limit both the straight angled sides and the hypotenuse consist of an equal number of dimensionless points and therefore represent lines of equal length, i.e. forming a distorted equilateral triangle. There is a limit beyond $\\underset{n\\rightarrow\\infty}{lim}\\rightarrow T_{n}$, out of reach for the window provided by $T_{n}$, see table <span class=\"ref-badge\" data-label=\"tab:projectionplanerangeforalls\" title=\"tab:projectionplanerangeforalls\">4.2</span> - 'Projection plane range for all s'. There for s=2 we find that $\\sqrt{2\\times\\frac{1}{6}}=\\sqrt{\\frac{2}{3}}=0.5773502692$ and we know that the limit for the triangular projection is: $a=\\sqrt{2\\times\\frac{1}{8}}=0.5$ i.e. the length of triangular plane $A_{\\Delta}$ sides a and b, effectively the lower limit reached by the triangular projection. For all $\\zeta\\left(s &gt; 2\\right)$ the values for $a=\\sqrt{2A}$ overshoot the lower limit $\\underset{n\\rightarrow\\infty}{lim}\\,T_{n}\\rightarrow a=0.5\\rightarrow A_{\\square}=\\frac{1}{8}$ e.g. $\\zeta\\left(3\\right)\\rightarrow\\sqrt{2\\times\\frac{1}{8.210596}}=0.4935460224\\rightarrow\\frac{A_{\\Delta}}{A_{\\square}}=\\frac{1}{8.210596}$. This can be understood as a function of volume, $\\frac{1}{8}$ affected area as limit implies the reduction of a volume by cutting its radius in half, $V_{1}\\times\\frac{1}{8}=V_{0}$. To find values in the range $\\frac{\\pi^{2}}{8.210596}\\rightarrow\\frac{1}{8.210596} &lt; \\frac{1}{8}$ must, by completing the pattern, imply this fraction is addressing a volume that is part of a secondary cycle, one that further reduces to $V_{0}\\times\\frac{1}{8}=V_{-1}=\\left(\\frac{1}{8}\\right)^{2}=\\frac{1}{64}$. However, in the limit the current cycle resets numerically back to the start of infinity, see eq.<span class=\"ref-badge\" data-label=\"eq:back-to-start-of-infinity\" title=\"eq:back-to-start-of-infinity\">4.7</span>. This occurs because, as hypothesized, the frame of reference presented by the zeta function consists of a static numerical pattern of affected surface area at the point of equilibrium $\\zeta\\left(2\\right)=\\frac{\\pi^2}{6}$.",
       "source_file": "chapter04.tex"
     },
     "V2-C04-S-17": {
@@ -1836,7 +1887,7 @@
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-17",
-      "text": "Not all hypotenuses are created equal. All values $\\zeta\\left(s\\right)\\,\\forall s\\left(1<s \\le 2\\right)$ result in $a=\\sqrt{2A} \\ge 0.5$, i.e. the resulting hypotenuse is $\\left(\\sqrt{2}^{\\thinspace-1} \\le a\\sqrt{2} \\le 1\\right)$. These values represent the complete range of the triangular projection cycle (fig. <span class=\"ref-badge\" data-label=\"fig:projectionplaneextendedzeta\" title=\"fig:projectionplaneextendedzeta\">4.6</span>). The limit for the triangular projection in $A_{\\Delta}$, $c \\ge \\sqrt{2}^{\\thinspace-1}$, is geometrically hard coded by the premise that the triangular projection has to be a grid of $n^{2}$ overlaid on $A_{\\Delta}$, such that it completely fills quadrant III of the projection plane $A_{\\square}$.",
+      "text": "Not all hypotenuses are created equal. All values $\\zeta\\left(s\\right)\\,\\forall s\\left(1 &lt; s \\le 2\\right)$ result in $a=\\sqrt{2A} \\ge 0.5$, i.e. the resulting hypotenuse is $\\left(\\sqrt{2}^{\\thinspace-1} \\le a\\sqrt{2} \\le 1\\right)$. These values represent the complete range of the triangular projection cycle (fig. <span class=\"ref-badge\" data-label=\"fig:projectionplaneextendedzeta\" title=\"fig:projectionplaneextendedzeta\">4.6</span>). The limit for the triangular projection in $A_{\\Delta}$, $c \\ge \\sqrt{2}^{\\thinspace-1}$, is geometrically hard coded by the premise that the triangular projection has to be a grid of $n^{2}$ overlaid on $A_{\\Delta}$, such that it completely fills quadrant III of the projection plane $A_{\\square}$.",
       "source_file": "chapter04.tex"
     },
     "V2-C04-F-projectionplanebulk": {
@@ -1844,7 +1895,7 @@
       "chapter": "C04",
       "section": "V2-C04-S-17",
       "number": "4.7",
-      "caption": "Complete partitioning of Quadrant III in the projection plane: the inner region $\\zeta(\\infty)_{+}$ ($a < \\frac{\\sqrt{2}}{\\pi}$) lies below the asymptotic limit of $\\zeta(s)$, bounded successively by $T_{n=\\infty}$ ($\\frac{1}{8}$), $T_{n=3}$ ($+\\frac{1}{24}$), and $\\zeta(1)$ ($+\\frac{1}{12}$).",
+      "caption": "Complete partitioning of Quadrant III in the projection plane: the inner region $\\zeta(\\infty)_{+}$ ($a &lt; \\frac{\\sqrt{2}}{\\pi}$) lies below the asymptotic limit of $\\zeta(s)$, bounded successively by $T_{n=\\infty}$ ($\\frac{1}{8}$), $T_{n=3}$ ($+\\frac{1}{24}$), and $\\zeta(1)$ ($+\\frac{1}{12}$).",
       "latex_label": "fig:projectionplanebulk",
       "rendered_img": "works/V2-VON/foundation/assets/V2-C04-F07.png",
       "source_file": "chapter04.tex"
@@ -1863,7 +1914,7 @@
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-17",
-      "text": "Figure <span class=\"ref-badge\" data-label=\"fig:projectionplaneextendedzeta\" title=\"fig:projectionplaneextendedzeta\">4.6</span> depicts a shaded area between the hypotenuse at $\\zeta\\left(\\mathbb{N}\\right)$ and the hypotenuse at $T_{n=3}\\rightarrow a=0.5$, this is the projection domain for $\\zeta\\left(s>2\\right)$. The first value that projects outside the cycle is $\\zeta\\left(3\\right)\\rightarrow\\sqrt{2\\times\\frac{1}{8.210596}}=0.4935460224$ and the last $\\zeta\\left(\\infty\\right)\\rightarrow\\sqrt{2\\times\\frac{1}{\\pi^{2}}}=\\frac{1}{\\pi}\\sqrt{2}=0.45015815814$. For values of $a=\\sqrt{2A}<0.5\\rightarrow a^{2}<\\frac{A_{\\square}}{4}$ the resulting affected surface area consists of insufficient dimensionless points to generate a triangular grid of $\\frac{\\mathbb{N}}{2}\\left(\\mathbb{N}+1\\right)$.\\\\ For all function values $\\zeta\\left(s\\right)$ an associated surface area exists, each of those have right angled sides $a=\\sqrt{2A}$ in the projection plane. However, lacking a reference frame like the projection/triangular plane assembly would make it impossible to say if this surface area is defined by a mapping to $T_{n}$, or falls outside the static bounds of the phase shift. In such case all hypotenuses do seem to be created equal.\\\\ This is not a trivial observation, because it brings us to the Riemann hypothesis, can it simply be that a proof for the Riemann hypothesis, ‘All non trivial zeros have real part one half’, is unobtainable because the tool of complex analysis simply lacks the proper reference frame to distinguish between classes of non trivial zeros? In chapter 7 a proposition to answer this question will be formulated.",
+      "text": "Figure <span class=\"ref-badge\" data-label=\"fig:projectionplaneextendedzeta\" title=\"fig:projectionplaneextendedzeta\">4.6</span> depicts a shaded area between the hypotenuse at $\\zeta\\left(\\mathbb{N}\\right)$ and the hypotenuse at $T_{n=3}\\rightarrow a=0.5$, this is the projection domain for $\\zeta\\left(s &gt; 2\\right)$. The first value that projects outside the cycle is $\\zeta\\left(3\\right)\\rightarrow\\sqrt{2\\times\\frac{1}{8.210596}}=0.4935460224$ and the last $\\zeta\\left(\\infty\\right)\\rightarrow\\sqrt{2\\times\\frac{1}{\\pi^{2}}}=\\frac{1}{\\pi}\\sqrt{2}=0.45015815814$. For values of $a=\\sqrt{2A} &lt; 0.5\\rightarrow a^{2} &lt; \\frac{A_{\\square}}{4}$ the resulting affected surface area consists of insufficient dimensionless points to generate a triangular grid of $\\frac{\\mathbb{N}}{2}\\left(\\mathbb{N}+1\\right)$. For all function values $\\zeta\\left(s\\right)$ an associated surface area exists, each of those have right angled sides $a=\\sqrt{2A}$ in the projection plane. However, lacking a reference frame like the projection/triangular plane assembly would make it impossible to say if this surface area is defined by a mapping to $T_{n}$, or falls outside the static bounds of the phase shift. In such case all hypotenuses do seem to be created equal. This is not a trivial observation, because it brings us to the Riemann hypothesis, can it simply be that a proof for the Riemann hypothesis, ‘All non trivial zeros have real part one half’, is unobtainable because the tool of complex analysis simply lacks the proper reference frame to distinguish between classes of non trivial zeros? In chapter 7 a proposition to answer this question will be formulated.",
       "source_file": "chapter04.tex"
     },
     "V2-C04-S-18": {
@@ -1881,6 +1932,7 @@
     },
     "V2-C04-E-08": {
       "type": "equation",
+      "refs": [],
       "chapter": "C04",
       "section": "V2-C04-S-18",
       "number": "8",
@@ -1888,11 +1940,11 @@
       "latex_label": null,
       "source_file": "chapter04.tex"
     },
-    "V2-C04-P-de64": {
+    "V2-C04-P-8209": {
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-18",
-      "text": "The values for $\\zeta\\left(s>2\\right)$ project to quadrant III of the projection plane $A_\\square$, but not in its triangular plane $A_\\Delta$ identity because the value is out of bounds for $a=\\left[\\sqrt{2}^{\\thinspace-1},0.5\\right]$. However, the argument for scale invariance still applies, quadrant III scales to $A_\\square=\\pi^{2}$. Figure <span class=\"ref-badge\" data-label=\"fig:projectionplanebulk\" title=\"fig:projectionplanebulk\">4.7</span> depicts the shaded triangle $\\zeta\\left(\\infty\\right)_{+}$. By $\\underset{s\\rightarrow\\infty}{lim}\\,a=\\sqrt{2A} \\ge \\frac{\\sqrt{2}}{\\pi}$ the shaded area $\\zeta\\left(\\infty\\right)_{+}$ lays beyond $\\underset{s\\rightarrow\\infty}{lim}\\,\\zeta\\left(s\\right)$. Completing the pattern analogues to $\\zeta\\left(2\\right)\\rightarrow a=\\sqrt{2A}=\\sqrt{2\\times\\left(\\frac{\\pi^{2}}{6}\\right)}\\rightarrow\\sqrt{2\\times\\left(\\frac{1}{6}\\right)}$ gives $\\zeta\\left(\\infty\\right)\\rightarrow a=\\sqrt{2\\times\\left(\\frac{\\left[\\pi^{2}\\right]}{\\pi^{2}}\\right)}\\rightarrow a=\\sqrt{2\\times\\left(\\frac{1}{\\pi^{2}}\\right)}=\\frac{1}{\\pi}\\sqrt{2}=0.4501581581$. Then follows $r_{q}=\\frac{0.5}{a}=\\left(0.900316316\\right)^{-1}$. The associated radius for the sphere is $r_{x}=\\frac{r_{q}}{\\sqrt{p\\Delta\\left(\\looparrowright\\right)^{-1}}}=1.136630193$ and yields a surface area of $SA=4\\pi\\left(r_{x}\\right)^{2}=\\pi^{2}\\left(\\frac{\\pi^{2}}{6}\\right)$ (see table <span class=\"ref-badge\" data-label=\"tab:projectionplanerangeforalls\" title=\"tab:projectionplanerangeforalls\">4.2</span>). A factor $\\frac{\\pi^{2}}{6}$ bigger than our universe, the projection plane. Because some collapsing surface area is assumed, the scale factor $\\frac{A_\\Delta}{A_\\square}=\\frac{1}{4}$ needs to be observed.\\\\ The algorithm produces for s=1, $\\zeta\\left(1\\right)=\\frac{\\pi^{2}}{4}\\rightarrow SA=\\frac{6}{9}\\pi^{2}=4\\times\\frac{\\pi^2}{6}$. For s=2, $\\zeta\\left(2\\right)=\\frac{\\pi^{2}}{6}\\rightarrow SA=\\pi^{2}=4\\times\\frac{\\pi^2}{4}$.\\\\ This means that the initial configuration of $\\zeta\\left(1\\right)$ is also the final configuration of $\\zeta\\left(2\\right)$, this is sufficient to describe the recursion in terms of the phase shift with exclusion of the values for $s>2$. \\\\ Likewise the result for $\\zeta\\left(\\infty\\right)\\rightarrow SA=\\frac{\\pi^{2}}{6}\\left(\\pi^2\\right)$ is a factor 4 too big. Therefore $SA=\\frac{1}{4}\\left(\\pi^{2}\\left(\\frac{\\pi^{2}}{6}\\right)\\right)$ scales to the universe. Plugging in this value produces a surface area $SA=\\frac{1}{4}\\times\\frac{\\left(\\pi^{2}\\left(\\frac{\\pi^{2}}{6}\\right)\\right)}{\\pi^2}=\\frac{\\pi^{2}}{24}$. This is a significant result because $3\\times\\frac{1}{72}=\\frac{1}{24}$ is exact the area that exceeds the hypotenuse of the triangular plane for $\\zeta\\left(2\\right)$, see figure <span class=\"ref-badge\" data-label=\"fig:triangularplanebulk\" title=\"fig:triangularplanebulk\">4.8</span>, page \\pageref{fig:triangularplanebulk}. The hypotenuse of the triangular plane is of course the limit $\\underset{n\\rightarrow\\infty}{lim}\\,T_{n}$. The value $SA=\\frac{\\pi^{2}}{24}$ remaining after $\\underset{s\\rightarrow\\infty}{lim}\\,\\zeta\\left(S\\right)$ is exact the value $\\zeta\\left(2\\right)=\\frac{\\pi^{2}}{6}$ that correlates with a 4-fold reduction in surface area by recursive application of $\\zeta\\left(2\\right)$.\\\\ Herein is the proof that $\\underset{s\\rightarrow\\infty}{lim}\\,\\zeta\\left(s\\right)$ is fully contained within the limits of $\\underset{n\\rightarrow\\infty}{lim}\\,T_{n}$, albeit that $\\zeta\\left(s\\right) \\forall s \\left<2,\\infty\\right>\\ni T_n$. The Spatial ratio $S_{ratio}=\\frac{1}{4}$, see equation <span class=\"ref-badge\" data-label=\"eq:spatialratio\" title=\"eq:spatialratio\">2.17</span> on page \\pageref{eq:spatialratio}, only holds for the infinite sum/product $\\zeta\\left(2\\right)=\\frac{\\pi^{2}}{6}$.",
+      "text": "The values for $\\zeta\\left(s &gt; 2\\right)$ project to quadrant III of the projection plane $A_\\square$, but not in its triangular plane $A_\\Delta$ identity because the value is out of bounds for $a=\\left[\\sqrt{2}^{\\thinspace-1},0.5\\right]$. However, the argument for scale invariance still applies, quadrant III scales to $A_\\square=\\pi^{2}$. Figure <span class=\"ref-badge\" data-label=\"fig:projectionplanebulk\" title=\"fig:projectionplanebulk\">4.7</span> depicts the shaded triangle $\\zeta\\left(\\infty\\right)_{+}$. By $\\underset{s\\rightarrow\\infty}{lim}\\,a=\\sqrt{2A} \\ge \\frac{\\sqrt{2}}{\\pi}$ the shaded area $\\zeta\\left(\\infty\\right)_{+}$ lays beyond $\\underset{s\\rightarrow\\infty}{lim}\\,\\zeta\\left(s\\right)$. Completing the pattern analogues to $\\zeta\\left(2\\right)\\rightarrow a=\\sqrt{2A}=\\sqrt{2\\times\\left(\\frac{\\pi^{2}}{6}\\right)}\\rightarrow\\sqrt{2\\times\\left(\\frac{1}{6}\\right)}$ gives $\\zeta\\left(\\infty\\right)\\rightarrow a=\\sqrt{2\\times\\left(\\frac{\\left[\\pi^{2}\\right]}{\\pi^{2}}\\right)}\\rightarrow a=\\sqrt{2\\times\\left(\\frac{1}{\\pi^{2}}\\right)}=\\frac{1}{\\pi}\\sqrt{2}=0.4501581581$. Then follows $r_{q}=\\frac{0.5}{a}=\\left(0.900316316\\right)^{-1}$. The associated radius for the sphere is $r_{x}=\\frac{r_{q}}{\\sqrt{p\\Delta\\left(\\looparrowright\\right)^{-1}}}=1.136630193$ and yields a surface area of $SA=4\\pi\\left(r_{x}\\right)^{2}=\\pi^{2}\\left(\\frac{\\pi^{2}}{6}\\right)$ (see table <span class=\"ref-badge\" data-label=\"tab:projectionplanerangeforalls\" title=\"tab:projectionplanerangeforalls\">4.2</span>). A factor $\\frac{\\pi^{2}}{6}$ bigger than our universe, the projection plane. Because some collapsing surface area is assumed, the scale factor $\\frac{A_\\Delta}{A_\\square}=\\frac{1}{4}$ needs to be observed. The algorithm produces for s=1, $\\zeta\\left(1\\right)=\\frac{\\pi^{2}}{4}\\rightarrow SA=\\frac{6}{9}\\pi^{2}=4\\times\\frac{\\pi^2}{6}$. For s=2, $\\zeta\\left(2\\right)=\\frac{\\pi^{2}}{6}\\rightarrow SA=\\pi^{2}=4\\times\\frac{\\pi^2}{4}$. This means that the initial configuration of $\\zeta\\left(1\\right)$ is also the final configuration of $\\zeta\\left(2\\right)$, this is sufficient to describe the recursion in terms of the phase shift with exclusion of the values for $s &gt; 2$. Likewise the result for $\\zeta\\left(\\infty\\right)\\rightarrow SA=\\frac{\\pi^{2}}{6}\\left(\\pi^2\\right)$ is a factor 4 too big. Therefore $SA=\\frac{1}{4}\\left(\\pi^{2}\\left(\\frac{\\pi^{2}}{6}\\right)\\right)$ scales to the universe. Plugging in this value produces a surface area $SA=\\frac{1}{4}\\times\\frac{\\left(\\pi^{2}\\left(\\frac{\\pi^{2}}{6}\\right)\\right)}{\\pi^2}=\\frac{\\pi^{2}}{24}$. This is a significant result because $3\\times\\frac{1}{72}=\\frac{1}{24}$ is exact the area that exceeds the hypotenuse of the triangular plane for $\\zeta\\left(2\\right)$, see figure <span class=\"ref-badge\" data-label=\"fig:triangularplanebulk\" title=\"fig:triangularplanebulk\">4.8</span>. The hypotenuse of the triangular plane is of course the limit $\\underset{n\\rightarrow\\infty}{lim}\\,T_{n}$. The value $SA=\\frac{\\pi^{2}}{24}$ remaining after $\\underset{s\\rightarrow\\infty}{lim}\\,\\zeta\\left(S\\right)$ is exact the value $\\zeta\\left(2\\right)=\\frac{\\pi^{2}}{6}$ that correlates with a 4-fold reduction in surface area by recursive application of $\\zeta\\left(2\\right)$. Herein is the proof that $\\underset{s\\rightarrow\\infty}{lim}\\,\\zeta\\left(s\\right)$ is fully contained within the limits of $\\underset{n\\rightarrow\\infty}{lim}\\,T_{n}$, albeit that $\\zeta\\left(s\\right) \\forall s \\left &lt; 2,\\infty\\right &gt; \\ni T_n$. The Spatial ratio $S_{ratio}=\\frac{1}{4}$, see equation <span class=\"ref-badge\" data-label=\"eq:spatialratio\" title=\"eq:spatialratio\">2.17</span>, only holds for the infinite sum/product $\\zeta\\left(2\\right)=\\frac{\\pi^{2}}{6}$.",
       "source_file": "chapter04.tex"
     },
     "V2-C04-S-19": {
@@ -1942,7 +1994,7 @@
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-20",
-      "text": "Figure <span class=\"ref-badge\" data-label=\"fig:projectionplaneregression\" title=\"fig:projectionplaneregression\">4.9</span> on page \\pageref{fig:projectionplaneregression} depicts a recursive regression of the triangular plane, quadrant III, as found in the configuration for $\\zeta(1)\\rightarrow SA\\propto\\frac{6}{9}\\pi^2$.",
+      "text": "Figure <span class=\"ref-badge\" data-label=\"fig:projectionplaneregression\" title=\"fig:projectionplaneregression\">4.9</span> depicts a recursive regression of the triangular plane, quadrant III, as found in the configuration for $\\zeta(1)\\rightarrow SA\\propto\\frac{6}{9}\\pi^2$.",
       "source_file": "chapter04.tex"
     },
     "V2-C04-F-projectionplaneregression": {
@@ -1964,10 +2016,13 @@
     },
     "V2-C04-E-projectionplanescaling": {
       "type": "equation",
+      "refs": [
+        "tab:projectionplanerangeforalls"
+      ],
       "chapter": "C04",
       "section": "V2-C04-S-20",
       "number": "4.9",
-      "latex": "\\begin{split}\n&Table\\,\\ref{tab:projectionplanerangeforalls},\\,page\\,\\pageref{tab:projectionplanerangeforalls}\\\\\n\\overset{\\zeta\\left(1\\right)}{\\left\\{\\frac{\\pi^2}{4}\\times\\frac{8}{3}=\\frac{6}{9}\\pi^2\\right\\}}&\\underset{SA=A}{\\rightarrow}\\overset{\\zeta\\left(2\\right)}{\\left\\{\\frac{\\pi^2}{6}\\times 6=\\pi^2\\right\\}}\\underset{SA=A}{\\rightarrow}\\overset{\\zeta\\left(\\infty\\right)}{\\left\\{\\frac{\\pi^2}{\\pi^2}\\times\\frac{\\pi^2}{6}\\left(\\pi^2\\right)=\\frac{\\pi^2}{6}\\left(\\pi^2\\right)\\right\\}}\\\\\n%+++++++++++++++++++\n\\\\\n&Unit\\,\\pi^2=1\\\\\n\\overset{\\zeta\\left(1\\right)}{\\left\\{\\frac{1}{4}\\times\\frac{8}{3}=\\frac{6}{9}\\left(1\\right)\\right\\}}&\\underset{SA=A}{\\rightarrow}\\overset{\\zeta\\left(2\\right)}{\\left\\{\\frac{1}{6}\\times 6=1\\right\\}}\\underset{SA=A}{\\rightarrow}\\overset{\\zeta\\left(\\infty\\right)}{\\left\\{\\frac{1}{1}\\times \\frac{1}{6}\\left(1\\right)=\\frac{1}{6}\\left(1\\right)\\right\\}}\\\\\n%+++++++++++++++++++\n\\\\\n&Scale\\,invariant:\\,4\\times A_\\Delta = A_\\square\\\\\n\\overset{\\zeta\\left(1\\right)}{\\left\\{A_\\square\\times\\frac{1}{6}=SA\\right\\}}&\\underset{SA=A}{\\rightarrow}\\overset{\\zeta\\left(2\\right)}{\\left\\{\\frac{A_\\square}{6}\\times 6=SA\\right\\}}\\underset{SA=A}{\\rightarrow}\\overset{\\zeta\\left(\\infty\\right)}{\\left\\{A_\\square\\times\\frac{1}{6}=SA\\right\\}}\\\\\n\n\\end{split}",
+      "latex": "\\begin{split}\n&Table\\,4.2,\\\\\\\n\\overset{\\zeta\\left(1\\right)}{\\left\\{\\frac{\\pi^2}{4}\\times\\frac{8}{3}=\\frac{6}{9}\\pi^2\\right\\}}&\\underset{SA=A}{\\rightarrow}\\overset{\\zeta\\left(2\\right)}{\\left\\{\\frac{\\pi^2}{6}\\times 6=\\pi^2\\right\\}}\\underset{SA=A}{\\rightarrow}\\overset{\\zeta\\left(\\infty\\right)}{\\left\\{\\frac{\\pi^2}{\\pi^2}\\times\\frac{\\pi^2}{6}\\left(\\pi^2\\right)=\\frac{\\pi^2}{6}\\left(\\pi^2\\right)\\right\\}}\\\\\n%+++++++++++++++++++\n\\\\\n&Unit\\,\\pi^2=1\\\\\n\\overset{\\zeta\\left(1\\right)}{\\left\\{\\frac{1}{4}\\times\\frac{8}{3}=\\frac{6}{9}\\left(1\\right)\\right\\}}&\\underset{SA=A}{\\rightarrow}\\overset{\\zeta\\left(2\\right)}{\\left\\{\\frac{1}{6}\\times 6=1\\right\\}}\\underset{SA=A}{\\rightarrow}\\overset{\\zeta\\left(\\infty\\right)}{\\left\\{\\frac{1}{1}\\times \\frac{1}{6}\\left(1\\right)=\\frac{1}{6}\\left(1\\right)\\right\\}}\\\\\n%+++++++++++++++++++\n\\\\\n&Scale\\,invariant:\\,4\\times A_\\Delta = A_\\square\\\\\n\\overset{\\zeta\\left(1\\right)}{\\left\\{A_\\square\\times\\frac{1}{6}=SA\\right\\}}&\\underset{SA=A}{\\rightarrow}\\overset{\\zeta\\left(2\\right)}{\\left\\{\\frac{A_\\square}{6}\\times 6=SA\\right\\}}\\underset{SA=A}{\\rightarrow}\\overset{\\zeta\\left(\\infty\\right)}{\\left\\{A_\\square\\times\\frac{1}{6}=SA\\right\\}}\\\\\n\n\\end{split}",
       "latex_label": "eq:projectionplanescaling",
       "source_file": "chapter04.tex"
     },
@@ -1997,6 +2052,7 @@
     },
     "V2-C04-E-10": {
       "type": "equation",
+      "refs": [],
       "chapter": "C04",
       "section": "V2-C04-S-20",
       "number": "10",
@@ -2013,6 +2069,7 @@
     },
     "V2-C04-E-11": {
       "type": "equation",
+      "refs": [],
       "chapter": "C04",
       "section": "V2-C04-S-20",
       "number": "11",
@@ -2022,6 +2079,7 @@
     },
     "V2-C04-E-12": {
       "type": "equation",
+      "refs": [],
       "chapter": "C04",
       "section": "V2-C04-S-20",
       "number": "12",
@@ -2043,11 +2101,12 @@
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-20",
-      "text": "The pattern is self-similar in regression (fig. <span class=\"ref-badge\" data-label=\"fig:projectionplaneregression\" title=\"fig:projectionplaneregression\">4.9</span>) where each iteration is the application of $\\zeta\\left(2\\right)^{n+1}$ on the area representing the scale invariant universe $A_{square}$. In figure <span class=\"ref-badge\" data-label=\"fig:fractalstack\" title=\"fig:fractalstack\">4.10</span>, page \\pageref{fig:fractalstack} the same regression is depicted, only this time the scale invariance is preserved where each regressive step is proportionally equal to the former and the overlap is $\\frac{1}{9}$ for the completed square. This stacking will lead to exposing the connection between the zeta zeros and prime numbers. The base of Planck's constant $h=6.62607015\\times10^{-34}\\;\\mathrm{J\\cdot s}$, (table <span class=\"ref-badge\" data-label=\"tab:thebaseofplancksconstant\" title=\"tab:thebaseofplancksconstant\">4.3</span>) $T_{h}=0.9^{-1}=1+\\frac{1}{9}$ is the ratio between the start of the cycle $\\frac{9}{9}=1$, and the end of the cycle $\\frac{1}{9}$ expressing the depletion of volume as function of reduced surface area. In fig. <span class=\"ref-badge\" data-label=\"fig:projectionplaneregression\" title=\"fig:projectionplaneregression\">4.9</span> we observe that with each successive iteration the projection plane $A_{\\square}$ repeats with $\\frac{\\pi^{2}}{9}\\rightarrow 4\\,cells$ of which the bottom left cell projects $A_{\\Delta}$ , the proportional size regresses as",
+      "text": "The pattern is self-similar in regression (fig. <span class=\"ref-badge\" data-label=\"fig:projectionplaneregression\" title=\"fig:projectionplaneregression\">4.9</span>) where each iteration is the application of $\\zeta\\left(2\\right)^{n+1}$ on the area representing the scale invariant universe $A_{square}$. In figure <span class=\"ref-badge\" data-label=\"fig:fractalstack\" title=\"fig:fractalstack\">4.10</span> the same regression is depicted, only this time the scale invariance is preserved where each regressive step is proportionally equal to the former and the overlap is $\\frac{1}{9}$ for the completed square. This stacking will lead to exposing the connection between the zeta zeros and prime numbers. The base of Planck's constant $h=6.62607015\\times10^{-34}\\;\\mathrm{J\\cdot s}$, (table <span class=\"ref-badge\" data-label=\"tab:thebaseofplancksconstant\" title=\"tab:thebaseofplancksconstant\">4.3</span>) $T_{h}=0.9^{-1}=1+\\frac{1}{9}$ is the ratio between the start of the cycle $\\frac{9}{9}=1$, and the end of the cycle $\\frac{1}{9}$ expressing the depletion of volume as function of reduced surface area. In fig. <span class=\"ref-badge\" data-label=\"fig:projectionplaneregression\" title=\"fig:projectionplaneregression\">4.9</span> we observe that with each successive iteration the projection plane $A_{\\square}$ repeats with $\\frac{\\pi^{2}}{9}\\rightarrow 4\\,cells$ of which the bottom left cell projects $A_{\\Delta}$ , the proportional size regresses as",
       "source_file": "chapter04.tex"
     },
     "V2-C04-E-13": {
       "type": "equation",
+      "refs": [],
       "chapter": "C04",
       "section": "V2-C04-S-20",
       "number": "13",
@@ -2065,11 +2124,12 @@
       "type": "paragraph",
       "chapter": "C05",
       "section": "V2-C05-S-01",
-      "text": "A hexagonal chord has the same dimensions as the radius for the circle it inscribes, $a=\\cos\\left(\\frac{\\pi}{3}\\right)=\\frac{1}{2},b=\\sin\\left(\\frac{\\pi}{3}\\right)\\rightarrow c=\\sqrt{a^{2}+b^{2}}=1$ (figure <span class=\"ref-badge\" data-label=\"fig:primorialhexagon\" title=\"fig:primorialhexagon\">3.4</span>, page \\pageref{fig:primorialhexagon}). In table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span>, page \\pageref{tab:discretetriangularcontinuesprojectionplane}, we find $x\\rightarrow a$ and $y\\rightarrow r_{q}$, where $y\\rightarrow r_{q}$ by the closed formula:",
+      "text": "A hexagonal chord has the same dimensions as the radius for the circle it inscribes, $a=\\cos\\left(\\frac{\\pi}{3}\\right)=\\frac{1}{2},b=\\sin\\left(\\frac{\\pi}{3}\\right)\\rightarrow c=\\sqrt{a^{2}+b^{2}}=1$ (figure <span class=\"ref-badge\" data-label=\"fig:primorialhexagon\" title=\"fig:primorialhexagon\">3.4</span>). In table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span>, we find $x\\rightarrow a$ and $y\\rightarrow r_{q}$, where $y\\rightarrow r_{q}$ by the closed formula:",
       "source_file": "chapter05.tex"
     },
     "V2-C05-E-01": {
       "type": "equation",
+      "refs": [],
       "chapter": "C05",
       "section": "V2-C05-S-01",
       "number": "1",
@@ -2091,14 +2151,14 @@
       "type": "paragraph",
       "chapter": "C05",
       "section": "V2-C05-S-01",
-      "text": "Figure <span class=\"ref-badge\" data-label=\"fig:hexchordvshbar\" title=\"fig:hexchordvshbar\">5.1</span>, page \\pageref{fig:hexchordvshbar}, shows two chords: Chord $c_{vesica}$ is a hexagonal chord and related to the triangular projection by the proportion of side b. In table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span> we find $n=3\\rightarrow r_{q}=\\left|\\sqrt{\\frac{3}{4}}\\right|$. However, because here we find $a\\ne\\frac{1}{2}\\rightarrow a=0.5773502692$, the tuple for $n=3$ does not represent $\\triangle ABC$. Calculating $\\overline{BC}$ with this value produces $\\sqrt{\\left(a\\right)^{2}+\\left(r_{q}\\right)^{2}}=1.040833\\ne1$. Side b is interesting because the absolute value $r_{q}=\\left|\\sqrt{\\frac{3}{4}}\\right|$ conforms to the scale invariant value $b=\\sin\\left(\\frac{\\pi}{3}\\right)$ present in $90^{\\circ}\\,60^{\\circ}\\,30^{\\circ}$ hexagonal triangles.",
+      "text": "Figure <span class=\"ref-badge\" data-label=\"fig:hexchordvshbar\" title=\"fig:hexchordvshbar\">5.1</span>, shows two chords: Chord $c_{vesica}$ is a hexagonal chord and related to the triangular projection by the proportion of side b. In table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span> we find $n=3\\rightarrow r_{q}=\\left|\\sqrt{\\frac{3}{4}}\\right|$. However, because here we find $a\\ne\\frac{1}{2}\\rightarrow a=0.5773502692$, the tuple for $n=3$ does not represent $\\triangle ABC$. Calculating $\\overline{BC}$ with this value produces $\\sqrt{\\left(a\\right)^{2}+\\left(r_{q}\\right)^{2}}=1.040833\\ne1$. Side b is interesting because the absolute value $r_{q}=\\left|\\sqrt{\\frac{3}{4}}\\right|$ conforms to the scale invariant value $b=\\sin\\left(\\frac{\\pi}{3}\\right)$ present in $90^{\\circ}\\,60^{\\circ}\\,30^{\\circ}$ hexagonal triangles.",
       "source_file": "chapter05.tex"
     },
     "V2-C05-P-2b22": {
       "type": "paragraph",
       "chapter": "C05",
       "section": "V2-C05-S-01",
-      "text": "$\\triangle ABD$, with chord $c_{\\hbar}$, has side b extended to $b=1$. This triangle matches the last tuple in the table, but $\\triangle ABD$ does not conform to a $90^{\\circ}\\,60^{\\circ}\\,30^{\\circ}$ triangle. See table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span> on page \\pageref{tab:discretetriangularcontinuesprojectionplane}, where we find $n=\\infty\\rightarrow r_{q}=1$ and $a=0.5\\rightarrow \\cos\\left(\\frac{\\pi}{3}\\right)=0.5$.",
+      "text": "$\\triangle ABD$, with chord $c_{\\hbar}$, has side b extended to $b=1$. This triangle matches the last tuple in the table, but $\\triangle ABD$ does not conform to a $90^{\\circ}\\,60^{\\circ}\\,30^{\\circ}$ triangle. See table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span>, where we find $n=\\infty\\rightarrow r_{q}=1$ and $a=0.5\\rightarrow \\cos\\left(\\frac{\\pi}{3}\\right)=0.5$.",
       "source_file": "chapter05.tex"
     },
     "V2-C05-S-02": {
@@ -2142,11 +2202,12 @@
       "type": "paragraph",
       "chapter": "C05",
       "section": "V2-C05-S-02",
-      "text": "Equation <span class=\"ref-badge\" data-label=\"eq:pythagorasunitychord\" title=\"eq:pythagorasunitychord\">5.2</span> on page \\pageref{eq:pythagorasunitychord} gives the associated values as found in table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span>, page \\pageref{tab:discretetriangularcontinuesprojectionplane}.",
+      "text": "Equation <span class=\"ref-badge\" data-label=\"eq:pythagorasunitychord\" title=\"eq:pythagorasunitychord\">5.2</span> gives the associated values as found in table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span>.",
       "source_file": "chapter05.tex"
     },
     "V2-C05-E-pythagorasunitychord": {
       "type": "equation",
+      "refs": [],
       "chapter": "C05",
       "section": "V2-C05-S-02",
       "number": "5.2",
@@ -2158,7 +2219,7 @@
       "type": "paragraph",
       "chapter": "C05",
       "section": "V2-C05-S-02",
-      "text": "In figure <span class=\"ref-badge\" data-label=\"fig:planckbaseunitychord\" title=\"fig:planckbaseunitychord\">5.2</span> on page \\pageref{fig:planckbaseunitychord}, this principle “Unity chord” is shown as a function of area for $T_{n}\\,$ where $n\\in\\left\\{3,\\infty\\right\\}$. The extended part of side b, $\\overline{CD}=\\Delta\\zeta\\left(2\\right)$ starts at $n=3\\rightarrow r_{q}=\\sqrt{\\frac{3}{4}}$. Before the extension the area $A_{\\overline{AC}}=\\overline{AC}^{2}=\\sqrt{\\frac{3}{4}}^{2}=\\sin\\left(\\frac{\\pi}{3}\\right)^{2}=\\frac{3}{4}$. Then after extension $A_{\\overline{AD}}=\\overline{AD}^{2}=1^{2}=\\frac{4}{4}$. The square area in figure <span class=\"ref-badge\" data-label=\"fig:planckbaseunitychord\" title=\"fig:planckbaseunitychord\">5.2</span> defined by $A_{\\overline{AD}}=\\frac{4}{5}$ of the square area defined by $A_{\\overline{BD}}$. Extending side b from $\\overline{AC}=\\sqrt{\\frac{3}{4}}\\rightarrow \\overline{AD}=1$ has the net effect $Area\\, \\frac{3}{4}:1$, a growth factor of $1\\frac{1}{3}$. Extending the diagonal from $\\overline{BC}=1$ to $\\overline{BD}=\\sqrt{1^2+\\left(\\frac{1}{2}\\right)^2}=\\frac{\\sqrt{5}}{2}$ increases its associated square area from $\\frac{3}{4}$ to $\\frac{5}{4}$ (a ratio of $3:5$, or a growth factor of $1\\frac{2}{3}$).",
+      "text": "In figure <span class=\"ref-badge\" data-label=\"fig:planckbaseunitychord\" title=\"fig:planckbaseunitychord\">5.2</span>, this principle “Unity chord” is shown as a function of area for $T_{n}\\,$ where $n\\in\\left\\{3,\\infty\\right\\}$. The extended part of side b, $\\overline{CD}=\\Delta\\zeta\\left(2\\right)$ starts at $n=3\\rightarrow r_{q}=\\sqrt{\\frac{3}{4}}$. Before the extension the area $A_{\\overline{AC}}=\\overline{AC}^{2}=\\sqrt{\\frac{3}{4}}^{2}=\\sin\\left(\\frac{\\pi}{3}\\right)^{2}=\\frac{3}{4}$. Then after extension $A_{\\overline{AD}}=\\overline{AD}^{2}=1^{2}=\\frac{4}{4}$. The square area in figure <span class=\"ref-badge\" data-label=\"fig:planckbaseunitychord\" title=\"fig:planckbaseunitychord\">5.2</span> defined by $A_{\\overline{AD}}=\\frac{4}{5}$ of the square area defined by $A_{\\overline{BD}}$. Extending side b from $\\overline{AC}=\\sqrt{\\frac{3}{4}}\\rightarrow \\overline{AD}=1$ has the net effect $Area\\, \\frac{3}{4}:1$, a growth factor of $1\\frac{1}{3}$. Extending the diagonal from $\\overline{BC}=1$ to $\\overline{BD}=\\sqrt{1^2+\\left(\\frac{1}{2}\\right)^2}=\\frac{\\sqrt{5}}{2}$ increases its associated square area from $\\frac{3}{4}$ to $\\frac{5}{4}$ (a ratio of $3:5$, or a growth factor of $1\\frac{2}{3}$).",
       "source_file": "chapter05.tex"
     },
     "V2-C05-P-a5a0": {
@@ -2229,14 +2290,14 @@
       "type": "paragraph",
       "chapter": "C05",
       "section": "V2-C05-S-03",
-      "text": "For any pair of coordinates $\\left(a,r_{q}\\right)$ a hypotenuse exists, but only those that occur in the triangular projection, see table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span> on page \\pageref{tab:discretetriangularcontinuesprojectionplane} conform to the spatial ratio $S_{ratio}=\\frac{V_{init}}{\\left(\\frac{V_{end}}{r_{end}}\\right)}=\\frac{1}{4}$, see equation <span class=\"ref-badge\" data-label=\"eq:spatialratio\" title=\"eq:spatialratio\">2.17</span>, page \\pageref{eq:spatialratio}.",
+      "text": "For any pair of coordinates $\\left(a,r_{q}\\right)$ a hypotenuse exists, but only those that occur in the triangular projection, see table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span> conform to the spatial ratio $S_{ratio}=\\frac{V_{init}}{\\left(\\frac{V_{end}}{r_{end}}\\right)}=\\frac{1}{4}$, see equation <span class=\"ref-badge\" data-label=\"eq:spatialratio\" title=\"eq:spatialratio\">2.17</span>.",
       "source_file": "chapter05.tex"
     },
     "V2-C05-P-6c43": {
       "type": "paragraph",
       "chapter": "C05",
       "section": "V2-C05-S-03",
-      "text": "The triangular projection defines a discrete point of equilibrium between Cartesian area and spherical surface where $A=\\frac{T_n}{4n^2}\\rightarrow\\frac{a}{b}\\pi^2$ and $A=\\frac{a\\times r_q}{2}=\\frac{1}{4}$. One observation is the area of the 1 by 2 rectangle and its diagonal $\\sqrt{5}$. Let $c=\\frac{\\sqrt{5}}{2}\\approx\\hbar^2$ be the circumference of a sphere. Then the surface area of that sphere is $r=\\frac{c}{2\\pi}\\rightarrow SA=4\\pi r^2=\\frac{4}{10\\looparrowright}=\\left(2.5\\looparrowright\\right)^{-1}$. In this reference frame we have an infinite series of chords $c\\propto\\sqrt{1\\frac{1}{4}}=\\frac{\\sqrt{5}}{2}$, each marking an iterative step in a cycle projecting the triangular numbers, of which the third iteration marks the conclusion of $\\zeta\\left(2\\right)=\\frac{\\pi^2}{6}$ , see figure <span class=\"ref-badge\" data-label=\"fig:sumformulachap4\" title=\"fig:sumformulachap4\">4.1</span>, page \\pageref{fig:sumformulachap4}.",
+      "text": "The triangular projection defines a discrete point of equilibrium between Cartesian area and spherical surface where $A=\\frac{T_n}{4n^2}\\rightarrow\\frac{a}{b}\\pi^2$ and $A=\\frac{a\\times r_q}{2}=\\frac{1}{4}$. One observation is the area of the 1 by 2 rectangle and its diagonal $\\sqrt{5}$. Let $c=\\frac{\\sqrt{5}}{2}\\approx\\hbar^2$ be the circumference of a sphere. Then the surface area of that sphere is $r=\\frac{c}{2\\pi}\\rightarrow SA=4\\pi r^2=\\frac{4}{10\\looparrowright}=\\left(2.5\\looparrowright\\right)^{-1}$. In this reference frame we have an infinite series of chords $c\\propto\\sqrt{1\\frac{1}{4}}=\\frac{\\sqrt{5}}{2}$, each marking an iterative step in a cycle projecting the triangular numbers, of which the third iteration marks the conclusion of $\\zeta\\left(2\\right)=\\frac{\\pi^2}{6}$ , see figure <span class=\"ref-badge\" data-label=\"fig:sumformulachap4\" title=\"fig:sumformulachap4\">4.1</span>.",
       "source_file": "chapter05.tex"
     },
     "V2-C05-S-04": {
@@ -2249,7 +2310,7 @@
       "type": "paragraph",
       "chapter": "C05",
       "section": "V2-C05-S-04",
-      "text": "The ratio $\\sqrt{1\\frac{1}{4}}=\\frac{\\sqrt{5}}{2}$ means that for every hexagonal chord the proportionality to Planck’s constant holds. Which makes this occurrence of Planck’s constant kind of a banality. This will be proven a feature, not a bug. In context of a $\\sqrt{2}^{\\thinspace-1}$ power series we find quite a unique occurrence for the unity chord. In figure <span class=\"ref-badge\" data-label=\"fig:root2equilibrium\" title=\"fig:root2equilibrium\">5.6</span> the tuple for n=2 in table <span class=\"ref-badge\" data-label=\"tab:hexagonalequilibrium\" title=\"tab:hexagonalequilibrium\">5.1</span>, page \\pageref{tab:hexagonalequilibrium}, is depicted. From the triangles $\\triangle ABC$ and $\\triangle DBE$, $\\triangle ABC$ does not occur in table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span> as a triangular projection, but we used it in figures <span class=\"ref-badge\" data-label=\"fig:hexchordvshbar\" title=\"fig:hexchordvshbar\">5.1</span>, page \\pageref{fig:hexchordvshbar} and <span class=\"ref-badge\" data-label=\"fig:planckbaseunitychord\" title=\"fig:planckbaseunitychord\">5.2</span>, page \\pageref{fig:planckbaseunitychord}. Now in figure <span class=\"ref-badge\" data-label=\"fig:root2equilibrium\" title=\"fig:root2equilibrium\">5.6</span> the “Unity” aspect that integrates triangle $\\triangle ABC$ in the set of periodic chords as depicted in figure <span class=\"ref-badge\" data-label=\"fig:planckbaseunitychord\" title=\"fig:planckbaseunitychord\">5.2</span> comes to light by the association with triangle $\\triangle DBE$. Here the first thing to take note of, is that both triangles in this configuration are indeed hexagonal. The angles $\\angle CAB\\,\\,and\\,\\,\\angle EDB$ are both $90^{\\circ}$ and $\\angle ABC\\,\\,and\\,\\,\\angle EBD$ are both $60^{\\circ}$. Further, the point of origin for both triangles is B. It is easy to see that by decreasing segment $\\overline{CE}$, labeled $\\Delta\\zeta\\left(2\\right)$, will map both triangles in one to one correspondence. We recognize the chord $\\overline{BC}$ in a somewhat peculiar place for a hexagonal chord in figure <span class=\"ref-badge\" data-label=\"fig:planckbaseunitychord\" title=\"fig:planckbaseunitychord\">5.2</span>, page \\pageref{fig:planckbaseunitychord}, namely it is the chord $h_{init}$ between $r_{q}=\\sqrt{2}^{\\thinspace-1}$ and $a=\\sqrt{2}^{\\thinspace-1}$ that corresponds with the hypotenuse in figure <span class=\"ref-badge\" data-label=\"fig:projectionplaneextendedzeta\" title=\"fig:projectionplaneextendedzeta\">4.6</span>, page \\pageref{fig:projectionplaneextendedzeta}, at the extend of $\\zeta\\left(1\\right)$. This indicates that triangle $\\angle ABC$ is the end phase of a cycle, in this model the hypotenuse at $\\zeta\\left(1\\right)$ indicates a 4-fold decrement in surface area.",
+      "text": "The ratio $\\sqrt{1\\frac{1}{4}}=\\frac{\\sqrt{5}}{2}$ means that for every hexagonal chord the proportionality to Planck’s constant holds. Which makes this occurrence of Planck’s constant kind of a banality. This will be proven a feature, not a bug. In context of a $\\sqrt{2}^{\\thinspace-1}$ power series we find quite a unique occurrence for the unity chord. In figure <span class=\"ref-badge\" data-label=\"fig:root2equilibrium\" title=\"fig:root2equilibrium\">5.6</span> the tuple for n=2 in table <span class=\"ref-badge\" data-label=\"tab:hexagonalequilibrium\" title=\"tab:hexagonalequilibrium\">5.1</span>, is depicted. From the triangles $\\triangle ABC$ and $\\triangle DBE$, $\\triangle ABC$ does not occur in table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span> as a triangular projection, but we used it in figures <span class=\"ref-badge\" data-label=\"fig:hexchordvshbar\" title=\"fig:hexchordvshbar\">5.1</span> and <span class=\"ref-badge\" data-label=\"fig:planckbaseunitychord\" title=\"fig:planckbaseunitychord\">5.2</span>. Now in figure <span class=\"ref-badge\" data-label=\"fig:root2equilibrium\" title=\"fig:root2equilibrium\">5.6</span> the “Unity” aspect that integrates triangle $\\triangle ABC$ in the set of periodic chords as depicted in figure <span class=\"ref-badge\" data-label=\"fig:planckbaseunitychord\" title=\"fig:planckbaseunitychord\">5.2</span> comes to light by the association with triangle $\\triangle DBE$. Here the first thing to take note of, is that both triangles in this configuration are indeed hexagonal. The angles $\\angle CAB\\,\\,and\\,\\,\\angle EDB$ are both $90^{\\circ}$ and $\\angle ABC\\,\\,and\\,\\,\\angle EBD$ are both $60^{\\circ}$. Further, the point of origin for both triangles is B. It is easy to see that by decreasing segment $\\overline{CE}$, labeled $\\Delta\\zeta\\left(2\\right)$, will map both triangles in one to one correspondence. We recognize the chord $\\overline{BC}$ in a somewhat peculiar place for a hexagonal chord in figure <span class=\"ref-badge\" data-label=\"fig:planckbaseunitychord\" title=\"fig:planckbaseunitychord\">5.2</span>, namely it is the chord $h_{init}$ between $r_{q}=\\sqrt{2}^{\\thinspace-1}$ and $a=\\sqrt{2}^{\\thinspace-1}$ that corresponds with the hypotenuse in figure <span class=\"ref-badge\" data-label=\"fig:projectionplaneextendedzeta\" title=\"fig:projectionplaneextendedzeta\">4.6</span>, at the extend of $\\zeta\\left(1\\right)$. This indicates that triangle $\\angle ABC$ is the end phase of a cycle, in this model the hypotenuse at $\\zeta\\left(1\\right)$ indicates a 4-fold decrement in surface area.",
       "source_file": "chapter05.tex"
     },
     "V2-C05-T-hexagonalequilibrium": {
@@ -2266,11 +2327,12 @@
       "type": "paragraph",
       "chapter": "C05",
       "section": "V2-C05-S-04",
-      "text": "The chord $\\overline{BE}$ on the other hand does also associate with the end of a cycle, it is the limit of the triangular cycle. See $n=\\infty$ in table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span>, page \\pageref{tab:discretetriangularcontinuesprojectionplane}. The conclusion must be that both $\\overline{BC}$ and $\\overline{BE}$ are in fact one and the same, they stand back to back, occupy the same space, are merely separated by choice of perspective. One way of looking at it is to assume that both triangles $\\triangle ABC$ and $\\triangle DBC$ are conjoined along their chords and model a spherical triangle as depicted in figure <span class=\"ref-badge\" data-label=\"fig:sphericaltriangle\" title=\"fig:sphericaltriangle\">5.7</span>, page \\pageref{fig:sphericaltriangle}. Together they can be envisioned to form $\\triangle A^{\\prime}B^{\\prime}C^{\\prime}$, but will encompass in fact the entire surface area because of the scale invariant property of volume. This in turn will clarify again the surface area vs volume equilibrium as shown in figure <span class=\"ref-badge\" data-label=\"fig:projectionplaneregression\" title=\"fig:projectionplaneregression\">4.9</span>, page \\pageref{fig:projectionplaneregression}. The associated surface area ratio is $SA_{\\propto\\hbar}=\\left(\\sqrt{2}^{\\thinspace-1}\\times\\frac{\\sqrt{5}}{2}\\right)^{2}=\\left(1.6\\right)^{-1}\\rightarrow\\Delta\\frac{1+\\sqrt{5}}{2}\\sim\\looparrowright^{2}$ And the surface area of the final state confronts us with a beautiful factor 10,",
+      "text": "The chord $\\overline{BE}$ on the other hand does also associate with the end of a cycle, it is the limit of the triangular cycle. See $n=\\infty$ in table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span>. The conclusion must be that both $\\overline{BC}$ and $\\overline{BE}$ are in fact one and the same, they stand back to back, occupy the same space, are merely separated by choice of perspective. One way of looking at it is to assume that both triangles $\\triangle ABC$ and $\\triangle DBC$ are conjoined along their chords and model a spherical triangle as depicted in figure <span class=\"ref-badge\" data-label=\"fig:sphericaltriangle\" title=\"fig:sphericaltriangle\">5.7</span>. Together they can be envisioned to form $\\triangle A^{\\prime}B^{\\prime}C^{\\prime}$, but will encompass in fact the entire surface area because of the scale invariant property of volume. This in turn will clarify again the surface area vs volume equilibrium as shown in figure <span class=\"ref-badge\" data-label=\"fig:projectionplaneregression\" title=\"fig:projectionplaneregression\">4.9</span>. The associated surface area ratio is $SA_{\\propto\\hbar}=\\left(\\sqrt{2}^{\\thinspace-1}\\times\\frac{\\sqrt{5}}{2}\\right)^{2}=\\left(1.6\\right)^{-1}\\rightarrow\\Delta\\frac{1+\\sqrt{5}}{2}\\sim\\looparrowright^{2}$ And the surface area of the final state confronts us with a beautiful factor 10,",
       "source_file": "chapter05.tex"
     },
     "V2-C05-E-surface-2-area-beauty": {
       "type": "equation",
+      "refs": [],
       "chapter": "C05",
       "section": "V2-C05-S-04",
       "number": "5.3",
@@ -2416,7 +2478,7 @@
       "type": "paragraph",
       "chapter": "C06",
       "section": "V2-C06-S00",
-      "text": "Line $\\overline{AG}=\\sqrt{2}$ is the longest line in our universe and the next iteration gives $\\overline{AG}\\times\\sqrt{2}^{\\thinspace-1}=\\overline{AD}=1$. The triangular shapes are not just for illustrative purposes. Line $\\overline{GF}>\\overline{AG}$ and cannot exist in the universe therefore the first shape $\\triangle AFG$ has to extend the universe bounds which would defy the meaning “universe”. The absolute size of the area $A_{\\triangle AFG}=\\frac{1}{2}$, and as such does not violate the bounds, therefore the set of points exist in some continuous relation contained within the mathematical universe. In table <span class=\"ref-badge\" data-label=\"tab:hexagonalequilibrium\" title=\"tab:hexagonalequilibrium\">5.1</span> we find the family of chords that represent sets of points that would appear to express spherical attributes, see column $c_{\\hbar}$ containing values proportional to $\\sqrt{5}$. In figure <span class=\"ref-badge\" data-label=\"fig:mbrangemonosurfaceradiigroupIII\" title=\"fig:mbrangemonosurfaceradiigroupIII\">6.3</span> triangle $\\triangle BCD$ consists of two triangles $\\triangle ACD$ and $\\triangle ABC$. Line $\\overline{CD}=c_{\\hbar}=\\frac{\\sqrt{5}}{2}$ (see figure <span class=\"ref-badge\" data-label=\"fig:root2equilibrium\" title=\"fig:root2equilibrium\">5.6</span>), one would erroneously expect to fit the universe because $\\overline{CD}<\\overline{AG}$. This would be mistaken because of the fractal argument (section 4.8) in relation to a continuously collapsing surface, each iteration expresses an evolutionary stage of the surface and is a scale invariant measure of the universe. Area $\\triangle ABC=\\frac{\\triangle ACD}{4}$, represents the same evolution as depicted in the projection plane, triangular plane model. Therefore $\\overline{CD}\\propto\\overline{BC}$, both lines represent $c_{\\hbar}=\\frac{\\sqrt{5}}{2}$ in relative proportion. The relative proportion in this diagram is recognizable in the triangular projection, see table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span>, as $\\overline{CD}=\\sqrt{\\frac{1}{4}}\\times\\sqrt{5}\\rightarrow T_{n=4}\\rightarrow\\left(r_{q}=\\sqrt{\\frac{4}{5}}\\right)^{-1}$ and $\\overline{BC}=\\sqrt{\\frac{1}{16}}\\times\\sqrt{5}\\rightarrow T_{n=4}\\rightarrow a=\\sqrt{\\left(3.2\\right)}^{-1}$.",
+      "text": "Line $\\overline{AG}=\\sqrt{2}$ is the longest line in our universe and the next iteration gives $\\overline{AG}\\times\\sqrt{2}^{\\thinspace-1}=\\overline{AD}=1$. The triangular shapes are not just for illustrative purposes. Line $\\overline{GF} &gt; \\overline{AG}$ and cannot exist in the universe therefore the first shape $\\triangle AFG$ has to extend the universe bounds which would defy the meaning “universe”. The absolute size of the area $A_{\\triangle AFG}=\\frac{1}{2}$, and as such does not violate the bounds, therefore the set of points exist in some continuous relation contained within the mathematical universe. In table <span class=\"ref-badge\" data-label=\"tab:hexagonalequilibrium\" title=\"tab:hexagonalequilibrium\">5.1</span> we find the family of chords that represent sets of points that would appear to express spherical attributes, see column $c_{\\hbar}$ containing values proportional to $\\sqrt{5}$. In figure <span class=\"ref-badge\" data-label=\"fig:mbrangemonosurfaceradiigroupIII\" title=\"fig:mbrangemonosurfaceradiigroupIII\">6.3</span> triangle $\\triangle BCD$ consists of two triangles $\\triangle ACD$ and $\\triangle ABC$. Line $\\overline{CD}=c_{\\hbar}=\\frac{\\sqrt{5}}{2}$ (see figure <span class=\"ref-badge\" data-label=\"fig:root2equilibrium\" title=\"fig:root2equilibrium\">5.6</span>), one would erroneously expect to fit the universe because $\\overline{CD} &lt; \\overline{AG}$. This would be mistaken because of the fractal argument (section 4.8) in relation to a continuously collapsing surface, each iteration expresses an evolutionary stage of the surface and is a scale invariant measure of the universe. Area $\\triangle ABC=\\frac{\\triangle ACD}{4}$, represents the same evolution as depicted in the projection plane, triangular plane model. Therefore $\\overline{CD}\\propto\\overline{BC}$, both lines represent $c_{\\hbar}=\\frac{\\sqrt{5}}{2}$ in relative proportion. The relative proportion in this diagram is recognizable in the triangular projection, see table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span>, as $\\overline{CD}=\\sqrt{\\frac{1}{4}}\\times\\sqrt{5}\\rightarrow T_{n=4}\\rightarrow\\left(r_{q}=\\sqrt{\\frac{4}{5}}\\right)^{-1}$ and $\\overline{BC}=\\sqrt{\\frac{1}{16}}\\times\\sqrt{5}\\rightarrow T_{n=4}\\rightarrow a=\\sqrt{\\left(3.2\\right)}^{-1}$.",
       "source_file": "chapter06.tex"
     },
     "V2-C06-S-01": {
@@ -2429,7 +2491,7 @@
       "type": "paragraph",
       "chapter": "C06",
       "section": "V2-C06-S-01",
-      "text": "Taking a close look at $\\overline{BC}=\\sqrt{\\frac{1}{16}}\\times\\sqrt{5}=\\sqrt{\\left(3.2\\right)}^{-1}$ we have to notice that $\\left(3.2\\right)^{-1}=\\frac{\\pi\\left(\\looparrowright\\right)^{-1}}{10}$, the limit of the primorial lower- upper-bound is $\\frac{1}{3.125}=\\frac{1}{\\pi\\left(\\looparrowright\\right)^{-1}}$ (table <span class=\"ref-badge\" data-label=\"tab:primoriallbuboscillation\" title=\"tab:primoriallbuboscillation\">3.2</span> on page \\pageref{tab:primoriallbuboscillation}, column $\\frac{lb}{ub})$. The range of $P_{s}\\thinspace increment=\\left[0.5,\\sqrt{2}^{\\thinspace-1}\\right]$ processes one cycle from $\\left(\\overline{AC}\\rightarrow\\overline{AB}\\right)\\propto2\\times45\\text{°}=90^\\circ$ or $\\left(2\\times\\overline{AB}=\\overline{AC}\\right)\\propto\\left(2\\times\\left[0.5,\\sqrt{2}^{\\thinspace-1}\\right]\\right)=\\left(2\\times\\frac{\\pi\\left(\\looparrowright\\right)^{-1}}{10}\\right)=\\frac{\\pi\\left(\\looparrowright\\right)^{-1}}{5}=\\left(1.6\\right)^{-1}$, the inverse of the hexagonal equilibrium surface area ratio (equation <span class=\"ref-badge\" data-label=\"eq:surface-2-area-beauty\" title=\"eq:surface-2-area-beauty\">5.3</span>).",
+      "text": "Taking a close look at $\\overline{BC}=\\sqrt{\\frac{1}{16}}\\times\\sqrt{5}=\\sqrt{\\left(3.2\\right)}^{-1}$ we have to notice that $\\left(3.2\\right)^{-1}=\\frac{\\pi\\left(\\looparrowright\\right)^{-1}}{10}$, the limit of the primorial lower- upper-bound is $\\frac{1}{3.125}=\\frac{1}{\\pi\\left(\\looparrowright\\right)^{-1}}$ (table <span class=\"ref-badge\" data-label=\"tab:primoriallbuboscillation\" title=\"tab:primoriallbuboscillation\">3.2</span>, column $\\frac{lb}{ub})$. The range of $P_{s}\\thinspace increment=\\left[0.5,\\sqrt{2}^{\\thinspace-1}\\right]$ processes one cycle from $\\left(\\overline{AC}\\rightarrow\\overline{AB}\\right)\\propto2\\times45\\text{°}=90^\\circ$ or $\\left(2\\times\\overline{AB}=\\overline{AC}\\right)\\propto\\left(2\\times\\left[0.5,\\sqrt{2}^{\\thinspace-1}\\right]\\right)=\\left(2\\times\\frac{\\pi\\left(\\looparrowright\\right)^{-1}}{10}\\right)=\\frac{\\pi\\left(\\looparrowright\\right)^{-1}}{5}=\\left(1.6\\right)^{-1}$, the inverse of the hexagonal equilibrium surface area ratio (equation <span class=\"ref-badge\" data-label=\"eq:surface-2-area-beauty\" title=\"eq:surface-2-area-beauty\">5.3</span>).",
       "source_file": "chapter06.tex"
     },
     "V2-C06-S-02": {
@@ -2489,7 +2551,7 @@
       "type": "paragraph",
       "chapter": "C06",
       "section": "V2-C06-S-03",
-      "text": "In figure <span class=\"ref-badge\" data-label=\"fig:mbranemonosurfacedetail9over60\" title=\"fig:mbranemonosurfacedetail9over60\">6.6</span> (page \\pageref{fig:mbranemonosurfacedetail9over60}) it is really more convenient to use the $360^\\circ$ system. The base of each iteration by scale invariance is always proportional to 1, $\\overline{AB}\\rightarrow a=1, \\overline{BC}\\rightarrow b=\\frac{1}{3}\\text{ and }\\overline{AC}\\rightarrow c=\\sqrt{a^{2}+b^{2}}=\\sqrt{T_{h}}\\approx1.054092553...\\rightarrow\\sim\\sqrt{c_{unity}}=\\sqrt[4]{1\\frac{1}{4}}\\approx1.057371263\\dots$ By design we know that the total area below the hypotenuse is $Area\\thinspace\\triangle ABC=\\frac{1}{6}$. This we will express in fractions of 60, $Area\\thinspace\\triangle ABC=\\frac{10}{60}$. $Area\\thinspace\\triangle AED=\\frac{9}{60}$ and therefore remains $Area\\thinspace\\square EBCD=\\frac{1}{60}$. The coordinates for point D are $D_{x}=\\cos\\left(\\arctan\\left(\\frac{1}{3}\\right)\\right)=\\left(\\sqrt{T_{h}}\\right)^{-1}$ and $D_{y}=\\sin\\left(\\arctan\\left(\\frac{1}{3}\\right)\\right)=\\left(\\sqrt{10}\\right)^{-1}$ yielding an area $Area\\thinspace\\triangle AED=\\frac{9}{60}=0.15\\rightarrow\\frac{360}{24}=15$. The sum of areas $\\triangle AED+\\square EBCD=\\triangle ABC=\\frac{1}{6}$ is equivalent to $\\frac{9}{60}\\times T_{h}=\\frac{1}{6}$. The radii grouping in cycles of $90{^\\circ}$(figure <span class=\"ref-badge\" data-label=\"fig:mbrangemonosurfaceradiigroupIII\" title=\"fig:mbrangemonosurfaceradiigroupIII\">6.3</span>) has a point of equilibrium at the transfer from $\\frac{9}{90}\\thinspace to\\thinspace\\frac{10}{90}\\rightarrow\\frac{1}{10}\\thinspace to\\thinspace T_{h}$ as function of decreasing area. This final value $\\frac{10}{90}=T_{h}$ is as found in figure <span class=\"ref-badge\" data-label=\"fig:projectionplaneregression\" title=\"fig:projectionplaneregression\">4.9</span> where the value indicates the repetition of the projection plane.",
+      "text": "In figure <span class=\"ref-badge\" data-label=\"fig:mbranemonosurfacedetail9over60\" title=\"fig:mbranemonosurfacedetail9over60\">6.6</span> () it is really more convenient to use the $360^\\circ$ system. The base of each iteration by scale invariance is always proportional to 1, $\\overline{AB}\\rightarrow a=1$, $\\overline{BC}\\rightarrow b=\\frac{1}{3}$ and $\\overline{AC}\\rightarrow c=\\sqrt{a^{2}+b^{2}}=\\sqrt{T_{h}}\\approx1.054092553\\dots$, which approaches $\\sqrt{c_{\\text{unity}}}=\\sqrt[4]{1\\frac{1}{4}}\\approx1.057371263\\dots$ By design we know that the total area below the hypotenuse is $Area\\thinspace\\triangle ABC=\\frac{1}{6}$. This we will express in fractions of 60, $Area\\thinspace\\triangle ABC=\\frac{10}{60}$. $Area\\thinspace\\triangle AED=\\frac{9}{60}$ and therefore remains $Area\\thinspace\\square EBCD=\\frac{1}{60}$. The coordinates for point D are $D_{x}=\\cos\\left(\\arctan\\left(\\frac{1}{3}\\right)\\right)=\\left(\\sqrt{T_{h}}\\right)^{-1}$ and $D_{y}=\\sin\\left(\\arctan\\left(\\frac{1}{3}\\right)\\right)=\\left(\\sqrt{10}\\right)^{-1}$ yielding an area $Area\\thinspace\\triangle AED=\\frac{9}{60}=0.15\\rightarrow\\frac{360}{24}=15$. The sum of areas $\\triangle AED+\\square EBCD=\\triangle ABC=\\frac{1}{6}$ is equivalent to $\\frac{9}{60}\\times T_{h}=\\frac{1}{6}$. The radii grouping in cycles of $90{^\\circ}$(figure <span class=\"ref-badge\" data-label=\"fig:mbrangemonosurfaceradiigroupIII\" title=\"fig:mbrangemonosurfaceradiigroupIII\">6.3</span>) has a point of equilibrium at the transfer from $\\frac{9}{90}\\thinspace to\\thinspace\\frac{10}{90}\\rightarrow\\frac{1}{10}\\thinspace to\\thinspace T_{h}$ as function of decreasing area. This final value $\\frac{10}{90}=T_{h}$ is as found in figure <span class=\"ref-badge\" data-label=\"fig:projectionplaneregression\" title=\"fig:projectionplaneregression\">4.9</span> where the value indicates the repetition of the projection plane.",
       "source_file": "chapter06.tex"
     },
     "V2-C06-F-mbranemonosurfacedetail9over60": {
@@ -2553,7 +2615,7 @@
       "type": "paragraph",
       "chapter": "C07",
       "section": "V2-C07-S00",
-      "text": "Wikipedia: <a href=\"https://wikipedia.org\" target=\"_blank\" rel=\"noopener\">Convex set</a> \\\\ Illustration of a convex set which looks somewhat like a deformed circle. The (black) line segment joining points x and y lies completely within the (green) set. Since this is true for any points x and y within the set that we might choose, the set is convex. Illustration of a non-convex set. Since the red part of the (black and red) line-segment joining the points x and y lies outside of the (green) set, the set is non-convex. In convex geometry, a convex set is a subset of an affine space that is closed under convex combinations More specifically, in a Euclidean space, a convex region is a region where, for every pair of points within the region, every point on the straight line segment that joins the pair of points is also within the region. For example, a solid cube is a convex set, but anything that is hollow or has an indent, for example, a crescent shape, is not convex.",
+      "text": "Wikipedia: <a href=\"https://wikipedia.org\" target=\"_blank\" rel=\"noopener\">Convex set</a> Illustration of a convex set which looks somewhat like a deformed circle. The (black) line segment joining points x and y lies completely within the (green) set. Since this is true for any points x and y within the set that we might choose, the set is convex. Illustration of a non-convex set. Since the red part of the (black and red) line-segment joining the points x and y lies outside of the (green) set, the set is non-convex. In convex geometry, a convex set is a subset of an affine space that is closed under convex combinations More specifically, in a Euclidean space, a convex region is a region where, for every pair of points within the region, every point on the straight line segment that joins the pair of points is also within the region. For example, a solid cube is a convex set, but anything that is hollow or has an indent, for example, a crescent shape, is not convex.",
       "source_file": "chapter07.tex"
     },
     "V2-C07-P-2f8f": {
@@ -2603,7 +2665,7 @@
       "type": "paragraph",
       "chapter": "C07",
       "section": "V2-C07-S-02",
-      "text": "Each arbitrary x-coordinate can be designated as pole, that x coordinate becomes the unit and spawns its unique set of n-gons. This is done by selecting a $q\\in\\mathbb{Q}$ and if needed change perspective by $x\\in\\mathbb{R}=q\\times\\looparrowright$, using a $\\looparrowright$ with sufficient decimal expansion. Mathematically both the region drawn inside the pole as well the region extending beyond lay within the convex set. It is the pole at $2.5^{2}\\rightarrow2\\pi$ that represents the boundary of the infinite plane of the QGF, not the boundary that divides $x<pole<x$. e.g. $\\frac{6}{2.5^{2}}=\\frac{24}{25}=0.96<pole<\\frac{7}{2.5^{2}}=\\frac{28}{25}=1.12$ spans the pole seamlessly. In physical systems however, this pole represents the ‘boundary’ of the universe, the point at infinity as you will. The region that geometrically projects beyond $2\\pi\\,and\\,2.5^{2}$ to infinity, will in physical projection overlay the area $\\left[6,2\\pi\\right]$. The pole at $2.5^{2}\\looparrowright=\\frac{2\\pi}{\\looparrowright}$ can be understood to behave in physical sense as end of a medium and a (maximum elastic) reflector.",
+      "text": "Each arbitrary x-coordinate can be designated as pole, that x coordinate becomes the unit and spawns its unique set of n-gons. This is done by selecting a $q\\in\\mathbb{Q}$ and if needed change perspective by $x\\in\\mathbb{R}=q\\times\\looparrowright$, using a $\\looparrowright$ with sufficient decimal expansion. Mathematically both the region drawn inside the pole as well the region extending beyond lay within the convex set. It is the pole at $2.5^{2}\\rightarrow2\\pi$ that represents the boundary of the infinite plane of the QGF, not the boundary that divides $x &lt; pole &lt; x$. e.g. $\\frac{6}{2.5^{2}}=\\frac{24}{25}=0.96 &lt; pole &lt; \\frac{7}{2.5^{2}}=\\frac{28}{25}=1.12$ spans the pole seamlessly. In physical systems however, this pole represents the ‘boundary’ of the universe, the point at infinity as you will. The region that geometrically projects beyond $2\\pi\\,and\\,2.5^{2}$ to infinity, will in physical projection overlay the area $\\left[6,2\\pi\\right]$. The pole at $2.5^{2}\\looparrowright=\\frac{2\\pi}{\\looparrowright}$ can be understood to behave in physical sense as end of a medium and a (maximum elastic) reflector.",
       "source_file": "chapter07.tex"
     },
     "V2-C07-T-qgfstandardchordanddeviation": {
@@ -2626,7 +2688,7 @@
       "type": "paragraph",
       "chapter": "C07",
       "section": "V2-C07-S-03",
-      "text": "The scale invariant coordinates for the n-gon are simply the x-coordinate x=n for the circumscribed circle. From this the length of the chords can be easily calculated by $cl_{n}=2n\\times\\\\sin\\left(\\frac{2\\pi}{2\\times n}\\right)$. The unit chord from which all others are measured (table <span class=\"ref-badge\" data-label=\"tab:qgfstandardchordanddeviation\" title=\"tab:qgfstandardchordanddeviation\">7.1</span>) is the chord for $n=6\\rightarrow cl_{6}=2\\times6\\times\\\\sin\\left(\\frac{2\\pi}{2\\times6}\\right)=6$. In table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span>, $T_{n=3}\\rightarrow r_{q}=\\sqrt{\\frac{3}{4}}$, associated with $\\zeta\\left(2\\right)$, marks chord $h_{init}=\\frac{\\sqrt{5}}{2}\\rightarrow\\left(\\angle50.77\\text{°}\\right)$ in fig. <span class=\"ref-badge\" data-label=\"fig:planckbaseunitychord\" title=\"fig:planckbaseunitychord\">5.2</span>. This matches with table <span class=\"ref-badge\" data-label=\"tab:qgfstandardchordanddeviation\" title=\"tab:qgfstandardchordanddeviation\">7.1</span> $n=3\\rightarrow c_{3}=0.8660254038$ because $\\frac{cl_{3}}{cl_{6}}=c_{3}$. By this the absolute value $T_{n=3}\\rightarrow r_{q}=\\left|\\sqrt{\\frac{3}{4}}\\right|=0.8660254038$ reflects the scale invariant $b=\\sin\\left(\\frac{\\pi}{3}\\right)$ proportional to any hexagon. The obvious difference is that $cl_{n}$ is the hypotenuse and $b=\\sin\\left(\\frac{\\pi}{3}\\right)$ a right angle side. The interchange of sides b and c is one aspect, the fact that $b:c\\,\\,as\\,\\,1:\\sin\\left(\\frac{\\pi}{3}\\right)$ means that although $b=\\sin\\left(\\frac{\\pi}{3}\\right)^{2}=\\frac{3}{4}$ is a proportion that can occur, but not if b is approached as the absolute value $r_{q}=\\sqrt{\\frac{3}{4}}\\rightarrow\\left(\\angle ABC=50.77^{\\text{°}}\\right)$, e.g. the circumference of a circle with radius $\\left|1\\right|$ is $\\left|2\\pi\\right|$, the circumference of a circle with radius $\\left|2\\pi\\right|$ is proportionally $2\\pi$, but in absolute terms $\\left(2\\pi\\right)^{2}$. As is with $r_{q}=\\left|\\sqrt{\\frac{3}{4}}\\right|$ if for a right angled triangle $c=\\left|\\sqrt{\\frac{3}{4}}\\right|\\, then\\, r_{q}\\neq\\left|\\sqrt{\\frac{3}{4}}\\right|$",
+      "text": "The scale invariant coordinates for the n-gon are simply the x-coordinate x=n for the circumscribed circle. From this the length of the chords can be easily calculated by $cl_{n}=2n\\times sin\\left(\\frac{2\\pi}{2\\times n}\\right)$. The unit chord from which all others are measured (table <span class=\"ref-badge\" data-label=\"tab:qgfstandardchordanddeviation\" title=\"tab:qgfstandardchordanddeviation\">7.1</span>) is the chord for $n=6\\rightarrow cl_{6}=2\\times6\\times sin\\left(\\frac{2\\pi}{2\\times6}\\right)=6$. In table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span>, $T_{n=3}\\rightarrow r_{q}=\\sqrt{\\frac{3}{4}}$, associated with $\\zeta\\left(2\\right)$, marks chord $h_{init}=\\frac{\\sqrt{5}}{2}\\rightarrow\\left(\\angle50.77\\text{°}\\right)$ in fig. <span class=\"ref-badge\" data-label=\"fig:planckbaseunitychord\" title=\"fig:planckbaseunitychord\">5.2</span>. This matches with table <span class=\"ref-badge\" data-label=\"tab:qgfstandardchordanddeviation\" title=\"tab:qgfstandardchordanddeviation\">7.1</span> $n=3\\rightarrow c_{3}=0.8660254038$ because $\\frac{cl_{3}}{cl_{6}}=c_{3}$. By this the absolute value $T_{n=3}\\rightarrow r_{q}=\\left|\\sqrt{\\frac{3}{4}}\\right|=0.8660254038$ reflects the scale invariant $b=\\sin\\left(\\frac{\\pi}{3}\\right)$ proportional to any hexagon. The obvious difference is that $cl_{n}$ is the hypotenuse and $b=\\sin\\left(\\frac{\\pi}{3}\\right)$ a right angle side. The interchange of sides b and c is one aspect, the fact that $b:c\\,\\,as\\,\\,1:\\sin\\left(\\frac{\\pi}{3}\\right)$ means that although $b=\\sin\\left(\\frac{\\pi}{3}\\right)^{2}=\\frac{3}{4}$ is a proportion that can occur, but not if b is approached as the absolute value $r_{q}=\\sqrt{\\frac{3}{4}}\\rightarrow\\left(\\angle ABC=50.77^{\\text{°}}\\right)$, e.g. the circumference of a circle with radius $\\left|1\\right|$ is $\\left|2\\pi\\right|$, the circumference of a circle with radius $\\left|2\\pi\\right|$ is proportionally $2\\pi$, but in absolute terms $\\left(2\\pi\\right)^{2}$. As is with $r_{q}=\\left|\\sqrt{\\frac{3}{4}}\\right|$ if for a right angled triangle $c=\\left|\\sqrt{\\frac{3}{4}}\\right|\\, then\\, r_{q}\\neq\\left|\\sqrt{\\frac{3}{4}}\\right|$",
       "source_file": "chapter07.tex"
     },
     "V2-C07-S-04": {
@@ -2644,6 +2706,7 @@
     },
     "V2-C07-E-01": {
       "type": "equation",
+      "refs": [],
       "chapter": "C07",
       "section": "V2-C07-S-04",
       "number": "1",
@@ -2660,6 +2723,7 @@
     },
     "V2-C07-E-02": {
       "type": "equation",
+      "refs": [],
       "chapter": "C07",
       "section": "V2-C07-S-04",
       "number": "2",
@@ -2676,6 +2740,7 @@
     },
     "V2-C07-E-03": {
       "type": "equation",
+      "refs": [],
       "chapter": "C07",
       "section": "V2-C07-S-04",
       "number": "3",
@@ -2692,6 +2757,7 @@
     },
     "V2-C07-E-04": {
       "type": "equation",
+      "refs": [],
       "chapter": "C07",
       "section": "V2-C07-S-04",
       "number": "4",
@@ -2721,6 +2787,7 @@
     },
     "V2-C07-E-05": {
       "type": "equation",
+      "refs": [],
       "chapter": "C07",
       "section": "V2-C07-S-05",
       "number": "5",
@@ -2737,6 +2804,7 @@
     },
     "V2-C07-E-06": {
       "type": "equation",
+      "refs": [],
       "chapter": "C07",
       "section": "V2-C07-S-05",
       "number": "6",
@@ -2753,6 +2821,7 @@
     },
     "V2-C07-E-07": {
       "type": "equation",
+      "refs": [],
       "chapter": "C07",
       "section": "V2-C07-S-05",
       "number": "7",
@@ -2769,6 +2838,7 @@
     },
     "V2-C07-E-08": {
       "type": "equation",
+      "refs": [],
       "chapter": "C07",
       "section": "V2-C07-S-05",
       "number": "8",
@@ -2785,6 +2855,7 @@
     },
     "V2-C07-E-09": {
       "type": "equation",
+      "refs": [],
       "chapter": "C07",
       "section": "V2-C07-S-05",
       "number": "9",
@@ -2794,6 +2865,7 @@
     },
     "V2-C07-E-10": {
       "type": "equation",
+      "refs": [],
       "chapter": "C07",
       "section": "V2-C07-S-05",
       "number": "10",
@@ -2810,6 +2882,7 @@
     },
     "V2-C07-E-11": {
       "type": "equation",
+      "refs": [],
       "chapter": "C07",
       "section": "V2-C07-S-05",
       "number": "11",
@@ -2867,7 +2940,7 @@
       "chapter": "C07",
       "section": "V2-C07-S-09",
       "number": "7.3",
-      "caption": "QGF natural state: all $n$-gon chords ($n > 6$) project into the harmonic compression zone $x \\in [6, 2\\pi]$ under $60^\\circ$, bounded above by the limiting chord height $2\\pi$.",
+      "caption": "QGF natural state: all $n$-gon chords ($n &gt; 6$) project into the harmonic compression zone $x \\in [6, 2\\pi]$ under $60^\\circ$, bounded above by the limiting chord height $2\\pi$.",
       "latex_label": "fig:qgfnaturalstate",
       "rendered_img": "works/V2-VON/foundation/assets/V2-C07-F03.png",
       "source_file": "chapter07.tex"
@@ -2927,7 +3000,7 @@
       "type": "paragraph",
       "chapter": "C07",
       "section": "V2-C07-S-09",
-      "text": "The n-chords n>6 exist on their own unique radius between x=6 and $x=2\\pi$. For each radius the resulting chord length is unique, $\\left(\\forall n>6\\right)\\left(\\exists!x\\in \\mathbb{R}\\right)\\left(\\frac{2\\pi}{x}\\in\\left\\langle 6,2\\pi\\right]\\right)$. The first possible fit is a hexagon, the radius defines the chord length and hence the compression factor. This sets up a stack of hexagons that in the surplus chords mimic the configuration of a quantum harmonic oscillator with energy level $n_{surplus}$. The layers are tuned to the integer surplus for each hexagon, see table <span class=\"ref-badge\" data-label=\"tab:chordlengthandrelativedensity\" title=\"tab:chordlengthandrelativedensity\">7.2</span>, but that integer surplus defines n-chords that are unique real values $x_{n}=2n\\times \\sin\\left(\\frac{2\\pi}{2n}\\right)$. E.g. The 7-chord projects geometrically beyond $x=2.5^{2}$. The 7-chord has a length of $cl_{7}=14\\times \\sin\\left(\\frac{2\\pi}{14}\\right)\\approx6.074372348$, that is, all 7 chords of them, but only 6 chords will fit the circumference at $x=6.074372348$, the remaining chord (wave) can be envisioned as bouncing between the walls forming a standing wave, see figure <span class=\"ref-badge\" data-label=\"fig:wikipedia-particle-in-a-box\" title=\"fig:wikipedia-particle-in-a-box\">7.5</span>, first level. The largest n-gon in the QGF that fits the circumference is the 6-gon, this is the lowest energy state equivalent in a physical setting, fits snug without surplus to bounce around. Given a repository of potential with an infinitely hard rigid border, the ultimate particle in a box example must be the universe itself.",
+      "text": "The n-chords n>6 exist on their own unique radius between x=6 and $x=2\\pi$. For each radius the resulting chord length is unique, $\\left(\\forall n &gt; 6\\right)\\left(\\exists!x\\in \\mathbb{R}\\right)\\left(\\frac{2\\pi}{x}\\in\\left\\langle 6,2\\pi\\right]\\right)$. The first possible fit is a hexagon, the radius defines the chord length and hence the compression factor. This sets up a stack of hexagons that in the surplus chords mimic the configuration of a quantum harmonic oscillator with energy level $n_{surplus}$. The layers are tuned to the integer surplus for each hexagon, see table <span class=\"ref-badge\" data-label=\"tab:chordlengthandrelativedensity\" title=\"tab:chordlengthandrelativedensity\">7.2</span>, but that integer surplus defines n-chords that are unique real values $x_{n}=2n\\times \\sin\\left(\\frac{2\\pi}{2n}\\right)$. E.g. The 7-chord projects geometrically beyond $x=2.5^{2}$. The 7-chord has a length of $cl_{7}=14\\times \\sin\\left(\\frac{2\\pi}{14}\\right)\\approx6.074372348$, that is, all 7 chords of them, but only 6 chords will fit the circumference at $x=6.074372348$, the remaining chord (wave) can be envisioned as bouncing between the walls forming a standing wave, see figure <span class=\"ref-badge\" data-label=\"fig:wikipedia-particle-in-a-box\" title=\"fig:wikipedia-particle-in-a-box\">7.5</span>, first level. The largest n-gon in the QGF that fits the circumference is the 6-gon, this is the lowest energy state equivalent in a physical setting, fits snug without surplus to bounce around. Given a repository of potential with an infinitely hard rigid border, the ultimate particle in a box example must be the universe itself.",
       "source_file": "chapter07.tex"
     },
     "V2-C07-S-10": {
@@ -2945,6 +3018,7 @@
     },
     "V2-C07-E-chord-diagonal-matrix": {
       "type": "equation",
+      "refs": [],
       "chapter": "C07",
       "section": "V2-C07-S-10",
       "number": "7.12",
@@ -2961,6 +3035,7 @@
     },
     "V2-C07-E-chord-diagonal-matrix-prime": {
       "type": "equation",
+      "refs": [],
       "chapter": "C07",
       "section": "V2-C07-S-10",
       "number": "7.13",
@@ -3038,11 +3113,12 @@
       "type": "paragraph",
       "chapter": "C07",
       "section": "V2-C07-S-13",
-      "text": "Figure <span class=\"ref-badge\" data-label=\"fig:GeometricPrimesandPaircorrelation\" title=\"fig:GeometricPrimesandPaircorrelation\">7.7</span> shows two series. The upper series simply plots the relative density $\\rho_{n}$ from the normalized chord length $\\forall n>0\\rightarrow x=\\frac{2n\\times \\sin\\left(\\frac{2\\pi}{2n}\\right)}{6}$. This is an absolute value which in the physical implementation of the QGF is the x-coordinate of the hexagon shaping ‘the box’ that the n-chords project into. The bottom series inputs the $x=\\frac{2n\\times \\sin\\left(\\frac{2\\pi}{2n}\\right)}{6}$ into the Montgomery/Dyson pair-correlation formula $1-\\left(\\frac{\\sin\\left(\\pi x\\right)}{\\pi x}\\right)^{2}$. Clearly $1-\\left(\\frac{\\sin\\left(\\pi x\\right)}{\\pi x}\\right)^{2}$, seems to model the magnitude of the chords in the range $C_{box}$. The limit for $\\rho_{n}=\\frac{\\pi}{3}=60\\text{°}$ represents the equilibrium, passing $\\rho_{n}$ to the pair correlation function yields $\\rho_{n}=\\frac{\\pi}{3}\\rightarrow x=1-\\left(\\frac{\\sin\\left(\\rho_{n}\\right)}{\\rho_{n}}\\right)^{2}\\approx0.316020104$. If we assume x equivalent to area $A\\approx0.316020104\\dots$ then we can derive the associated context of the projection plane $A_{\\square}$:",
+      "text": "Figure <span class=\"ref-badge\" data-label=\"fig:GeometricPrimesandPaircorrelation\" title=\"fig:GeometricPrimesandPaircorrelation\">7.7</span> shows two series. The upper series simply plots the relative density $\\rho_{n}$ from the normalized chord length $\\forall n &gt; 0\\rightarrow x=\\frac{2n\\times \\sin\\left(\\frac{2\\pi}{2n}\\right)}{6}$. This is an absolute value which in the physical implementation of the QGF is the x-coordinate of the hexagon shaping ‘the box’ that the n-chords project into. The bottom series inputs the $x=\\frac{2n\\times \\sin\\left(\\frac{2\\pi}{2n}\\right)}{6}$ into the Montgomery/Dyson pair-correlation formula $1-\\left(\\frac{\\sin\\left(\\pi x\\right)}{\\pi x}\\right)^{2}$. Clearly $1-\\left(\\frac{\\sin\\left(\\pi x\\right)}{\\pi x}\\right)^{2}$, seems to model the magnitude of the chords in the range $C_{box}$. The limit for $\\rho_{n}=\\frac{\\pi}{3}=60\\text{°}$ represents the equilibrium, passing $\\rho_{n}$ to the pair correlation function yields $\\rho_{n}=\\frac{\\pi}{3}\\rightarrow x=1-\\left(\\frac{\\sin\\left(\\rho_{n}\\right)}{\\rho_{n}}\\right)^{2}\\approx0.316020104$. If we assume x equivalent to area $A\\approx0.316020104\\dots$ then we can derive the associated context of the projection plane $A_{\\square}$:",
       "source_file": "chapter07.tex"
     },
     "V2-C07-E-14": {
       "type": "equation",
+      "refs": [],
       "chapter": "C07",
       "section": "V2-C07-S-13",
       "number": "14",
@@ -3095,6 +3171,7 @@
     },
     "V2-C07-E-15": {
       "type": "equation",
+      "refs": [],
       "chapter": "C07",
       "section": "V2-C07-S-15",
       "number": "15",
@@ -3258,6 +3335,7 @@
     },
     "V2-C07-E-n-in-pieces": {
       "type": "equation",
+      "refs": [],
       "chapter": "C07",
       "section": "V2-C07-S-19",
       "number": "7.16",
@@ -3269,7 +3347,7 @@
       "type": "paragraph",
       "chapter": "C07",
       "section": "V2-C07-S-19",
-      "text": "This does not mean that the distribution is solved by the depiction of levels in matrix (<span class=\"ref-badge\" data-label=\"eq:n-in-pieces\" title=\"eq:n-in-pieces\">7.16</span>) because as seen $n_{2}gon\\rightarrow Z_{2}$ wedges between $n_{8}gon\\rightarrow Z_{32}<Z_{2}<Z_{33}$ and the second zero of $n_{2}gon\\rightarrow Z_{3}$ does not. The diagonals must depict a unique sequence of area that can be equated to a natural number, but as seen that area gets stretched out, fragmented beyond recognition. But seemingly not ad infinitum so, it is like a shifting panel of affected area (figure <span class=\"ref-badge\" data-label=\"fig:interlacedzetazeros\" title=\"fig:interlacedzetazeros\">7.11</span>). What happens is that when a larger range is selected, observed granularity increases proportionally. In fact we know of such a property occurring in the physical realm and we alluded to it before, it is the expansion of space itself. It seems that with the expansion of space the energy content does not get diluted, local conditions remain stable while space expands into oblivion. What is proposed here is not to interpret the measured effect as “expansion of space”, but as artifact of observing space from a regressing surface area. One that continuously decreases its radial distance to the singularity at the center, but expressed as a phase shift that enforces local parameters to maintain stability. e.g. similar to the constant temperature at the melting point of water ice, or boiling point of water. Selecting a greater subset by application of some arbitrary coordinate system increases local granularity relative to that coordinate system. This intuition seems confirmed by figures <span class=\"ref-badge\" data-label=\"fig:zetazeroasproportionalchord\" title=\"fig:zetazeroasproportionalchord\">7.10</span> and <span class=\"ref-badge\" data-label=\"fig:interlacedzetazeros\" title=\"fig:interlacedzetazeros\">7.11</span> as it is clear that the levels condense ever increasing sets of zeta zeros in proportionally compacter stretches of the real line (y-axis), see figures <span class=\"ref-badge\" data-label=\"fig:decentforzetan\" title=\"fig:decentforzetan\">7.13</span> and <span class=\"ref-badge\" data-label=\"fig:descentforlevels\" title=\"fig:descentforlevels\">7.14</span>. From a perspective of scale in variance each level must in some sense be the fractal sibling of the previous level. This implies that the stable configuration, section [Stable-QGF-configuration], holds the complete set of prime numbers, $\\left\\{ 2,3,5\\right\\}$ and all other primes are in some sense ghost of future levels.",
+      "text": "This does not mean that the distribution is solved by the depiction of levels in matrix (<span class=\"ref-badge\" data-label=\"eq:n-in-pieces\" title=\"eq:n-in-pieces\">7.16</span>) because as seen $n_{2}gon\\rightarrow Z_{2}$ wedges between $n_{8}gon\\rightarrow Z_{32} &lt; Z_{2} &lt; Z_{33}$ and the second zero of $n_{2}gon\\rightarrow Z_{3}$ does not. The diagonals must depict a unique sequence of area that can be equated to a natural number, but as seen that area gets stretched out, fragmented beyond recognition. But seemingly not ad infinitum so, it is like a shifting panel of affected area (figure <span class=\"ref-badge\" data-label=\"fig:interlacedzetazeros\" title=\"fig:interlacedzetazeros\">7.11</span>). What happens is that when a larger range is selected, observed granularity increases proportionally. In fact we know of such a property occurring in the physical realm and we alluded to it before, it is the expansion of space itself. It seems that with the expansion of space the energy content does not get diluted, local conditions remain stable while space expands into oblivion. What is proposed here is not to interpret the measured effect as “expansion of space”, but as artifact of observing space from a regressing surface area. One that continuously decreases its radial distance to the singularity at the center, but expressed as a phase shift that enforces local parameters to maintain stability. e.g. similar to the constant temperature at the melting point of water ice, or boiling point of water. Selecting a greater subset by application of some arbitrary coordinate system increases local granularity relative to that coordinate system. This intuition seems confirmed by figures <span class=\"ref-badge\" data-label=\"fig:zetazeroasproportionalchord\" title=\"fig:zetazeroasproportionalchord\">7.10</span> and <span class=\"ref-badge\" data-label=\"fig:interlacedzetazeros\" title=\"fig:interlacedzetazeros\">7.11</span> as it is clear that the levels condense ever increasing sets of zeta zeros in proportionally compacter stretches of the real line (y-axis), see figures <span class=\"ref-badge\" data-label=\"fig:decentforzetan\" title=\"fig:decentforzetan\">7.13</span> and <span class=\"ref-badge\" data-label=\"fig:descentforlevels\" title=\"fig:descentforlevels\">7.14</span>. From a perspective of scale in variance each level must in some sense be the fractal sibling of the previous level. This implies that the stable configuration, section [Stable-QGF-configuration], holds the complete set of prime numbers, $\\left\\{ 2,3,5\\right\\}$ and all other primes are in some sense ghost of future levels.",
       "source_file": "chapter07.tex"
     },
     "V2-C07-F-decentforzetan": {
@@ -3358,6 +3436,7 @@
     },
     "V2-C07-E-zeta-angle-progression": {
       "type": "equation",
+      "refs": [],
       "chapter": "C07",
       "section": "V2-C07-S-21",
       "number": "7.17",
@@ -3374,6 +3453,7 @@
     },
     "V2-C07-E-18": {
       "type": "equation",
+      "refs": [],
       "chapter": "C07",
       "section": "V2-C07-S-21",
       "number": "18",
@@ -3475,6 +3555,7 @@
     },
     "V2-C08-E-stack-additive-sequence": {
       "type": "equation",
+      "refs": [],
       "chapter": "C08",
       "section": "V2-C08-S00",
       "number": "8.1",
@@ -3486,11 +3567,12 @@
       "type": "paragraph",
       "chapter": "C08",
       "section": "V2-C08-S00",
-      "text": "The initial $\\frac{6}{9}block=A\\begin{Bmatrix}4\\\\ 2 & 5\\\\ 1 & 3 & 6 \\end{Bmatrix}$ structure is replicated with each iteration, giving the pattern of (combinations of) numbers each cell can hold.",
+      "text": "The initial $\\frac{6}{9}block=A\\begin{Bmatrix}4 2 & 5 1 & 3 & 6 \\end{Bmatrix}$ structure is replicated with each iteration, giving the pattern of (combinations of) numbers each cell can hold.",
       "source_file": "chapter08.tex"
     },
     "V2-C08-E-block-stamp": {
       "type": "equation",
+      "refs": [],
       "chapter": "C08",
       "section": "V2-C08-S00",
       "number": "8.2",
@@ -3754,11 +3836,12 @@
       "type": "paragraph",
       "chapter": "C09",
       "section": "V2-C09-S-03",
-      "text": "There are intermediate values that seem to be missing. These missing values represent nodes intersecting with diagonal $D_{1}\\thinspace or\\thinspace D_{2}$ and do not appear on the spiral, which of course represents diagonal $D_{0}$, see equation (<span class=\"ref-badge\" data-label=\"eq:block-stamp\" title=\"eq:block-stamp\">8.2</span>). Note for instance $SP95\\in[\\xout{H45},P95,X145]$ and $SP113\\in[C13,\\xout{K63},S113]$. Resp. $3\\times3\\times5=45$ and $3\\times3\\times7=63$, both on diagonal $D_{1}$. Some other examples,",
+      "text": "There are intermediate values that seem to be missing. These missing values represent nodes intersecting with diagonal $D_{1}\\thinspace or\\thinspace D_{2}$ and do not appear on the spiral, which of course represents diagonal $D_{0}$, see equation (<span class=\"ref-badge\" data-label=\"eq:block-stamp\" title=\"eq:block-stamp\">8.2</span>). Note for instance $SP95\\in[\\cancel{H45},P95,X145]$ and $SP113\\in[C13,\\cancel{K63},S113]$. Resp. $3\\times3\\times5=45$ and $3\\times3\\times7=63$, both on diagonal $D_{1}$. Some other examples,",
       "source_file": "chapter09.tex"
     },
     "V2-C09-E-01": {
       "type": "equation",
+      "refs": [],
       "chapter": "C09",
       "section": "V2-C09-S-03",
       "number": "1",
@@ -3796,7 +3879,7 @@
       "type": "paragraph",
       "chapter": "C09",
       "section": "V2-C09-S-05",
-      "text": "We are not in such a dire clueless state, but we are like such points nonetheless. If all changes in relation with all other things, then at first glance no change occurs. Taking a closer look at figure <span class=\"ref-badge\" data-label=\"fig:orthogonalfractalstackzeta\" title=\"fig:orthogonalfractalstackzeta\">8.4</span>, the set of diagonals $D_{0},D_{1},D_{2}$ provide some answers that connect the QGF intimately with the primorial function. In figure <span class=\"ref-badge\" data-label=\"fig:theprimorialstack\" title=\"fig:theprimorialstack\">9.5</span> each prime on the fractal core stack is amended with the quotient $\\frac{P_{n}\\#}{2\\times3}=n$, and $n \\bmod 25=\\frac{n}{5}$. The orthogonal diagonals subdivide the primorial product in two distinct factors, $D_{1}=2\\times3=6$ and $D_{0}=5\\times P_{n>5}\\#...=n\\rightarrow D_{0} \\bmod 5=0$.",
+      "text": "We are not in such a dire clueless state, but we are like such points nonetheless. If all changes in relation with all other things, then at first glance no change occurs. Taking a closer look at figure <span class=\"ref-badge\" data-label=\"fig:orthogonalfractalstackzeta\" title=\"fig:orthogonalfractalstackzeta\">8.4</span>, the set of diagonals $D_{0},D_{1},D_{2}$ provide some answers that connect the QGF intimately with the primorial function. In figure <span class=\"ref-badge\" data-label=\"fig:theprimorialstack\" title=\"fig:theprimorialstack\">9.5</span> each prime on the fractal core stack is amended with the quotient $\\frac{P_{n}\\#}{2\\times3}=n$, and $n \\bmod 25=\\frac{n}{5}$. The orthogonal diagonals subdivide the primorial product in two distinct factors, $D_{1}=2\\times3=6$ and $D_{0}=5\\times P_{n &gt; 5}\\#...=n\\rightarrow D_{0} \\bmod 5=0$.",
       "source_file": "chapter09.tex"
     },
     "V2-C09-F-theprimorialstack": {
@@ -3886,14 +3969,14 @@
       "type": "paragraph",
       "chapter": "C09",
       "section": "V2-C09-S-08",
-      "text": "Wikipedia: <a href=\"https://wikipedia.org\" target=\"_blank\" rel=\"noopener\">Energy</a> \\\\ In physics, energy is the quantitative property that must be transferred to an object in order to perform work on, or to heat, the object. Energy is a conserved quantity; the law of conservation of energy states that energy can be converted in form, but not created or destroyed. The SI unit of energy is the joule, which is the energy transferred to an object by the work of moving it a distance of 1 meter against a force of 1 newton.",
+      "text": "Wikipedia: <a href=\"https://wikipedia.org\" target=\"_blank\" rel=\"noopener\">Energy</a> In physics, energy is the quantitative property that must be transferred to an object in order to perform work on, or to heat, the object. Energy is a conserved quantity; the law of conservation of energy states that energy can be converted in form, but not created or destroyed. The SI unit of energy is the joule, which is the energy transferred to an object by the work of moving it a distance of 1 meter against a force of 1 newton.",
       "source_file": "chapter09.tex"
     },
     "V2-C09-P-8d43": {
       "type": "paragraph",
       "chapter": "C09",
       "section": "V2-C09-S-08",
-      "text": "Spatial qualities are in fact non existent. The QGF models a dimensionless point that can neither expand nor collapse. But we observe both collapse and expansion at all conceivable scales, so how to account for spatial displacement if, as proposed, there are no such things as spatial qualities in the dimensionless point. There is no mystery here, looking out into the universe is receiving signals from times long gone. The M-brane mono surface stretches out in time, is in an excited state and is in an entropic process similar to a dampened oscillator eventually coming to absolute rest. Yes, “absolute” in clear defiance of the zero point energy attributed to Heisenberg's uncertainty principle. The notion of what energy exactly is has a clear explanation under this framework. It is the nature of circumstances that led to the observation that energy evidently is conserved and must be some eternal quantity that cannot be destroyed. The repository of potential that we occupy is structured such that observation must lead to that conclusion. Then what is it? The Planck constant represents the staccato transfer of potential from unity chord to unity chord at some point of equilibrium as if part of a zone of constant pressure in a shock wave. A continuous gradient of collapsing surface area. It is at the front of a shock wave that we envision the conditions that at first sight energy, and by extension information, is preserved. The universe that we experience to be a spatial realm, expanding in time, is in fact an illusion of ever decreasing ‘surface area’. This surface area that we are part of close to atomic scale, has a cross section that stretches out from the Planck scale to the center of the great voids at universal scale. This thin layer of activity is the M-brane mono surface coming to rest by shifting potential from layer to layer, the absolute surface area of the bow shock reduces with the radius, and us observers are integral part of that surface. It is space that apparently expands in relation to that for the observer static surface area, but in fact is just an illusion caused by re-configuring potential. Spatial qualities are an illusion of shifting potential traversing the zero dimensional point. This equilibrium at the bow shock is our universe, a phase transition akin to a boiling kettle of water, a constant $100\\text{°}C$ until there is nothing to evaporate left. At which point the bow shock ran its course, Heisenberg's uncertainty principle is no more and the potential called “time” reduced to nothing. Wikipedia: <a href=\"https://wikipedia.org\" target=\"_blank\" rel=\"noopener\">Planck's law</a> \\\\ &ldquo;\\dots to interpret $U_N$ (the vibrational energy of $N$ oscillators) not as a continuous, infinitely divisible quantity, but as a discrete quantity composed of an integral number of finite equal parts. Let us call each such part the energy element.&rdquo; &mdash; Max Planck, <em>On the Law of Distribution of Energy in the Normal Spectrum</em>",
+      "text": "Spatial qualities are in fact non existent. The QGF models a dimensionless point that can neither expand nor collapse. But we observe both collapse and expansion at all conceivable scales, so how to account for spatial displacement if, as proposed, there are no such things as spatial qualities in the dimensionless point. There is no mystery here, looking out into the universe is receiving signals from times long gone. The M-brane mono surface stretches out in time, is in an excited state and is in an entropic process similar to a dampened oscillator eventually coming to absolute rest. Yes, “absolute” in clear defiance of the zero point energy attributed to Heisenberg's uncertainty principle. The notion of what energy exactly is has a clear explanation under this framework. It is the nature of circumstances that led to the observation that energy evidently is conserved and must be some eternal quantity that cannot be destroyed. The repository of potential that we occupy is structured such that observation must lead to that conclusion. Then what is it? The Planck constant represents the staccato transfer of potential from unity chord to unity chord at some point of equilibrium as if part of a zone of constant pressure in a shock wave. A continuous gradient of collapsing surface area. It is at the front of a shock wave that we envision the conditions that at first sight energy, and by extension information, is preserved. The universe that we experience to be a spatial realm, expanding in time, is in fact an illusion of ever decreasing ‘surface area’. This surface area that we are part of close to atomic scale, has a cross section that stretches out from the Planck scale to the center of the great voids at universal scale. This thin layer of activity is the M-brane mono surface coming to rest by shifting potential from layer to layer, the absolute surface area of the bow shock reduces with the radius, and us observers are integral part of that surface. It is space that apparently expands in relation to that for the observer static surface area, but in fact is just an illusion caused by re-configuring potential. Spatial qualities are an illusion of shifting potential traversing the zero dimensional point. This equilibrium at the bow shock is our universe, a phase transition akin to a boiling kettle of water, a constant $100\\text{°}C$ until there is nothing to evaporate left. At which point the bow shock ran its course, Heisenberg's uncertainty principle is no more and the potential called “time” reduced to nothing. Wikipedia: <a href=\"https://wikipedia.org\" target=\"_blank\" rel=\"noopener\">Planck's law</a> &ldquo;\\dots to interpret $U_N$ (the vibrational energy of $N$ oscillators) not as a continuous, infinitely divisible quantity, but as a discrete quantity composed of an integral number of finite equal parts. Let us call each such part the energy element.&rdquo; &mdash; Max Planck, <em>On the Law of Distribution of Energy in the Normal Spectrum</em>",
       "source_file": "chapter09.tex"
     },
     "V2-C09-S-09": {
@@ -3921,6 +4004,7 @@
     },
     "V2-C09-E-02": {
       "type": "equation",
+      "refs": [],
       "chapter": "C09",
       "section": "V2-C09-S-09",
       "number": "2",
@@ -3932,6 +4016,41 @@
       "type": "section",
       "chapter": "C09",
       "title": "Epilogue: The Pinched Nozzle, Bulk Resonance, and Large Numbers",
+      "source_file": "chapter09.tex"
+    },
+    "V2-C09-P-2a5a": {
+      "type": "paragraph",
+      "chapter": "C09",
+      "section": "V2-C09-S-10",
+      "text": "We conclude this inquiry by stepping back from the discrete spectra to view the physical picture as a whole. Throughout these chapters, we have seen that the Quadrature Geometric Frame does not treat space as an empty, passive container expanding into nothingness. Instead, what we observe as spatial expansion behaves like the pinched nozzle of a deflating balloon&mdash;a visual intuition introduced in Volume I (<em>The Scaffold of Witan</em>) that finds its quantitative counterpart in Table <span class=\"ref-badge\" data-label=\"tab:projectionplanerangeforalls\" title=\"tab:projectionplanerangeforalls\">4.2</span>.",
+      "source_file": "chapter09.tex"
+    },
+    "V2-C09-P-d437": {
+      "type": "paragraph",
+      "chapter": "C09",
+      "section": "V2-C09-S-10",
+      "text": "As the zeta parameter progresses from the unit resonance at $s = 2$ ($\\zeta(2) = \\frac{\\pi^2}{6}$, where $SA = \\pi^2$) toward the asymptotic limit $s \\to \\infty$, the linear projection scale $a = \\sqrt{2A}$ pinches inward from $0.57735$ to $0.45016$, while the proportional surface area expands by a factor of $\\zeta(2)$ to $SA = \\frac{\\pi^2}{6}\\pi^2$. At every recursive step, the $\\zeta(2)$ boundary acts as a dynamic shockwave front in resonance with a sea of virtual particles. Rather than a razor-thin mathematical wall, this resonance creates a diffuse boundary zone along the propagating surface of the M-brane spiral (Figure <span class=\"ref-badge\" data-label=\"fig:mbranemonosurface\" title=\"fig:mbranemonosurface\">5.8</span>).",
+      "source_file": "chapter09.tex"
+    },
+    "V2-C09-P-8d97": {
+      "type": "paragraph",
+      "chapter": "C09",
+      "section": "V2-C09-S-10",
+      "text": "Within this diffuse zone, semi-stable conglomerates of fields can propagate orthogonally across the bulk&mdash;bridging consecutive layers of the inward-winding spiral. Because each inner turn of the spiral encloses a smaller surface area toward the central singularity, an intrinsic geometric gradient drives energy flow inward along the spiral surface. As long as field structures remain embedded within coherent, multi-layered conglomerates (such as nucleons bound inside a stable atomic nucleus), mutual resonance across the bulk preserves their structural integrity. Isolated or unembedded configurations, by contrast, lack that stabilizing lattice support and gradually yield to the inward spiral gradient&mdash;a geometric analogue to radioactive instability and the hypothesized, ultra-slow decay of the free proton.",
+      "source_file": "chapter09.tex"
+    },
+    "V2-C09-P-05fd": {
+      "type": "paragraph",
+      "chapter": "C09",
+      "section": "V2-C09-S-10",
+      "text": "Finally, this recursive winding bridges the quantum scale and the cosmological horizon in the spirit of Paul Dirac's <em>Large Numbers Hypothesis</em>. The vast dimensionless ratios of physics ($\\sim 10^{40}$ in linear scale and $\\sim 10^{80}$ in particle count) emerge naturally as the cumulative count of spiral windings separating the innermost Planck-scale core from the outer quadrature horizon ($A_5 / A_4 = \\looparrowright^2$). Across so many nested layers, even a steady inward drift along the spiral translates into lifetimes far exceeding the current age of the universe.",
+      "source_file": "chapter09.tex"
+    },
+    "V2-C09-P-1d40": {
+      "type": "paragraph",
+      "chapter": "C09",
+      "section": "V2-C09-S-10",
+      "text": "Whether viewed as a literal physical architecture or as a geometric heuristic, the message of this framework remains simple: behind the apparent complexity of prime distributions, zeta zeros, and physical constants lies a single, scale-invariant proportion waiting to be tested, challenged, and refined.",
       "source_file": "chapter09.tex"
     },
     "V2-APP-P-0c90": {
@@ -3977,7 +4096,7 @@
       "type": "paragraph",
       "chapter": "APP",
       "section": "V2-APP-S-03",
-      "text": "<strong>Core Question:</strong> How does the triangular grid in Quadrant III extend to all $s$, and where does the $SA = V$ equilibrium emerge? <strong>Visual & Tabular Map:</strong> Trace Table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span> ($T_n$ to $r_x$) $\\to$ Figure <span class=\"ref-badge\" data-label=\"fig:exceedindtriangularplane\" title=\"fig:exceedindtriangularplane\">4.5</span> ($\\frac{1}{8} + \\frac{1}{24} + \\frac{1}{12} = \\frac{1}{4}$) $\\to$ Table <span class=\"ref-badge\" data-label=\"tab:projectionplanerangeforalls\" title=\"tab:projectionplanerangeforalls\">4.2</span> ($s = 1 \\dots \\infty$) $\\to$ Figures <span class=\"ref-badge\" data-label=\"fig:projectionplanebulk\" title=\"fig:projectionplanebulk\">4.7</span>&ndash;<span class=\"ref-badge\" data-label=\"fig:fractalstack\" title=\"fig:fractalstack\">4.10</span> and Table <span class=\"ref-badge\" data-label=\"tab:zetathesavolumeequilibrium\" title=\"tab:zetathesavolumeequilibrium\">4.4</span>. <strong>Key Back-References:</strong> Builds on the continuous diagonal coordinate $a = \\sqrt{2A}$ and the saturation boundary $\\zeta(1) \\equiv \\frac{\\pi^2}{4}$. <strong>Reflection:</strong> Only $\\zeta(2)$ and the boundary $\\zeta(1)$ fit inside the discrete triangular cycle; all $s > 2$ compress below $a = 0.5$. Recursive scaling by $\\frac{1}{9}$ in Quadrant III establishes the $1 : \\frac{1}{9}$ surface-to-volume ratio ($T_h = \\frac{10}{9}$).",
+      "text": "<strong>Core Question:</strong> How does the triangular grid in Quadrant III extend to all $s$, and where does the $SA = V$ equilibrium emerge? <strong>Visual & Tabular Map:</strong> Trace Table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span> ($T_n$ to $r_x$) $\\to$ Figure <span class=\"ref-badge\" data-label=\"fig:exceedindtriangularplane\" title=\"fig:exceedindtriangularplane\">4.5</span> ($\\frac{1}{8} + \\frac{1}{24} + \\frac{1}{12} = \\frac{1}{4}$) $\\to$ Table <span class=\"ref-badge\" data-label=\"tab:projectionplanerangeforalls\" title=\"tab:projectionplanerangeforalls\">4.2</span> ($s = 1 \\dots \\infty$) $\\to$ Figures <span class=\"ref-badge\" data-label=\"fig:projectionplanebulk\" title=\"fig:projectionplanebulk\">4.7</span>&ndash;<span class=\"ref-badge\" data-label=\"fig:fractalstack\" title=\"fig:fractalstack\">4.10</span> and Table <span class=\"ref-badge\" data-label=\"tab:zetathesavolumeequilibrium\" title=\"tab:zetathesavolumeequilibrium\">4.4</span>. <strong>Key Back-References:</strong> Builds on the continuous diagonal coordinate $a = \\sqrt{2A}$ and the saturation boundary $\\zeta(1) \\equiv \\frac{\\pi^2}{4}$. <strong>Reflection:</strong> Only $\\zeta(2)$ and the boundary $\\zeta(1)$ fit inside the discrete triangular cycle; all $s &gt; 2$ compress below $a = 0.5$. Recursive scaling by $\\frac{1}{9}$ in Quadrant III establishes the $1 : \\frac{1}{9}$ surface-to-volume ratio ($T_h = \\frac{10}{9}$).",
       "source_file": "companion_guide.tex"
     },
     "V2-APP-S-04": {
