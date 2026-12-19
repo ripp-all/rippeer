@@ -115,8 +115,9 @@ which implies
 \left(\forall x\in\looparrowright\mathbb{Q}\right)\left(\exists!q\in\mathbb{Q}\right)\left(x\left(\looparrowright\right)^{-1}=q\right)
 \end{equation}
 
+In standard set theory, Cantor's diagonal argument establishes that the set of Real numbers $\mathbb{R}$ is uncountably infinite, whereas the set of Rational numbers $\mathbb{Q}$ is countably infinite. Rather than challenging this set-theoretic distinction, our geometric framework shifts perspective to operational measurement: any physical observation, compass construction, or discrete lattice projection can only sample a countable subset of coordinates.
 
-In standard set theory, Cantor's diagonal argument establishes that the set of Real numbers $\mathbb{R}$ is uncountably infinite, whereas the set of Rational numbers $\mathbb{Q}$ is countably infinite. Rather than challenging this set-theoretic distinction, our geometric framework shifts perspective to operational measurement: any physical observation, compass construction, or discrete lattice projection can only sample a countable subset of coordinates. Within the Quadrature Geometric Frame, $\mathbb{R}$ acts as the continuous ideal boundary, while $\mathbb{Q}$ provides the discrete, addressable coordinate grid through which that continuum is projected and measured.
+Within the Quadrature Geometric Frame, $\mathbb{R}$ acts as the continuous ideal boundary, while $\mathbb{Q}$ provides the discrete, addressable coordinate grid through which that continuum is projected and measured.
 
 \begin{figure}[th] %Quadrature constant - leap
 	\centering
@@ -125,17 +126,17 @@ In standard set theory, Cantor's diagonal argument establishes that the set of R
 	\coordinate (B) at (0.5,0);
 	\coordinate (C) at (1.8,0);
 	\coordinate (D) at (2.5,0);
-	
+
 	\draw[thick, -Stealth] (A) -- (B);
 	\draw[very thick, red, dashed] (B) -- (C);
 	\draw[thick, -Stealth] (C) -- (D);
 	\draw[very thick, red, -Stealth] (B) to[bend left=90] node[above,pos=0.5] {\fontsize{15}{15} $q\in\mathbb{Q}\times\looparrowright=x\in\mathbb{R}$} (C) ;
-	
+
 	\node[below left] (a) at (A) {\fontsize{15}{15}$x$};
 	\node[below] (b) at (B) {\fontsize{15}{15}$2.5^2$};
 	\node[below] (c) at (C) {\fontsize{15}{15}$2\pi$};
 	\node[below right] (d) at (D) {\fontsize{15}{15}$\infty$};
-	
+
 	\end{tikzpicture}
 	\caption{Quadrature constant leap: scaling a rational coordinate $q \in \mathbb{Q}$ by $\looparrowright = \frac{2\pi}{2.5^2}$ bridges the discrete pole $2.5^2$ directly onto the circular horizon $2\pi$.}
 	\label{fig:quadratureconstantleap}
@@ -153,7 +154,6 @@ Remarkably, this limit matches the square root of the Quadrature Constant to fou
 \end{equation}
 with a tiny residual difference of $\Delta \approx 9.68 \times 10^{-6}$ (less than $0.001\%$). Rather than claiming an exact algebraic identity, we treat this four-decimal resonance as a structural signpost: it shows how the discrete prime-reciprocal series naturally gravitates toward the rational-to-circular scaling ratio $\looparrowright = \frac{2\pi}{2.5^2}$ that defines the Quadrature Geometric Frame.
 
-
 \section{ Mapping the continuum}
 \begin{figure}[h] %Quadrature continuum
 	\centering
@@ -166,102 +166,103 @@ with a tiny residual difference of $\Delta \approx 9.68 \times 10^{-6}$ (less th
 	% y-axis
 	\draw [thin, dashed, black] (0,7) to (0,-7);
 	\node[above] at (0,7){$y$};
-	
+
 	% Circle - radius 6.25 - not to scale
 	\draw[thin, black] (0,0) circle(5);
 	\node[below left] at (0:5){$\mathbb{Q}\:x=\left(\looparrowright\right)^{-1}$};
-	
+
 	% Circle - radius 2 pi
 	\draw[thin,red] (0,0) circle(2*3.14159);
 	\node[below right] at (0:{2*3.14159}){$\mathbb{R}\:x=1$};
-	
+
 	% Radial inner Q, outer R
 	\draw [thin, black] (0,0) to (90:{2*3.14159});
 	\node[above right] at (90:{2*3.14159}){$\mathbb{R}\frac{\pi}{2}$};
 	\node[above right] at (90:5){$\mathbb{Q}1.5625$};
-	
+
 	\draw [thin, black] (0,0) to (60:{2*3.14159});
 	\node[above right] at (60:{2*3.14159}){$\mathbb{R}\frac{\pi}{3}$};
 	\node[right] at (60:5){$\mathbb{Q}\frac{25}{24}$};
-	
+
 	\draw [thin, black] (0,0) to (30:{2*3.14159});
 	\node[right] at (30:{2*3.14159}){$\mathbb{R}\frac{\pi}{6}$};
 	\node[right] at (30:5){$\mathbb{Q}\frac{100}{192}$};
-	
+
 	\draw [thin, black] (0,0) to (180:{2*3.14159});
 	\node[above left] at (180:{2*3.14159}){$\mathbb{R}\pi$};
 	\node[above right] at (180:5){$\mathbb{Q}3.125$};
-	
+
 	\end{scope}
 	\end{tikzpicture}
 	\caption{Quadrature continuum (not to scale): radial rays project angles from the inner rational reference circle ($r = \looparrowright^{-1}$, circumference $6.25$) onto the outer unit circle ($r = 1$, circumference $2\pi$).}
 	\label{fig:Quadraturecontinuum}
 \end{figure}
-Picture \ref{fig:Quadraturecontinuum} shows, not to scale, the outer circle $\mathbb{R}$ at radius $x=1$, and the inner circle $\mathbb{Q}$ at radius $x=\left(\looparrowright\right)^{-1}$.
-Both circumferences represent the continuum $\mathbb{R}$ but both differ in length due to the difference in radius. For every arbitrary small change in angle the radius cuts each circle in exactly 1 distinct dimensionless coordinate $\frac{1}{\mathbb{R}}$. This is counter-intuitive, how can the coordinate be dimensionless if circumferences that differ in length are divided up in essentially the same number of coordinates?
-We see that at $\angle 180^{\circ}$ radius 1 gives $c=\frac{2\pi\times1}{2}=\pi$ and for radius $\left(\looparrowright\right)^{-1}$ it is $c=\frac{2\pi\times\left(\looparrowright\right)^{-1}}{2}=3.125$.
-Apparently the 'width of a coordinate', on a circumference encodes some property other than 'gradient in spread of arc'.
-Because radii intersect concentric circles at $\frac{1}{\mathbb{R}}\in\mathbb{R}$, a dimensionless point, this leads to an intimate and unique connection between the sets $\mathbb{Q}$ and $\mathbb{R}$. 
-The circle is the continuum $\mathbb{R}$, and measures $\frac{2\pi}{\mathbb{R}} = 1$. The quadrature constant $\looparrowright=\frac{2\pi}{2.5^2}$ provides a smooth mapping from $\mathbb{Q}$ to $\mathbb{R}$ if we define $\mathbb{Q}$ as a circle with radius $r=\left(\looparrowright\right)^{-1}$, and $\mathbb{R}$ as a circle with radius $r=1$.
-A rotation over $180^{\circ}$ results for radius 1 in $c=\pi\in\mathbb{R}$ and for radius $\left(\looparrowright\right)^{-1}$ to $c=3.125\in\mathbb{Q}$.
-Apparently the radius has a curvature distorting the observers view such that discrete rational number intervals seem to spread out and project as indeterminable (irrational) real number values. 
-As if a number-theoretical uncertainty principle exists with a horizon $\mathbb{R}$ projected at a factor $\Delta\frac{r}{rq}=\frac{2\pi}{2.5^2}=\looparrowright$ from any arbitrary point chosen in $\mathbb{Q}$.
+Picture \ref{fig:Quadraturecontinuum} shows, not to scale, the outer circle $\mathbb{R}$ at radius $x=1$, and the inner circle $\mathbb{Q}$ at radius $x=\left(\looparrowright\right)^{-1}$. Both circumferences represent the continuum $\mathbb{R}$ but both differ in length due to the difference in radius. For every arbitrary small change in angle the radius cuts each circle in exactly 1 distinct dimensionless coordinate $\frac{1}{\mathbb{R}}$.
 
-There exists an observational limit at radius $2\pi$ which transforms any discrete interval into what seems to be a continuum of real numbers. If we choose position at $r=\frac{2\pi}{\looparrowright}=2.5^2$, or $\frac{2\pi}{\looparrowright}$ from the horizon at $\mathbb{R}$, we snap back on the grid of rational coordinates at $\mathbb{Q}$. Both coordinates $\pi$ and $3.125$ map to the exact same coordinate but only differ by perspective. Apparently distinct rational inputs map to distinct transcendental outputs because, under this projective framing, the discrete grid $\mathbb{Q}$ and its circular horizon $\looparrowright\mathbb{Q}$ are projectively equivalent. 
+This is counter-intuitive, how can the coordinate be dimensionless if circumferences that differ in length are divided up in essentially the same number of coordinates? We see that at $\angle 180^{\circ}$ radius 1 gives $c=\frac{2\pi\times1}{2}=\pi$ and for radius $\left(\looparrowright\right)^{-1}$ it is $c=\frac{2\pi\times\left(\looparrowright\right)^{-1}}{2}=3.125$.
+
+Apparently the 'width of a coordinate', on a circumference encodes some property other than 'gradient in spread of arc'. Because radii intersect concentric circles at $\frac{1}{\mathbb{R}}\in\mathbb{R}$, a dimensionless point, this leads to an intimate and unique connection between the sets $\mathbb{Q}$ and $\mathbb{R}$. The circle is the continuum $\mathbb{R}$, and measures $\frac{2\pi}{\mathbb{R}} = 1$.
+
+The quadrature constant $\looparrowright=\frac{2\pi}{2.5^2}$ provides a smooth mapping from $\mathbb{Q}$ to $\mathbb{R}$ if we define $\mathbb{Q}$ as a circle with radius $r=\left(\looparrowright\right)^{-1}$, and $\mathbb{R}$ as a circle with radius $r=1$. A rotation over $180^{\circ}$ results for radius 1 in $c=\pi\in\mathbb{R}$ and for radius $\left(\looparrowright\right)^{-1}$ to $c=3.125\in\mathbb{Q}$.
+
+Apparently the radius has a curvature distorting the observers view such that discrete rational number intervals seem to spread out and project as indeterminable (irrational) real number values. As if a number-theoretical uncertainty principle exists with a horizon $\mathbb{R}$ projected at a factor $\Delta\frac{r}{rq}=\frac{2\pi}{2.5^2}=\looparrowright$ from any arbitrary point chosen in $\mathbb{Q}$.
+
+There exists an observational limit at radius $2\pi$ which transforms any discrete interval into what seems to be a continuum of real numbers. If we choose position at $r=\frac{2\pi}{\looparrowright}=2.5^2$, or $\frac{2\pi}{\looparrowright}$ from the horizon at $\mathbb{R}$, we snap back on the grid of rational coordinates at $\mathbb{Q}$.
+
+Both coordinates $\pi$ and $3.125$ map to the exact same coordinate but only differ by perspective. Apparently distinct rational inputs map to distinct transcendental outputs because, under this projective framing, the discrete grid $\mathbb{Q}$ and its circular horizon $\looparrowright\mathbb{Q}$ are projectively equivalent.
 \section{Quadrature reference frame}
 \begin{figure}[h] %Quadrature reference frame
 	\centering
 	\begin{tikzpicture}[scale=.30]
-	
+
 	\begin{scope}
 	%A - random line
 	\draw [thin, dashed, black] (-13,0) to (13,0);
 	\node[below] at (-13,0){$A$};
-	
+
 	%B - random point on line A
 	\node[below left] at (0,0){$B$};
-	
+
 	%C - random radius - define length 5
 	\node[below left] at (5,0){$5$};
-	
+
 	%D - Vesica pisces - radius 5
 	\draw[thick, black] (0,0) circle(5);
 	\draw[thick,dotted,blue] (5,0) circle(5);
-	
+
 	%E - Vertical line at radius 2.5
 	\draw[thick,dotted,blue] (5,0) circle(2.5);
 	\draw[thick,dotted, blue] (7.5,0) circle(2.5);
 	\draw [thin, dashed, black] (2.5,5) to (2.5,-5);
 	\node[above] at (2.5,5){$E$};
-	
+
 	%F - Vertical line at radius 6.25
 	\draw [thin, dashed, black] (6.25,3) to (6.25,-3);
 	\node[below] at (6.25,-3){$F$};
-	
+
 	%G - Vertical line perpendicular point B (vesica 6.25)
 	\draw[thin,dotted] (3.125,0) circle(9.375);
 	\draw[thin,dotted] (-3.125,0) circle(9.375);
 	\draw [thin, dashed, black] (0,10) to (0,-10);
 	\node[above] at (0,10){$G$};
-	
+
 	%H - Pole at 6.25
 	\node[below left] at (6.25,0){$$};
-	
+
 	%I - circle center B, radius 5 (pir^2=78.53981634...)
-	
+
 	%J - Square 0,90,180,270,0 - area=78.125
 	\draw [thick, black] (0:{2.5^2}) to (90:{2.5^2}) to (180:{2.5^2}) to (270:{2.5^2}) to (0:{2.5^2});
-	
+
 	\end{scope}
 	\end{tikzpicture}
 	\caption{Quadrature reference frame constructed with compass and unmarked straightedge: starting from unit segment $5$, nested \textit{Vesica Piscis} arcs locate $E = 2.5$ and $F = 2.5^2 = 6.25$, defining a rotated square of exact area $A_{\square} = 78.125$ alongside the circle of area $A_{\circ} = 25\pi$.}
 	\label{fig:Quadraturereferenceframe}
 \end{figure}
 
-Figure \ref{fig:Quadraturereferenceframe} is a Cartesian construction with compass and (unmarked) straightedge. The construction simply begins with straight line 'A', a random point 'B', and a circle centered on 'B' of as yet undetermined radius.
-Now define the radius to $r=5$ and construct '$E=2.5$' and '$F=2.5^2$'.
-Proceed by constructing the square. This results in \emph{a square and circle of approximately the same area}\footnote{\href{https://en.wikipedia.org/wiki/Squaring_the_circle}{Wikipedia: Squaring the circle}}. 
-Transcendental numbers are not constructible with a set of compasses and (unmarked) straight edge\footnote{\href{https://en.wikipedia.org/wiki/Constructible_number}{Wikipedia: Constructible number}}, but in this reference frame we are able to construct an exact solution for $A_{\square}=A_{\circ}$.
+Figure \ref{fig:Quadraturereferenceframe} is a Cartesian construction with compass and (unmarked) straightedge. The construction simply begins with straight line 'A', a random point 'B', and a circle centered on 'B' of as yet undetermined radius. Now define the radius to $r=5$ and construct '$E=2.5$' and '$F=2.5^2$'. Proceed by constructing the square.
+
+This results in \emph{a square and circle of approximately the same area}\footnote{\href{https://en.wikipedia.org/wiki/Squaring_the_circle}{Wikipedia: Squaring the circle}}. Transcendental numbers are not constructible with a set of compasses and (unmarked) straight edge\footnote{\href{https://en.wikipedia.org/wiki/Constructible_number}{Wikipedia: Constructible number}}, but in this reference frame we are able to construct an exact solution for $A_{\square}=A_{\circ}$.
 \begin{equation}
 \begin{split}
 A_{\square}&=\left(2.5^2\sqrt{2}\right)^2=78.125\in\mathbb{Q}\\
@@ -276,8 +277,9 @@ q \in \mathbb{Q} \;\leftrightarrow{\;\times \looparrowright\;}\; x = q\looparrow
 \section{Primorial 24 parts in 25 and hexagons}
 Each distinct dimensionless point (coordinate) addressed on area $A_{\square}$ maps to exact one, yet indeterminable fuzzy surface like, 'distributed coordinate' on the area $A_{\circ}$. This aspect of 'fuzzy spread' is closely related to the distribution of the (non trivial) zeros of the Riemann zeta function for which a model will be presented in chapter 7.
 
-The outline of that model starts with defining the geometry in which to place the quadrature constant $\looparrowright$. The placement is almost derived in figure \ref{fig:Quadraturereferenceframe}, point $F=2.5^2$. In fact $F\looparrowright=2\pi$, which is in fact the horizon, or observational limit at radius $2\pi$.
-Point 'F' functions as a pole at radius $x=2.5^2$ and is the reference point from which all $x\in\mathbb{Q}$ are calculated. The primorial delta $P_{\Delta}=0.96$ (see table \ref{tab:primoriallbuboscillation} page \pageref{tab:primoriallbuboscillation}) defines the x-coordinate $P_{\Delta}\times2.5^2=6$ in figure \ref{fig:primorialhexagon}.
+The outline of that model starts with defining the geometry in which to place the quadrature constant $\looparrowright$. The placement is almost derived in figure \ref{fig:Quadraturereferenceframe}, point $F=2.5^2$. In fact $F\looparrowright=2\pi$, which is in fact the horizon, or observational limit at radius $2\pi$. Point 'F' functions as a pole at radius $x=2.5^2$ and is the reference point from which all $x\in\mathbb{Q}$ are calculated.
+
+The primorial delta $P_{\Delta}=0.96$ (see table \ref{tab:primoriallbuboscillation} page \pageref{tab:primoriallbuboscillation}) defines the x-coordinate $P_{\Delta}\times2.5^2=6$ in figure \ref{fig:primorialhexagon}.
 
 \begin{equation}
 P_{\Delta}=\frac{24}{25}=0.96
@@ -296,13 +298,13 @@ P_{\star}=\left(P_{\Delta}\right)^{-1}\looparrowright\thinspace\rightarrow\frac{
 	\begin{tikzpicture}[scale=.50]
 	\begin{scope}
 	\clip (-6.30,6.5) rectangle (13,-6.30);
-	
+
 	%coordinates
 	\coordinate (O) at (0,0);
 	\coordinate (six) at (6,0);
 	\coordinate (qpole) at (6.25,0);
 	\coordinate (2pi) at (2*pi,0);
-	
+
 	%coordinates hexagon
 	\coordinate (c0) at (0:6);
 	\coordinate (c1) at (60:6);
@@ -310,46 +312,46 @@ P_{\star}=\left(P_{\Delta}\right)^{-1}\looparrowright\thinspace\rightarrow\frac{
 	\coordinate (c3) at (180:6);
 	\coordinate (c4) at (240:6);
 	\coordinate (c5) at (300:6);		
-	
+
 	%draw circles
 	\draw[dotted] (O) circle (6);
 	\draw[dashed] (O) circle (6.25);
 	%draw pole at 2pi
 	\draw[thick,red,dotted] (O) circle (2*pi);
-	
+
 	%draw axis
 	\draw[thin,dotted] (0,2*pi) -- (0,-2*pi);
 	\draw[thick,dotted] (c3) -- (six);
-	
+
 	%draw vesica
 	\draw[dashed] (six) circle (6) ;
-	
+
 	%draw half axis
 	\draw[thick,dotted] (c1) -- (c5);
-	
+
 	%draw chord and radial
 	\draw[thick,dotted] (O) -- (c1);
 	\draw[very thick, blue] (six) -- (c1);
-	
+
 	%draw hexagon		
 	\filldraw[thin, blue, opacity=0.15] (c0) -- (c1)--(c2)--(c3)--(c4)--(c5)--(c0);
-	
+
 	%filled dots
 	\fill[] (O) circle (3pt);
 	\fill[blue] (c1) circle (3pt);
 	\fill[] (six) circle (3pt);
 	\fill[blue] (qpole) circle (3pt);
-	
+
 	%Texts
 	\node[right] (nc1) at (c1) {\fontsize{10}{10}${\,\leftarrow}\,P_{\star}=\frac{\pi}{3}\rightarrow60^{\circ}$}; 
 	\node[below left] (nsix) at (six) {\fontsize{10}{10}$P_{\Delta}=\frac{24}{25}=0.96^{\nearrow}$};
 	\node[right] (nqpole) at (qpole) {\fontsize{10}{10}$\,\leftarrow\,Pole=\frac{25}{25}=1$}; 	
-	
+
 	\end{scope}
 	\end{tikzpicture}
 	%\caption{Primorial hexagon}
 	%\label{fig:primorialhexagon}
 	\caption{Primorial hexagon compass construction. The blue hexagon has side and circumradius $P_{\Delta} = \frac{24}{25} = 0.96$ (just inside the unit pole at $1$). The dashed circle centered at $(0.96, 0)$ completes a classic \textit{Vesica Piscis} construction, locating the $60^\circ$ vertex without a protractor. Scaling this $0.96$ chord by $\looparrowright / P_{\Delta}$ yields the normalized circular ratio $P_{\star} = \frac{\pi}{3}$.}
 	\label{fig:primorialhexagon}
-	
+
 \end{figure}

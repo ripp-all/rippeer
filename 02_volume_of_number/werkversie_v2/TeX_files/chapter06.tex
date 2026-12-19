@@ -5,17 +5,17 @@ Figure \ref{fig:zetaaffectedareaconfig} shows 4 ways in which $\frac{\pi^{2}}{6}
 	\centering
 	\begin{tikzpicture}[scale=0.3]
 	\def\xoffset{8};
-	
+
 	%draw 4 config area plots
 	\foreach \n in {0,...,3}{
 		%x coordinate	
 		\def\curx{\n*\xoffset};
-		
+
 		%framework 6x6, 4 quadrants
 		\draw (0+\curx,0) rectangle (6+\curx,6);
 		\draw (0+\curx,3) -- (6+\curx,3);
 		\draw (3+\curx,0) -- (3+\curx,6);
-		
+
 		%Conditional action
 		\ifnum\n=0\relax%
 		% label 
@@ -57,13 +57,14 @@ Figure \ref{fig:zetaaffectedareaconfig} shows 4 ways in which $\frac{\pi^{2}}{6}
 		\draw[thick, dotted] (\curx,0) -- (6+\curx,2);
 		\fi		
 	}
-	
+
 	\end{tikzpicture}
 	\caption{Four equivalent geometric representations of $\frac{1}{6}$ affected area within the $6\times 6$ projection frame: (A) discrete triangular staircase in Quadrant~III, (B) continuous isosceles triangle, (C) horizontal $1\times 6$ strip, and (D) $1:3$ right triangle ($\theta = \arctan\frac{1}{3}$) with hypotenuse $c_D = \sqrt{10/9} = \sqrt{T_h}$.}
 	\label{fig:zetaaffectedareaconfig}
 \end{figure}
 The hypotenuse $c_{D}=\sqrt{\left(\frac{1}{3}\right)^{2}+1^{2}}=\sqrt{T_{h}}\approx\hbar$, see table \ref{tab:thebaseofplancksconstant}, subsection \ref{subsec:Equilibrium-at-SA=V-planck}, and figure \ref{fig:projectionplaneregression}. The x-coordinate for the intersection with the arc $x_{D}=\cos\left(\arctan\left(\frac{1}{3}\right)\right)=\sqrt{\left(T_{H}\right)^{-1}}$ The affected area in all those configurations is delimited by the exact value found in the fractal argument for zeta, only here the relation between angle and radius is significant.
-In figure \ref{fig:mbrangemonosurfaceroot2contraction}, the radius contracts according to table \ref{tab:hexagonalequilibrium}, column $\left(\sqrt{2}\right)^{-n}$. 
+
+In figure \ref{fig:mbrangemonosurfaceroot2contraction}, the radius contracts according to table \ref{tab:hexagonalequilibrium}, column $\left(\sqrt{2}\right)^{-n}$.
 \begin{figure} %M-brane mono surface $\sqrt{2}$ contraction
 	\centering
 	\begin{tikzpicture}[scale=5]
@@ -72,58 +73,59 @@ In figure \ref{fig:mbrangemonosurfaceroot2contraction}, the radius contracts acc
 	% coordinates
 	\coordinate (O) at (0,0);
 	\coordinate (umax) at (-1,1);
-	
+
 	%universe
 	\filldraw[opacity=0.2] (O) -- (-1,0) -- (-1,1)-- (0,1) --(O);
-	
+
 	%Side 
 	\draw[blue,thick] (O)--(umax);
 	\node[right=.9] (i2) at (umax) {\fontsize{25}{25}$\sqrt{2}$};
 	% arc
 	\draw[blue,thick, dashed,-stealth] (umax) arc [start angle=135, end angle=90,radius=sqrt(2)];
-	
+
 	%%%
 	\draw[green,thick] (O)--(0,1);
 	\node[below right=.3] (i2) at (0,1) {\fontsize{25}{25}$1$};
 	% arc
 	\draw[green,thick, dashed,-stealth] (0,1) arc [start angle=90, end angle=45,radius=1];
-	
+
 	%%%
 	\draw[red, thick] (O)--({sqrt(0.25)},{sqrt(0.25)});
 	\node[below=.3] (i3) at ({sqrt(0.25)},{sqrt(0.25)}) {\fontsize{20}{20}$$};
 	% arc
 	\draw[red,thick, dashed,-stealth] ({sqrt(0.25)},{sqrt(0.25)}) arc [start angle=45, end angle=0,radius=sqrt(0.5)];
-	
+
 	%%%
 	\draw[orange,thick] (O)--(0.5,0);
 	\node[below left=.3] (i4) at (0.5,0) {\fontsize{20}{20}$\frac{1}{2}$};
 	% arc
 	\draw[orange,thick, dashed,-stealth] (0.5,0) arc [start angle=0, end angle=-45,radius=0.5];
-	
+
 	%%%
 	\draw[blue,thick] (O)--(0.25,-0.25);
 	\node[left=.3] (i5) at (0.25,-0.25) {\fontsize{15}{15}$$};
 	% arc
 	\draw[blue,thick, dashed,-Stealth] (0.25,-0.25) arc [start angle=-45, end angle=-90,radius=sqrt(0.125)];
-	
+
 	%%%
 	\draw[green,thick] (O)--(0,-0.25);
 	\node[above left=.1] (i6) at (0,-0.25) {\fontsize{15}{15}$\frac{1}{4}$};
 	% arc
 	\draw[green,thick, dashed,-stealth] (0,-0.25) arc [start angle=-90, end angle=-135,radius=0.25];
-	
+
 	%%%
 	\draw[red,thick] (O)--(-0.125,-0.125);
 	% arc
 	\draw[red,thick, dashed,-stealth] (-0.125,-0.125) arc [start angle=-135, end angle=-180,radius=sqrt(0.03125)];
-	
+
 	\end{scope}
 	\end{tikzpicture}
 	\caption{Successive $\sqrt{2}^{-n}$ radial contraction across $45^\circ$ angular steps, spiraling inward from the unit-square diagonal $\sqrt{2}$ through radius $1$ toward the central singularity.}
 	\label{fig:mbrangemonosurfaceroot2contraction}
 \end{figure}
-Starting with the hypotenuse $\sqrt{2}$, depicted in the shaded square, representing the initial state of the mathematical universe operated on. One iteration of $\sqrt{2}^{\thinspace-1}$ further we find radius “1” representing the continuum $\mathbb{R}$ and therefore the shaded area stands model for $1=\mathbb{R}^{2}\propto\pi^{2}$. 
-This is the starting point for $n=0\rightarrow\sqrt{\frac{1}{2^{n}}}\rightarrow a=1$. The radii stand in specific relation to each other, they are grouped in sequences of 3 radii , spanning a surface over $\pi\thinspace rad\rightarrow180{^\circ}$. This is depicted in figure \ref{fig:mbrangemonosurfaceradiigroupIII}.
+Starting with the hypotenuse $\sqrt{2}$, depicted in the shaded square, representing the initial state of the mathematical universe operated on. One iteration of $\sqrt{2}^{\thinspace-1}$ further we find radius “1” representing the continuum $\mathbb{R}$ and therefore the shaded area stands model for $1=\mathbb{R}^{2}\propto\pi^{2}$. This is the starting point for $n=0\rightarrow\sqrt{\frac{1}{2^{n}}}\rightarrow a=1$.
+
+The radii stand in specific relation to each other, they are grouped in sequences of 3 radii , spanning a surface over $\pi\thinspace rad\rightarrow180{^\circ}$. This is depicted in figure \ref{fig:mbrangemonosurfaceradiigroupIII}.
 	\begin{figure} %M-brane mono surface radii group III
 	\centering
 	\begin{tikzpicture}[scale=7]
@@ -139,7 +141,7 @@ This is the starting point for $n=0\rightarrow\sqrt{\frac{1}{2^{n}}}\rightarrow 
 	\coordinate (B) at (0,-0.25);
 	\coordinate (H) at (-0.125,-0.125);
 	\coordinate (A) at (-0.125,0); %
-	
+
 	% arc
 	\draw[blue,thin,-stealth] (G) arc [start angle=135, end angle=90,radius=sqrt(2)];
 	\draw[red,thick,-stealth] (D) arc [start angle=90, end angle=45,radius=1];
@@ -149,7 +151,7 @@ This is the starting point for $n=0\rightarrow\sqrt{\frac{1}{2^{n}}}\rightarrow 
 	\draw[red,thick,-stealth] (B) arc [start angle=-90, end angle=-135,radius=0.25];
 	\draw[thick, dashed,-stealth] (H) arc [start angle=-135, end angle=-180,radius=sqrt(0.03125)];
 	\draw[thick, dashed,-stealth] (A) arc [start angle=-180, end angle=-225,radius=0.125];
-	
+
 	%node
 	\node[below left] (o) at(O){\fontsize{13}{13}$O$};
 	\node[above left] (i1) at (G) {\fontsize{25}{25}$G$};
@@ -160,20 +162,20 @@ This is the starting point for $n=0\rightarrow\sqrt{\frac{1}{2^{n}}}\rightarrow 
 	\node[below] (i6) at(B){\fontsize{15}{15}$B$};
 	\node[below left] (i7) at(H){\fontsize{13}{13}$H$};
 	\node[left] (i8) at(A){\fontsize{11}{11}$A$};
-	
+
 	%Remarks
 	\node[red,left,rectangle split] (cd) at(-0.65,0.35)
 	{\fontsize{12}{12}$\overline{CD}=\sqrt{\frac{1}{4}}\times\sqrt{5}\rightarrow$\nodepart{second}\fontsize{12}{12}$T_{n=4}\rightarrow r_{q}=\sqrt{\frac{4}{5}}$};
-	
+
 	\node[red,left,rectangle split] (bc) at(-0.65,0.05)
 	{\fontsize{12}{12}$\overline{BC}=\sqrt{\frac{1}{16}}\times\sqrt{5}\rightarrow$\nodepart{second}\fontsize{12}{12}$T_{n=4}\rightarrow a=\sqrt{3.2^{-1}}$};
-	
+
 	\node[red,left] (bc) at(-0.65,-0.10)
 	{\fontsize{12}{12}$\overline{OD}\rightarrow c=1\rightarrow T_{n=2}$};
-	
+
 	\node[red,left] (bc) at(-0.65,-0.25)
 	{\fontsize{12}{12}$\overline{OB}\rightarrow c=\sqrt{\frac{1}{16}}\rightarrow T_{n=6}$};
-	
+
 	%Triangles 
 	%blue big 
 	\draw[blue,thin] (O)--(G) node[pos=0.7, left=0.5]{\fontsize{15}{15}$Universe\,max$};
@@ -191,22 +193,25 @@ This is the starting point for $n=0\rightarrow\sqrt{\frac{1}{2^{n}}}\rightarrow 
 	\draw[red,thick] (O)--(C);
 	\draw[red,thick] (C)--(B);
 	\draw[red,thick] (B)--(O);
-	
+
 	\draw[thick,dotted] (H)--(O);
 	\draw[thick,dotted] (A)--(O);
-	
+
 	%universe
 	\filldraw[opacity=0.1] (O) -- (D) -- (C)-- (O);
 	\filldraw[opacity=0.2] (O) -- (B) -- (C)-- (O);
-	
+
 	%\end{scope}
 	\end{tikzpicture}
 	\caption{Grouping of contracting radii in triples spanning $\pi\text{ rad}$ ($180^\circ$), illustrating how chords proportional to $\sqrt{5}$ ($\overline{CD}$ and $\overline{BC}$) scale self-similarly across iterations.}
 	\label{fig:mbrangemonosurfaceradiigroupIII}
 \end{figure}
-Line $\overline{AG}=\sqrt{2}$ is the longest line in our universe and the next iteration gives $\overline{AG}\times\sqrt{2}^{\thinspace-1}=\overline{AD}=1$. The triangular shapes are not just for illustrative purposes. Line $\overline{GF}>\overline{AG}$ and cannot exist in the universe therefore the first shape $\triangle AFG$ has to extend the universe bounds which would defy the meaning “universe”. The absolute size of the area $A_{\triangle AFG}=\frac{1}{2}$, and as such does not violate the bounds, therefore the set of points exist in some continuous relation contained within the mathematical universe. 
-In table \ref{tab:hexagonalequilibrium} we find the family of chords that represent sets of points that would appear to express spherical attributes, see column $c_{\hbar}$ containing values proportional to $\sqrt{5}$. In figure \ref{fig:mbrangemonosurfaceradiigroupIII} triangle $\triangle BCD$ consists of two triangles $\triangle ACD$ and $\triangle ABC$. 
-Line $\overline{CD}=c_{\hbar}=\frac{\sqrt{5}}{2}$ (see figure \ref{fig:root2equilibrium}), one would erroneously expect to fit the universe because $\overline{CD}<\overline{AG}$. This would be mistaken because of the fractal argument (section 4.8) in relation to a continuously collapsing surface, each iteration expresses an evolutionary stage of the surface and is a scale invariant measure of the universe. 
+Line $\overline{AG}=\sqrt{2}$ is the longest line in our universe and the next iteration gives $\overline{AG}\times\sqrt{2}^{\thinspace-1}=\overline{AD}=1$. The triangular shapes are not just for illustrative purposes. Line $\overline{GF}>\overline{AG}$ and cannot exist in the universe therefore the first shape $\triangle AFG$ has to extend the universe bounds which would defy the meaning “universe”.
+
+The absolute size of the area $A_{\triangle AFG}=\frac{1}{2}$, and as such does not violate the bounds, therefore the set of points exist in some continuous relation contained within the mathematical universe. In table \ref{tab:hexagonalequilibrium} we find the family of chords that represent sets of points that would appear to express spherical attributes, see column $c_{\hbar}$ containing values proportional to $\sqrt{5}$.
+
+In figure \ref{fig:mbrangemonosurfaceradiigroupIII} triangle $\triangle BCD$ consists of two triangles $\triangle ACD$ and $\triangle ABC$. Line $\overline{CD}=c_{\hbar}=\frac{\sqrt{5}}{2}$ (see figure \ref{fig:root2equilibrium}), one would erroneously expect to fit the universe because $\overline{CD}<\overline{AG}$. This would be mistaken because of the fractal argument (section 4.8) in relation to a continuously collapsing surface, each iteration expresses an evolutionary stage of the surface and is a scale invariant measure of the universe.
+
 Area $\triangle ABC=\frac{\triangle ACD}{4}$, represents the same evolution as depicted in the projection plane, triangular plane model. Therefore $\overline{CD}\propto\overline{BC}$, both lines represent $c_{\hbar}=\frac{\sqrt{5}}{2}$ in relative proportion. The relative proportion in this diagram is recognizable in the triangular projection, see table \ref{tab:discretetriangularcontinuesprojectionplane}, as $\overline{CD}=\sqrt{\frac{1}{4}}\times\sqrt{5}\rightarrow T_{n=4}\rightarrow\left(r_{q}=\sqrt{\frac{4}{5}}\right)^{-1}$ and $\overline{BC}=\sqrt{\frac{1}{16}}\times\sqrt{5}\rightarrow T_{n=4}\rightarrow a=\sqrt{\left(3.2\right)}^{-1}$.
 \subsection{Primorial 10 and PI}
 Taking a close look at $\overline{BC}=\sqrt{\frac{1}{16}}\times\sqrt{5}=\sqrt{\left(3.2\right)}^{-1}$ we have to notice that $\left(3.2\right)^{-1}=\frac{\pi\left(\looparrowright\right)^{-1}}{10}$, the limit of the primorial lower- upper-bound is $\frac{1}{3.125}=\frac{1}{\pi\left(\looparrowright\right)^{-1}}$ (table \ref{tab:primoriallbuboscillation} on page \pageref{tab:primoriallbuboscillation}, column $\frac{lb}{ub})$. The range of $P_{s}\thinspace increment=\left[0.5,\sqrt{2}^{\thinspace-1}\right]$ processes one cycle from $\left(\overline{AC}\rightarrow\overline{AB}\right)\propto2\times45\text{°}=90^\circ$ or $\left(2\times\overline{AB}=\overline{AC}\right)\propto\left(2\times\left[0.5,\sqrt{2}^{\thinspace-1}\right]\right)=\left(2\times\frac{\pi\left(\looparrowright\right)^{-1}}{10}\right)=\frac{\pi\left(\looparrowright\right)^{-1}}{5}=\left(1.6\right)^{-1}$, the inverse of the hexagonal equilibrium surface area ratio (equation \ref{eq:surface-2-area-beauty}).
@@ -232,7 +237,7 @@ By symmetry it takes two iterations $\left(\overline{AC}\rightarrow\overline{AB}
 	\coordinate (B) at (0,-0.25);
 	\coordinate (H) at (-0.125,-0.125);
 	\coordinate (A) at (-0.125,0); %
-	
+
 	%midpoints radii
 	\coordinate (mOG) at ($(O)!0.5!(G)$);
 	\coordinate (mOD) at ($(O)!0.5!(D)$);
@@ -242,7 +247,7 @@ By symmetry it takes two iterations $\left(\overline{AC}\rightarrow\overline{AB}
 	\coordinate (mOB) at ($(O)!0.5!(B)$);
 	\coordinate (mOH) at ($(O)!0.5!(H)$);
 	\coordinate (mOA) at ($(O)!0.5!(A)$);
-	
+
 	%draw very thick U border
 	\draw[ultra thick] (O) -- (-1,0) -- (G) -- (D);
 	\draw[ultra thick] (O) -- (mOG) -- (D) -- (F);
@@ -251,10 +256,10 @@ By symmetry it takes two iterations $\left(\overline{AC}\rightarrow\overline{AB}
 	\draw[ultra thick] (O) -- (mOC) -- (E) -- (B);
 	\draw[ultra thick] (O) -- (mOE) -- (B) -- (H);
 	\draw[ultra thick] (O) -- (mOB) -- (H) -- (A);
-	
+
 	%spiral in midpoints
 	\draw[red, ultra thick, dashed, -stealth] (mOG) -- (mOD) -- (mOF) -- (mOC) -- (mOE) -- (mOB) -- (mOH) -- (mOA); 
-	
+
 	% arc
 	\draw[thin,-stealth, rectangle split] (G) node[above=0.3] {\fontsize{18}{18}${T_{n=1}\rightarrow}$\nodepart{second}${ a=\left(\sqrt{2}\right)^{-1}}$} arc [start angle=135, end angle=90,radius=sqrt(2)];
 	\draw[thick,-stealth] (D) arc [start angle=90, end angle=45,radius=1];
@@ -274,7 +279,7 @@ By symmetry it takes two iterations $\left(\overline{AC}\rightarrow\overline{AB}
 	\node[below] (i6) at(B){};
 	\node[below left] (i7) at(H){};
 	\node[left] (i8) at(A){};
-	
+
 	%Squares
 	\filldraw[rotate=90,gray,opacity=0.03] (O) rectangle (1,1);
 	\filldraw[rotate=45,gray,opacity=0.03] (O) rectangle ({sqrt(0.5)},{sqrt(0.5)});
@@ -283,7 +288,7 @@ By symmetry it takes two iterations $\left(\overline{AC}\rightarrow\overline{AB}
 	\filldraw[rotate=-90,gray,opacity=0.03] (O) rectangle (0.25,0.25);
 	\filldraw[rotate=-135,gray,opacity=0.03] (O) rectangle ({sqrt(0.03125)},{sqrt(0.03125)});
 	\filldraw[rotate=-180,gray,opacity=0.03] (O) rectangle (0.125,0.125);
-	
+
 	%Exposed area
 	\filldraw[gray,opacity=0.2] (mOG) -- (G) -- (D) -- (mOG) ;
 	\filldraw[gray,opacity=0.2] (mOD) -- (D) -- (F) -- (mOD);
@@ -293,7 +298,7 @@ By symmetry it takes two iterations $\left(\overline{AC}\rightarrow\overline{AB}
 	\filldraw[gray,opacity=0.2] (mOB) -- (B) -- (H) -- (mOB);
 	\filldraw[gray,opacity=0.2] (mOH) -- (H) -- (A) -- (mOH);
 	%\filldraw[gray,opacity=0.16] (mOA) -- (A) -- (A) -- (mOA);
-	
+
 	%node
 	\node[above=0.6] at (mOG) {\fontsize{20}{20}$A$};
 	\node[above right=0.5] at (mOD) {\fontsize{18}{18}$B$};
@@ -307,9 +312,9 @@ By symmetry it takes two iterations $\left(\overline{AC}\rightarrow\overline{AB}
 	\caption{Non-overlapping exposed surface partitions ($A$ through $G$) generated by successive $45^\circ$ radial contractions, where each two-step ($90^\circ$) rotation yields a $4$-fold area reduction.}
 	\label{fig:mbrangemonosurfaceareacontraction}
 \end{figure}
-Figure \ref{fig:mbrangemonosurfacezetaequilibrium} by ratio of successive iteration $\left(A\rightarrow B\right)\propto45^\circ$ shows that Surface Area and Volume are in fact out of phase expressions of surface area. $A\frac{1}{4}:B\frac{1}{8}\rightarrow B\frac{1}{4}:C\frac{1}{8}\, or\, SA\frac{1}{4}:V\frac{1}{8}\rightarrow SA\frac{1}{4}:V\frac{1}{8}$. Volume is defined as wrapped surface area.
-The third iteration is associated with $T_{n=3}$. There if we project an intermediate iteration onto $\frac{5}{6}$ of the completed cycle, then we find ourselves at the point depicted in configuration D (fig. \ref{fig:zetaaffectedareaconfig}). The hypotenuse of the remaining triangular area is $c_{tan}=\sqrt{1^{2}+\left(\frac{1}{3}\right)^{2}}=\sqrt{T_{h}}\approx\hbar$.
-M-brane mono surface zeta equilibrium
+Figure \ref{fig:mbrangemonosurfacezetaequilibrium} by ratio of successive iteration $\left(A\rightarrow B\right)\propto45^\circ$ shows that Surface Area and Volume are in fact out of phase expressions of surface area. $A\frac{1}{4}:B\frac{1}{8}\rightarrow B\frac{1}{4}:C\frac{1}{8}\, or\, SA\frac{1}{4}:V\frac{1}{8}\rightarrow SA\frac{1}{4}:V\frac{1}{8}$.
+
+Volume is defined as wrapped surface area. The third iteration is associated with $T_{n=3}$. There if we project an intermediate iteration onto $\frac{5}{6}$ of the completed cycle, then we find ourselves at the point depicted in configuration D (fig. \ref{fig:zetaaffectedareaconfig}). The hypotenuse of the remaining triangular area is $c_{tan}=\sqrt{1^{2}+\left(\frac{1}{3}\right)^{2}}=\sqrt{T_{h}}\approx\hbar$. M-brane mono surface zeta equilibrium
 	\begin{figure} %M-brane mono surface area contraction
 	\centering
 	\begin{tikzpicture}[scale=7.5]
@@ -319,7 +324,7 @@ M-brane mono surface zeta equilibrium
 	% coordinates
 	\coordinate (O) at (0,0);
 	\coordinate (P) at (-1,0);
-	
+
 	% Extremes radials
 	\coordinate (G) at (-1,1);
 	\coordinate (D) at (0,1);
@@ -329,7 +334,7 @@ M-brane mono surface zeta equilibrium
 	\coordinate (B) at (0,-0.25);
 	\coordinate (H) at (-0.125,-0.125);
 	\coordinate (A) at (-0.125,0); %
-	
+
 	%midpoints radii
 	\coordinate (mOG) at ($(O)!0.5!(G)$);
 	\coordinate (mOD) at ($(O)!0.5!(D)$);
@@ -339,7 +344,7 @@ M-brane mono surface zeta equilibrium
 	\coordinate (mOB) at ($(O)!0.5!(B)$);
 	\coordinate (mOH) at ($(O)!0.5!(H)$);
 	\coordinate (mOA) at ($(O)!0.5!(A)$);
-	
+
 	%Squares
 	\filldraw[rotate=90,gray,opacity=0.03] (O) rectangle (1,1);
 	\filldraw[rotate=45,gray,opacity=0.03] (O) rectangle ({sqrt(0.5)},{sqrt(0.5)});
@@ -348,7 +353,7 @@ M-brane mono surface zeta equilibrium
 	\filldraw[rotate=-90,gray,opacity=0.03] (O) rectangle (0.25,0.25);
 	\filldraw[rotate=-135,gray,opacity=0.03] (O) rectangle ({sqrt(0.03125)},{sqrt(0.03125)});
 	\filldraw[rotate=-180,gray,opacity=0.03] (O) rectangle (0.125,0.125);
-	
+
 	%Exposed area
 	\filldraw[gray,opacity=0.21] (mOG) -- (G) -- (D) -- (mOG) ;
 	\filldraw[gray,opacity=0.21] (mOD) -- (D) -- (F) -- (mOD);
@@ -357,7 +362,7 @@ M-brane mono surface zeta equilibrium
 	\filldraw[gray,opacity=0.21] (mOE) -- (E) -- (B) -- (mOE);
 	\filldraw[gray,opacity=0.21] (mOB) -- (B) -- (H) -- (mOB);
 	\filldraw[gray,opacity=0.21] (mOH) -- (H) -- (A) -- (mOH);
-	
+
 	%draw U border
 	\draw[very thick] (O) -- (-1,0) -- (G) -- (D);
 	\draw[very thick] (O) -- (mOG) -- (D) -- (F);
@@ -366,10 +371,10 @@ M-brane mono surface zeta equilibrium
 	\draw[very thick] (O) -- (mOC) -- (E) -- (B);
 	\draw[very thick] (O) -- (mOE) -- (B) -- (H);
 	\draw[very thick] (O) -- (mOB) -- (H) -- (A);
-	
+
 	%spiral in midpoints
 	%\draw[red, ultra thick, dashed, -stealth] (mOG) -- (mOD) -- (mOF) -- (mOC) -- (mOE) -- (mOB) -- (mOH) -- (mOA); 
-	
+
 	% arc
 	\draw[thin, dotted,-stealth] (G) node[above=0.2,rectangle split] {\fontsize{18}{18}$T_{n=1}$\nodepart{second}$\rightarrow a=\left(\sqrt{2}\right)^{-1}$} arc [start angle=135, end angle=90,radius=sqrt(2)];
 	\draw[thin,dotted ,-stealth] (D) arc [start angle=90, end angle=45,radius=1];
@@ -382,10 +387,10 @@ M-brane mono surface zeta equilibrium
 	\draw[thin, dotted,-stealth] (B) arc [start angle=-90, end angle=-135,radius=0.25];
 	\draw[thin, dotted, dashed,-stealth] (H) arc [start angle=-135, end angle=-180,radius=sqrt(0.03125)];
 	\draw[thin, dotted, dashed,-stealth] (A) arc [start angle=-180, end angle=-225,radius=0.125];
-	
+
 	%node
 	\node[above=0.8,rectangle split] at (D) {\fontsize{18}{18}${T_n=\infty}$\nodepart{second}${\rightarrow a=\frac{1}{2}}$};
-	
+
 	%Labels midpoints
 	\node[above=0.6] at (mOG) {\fontsize{20}{20}$A$};
 	\node[above right=0.5] at (mOD) {\fontsize{18}{18}$B$};
@@ -394,16 +399,16 @@ M-brane mono surface zeta equilibrium
 	\node[below=0.2] at (mOE) {\fontsize{12}{12}$E$};
 	\node[below left=0.05] at (mOB) {\fontsize{10}{10}$F$};
 	\node[left=0.0] at (mOH) {\fontsize{8}{8}$G$};
-	
+
 	% Equilibrium markers 1/3
 	%%%%%%%%%%%%%%%%%
-	
+
 	%\coordinate (eqOD) at ($(O)!{1/3}!(D)$);
 	\coordinate (eqOD) at (0,{tan(atan(1/3))});
 	%\coordinate (eqCF) at ($(C)!{1/3}!(F)$);
 	\coordinate (eqCF) at (0.5,{0.5*tan(atan(1/3))});
 	\draw[name path=equilibline,blue,thick] (O) -- (eqCF);
-	
+
 	%Intersection at ({0.5*cos(atan(1/3))},{0.5*sin(atan(1/3))});
 	\def\isectx{{0.5*cos(atan(1/3))}};
 	\def\isecty{{0.5*sin(atan(1/3))}};
@@ -411,17 +416,16 @@ M-brane mono surface zeta equilibrium
 	\coordinate (isectequi) at (\isectx,\isecty);
 	%indicate xy V:SA intersection
 	\fill [blue](isectequi) circle(0.3pt) node[blue, thick,above=4,rectangle split]{$Equilibrium$\nodepart{second}$a=cos\left(tan^{-1}\left(\frac{1}{3}\right)\right)\approx\frac{1}{\hbar}$\nodepart{third}$b=sin\left(tan^{-1}\left(\frac{1}{3}\right)\right)=\sqrt{\frac{1}{10}}$\nodepart{fourth}$c=\sqrt{a^2+b^2}=1$};
-	
+
 	%perpendicular x-axis
 	\draw[blue,dashed] ({\isectx},0.6) -- ({\isectx},-0.2);
 	%perpendicular y-axis
 	\draw[blue,dashed] (0.12,{\isecty}) -- (0.65,{\isecty});
-	
-	
+
 	% Equilibrium surfaces
 	\filldraw[red,opacity=0.25] (P) -- (eqOD) -- (O) -- (P) node[black, pos=.4, above=0.3,opacity=1]{$Area=\frac{1}{24}\propto\frac{1}{6}$}; 
 	\filldraw[red,opacity=0.25] (O) -- (eqCF) -- (C) -- (O)node[black, pos=.35, above,opacity=1]{$Area\propto\frac{1}{24}$}; 
-	
+
 	%%%%%%%%%%%%%%%%%		
 	\end{scope}
 	\end{tikzpicture}
@@ -429,24 +433,26 @@ M-brane mono surface zeta equilibrium
 	\label{fig:mbrangemonosurfacezetaequilibrium}
 \end{figure}
 
-In figure \ref{fig:mbranemonosurfacedetail9over60} (page \pageref{fig:mbranemonosurfacedetail9over60}) it is really more convenient to use the $360^\circ$ system. The base of each iteration by scale invariance is always proportional to 1, $\overline{AB}\rightarrow a=1$, $\overline{BC}\rightarrow b=\frac{1}{3}$ and $\overline{AC}\rightarrow c=\sqrt{a^{2}+b^{2}}=\sqrt{T_{h}}\approx1.054092553\dots$, which approaches $\sqrt{c_{\text{unity}}}=\sqrt[4]{1\frac{1}{4}}\approx1.057371263\dots$
-By design we know that the total area below the hypotenuse is $Area\thinspace\triangle ABC=\frac{1}{6}$. This we will express in fractions of 60, $Area\thinspace\triangle ABC=\frac{10}{60}$. $Area\thinspace\triangle AED=\frac{9}{60}$ and therefore remains $Area\thinspace\square EBCD=\frac{1}{60}$. 
-The coordinates for point D are $D_{x}=\cos\left(\arctan\left(\frac{1}{3}\right)\right)=\left(\sqrt{T_{h}}\right)^{-1}$ and $D_{y}=\sin\left(\arctan\left(\frac{1}{3}\right)\right)=\left(\sqrt{10}\right)^{-1}$ yielding an area $Area\thinspace\triangle AED=\frac{9}{60}=0.15\rightarrow\frac{360}{24}=15$.
-The sum of areas $\triangle AED+\square EBCD=\triangle ABC=\frac{1}{6}$ is equivalent to $\frac{9}{60}\times T_{h}=\frac{1}{6}$.
-The radii grouping in cycles of $90{^\circ}$(figure \ref{fig:mbrangemonosurfaceradiigroupIII}) has a point of equilibrium at the transfer from $\frac{9}{90}\thinspace to\thinspace\frac{10}{90}\rightarrow\frac{1}{10}\thinspace to\thinspace T_{h}$ as function of decreasing area. This final value $\frac{10}{90}=T_{h}$ is as found in figure \ref{fig:projectionplaneregression} where the value indicates the repetition of the projection plane.
+In figure \ref{fig:mbranemonosurfacedetail9over60} (page \pageref{fig:mbranemonosurfacedetail9over60}) it is really more convenient to use the $360^\circ$ system. The base of each iteration by scale invariance is always proportional to 1, $\overline{AB}\rightarrow a=1$, $\overline{BC}\rightarrow b=\frac{1}{3}$ and $\overline{AC}\rightarrow c=\sqrt{a^{2}+b^{2}}=\sqrt{T_{h}}\approx1.054092553\dots$, which approaches $\sqrt{c_{\text{unity}}}=\sqrt[4]{1\frac{1}{4}}\approx1.057371263\dots$ By design we know that the total area below the hypotenuse is $Area\thinspace\triangle ABC=\frac{1}{6}$.
+
+This we will express in fractions of 60, $Area\thinspace\triangle ABC=\frac{10}{60}$. $Area\thinspace\triangle AED=\frac{9}{60}$ and therefore remains $Area\thinspace\square EBCD=\frac{1}{60}$. The coordinates for point D are $D_{x}=\cos\left(\arctan\left(\frac{1}{3}\right)\right)=\left(\sqrt{T_{h}}\right)^{-1}$ and $D_{y}=\sin\left(\arctan\left(\frac{1}{3}\right)\right)=\left(\sqrt{10}\right)^{-1}$ yielding an area $Area\thinspace\triangle AED=\frac{9}{60}=0.15\rightarrow\frac{360}{24}=15$.
+
+The sum of areas $\triangle AED+\square EBCD=\triangle ABC=\frac{1}{6}$ is equivalent to $\frac{9}{60}\times T_{h}=\frac{1}{6}$. The radii grouping in cycles of $90{^\circ}$(figure \ref{fig:mbrangemonosurfaceradiigroupIII}) has a point of equilibrium at the transfer from $\frac{9}{90}\thinspace to\thinspace\frac{10}{90}\rightarrow\frac{1}{10}\thinspace to\thinspace T_{h}$ as function of decreasing area.
+
+This final value $\frac{10}{90}=T_{h}$ is as found in figure \ref{fig:projectionplaneregression} where the value indicates the repetition of the projection plane.
 	\begin{figure} %M-brane mono surface - detail 9 over 60
 	\centering
 	\begin{tikzpicture}[scale=25]
 	\begin{scope}
 	%\clip (-0.2,-0.15) rectangle (1.1,0.7);
 	%\clip (-0.8,-0.30) rectangle (1,1);
-	
+
 	%Intersection at ({0.5*cos(atan(1/3))},{0.5*sin(atan(1/3))});
 	\def\fs{18};%fontsize
 	\def\isectx{{0.5*cos(atan(1/3))}};
 	\def\isecty{{0.5*sin(atan(1/3))}};
 	\def\istan{{0.5*tan(atan(1/3)}};
-	
+
 	% coordinates
 	\coordinate (A) at (0,0);
 	\coordinate (B) at (0.5,0);
@@ -460,7 +466,7 @@ The radii grouping in cycles of $90{^\circ}$(figure \ref{fig:mbrangemonosurfacer
 	\coordinate (C1) at ($(C) + (-0.05,0.15)$);%1:3
 	\coordinate (D1) at ($(D) + (-0.025,0.075)$);%1:3
 	\coordinate (E1) at ($(E) + (0,-0.1)$);%1:3
-	
+
 	%helplines
 	%Dotted sidelines
 	\draw[orange, thick, dotted] (A) -- (A2);  
@@ -468,7 +474,7 @@ The radii grouping in cycles of $90{^\circ}$(figure \ref{fig:mbrangemonosurfacer
 	\draw[blue,thick, dotted] (C) -- (C1);
 	\draw[blue,thick, dotted] (A) -- (A3);
 	\draw[blue,thick, dotted] (E) -- (E1);
-	
+
 	%indicate xy V:SA intersection
 	\node[thick,below right=0.3, align=left] at (F) {\fontsize{12}{12}\begin{tabular}{l}$Equilibrium$\\
 		$\overline{SA:V\rightarrow1:\frac{1}{9}}$		\\
@@ -480,23 +486,23 @@ The radii grouping in cycles of $90{^\circ}$(figure \ref{fig:mbrangemonosurfacer
 		\end{tabular}};
 	%angle theta text
 	\node[below right] at (A) {$\angle\theta=tan^{-1}\left(\frac{1}{3}\right)\approx18.4349488^{\circ}\rightarrow cos\left(tan^{-1}\left(\frac{1}{3}\right)\right)\approx\frac{1}{\hbar}$};
-	
+
 	%Area text
 	\node[above left=1.0] (etxt) at (E) {\fontsize{14}{14}$\triangle AED=\frac{9}{60}=\frac{3.6}{24}=0.15$};
 	%\node[above left=.0351] (btxt) at (B) {\fontsize{16}{16}$\frac{1}{60}$};
-	
+
 	\node [pin=60:{$\square BCDE$}] at (0.487,0.063) {\fontsize{16}{16}$\frac{1}{60}$};
-	
+
 	\tkzMarkAngle[fill= blue,size=0.1cm,opacity=.25](B,A,C)
 	\tkzLabelAngle[pos = 0.08](B,A,C){\fontsize{14}{14}$\theta$}
-	
+
 	%length AD
 	\draw[red,thick, dashed] (A1) -- (D1) node[black, pos=.5, above,sloped]{\fontsize{12}{12}$a=1$};
 	%length AC
 	\draw[blue,thick, dashed] (A2) -- (C1)node[black, pos=.5,above,sloped]{\fontsize{12}{12}$\sqrt{1^2+\left(\frac{1}{3}\right)^2}=\sqrt{\frac{10}{9}}\propto\hbar$};		
 	%length AE
 	\draw[blue,thick, dashed] (A3) -- (E1)node[black, pos=.5,above,sloped]{\fontsize{12}{12}$\left(\sqrt{1^2+\left(\frac{1}{3}\right)^2}\right)^{-1}=\left(\sqrt{\frac{10}{9}}\right)^{-1}\propto\hbar^{\,-1}$};		
-	
+
 	%dots
 	\fill [](A) circle(0.1pt);
 	\fill [](B) circle(0.1pt);
@@ -523,26 +529,27 @@ The radii grouping in cycles of $90{^\circ}$(figure \ref{fig:mbrangemonosurfacer
 	%\draw[blue,dashed] ({\isectx},0.3) -- ({\isectx},-0.05);
 	%perpendicular y-axis
 	%\draw[blue,dashed] (0.30,{\isecty}) -- (0.55,{\isecty});
-	
+
 	%Squares
 	\filldraw[rotate=0,lightgray,rectangle,opacity=0.2] (A) rectangle (0.5,0.5);
-	
+
 	% border
 	draw[black,very thick] (A) rectangle (0.5,0.5); 
-	
+
 	% arc
 	\draw[name path=contractArc, very thick,blue,dotted] (F) arc [start angle=90, end angle=0,radius=0.5];
-	
+
 	%%%%%%%%%%%%%%%%%		
 	\end{scope}
 	\end{tikzpicture}
 	\caption{Sexagesimal decomposition of the $\frac{1}{6}$ triangle $\triangle ABC$: the radial arc partitions $\triangle ABC = \frac{10}{60}$ into inner triangle $\triangle AED = \frac{9}{60} = 0.15$ ($15^\circ$) and outer wedge $\square BCDE = \frac{1}{60}$.}
 	\label{fig:mbranemonosurfacedetail9over60}
 \end{figure}
-%%%%%%%%%%%%%
-The proportionality is convenient. In here we find $\left(60^\circ\,is\, to\,360^\circ\,as\,\left(\frac{1}{6}\right)^\circ\,is\,to\,1^\circ\right)$ and therefore $\left(0.15\, is\, to\,0.9\,as\,15^\circ\,is\,to\,90^\circ\right)$. For $1\,\pi\,\frac{360^\circ}{2\pi}\approx57.29577951\dots^\circ$ we can apply $1\,\pi\, rad=\frac{360^\circ}{2.5^{2}}\times\left(\looparrowright\right)^{-1}=57.6\times\left(\looparrowright\right)^{-1}\approx57.29577951\dots^\circ$
-The scale invariance obscures a beautiful aspect of $a=\overline{AB}$. In table \ref{tab:45proportionsphericalvscartesianprojection} we find at $n=2\rightarrow Spherical\,calculated=0.32\rightarrow0.32=\frac{1}{\pi\left(\looparrowright\right)^{-1}}$, this $0.32=\frac{1}{3.125}$ is the limit for $\frac{lb}{ub}$ from the primorial oscillation (table \ref{tab:primorialroot2approach}).
-The cycle starts off with $A=1$ and two iterations further we end up with $A=\left(\frac{1}{3.125}\right)^{2}$. Therefore the initial area must have been $A=\left(\left(0.32\right)^{2}\right)^{-1}=\left(0.1024\right)^{-1}=9.765625=\pi^{2}\times\left(\looparrowright\right)^{-2}$. 
+%%%%%%%%%%%%% The proportionality is convenient. In here we find $\left(60^\circ\,is\, to\,360^\circ\,as\,\left(\frac{1}{6}\right)^\circ\,is\,to\,1^\circ\right)$ and therefore $\left(0.15\, is\, to\,0.9\,as\,15^\circ\,is\,to\,90^\circ\right)$. For $1\,\pi\,\frac{360^\circ}{2\pi}\approx57.29577951\dots^\circ$ we can apply $1\,\pi\, rad=\frac{360^\circ}{2.5^{2}}\times\left(\looparrowright\right)^{-1}=57.6\times\left(\looparrowright\right)^{-1}\approx57.29577951\dots^\circ$ The scale invariance obscures a beautiful aspect of $a=\overline{AB}$.
+
+In table \ref{tab:45proportionsphericalvscartesianprojection} we find at $n=2\rightarrow Spherical\,calculated=0.32\rightarrow0.32=\frac{1}{\pi\left(\looparrowright\right)^{-1}}$, this $0.32=\frac{1}{3.125}$ is the limit for $\frac{lb}{ub}$ from the primorial oscillation (table \ref{tab:primorialroot2approach}). The cycle starts off with $A=1$ and two iterations further we end up with $A=\left(\frac{1}{3.125}\right)^{2}$.
+
+Therefore the initial area must have been $A=\left(\left(0.32\right)^{2}\right)^{-1}=\left(0.1024\right)^{-1}=9.765625=\pi^{2}\times\left(\looparrowright\right)^{-2}$.
 \begin{table}
 	\centering
 	\caption{4/5 proportion Spherical vs Cartesian projection (exc. $\looparrowright$)}
@@ -572,11 +579,12 @@ The cycle starts off with $A=1$ and two iterations further we end up with $A=\le
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \end{table}
 \section{Slotting mechanism}
-The scale invariance of geometric proportions such as $\sqrt{2}$ and $\pi$ means that without frame of reference the size of the object they are derived from is unknowable. 
-To complicate matters further, knowing and following algorithms demand agency. There is no such thing as “agency” in an emergent system rooting in first principle. 
-What mechanism would be capable of forcing a mathematical abstraction onto physical systems. How can any physical process take note of any mathematical abstract notion of oscillation and behave accordingly? Well, it cannot; it only appears to stabilize at each step while in reality, as we will show, the collapse is an ongoing process and quantized in discrete pulses. The mathematical structure is emerging from first principles from within the physical structure, it can be derived from observation. 
-The fractal argument for zeta just tells us that there exists one specific point at which: $A_{\square}\, is\,to\,\zeta\left(2\right)\,as\,\zeta\left(2\right)\, is\,to\,\frac{1}{9}A_{\triangle}$, at which point an equilibrium exists between the (intra dimensional) interface, surface area is volume and vice versa. 
-At no point this fact tells us how this can be the cause for any natural process to ‘react to or branch off’, no matter if Planck’s constant appears in such a geometric construction. 
-The real question that comes up is, why does observation of nature lead to answers indicative of constant recurrence of what mathematically seems to express one extremely rare instance in some continuous flow. 
-$\zeta\left(2\right)=\frac{\pi^{2}}{6}$ has a very specific role to play in the envisioned structure. The fractal siblings projection plane $A_{\square}=\frac{\pi^{2}}{6}$ and the triangular plane $A_{\triangle}=\frac{\pi^{2}}{4}$ represent a continuously collapsing structure, it is $\zeta\left(2\right)=\frac{\pi^{2}}{6}$ that represents the configuration that is at the cusp of each discrete moment in time. 
-Next a proposal for a structure that has exactly the properties sought for will be detailed, one with an integrated slotting mechanism: the Quadrature Geometric Framework. 
+The scale invariance of geometric proportions such as $\sqrt{2}$ and $\pi$ means that without frame of reference the size of the object they are derived from is unknowable. To complicate matters further, knowing and following algorithms demand agency. There is no such thing as “agency” in an emergent system rooting in first principle. What mechanism would be capable of forcing a mathematical abstraction onto physical systems.
+
+How can any physical process take note of any mathematical abstract notion of oscillation and behave accordingly? Well, it cannot; it only appears to stabilize at each step while in reality, as we will show, the collapse is an ongoing process and quantized in discrete pulses. The mathematical structure is emerging from first principles from within the physical structure, it can be derived from observation.
+
+The fractal argument for zeta just tells us that there exists one specific point at which: $A_{\square}\, is\,to\,\zeta\left(2\right)\,as\,\zeta\left(2\right)\, is\,to\,\frac{1}{9}A_{\triangle}$, at which point an equilibrium exists between the (intra dimensional) interface, surface area is volume and vice versa. At no point this fact tells us how this can be the cause for any natural process to ‘react to or branch off’, no matter if Planck’s constant appears in such a geometric construction.
+
+The real question that comes up is, why does observation of nature lead to answers indicative of constant recurrence of what mathematically seems to express one extremely rare instance in some continuous flow. $\zeta\left(2\right)=\frac{\pi^{2}}{6}$ has a very specific role to play in the envisioned structure. The fractal siblings projection plane $A_{\square}=\frac{\pi^{2}}{6}$ and the triangular plane $A_{\triangle}=\frac{\pi^{2}}{4}$ represent a continuously collapsing structure, it is $\zeta\left(2\right)=\frac{\pi^{2}}{6}$ that represents the configuration that is at the cusp of each discrete moment in time.
+
+Next a proposal for a structure that has exactly the properties sought for will be detailed, one with an integrated slotting mechanism: the Quadrature Geometric Framework.
