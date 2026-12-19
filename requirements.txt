@@ -26,7 +26,7 @@ pywin32==311
 pyzmq==27.1.0
 six==1.17.0
 stack-data==0.6.3
-tornado==6.4.2
+tornado==6.6.1
 traitlets==5.14.3
 typing_extensions==4.13.2
 tzdata==2026.6
