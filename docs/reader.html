@@ -35,6 +35,27 @@
     .reflection { margin-top: 1rem; padding-top: 0.8rem; border-top: 1px dashed #cbd5e1; font-style: italic; color: #334155; font-size: 0.92rem; }
     .ref-badge { font-family: system-ui, sans-serif; font-weight: 600; color: #1d4ed8; background: #eff6ff; padding: 0 0.35rem; border-radius: 4px; }
     .fn-note { font-family: system-ui, sans-serif; font-size: 0.82rem; color: #475569; background: #f1f5f9; padding: 0.1rem 0.4rem; border-radius: 4px; }
+    .sec-header { padding: 0.45rem 0.7rem; border-radius: 5px; cursor: pointer; margin-top: 1.4rem; border-left: 3px solid transparent; transition: background 0.15s; }
+    .sec-header:hover { background: #f1f5f9; border-left-color: #0f766e; }
+    .sec-header.selected { background: #f0fdfa; border-left-color: #0f766e; }
+    .thread-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.75rem; margin-bottom: 0.9rem; }
+    .thread-title { font-family: system-ui, sans-serif; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #0f766e; margin-bottom: 0.4rem; }
+    .red-thread-card { background: #fffbeb; border-left: 3px solid #d97706; padding: 0.65rem 0.85rem; border-radius: 4px; font-size: 0.88rem; color: #78350f; margin-bottom: 0.8rem; font-family: system-ui, sans-serif; line-height: 1.5; }
+    .ch-header { padding: 0.5rem 0.7rem; border-radius: 6px; cursor: pointer; border-left: 4px solid transparent; transition: background 0.15s; margin-top: 0; }
+    .ch-header:hover { background: #f1f5f9; border-left-color: #1d4ed8; }
+    .ch-header.selected { background: #eff6ff; border-left-color: #1d4ed8; }
+    .side-tabs { display: flex; gap: 0.4rem; margin-bottom: 0.9rem; border-bottom: 1px solid #cbd5e1; padding-bottom: 0.5rem; }
+    .side-tab { font-family: system-ui, sans-serif; font-size: 0.8rem; font-weight: 600; padding: 0.35rem 0.75rem; border-radius: 5px; border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer; color: #334155; }
+    .side-tab.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+    .track-btn { font-family: system-ui, sans-serif; font-size: 0.8rem; font-weight: 600; background: #2563eb; color: #fff; border: none; padding: 0.35rem 0.75rem; border-radius: 5px; cursor: pointer; }
+    .track-btn:hover { background: #1d4ed8; }
+    .pin-btn { font-family: system-ui, sans-serif; font-size: 0.78rem; font-weight: 600; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; padding: 0.25rem 0.6rem; border-radius: 5px; cursor: pointer; }
+    .pin-btn:hover { background: #fde68a; }
+    .track-step { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.65rem; margin-bottom: 0.6rem; font-family: system-ui, sans-serif; }
+    .track-step textarea, .track-area { width: 100%; font-family: system-ui, sans-serif; font-size: 0.84rem; border: 1px solid #cbd5e1; border-radius: 4px; padding: 0.4rem; margin-top: 0.35rem; resize: vertical; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55); align-items: center; justify-content: center; z-index: 50; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: #fff; padding: 1.5rem; border-radius: 8px; width: 92%; max-width: 460px; font-family: system-ui, sans-serif; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
   </style>
   <script>
     window.MathJax = {
@@ -51,11 +72,13 @@
     };
   </script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <link rel="icon" href="data:," />
 </head>
 <body>
   <nav>
     <strong id="nav-title">RipPeer Dynamic Reader</strong>
     <div>
+      <button class="track-btn" id="open-track-modal">+ Add Research Track</button>
       <a href="reader.html?work=V1-SOW">Volume I</a>
       <a href="reader.html?work=V2-VON">Volume II</a>
       <a href="index.html">&larr; Portal</a>
@@ -64,6 +87,12 @@
 
   <div class="workspace">
     <aside class="chapter-nav">
+      <div style="padding: 0 0.4rem 0.75rem; margin-bottom: 0.75rem; border-bottom: 1px solid #cbd5e1;">
+        <label style="display:flex; align-items:flex-start; gap:0.45rem; font-size:0.8rem; font-weight:600; color:#0f766e; cursor:pointer; line-height:1.35;">
+          <input type="checkbox" id="filter-annotated-cb" style="margin-top:0.15rem; cursor:pointer;" />
+          <span id="filter-label-text">Only Rode Draad &amp; Explained</span>
+        </label>
+      </div>
       <h4>Chapters</h4>
       <div id="chapter-list">Loading...</div>
     </aside>
@@ -79,6 +108,21 @@
     </aside>
   </div>
 
+  <div class="modal-backdrop" id="track-modal">
+    <div class="modal-card">
+      <h3 style="margin-top:0;">New Personal Research Track</h3>
+      <p style="font-size:0.86rem; color:#475569;">Formulate your research question. Visited <code>partID</code>s and findings are auto-saved locally and can be exported to JSON anytime.</p>
+      <label style="font-size:0.82rem; font-weight:600;">Track Title</label>
+      <input id="new-track-title" type="text" placeholder="e.g. Spiral scaling from zeta(2) to 10^40" style="width:100%; padding:0.45rem; margin:0.25rem 0 0.75rem; border:1px solid #cbd5e1; border-radius:4px;" />
+      <label style="font-size:0.82rem; font-weight:600;">Research Question</label>
+      <textarea id="new-track-question" rows="3" placeholder="What specific pattern or derivation are you investigating?" style="width:100%; padding:0.45rem; margin:0.25rem 0 1rem; border:1px solid #cbd5e1; border-radius:4px;"></textarea>
+      <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+        <button id="cancel-track-btn" class="side-tab">Cancel</button>
+        <button id="create-track-btn" class="track-btn">Start Research Track</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const params = new URLSearchParams(window.location.search);
     const workID = params.get("work") || "V2-VON";
@@ -86,28 +130,99 @@
     let annotationsData = {};
     let currentChapter = null;
     let explainOpen = false;
+    let onlyAnnotated = false;
     let returnContext = null;
+
+    let sideMode = "context";
+    let activePid = null;
+    const storageKey = `rippeer_tracks_${workID}`;
+    function genTrackID() {
+      const hex = Math.floor(Math.random() * 0xffff).toString(16).toUpperCase().padStart(4, "0");
+      return `TRK-${workID.split("-")[0]}-${hex}`;
+    }
+
+    let researchTracks = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    let migrated = false;
+    researchTracks.forEach(t => {
+      if (!t.trackID) {
+        t.trackID = genTrackID();
+        migrated = true;
+      }
+    });
+    if (migrated) localStorage.setItem(storageKey, JSON.stringify(researchTracks));
+    let activeTrackIdx = researchTracks.length > 0 ? 0 : -1;
+
+    function saveTracks() {
+      localStorage.setItem(storageKey, JSON.stringify(researchTracks));
+    }
+
+    function pinPartToTrack(pid) {
+      if (activeTrackIdx < 0 || !researchTracks[activeTrackIdx]) {
+        document.getElementById("track-modal").classList.add("open");
+        return;
+      }
+      const tr = researchTracks[activeTrackIdx];
+      if (!tr.steps.some(s => s.pid === pid)) {
+        const item = manifestData.parts[pid];
+        tr.steps.push({
+          pid: pid,
+          chapter: item ? item.chapter : (pid.split("-")[1] || ""),
+          note: ""
+        });
+        saveTracks();
+      }
+      sideMode = "track";
+      renderSidebar();
+    }
+
+    function exportActiveTrack() {
+      if (activeTrackIdx < 0) return;
+      const tr = researchTracks[activeTrackIdx];
+      const blob = new Blob([JSON.stringify(tr, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `rippeer_track_${tr.trackID}.json`;
+      a.click();
+    }
 
     async function init() {
       try {
         const [mRes, aRes] = await Promise.all([
           fetch(`works/${workID}/foundation/manifest.json?v=${Date.now()}`),
-          fetch(`works/${workID}/reviews/annotations.json`)
+          fetch(`works/${workID}/reviews/annotations.json?v=${Date.now()}`)
         ]);
         manifestData = await mRes.json();
         const aJson = await aRes.json();
         annotationsData = aJson.annotations || {};
 
         document.getElementById("nav-title").textContent = `RipPeer Reader — ${manifestData.title}`;
+        const totalAnn = Object.keys(annotationsData).length;
+        const lblEl = document.getElementById("filter-label-text");
+        if (lblEl) lblEl.textContent = `Only Rode Draad & Explained (${totalAnn})`;
+
+        const filterCb = document.getElementById("filter-annotated-cb");
+        if (filterCb) {
+          filterCb.onchange = (e) => {
+            onlyAnnotated = e.target.checked;
+            renderChapterNav();
+            const zichtbareKnop = document.querySelector(".ch-btn");
+            if (zichtbareKnop) {
+              const doelCode = document.querySelector(`.ch-btn[data-code="${currentChapter}"]`)
+                ? currentChapter
+                : zichtbareKnop.dataset.code;
+              selectChapter(doelCode);
+            }
+          };
+        }
+
         renderChapterNav();
         if (manifestData.chapters && manifestData.chapters.length > 0) {
           selectChapter(manifestData.chapters[0].code);
         }
       } catch (err) {
         document.getElementById("text-pane").innerHTML = `
-          <h3>Local Preview Note</h3>
-          <p>Could not load <code>works/${workID}/foundation/manifest.json</code> directly via <code>file://</code>.</p>
-          <p>Run <code>python -m http.server 8000</code> inside the <code>docs/</code> folder and open <strong>http://localhost:8000/reader.html?work=${workID}</strong>.</p>
+          <h3>Load Error</h3>
+          <p>Could not load <code>works/${workID}/foundation/manifest.json</code>: ${err.message}</p>
         `;
       }
     }
@@ -115,7 +230,16 @@
     function renderChapterNav() {
       const list = document.getElementById("chapter-list");
       list.innerHTML = "";
+      const prefix = workID.split("-")[0];
       manifestData.chapters.forEach(ch => {
+        if (onlyAnnotated) {
+          const chPid = `${prefix}-${ch.code}`;
+          const hasCh = Boolean(annotationsData[chPid]);
+          const hasPart = Object.entries(manifestData.parts).some(
+            ([pid, p]) => p.chapter === ch.code && Boolean(annotationsData[pid])
+          );
+          if (!hasCh && !hasPart) return;
+        }
         const btn = document.createElement("button");
         btn.className = "ch-btn";
         btn.dataset.code = ch.code;
@@ -130,18 +254,24 @@
       document.querySelectorAll(".ch-btn").forEach(b => b.classList.toggle("active", b.dataset.code === code));
       const pane = document.getElementById("text-pane");
       const chInfo = manifestData.chapters.find(c => c.code === code);
-      pane.innerHTML = `<h2>${chInfo ? chInfo.title : code}</h2>`;
+      const chPid = `${workID.split("-")[0]}-${code}`;
+      const hasChAnn = Boolean(annotationsData[chPid]);
+
+      pane.innerHTML = `<h2 class="ch-header" data-pid="${chPid}">${chInfo ? chInfo.title : code}${hasChAnn ? '<span class="ann-pill">Chapter Rode Draad</span>' : ''}</h2>`;
+      pane.querySelector(".ch-header").onclick = () => { returnContext = null; selectPart(chPid, false); };
 
       const entries = Object.entries(manifestData.parts).filter(([_, p]) => p.chapter === code);
-      if (entries.length === 0) {
-        pane.innerHTML += `<p>No granular parts parsed yet for this chapter.</p>`;
-        return;
-      }
-
       entries.forEach(([pid, p]) => {
+        hasAnn = Boolean(annotationsData[pid]);
+        if (onlyAnnotated && !hasAnn) return;
+
         if (p.type === "section") {
           const h3 = document.createElement("h3");
-          h3.textContent = p.title;
+          h3.className = "sec-header";
+          h3.dataset.pid = pid;
+          hasAnn = Boolean(annotationsData[pid]);
+          h3.innerHTML = `${p.title}${hasAnn ? '<span class="ann-pill">Rode Draad &amp; Explain</span>' : ''}`;
+          h3.onclick = () => { returnContext = null; selectPart(pid, false); };
           pane.appendChild(h3);
           return;
         }
@@ -155,22 +285,23 @@
         if (p.type === "figure") body = `<strong>Figure ${p.number || ''}</strong>: ${p.caption}`;
         if (p.type === "table") body = `<strong>Table ${p.number || ''}</strong>: ${p.caption}`;
 
-        const hasAnn = Boolean(annotationsData[pid]);
+        hasAnn = Boolean(annotationsData[pid]);
         div.innerHTML = `<span class="part-tag">${pid}${hasAnn ? '<span class="ann-pill">Explain available</span>' : ''}</span>${body}`;
         div.onclick = () => { returnContext = null; selectPart(pid, false); };
         pane.appendChild(div);
       });
 
       if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([pane]);
-      pane.querySelectorAll('.ref-badge[data-label]').forEach(b => {
+
+      pane.querySelectorAll(".ref-badge[data-label]").forEach(b => {
         const lbl = b.dataset.label;
         const match = Object.entries(manifestData.parts).find(([_, item]) => item.latex_label === lbl);
         if (match) {
-          const [targetPid, targetItem] = match;
-          b.style.cursor = 'pointer';
+          const [targetPid] = match;
+          b.style.cursor = "pointer";
           b.onclick = (e) => {
             e.stopPropagation();
-            const parentBlock = b.closest('.part-block');
+            const parentBlock = b.closest(".part-block");
             returnContext = {
               chapter: currentChapter,
               pid: parentBlock ? parentBlock.dataset.pid : null,
@@ -180,31 +311,119 @@
           };
         }
       });
-      pane.querySelectorAll('.ref-badge[data-label]').forEach(b => {
-        const lbl = b.dataset.label;
-        const match = Object.entries(manifestData.parts).find(([_, item]) => item.latex_label === lbl);
-        if (match) {
-          const [targetPid, targetItem] = match;
-          b.style.cursor = 'pointer';
-          b.onclick = (e) => {
-            e.stopPropagation();
-            const parentBlock = b.closest('.part-block');
-            returnContext = {
-              chapter: currentChapter,
-              pid: parentBlock ? parentBlock.dataset.pid : null,
-              scrollTop: pane.scrollTop
-            };
-            selectPart(targetPid, true);
-          };
-        }
-      });
+
       const firstPart = entries.find(([_, p]) => p.type !== "section");
-      if (firstPart) selectPart(firstPart[0]);
+      selectPart(firstPart ? firstPart[0] : chPid, false);
+    }
+
+    function renderMindmapSVG(route, activePid) {
+      if (!route || route.length === 0) return "";
+      const stepW = 135;
+      const totalW = route.length * stepW + 10;
+      let nodesSvg = "";
+      route.forEach((node, idx) => {
+        const x = 10 + idx * stepW;
+        const isAct = node.pid === activePid;
+        const fill = isAct ? "#0f766e" : "#ffffff";
+        const stroke = isAct ? "#115e59" : "#2563eb";
+        const txtCol = isAct ? "#ffffff" : "#1e293b";
+        if (idx < route.length - 1) {
+          nodesSvg += `<line x1="${x + 115}" y1="28" x2="${x + stepW}" y2="28" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />`;
+        }
+        nodesSvg += `
+          <g class="mm-node" data-target="${node.pid}" style="cursor:pointer;">
+            <rect x="${x}" y="8" width="115" height="40" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="1.8" />
+            <text x="${x + 57}" y="31" font-family="system-ui,sans-serif" font-size="10" font-weight="600" fill="${txtCol}" text-anchor="middle">${node.label}</text>
+          </g>`;
+      });
+      return `
+        <div class="thread-box">
+          <div class="thread-title">Rode Draad Mindmap (Klik op een stap)</div>
+          <svg viewBox="0 0 ${totalW} 56" style="width:100%; height:auto; background:transparent; border:none; margin:0;">
+            <defs>
+              <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" fill="#64748b" />
+              </marker>
+            </defs>
+            ${nodesSvg}
+          </svg>
+        </div>`;
     }
 
     function selectPart(pid, fromBadge = false) {
-      document.querySelectorAll(".part-block").forEach(el => el.classList.toggle("selected", el.dataset.pid === pid));
-      const p = manifestData.parts[pid];
+      activePid = pid;
+      window._lastFromBadge = fromBadge;
+      renderSidebar();
+    }
+
+    function renderSidebar() {
+      const pid = activePid;
+      const fromBadge = Boolean(window._lastFromBadge);
+      if (!pid) return;
+      document.querySelectorAll(".part-block, .sec-header, .ch-header").forEach(el => el.classList.toggle("selected", el.dataset.pid === pid));
+      const box = document.getElementById("context-box");
+      const tabsHtml = `
+        <div class="side-tabs">
+          <button class="side-tab ${sideMode === "context" ? "active" : ""}" id="tab-context">Context &amp; Explain</button>
+          <button class="side-tab ${sideMode === "track" ? "active" : ""}" id="tab-track">My Research Track (${researchTracks.length})</button>
+        </div>`;
+
+      if (sideMode === "track") {
+        if (activeTrackIdx < 0 || !researchTracks[activeTrackIdx]) {
+          box.innerHTML = tabsHtml + `<p style="font-family:system-ui,sans-serif;font-size:0.9rem;">No active research track yet. Click <strong>+ Add Research Track</strong> in the top bar or import an existing <code>.json</code> track.</p>
+          <input type="file" id="import-track-file" accept=".json" style="font-size:0.82rem;" />`;
+          hookTabEvents();
+          return;
+        }
+        const tr = researchTracks[activeTrackIdx];
+        const stepsHtml = tr.steps.map((st, i) => `
+          <div class="track-step">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <button class="part-pill jump-track-step" data-pid="${st.pid}" data-ch="${st.chapter}" title="Navigate to this part">${i + 1}. ${st.pid} &rarr;</button>
+              <button class="del-track-step" data-idx="${i}" style="background:none;border:none;color:#dc2626;cursor:pointer;font-size:0.8rem;">Remove</button>
+            </div>
+            <textarea class="step-note-input" data-idx="${i}" rows="2" placeholder="Findings for ${st.pid}...">${st.note || ""}</textarea>
+          </div>`).join("");
+
+        box.innerHTML = tabsHtml + `
+          <div style="font-family:system-ui,sans-serif;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; margin-bottom:0.45rem;">
+              <select id="track-selector" style="font-size:0.84rem; padding:0.25rem; flex:1;">
+                ${researchTracks.map((t, idx) => `<option value="${idx}" ${idx === activeTrackIdx ? "selected" : ""}>[${t.trackID}] ${t.title}</option>`).join("")}
+              </select>
+              <button class="track-btn" id="export-track-btn" style="background:#0f766e;">Export .json</button>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <button class="part-pill" id="copy-track-id" title="Copy trackID">${tr.trackID} (Copy)</button>
+              <button id="delete-track-btn" style="background:none; border:none; color:#dc2626; font-size:0.78rem; cursor:pointer; text-decoration:underline;">Delete track</button>
+            </div>
+            <div style="background:#eff6ff; padding:0.6rem; border-radius:5px; font-size:0.85rem; margin-bottom:0.7rem;">
+              <strong>Question:</strong> ${tr.question}
+            </div>
+            <div style="margin-bottom:0.7rem;">
+              <button class="pin-btn" id="pin-current-btn">+ Pin current (${pid})</button>
+              <label style="font-size:0.78rem; margin-left:0.5rem; cursor:pointer; color:#1d4ed8; text-decoration:underline;">
+                Import .json <input type="file" id="import-track-file" accept=".json" style="display:none;" />
+              </label>
+            </div>
+            <div>${stepsHtml || '<p style="font-size:0.84rem;color:#64748b;">No parts pinned yet. Click <strong>+ Pin current</strong> while reading.</p>'}</div>
+            <label style="font-size:0.8rem; font-weight:600; display:block; margin-top:0.7rem;">Overall Track Findings / Synthesis (LaTeX supported)</label>
+            <textarea id="track-summary-input" class="track-area" rows="3" placeholder="Summarize your findings before sharing centrally...">${tr.summary || ""}</textarea>
+            <div id="track-summary-preview" style="margin-top:0.45rem; padding:0.5rem; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:4px; font-size:0.85rem;">${tr.summary || ""}</div>
+          </div>`;
+        hookTabEvents();
+        return;
+      }
+
+      const chCode = pid.split("-")[1];
+      const chObj = manifestData.chapters.find(c => c.code === chCode);
+      const p = manifestData.parts[pid] || {
+        type: "chapter",
+        chapter: chCode,
+        title: chObj ? chObj.title : pid,
+        source_file: chObj ? chObj.file : ""
+      };
+
       const ann = annotationsData[pid] || {
         intuitive: "Not yet annotated. Rip-palls and working groups can submit a plain-language summary for this part.",
         formal: p.latex_label ? `LaTeX anchor: \label{${p.latex_label}} in ${p.source_file}` : `Source: ${p.source_file}`,
@@ -212,19 +431,22 @@
         reflection: ""
       };
 
-      const box = document.getElementById("context-box");
-      box.innerHTML = `
+      box.innerHTML = tabsHtml + `
         <div class="top-bar">
           <button class="part-pill" id="copy-btn">partID: ${pid} (Copy)</button>
+          <button class="pin-btn" id="pin-context-btn">+ Pin to Track</button>
           <button class="explain-btn" id="explain-toggle">${explainOpen ? "Hide Explain" : "Explain in Plain Language"}</button>
         </div>
         <h3>${p.type.toUpperCase()} &bull; ${pid}</h3>
         <p style="font-size:0.9rem; color:#475569;">Source: <code>${p.source_file}</code> (${p.chapter})${p.latex_label ? ` &bull; Label: <code>${p.latex_label}</code>` : ""}</p>
         <div style="margin-bottom:0.7rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
-          ${fromBadge ? `<button id="jump-source-btn" style="font-family:system-ui,sans-serif;font-size:0.8rem;padding:0.3rem 0.65rem;border:1px solid #cbd5e1;border-radius:5px;background:#f8fafc;cursor:pointer;">Jump to ${p.chapter} in text &rarr;</button>` : ''}
-          ${returnContext && returnContext.pid ? `<button id="return-spot-btn" style="font-family:system-ui,sans-serif;font-size:0.8rem;padding:0.3rem 0.65rem;border:1px solid #93c5fd;border-radius:5px;background:#eff6ff;color:#1d4ed8;font-weight:600;cursor:pointer;">&larr; Return to ${returnContext.pid}</button>` : ''}
+          ${fromBadge ? `<button id="jump-source-btn" style="font-family:system-ui,sans-serif;font-size:0.8rem;padding:0.3rem 0.65rem;border:1px solid #cbd5e1;border-radius:5px;background:#f8fafc;cursor:pointer;">Jump to ${p.chapter} in text &rarr;</button>` : ""}
+          ${returnContext && returnContext.pid ? `<button id="return-spot-btn" style="font-family:system-ui,sans-serif;font-size:0.8rem;padding:0.3rem 0.65rem;border:1px solid #93c5fd;border-radius:5px;background:#eff6ff;color:#1d4ed8;font-weight:600;cursor:pointer;">&larr; Return to ${returnContext.pid}</button>` : ""}
         </div>
-        <p>${p.type === 'equation' ? `$$${p.latex}$$` : (p.caption || p.text || '')}</p>${p.rendered_img ? `<img src="${p.rendered_img}" alt="${pid}" style="width:100%; border:1px solid #cbd5e1; border-radius:6px; margin-top:0.6rem; background:#fff;" />` : ''}
+        <p>${p.type === "equation" ? `$$${p.latex}$$` : (p.caption || p.text || p.title || "")}</p>
+        ${p.rendered_img ? `<img src="${p.rendered_img}" alt="${pid}" style="width:100%; border:1px solid #cbd5e1; border-radius:6px; margin-top:0.6rem; background:#fff;" />` : ""}
+        ${ann.red_thread ? `<div class="red-thread-card"><strong>Rode Draad:</strong> ${ann.red_thread}</div>` : ""}
+        ${ann.thread_route ? renderMindmapSVG(ann.thread_route, pid) : ""}
         <div class="explain-box ${explainOpen ? "open" : ""}" id="explain-panel">
           <div class="explain-step"><strong>1. Done intuitively:</strong> ${ann.intuitive}</div>
           <div class="explain-step"><strong>2. Formal instrument:</strong> ${ann.formal}</div>
@@ -234,15 +456,18 @@
       `;
 
       if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([box]);
+      hookTabEvents();
+
       const jumpBtn = document.getElementById("jump-source-btn");
       if (jumpBtn) {
         jumpBtn.onclick = () => {
           if (p.chapter && p.chapter !== currentChapter) selectChapter(p.chapter);
           selectPart(pid, false);
-          const el = document.querySelector(`.part-block[data-pid="${pid}"]`);
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          const el = document.querySelector(`[data-pid="${pid}"]`);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
         };
       }
+
       const retBtn = document.getElementById("return-spot-btn");
       if (retBtn && returnContext) {
         retBtn.onclick = () => {
@@ -250,10 +475,23 @@
           returnContext = null;
           if (saved.chapter && saved.chapter !== currentChapter) selectChapter(saved.chapter);
           selectPart(saved.pid, false);
-          const pane = document.getElementById("text-pane");
-          pane.scrollTop = saved.scrollTop;
+          document.getElementById("text-pane").scrollTop = saved.scrollTop;
         };
       }
+
+      box.querySelectorAll(".mm-node").forEach(node => {
+        node.onclick = () => {
+          const targetPid = node.dataset.target;
+          const targetItem = manifestData.parts[targetPid];
+          if (!targetItem) return;
+          returnContext = { chapter: currentChapter, pid: pid, scrollTop: document.getElementById("text-pane").scrollTop };
+          if (targetItem.chapter && targetItem.chapter !== currentChapter) selectChapter(targetItem.chapter);
+          selectPart(targetPid, false);
+          const el = document.querySelector(`[data-pid="${targetPid}"]`);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        };
+      });
+
       document.getElementById("copy-btn").onclick = () => {
         navigator.clipboard.writeText(pid);
         document.getElementById("copy-btn").textContent = `Copied: ${pid}!`;
@@ -266,6 +504,134 @@
         document.getElementById("explain-toggle").textContent = explainOpen ? "Hide Explain" : "Explain in Plain Language";
       };
     }
+
+    function hookTabEvents() {
+      const tCtx = document.getElementById("tab-context");
+      const tTrk = document.getElementById("tab-track");
+      if (tCtx) tCtx.onclick = () => { sideMode = "context"; renderSidebar(); };
+      if (tTrk) tTrk.onclick = () => { sideMode = "track"; renderSidebar(); };
+
+      const pinCtx = document.getElementById("pin-context-btn");
+      if (pinCtx) pinCtx.onclick = () => pinPartToTrack(activePid);
+      const pinCur = document.getElementById("pin-current-btn");
+      if (pinCur) pinCur.onclick = () => pinPartToTrack(activePid);
+
+      const expBtn = document.getElementById("export-track-btn");
+      if (expBtn) expBtn.onclick = exportActiveTrack;
+
+      const sel = document.getElementById("track-selector");
+      if (sel) sel.onchange = (e) => { activeTrackIdx = parseInt(e.target.value, 10); renderSidebar(); };
+
+      const copyTrk = document.getElementById("copy-track-id");
+      if (copyTrk) {
+        copyTrk.onclick = () => {
+          const tid = researchTracks[activeTrackIdx].trackID;
+          navigator.clipboard.writeText(tid);
+          copyTrk.textContent = `Copied: ${tid}!`;
+          setTimeout(() => { copyTrk.textContent = `${tid} (Copy)`; }, 1500);
+        };
+      }
+      const delTrk = document.getElementById("delete-track-btn");
+      if (delTrk) {
+        delTrk.onclick = () => {
+          if (confirm(`Delete research track ${researchTracks[activeTrackIdx].trackID}?`)) {
+            researchTracks.splice(activeTrackIdx, 1);
+            activeTrackIdx = researchTracks.length > 0 ? 0 : -1;
+            saveTracks();
+            renderSidebar();
+          }
+        };
+      }
+      const sumInp = document.getElementById("track-summary-input");
+      const sumPrev = document.getElementById("track-summary-preview");
+      if (sumInp) {
+        if (sumPrev && window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([sumPrev]);
+        sumInp.oninput = (e) => {
+          researchTracks[activeTrackIdx].summary = e.target.value;
+          saveTracks();
+          if (sumPrev) {
+            sumPrev.textContent = e.target.value;
+            if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([sumPrev]);
+          }
+        };
+      }
+
+      document.querySelectorAll(".step-note-input").forEach(ta => {
+        ta.oninput = () => {
+          const idx = parseInt(ta.dataset.idx, 10);
+          researchTracks[activeTrackIdx].steps[idx].note = ta.value;
+          saveTracks();
+        };
+      });
+
+      document.querySelectorAll(".del-track-step").forEach(btn => {
+        btn.onclick = () => {
+          const idx = parseInt(btn.dataset.idx, 10);
+          researchTracks[activeTrackIdx].steps.splice(idx, 1);
+          saveTracks();
+          renderSidebar();
+        };
+      });
+
+      document.querySelectorAll(".jump-track-step").forEach(btn => {
+        btn.onclick = () => {
+          const targetPid = btn.dataset.pid;
+          const targetCh = btn.dataset.ch;
+          if (targetCh && targetCh !== currentChapter) selectChapter(targetCh);
+          const el = document.querySelector(`[data-pid="${targetPid}"]`);
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+            el.classList.add("selected");
+          }
+        };
+      });
+
+      const imp = document.getElementById("import-track-file");
+      if (imp) {
+        imp.onchange = (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const imported = JSON.parse(ev.target.result);
+              if (imported && imported.question && Array.isArray(imported.steps)) {
+                researchTracks.push(imported);
+                activeTrackIdx = researchTracks.length - 1;
+                saveTracks();
+                renderSidebar();
+              }
+            } catch (_) { alert("Invalid track JSON file."); }
+          };
+          reader.readAsText(file);
+        };
+      }
+    }
+
+    document.getElementById("open-track-modal").onclick = () => document.getElementById("track-modal").classList.add("open");
+    document.getElementById("cancel-track-btn").onclick = () => document.getElementById("track-modal").classList.remove("open");
+    document.getElementById("create-track-btn").onclick = () => {
+      const title = document.getElementById("new-track-title").value.trim() || `Track ${researchTracks.length + 1}`;
+      const question = document.getElementById("new-track-question").value.trim();
+      if (!question) return;
+      researchTracks.push({
+        trackID: genTrackID(),
+        workID: workID,
+        foundation_version: "1.0",
+        title: title,
+        question: question,
+        created_at: new Date().toISOString(),
+        steps: activePid ? [{ pid: activePid, chapter: activePid.split("-")[1] || "", note: "" }] : [],
+        summary: ""
+      });
+      activeTrackIdx = researchTracks.length - 1;
+      saveTracks();
+      document.getElementById("new-track-title").value = "";
+      document.getElementById("new-track-question").value = "";
+      document.getElementById("track-modal").classList.remove("open");
+      sideMode = "track";
+      renderSidebar();
+    };
 
     init();
   </script>

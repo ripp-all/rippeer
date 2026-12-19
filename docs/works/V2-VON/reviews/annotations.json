@@ -32,6 +32,54 @@
       "reflection": "Author Reflection: Even without 'numerical consciousness', modular arithmetic routes every integer to its exact structural slot.",
       "foundation_version": "1.0",
       "status": "open"
+    },
+    "V2-C04-S-12": {
+      "level": "section",
+      "red_thread": "Scharnierpunt van Boek 2: hier wordt de discrete driehoekstrap van zeta(2) (1/8 + 1/24 = 1/6) losgelaten voor een continue schaal a = sqrt(2A), waarmee de brug wordt geslagen naar alle s-waarden, de 1:3-driehoek in Hoofdstuk 6 en de kosmologische limiet in Hoofdstuk 9.",
+      "intuitive": "In plaats van gehele blokjes tellen rek je een vloeiende rechthoekige driehoek uit zodat elk getal zeta(s) traploos op de diagonaal past.",
+      "formal": "Continue inverse oppervlakte-projectie a(s) = sqrt(2 A(s)) over s in [1, infinity), begrensd door de verzadigingsgrens zeta(1) = pi^2/4.",
+      "verdict": "Zuivere continue bijectie; de visuele 'afgeknepen ballontuit' vormt de rode draad naar de M-brane spiraal.",
+      "reflection": "Rode Draad: Vanaf dit punt is getal niet langer een losse hoeveelheid, maar een schaalverhouding op een krimpende spiraal.",
+      "thread_route": [
+        {
+          "pid": "V2-C02-E-volumeoverzeta",
+          "label": "1. Hfdst 2: V/zeta = 2r"
+        },
+        {
+          "pid": "V2-C04-F-exceedindtriangularplane",
+          "label": "2. Hfdst 4: 1/8 + 1/24"
+        },
+        {
+          "pid": "V2-C06-F-mbranemonosurfacedetail9over60",
+          "label": "3. Hfdst 6: 9/60 + 1/60"
+        },
+        {
+          "pid": "V2-C09-S-09",
+          "label": "4. Hfdst 9: Schaal & 10^40"
+        }
+      ]
+    },
+    "V2-C09-S-09": {
+      "level": "section",
+      "red_thread": "Sluitstuk van de rode draad: het 1:3-oppervlakte-evenwicht (9/60 + 1/60) en de kwadratuurconstante worden hier opgeschaald over 50x50-spectra om de verhouding tussen Planckschaal en universumhorizon (10^40) te duiden.",
+      "intuitive": "Dezelfde kleine driehoeksverhouding die op microschaal een cirkel en vierkant in balans houdt, bepaalt op macroschaal hoeveel spiraalwindingen het universum telt.",
+      "formal": "Schaalinvariante iteratie van (qc)^2 = (2pi / 2.5^2)^2 gekoppeld aan Dirac's Large Numbers Hypothesis.",
+      "verdict": "Conceptuele synthese; verbindt alle eerdere meetkundige bouwstenen tot één samenhangend wereldbeeld.",
+      "reflection": "Rode Draad: Alle eerdere hoofdstukken komen hier samen in één schaal-invariante proportie.",
+      "thread_route": [
+        {
+          "pid": "V2-C04-F-exceedindtriangularplane",
+          "label": "1. Hfdst 4: Kwadrant III"
+        },
+        {
+          "pid": "V2-C06-F-mbranemonosurfacedetail9over60",
+          "label": "2. Hfdst 6: 1:3 Driehoek"
+        },
+        {
+          "pid": "V2-C09-S-09",
+          "label": "3. Hfdst 9: Schaalgrens"
+        }
+      ]
     }
   },
   "foundation_version": "1.0"
