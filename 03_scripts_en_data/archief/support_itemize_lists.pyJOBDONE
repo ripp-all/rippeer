@@ -1,0 +1,52 @@
+import re
+import subprocess
+from pathlib import Path
+
+sync_pad = Path("03_scripts_en_data/sync_work.py")
+scode = sync_pad.read_text(encoding="utf-8")
+
+# 1. Voeg helperfunctie toe die \begin{itemize} en \begin{enumerate} omzet naar nette HTML-lijsten
+list_helper = '''def zet_lijsten_om(tekst: str) -> str:
+    def vervang_lijst(match):
+        omgeving = match.group(1)
+        inhoud = match.group(2)
+        tag = "ol" if omgeving == "enumerate" else "ul"
+        items = re.split(r"\\\\item(?:\\[([^\\]]*)\\])?\\s*", inhoud)
+        li_html = []
+        # items[0] is eventuele tekst vóór het eerste \\item (meestal leeg)
+        idx = 1
+        while idx < len(items):
+            opt_label = items[idx]
+            item_tekst = items[idx + 1].strip() if idx + 1 < len(items) else ""
+            if item_tekst:
+                prefix = f"<strong>{opt_label}</strong> " if opt_label else ""
+                li_html.append(f"<li style=\\"margin-bottom:0.35rem;\\">{prefix}{item_tekst}</li>")
+            idx += 2
+        return f"<{tag} style=\\"margin:0.5rem 0 0.5rem 1.35rem; padding:0;\\">{''.join(li_html)}</{tag}>"
+
+    return re.sub(
+        r"\\\\begin\\{(itemize|enumerate)\\}([\\s\\S]*?)\\\\end\\{\\1\\}",
+        vervang_lijst,
+        tekst,
+    )
+
+'''
+
+if "def zet_lijsten_om" not in scode:
+    scode = scode.replace("def latex_naar_html(tekst: str) -> str:", list_helper + "def latex_naar_html(tekst: str) -> str:")
+
+# 2. Roep zet_lijsten_om(tekst) aan binnen latex_naar_html vóór het platstrijken van witruimte
+oud_anchor = '    tekst = tekst.replace("~", " ")'
+nieuw_anchor = '    tekst = zet_lijsten_om(tekst)\n    tekst = tekst.replace("~", " ")'
+
+if oud_anchor in scode and "zet_lijsten_om(tekst)" not in scode:
+    scode = scode.replace(oud_anchor, nieuw_anchor)
+
+sync_pad.write_text(scode, encoding="utf-8")
+print("[OK] sync_work.py ondersteunt nu \\begin{itemize} en \\begin{enumerate} als echte HTML-lijsten.")
+
+# 3. Draai sync_work.py direct om manifest.json bij te werken
+res = subprocess.run(["python", str(sync_pad)], capture_output=True, text=True)
+print(res.stdout.strip())
+if res.stderr:
+    print("Waarschuwing:", res.stderr.strip())

@@ -1,0 +1,20 @@
+import subprocess
+from pathlib import Path
+
+cg_pad = Path("02_volume_of_number/werkversie_v2/TeX_files/companion_guide.tex")
+
+# Check of git de exacte originele regels nog kent
+res = subprocess.run(
+    ["git", "diff", str(cg_pad)],
+    capture_output=True,
+    text=True,
+    encoding="utf-8",
+    errors="ignore",
+)
+if res.stdout.strip():
+    print("=== Git diff van companion_guide.tex ===")
+    print(res.stdout[:2500])
+else:
+    print("=== Eerste 35 regels van huidige companion_guide.tex ===")
+    for i, r in enumerate(cg_pad.read_text(encoding="utf-8").splitlines()[:35], 1):
+        print(f"{i:02d}: {r}")

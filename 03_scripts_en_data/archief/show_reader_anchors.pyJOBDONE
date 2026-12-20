@@ -1,0 +1,10 @@
+from pathlib import Path
+
+regels = Path("docs/reader.html").read_text(encoding="utf-8").splitlines()
+script_start = next(i for i, r in enumerate(regels) if "<script>" in r)
+s = regels[script_start:]
+
+for label, a, b in [("init", 135, 175), ("selectChapter", 240, 275), ("trackPane", 355, 385)]:
+    print(f"=== {label} ===")
+    for idx in range(a, min(len(s), b)):
+        print(f"{idx+1:03d}: {s[idx]}")

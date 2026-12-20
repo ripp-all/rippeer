@@ -1,0 +1,335 @@
+import json
+from pathlib import Path
+
+# 1. Verrijk revisions.json met auteur-rang en messageboard-thread voor REV-V2-0001
+rev_pad = Path("docs/works/V2-VON/reviews/revisions.json")
+if rev_pad.exists():
+    rdata = json.loads(rev_pad.read_text(encoding="utf-8"))
+    for r in rdata.get("revisions", []):
+        r.setdefault("rank", "Seed Steward")
+        r.setdefault("messages", [])
+    rev_pad.write_text(json.dumps(rdata, indent=2, ensure_ascii=False), encoding="utf-8")
+    print("[OK] revisions.json bijgewerkt met rank en messageboard-thread.")
+
+# 2. Bouw de volledige Proposals-tab + filters + thread-acties in docs/reader.html
+reader_pad = Path("docs/reader.html")
+html = reader_pad.read_text(encoding="utf-8")
+
+# Vervang eerdere simpele helper-functies door de volledige messageboard-engine
+oud_start = html.find("let revisionsList = [];")
+oud_end = html.find("async function init() {")
+if oud_start == -1 or oud_end == -1:
+    raise RuntimeError("Kon revisionsList-blok niet vinden in docs/reader.html")
+
+board_engine_js = """let revisionsList = [];
+    const votedRevs = new Set(JSON.parse(localStorage.getItem('rippeer_voted_revs') || '[]'));
+    let propFilterScope = 'all';      // 'all' | 'part' | 'chapter' | 'mine'
+    let propFilterAuthor = 'all';
+    let propFilterRank = 'all';
+    let propShowWithdrawn = false;
+
+    function getLocalRevisions() {
+      try { return JSON.parse(localStorage.getItem('rippeer_local_revs_' + workID) || '[]'); }
+      catch { return []; }
+    }
+    function saveLocalRevisions(list) {
+      localStorage.setItem('rippeer_local_revs_' + workID, JSON.stringify(list));
+    }
+    function getAllProposals() {
+      const byId = new Map();
+      (revisionsList || []).forEach(r => byId.set(r.revisionID, r));
+      getLocalRevisions().forEach(r => byId.set(r.revisionID, r));
+      return Array.from(byId.values());
+    }
+    function upsertProposal(revObj) {
+      const idx = revisionsList.findIndex(r => r.revisionID === revObj.revisionID);
+      if (idx >= 0) revisionsList[idx] = revObj;
+      else revisionsList.unshift(revObj);
+      const loc = getLocalRevisions();
+      const lIdx = loc.findIndex(r => r.revisionID === revObj.revisionID);
+      if (lIdx >= 0) loc[lIdx] = revObj;
+      else loc.unshift(revObj);
+      saveLocalRevisions(loc);
+    }
+
+    window.toggleRevVote = function(revId, ev) {
+      if (ev) ev.stopPropagation();
+      const rev = getAllProposals().find(r => r.revisionID === revId);
+      if (!rev || rev.status === 'withdrawn') return;
+      if (votedRevs.has(revId)) {
+        votedRevs.delete(revId);
+        rev.upvotes = Math.max(0, (rev.upvotes || 1) - 1);
+      } else {
+        votedRevs.add(revId);
+        rev.upvotes = (rev.upvotes || 0) + 1;
+      }
+      localStorage.setItem('rippeer_voted_revs', JSON.stringify([...votedRevs]));
+      upsertProposal(rev);
+      if (sideMode === 'proposals') renderSidebar();
+      const activeBtn = document.querySelector('#chapter-list button.active');
+      if (activeBtn) selectChapter(activeBtn.dataset.code);
+    };
+
+    window.submitTrackToProposals = function() {
+      const trk = researchTracks[activeTrackIdx];
+      if (!trk) return;
+      const authorName = prompt("Your display name for this Proposal:", "Author / Seed Steward") || "Rip-pall Contributor";
+      const authorRank = prompt("Your community rank (e.g. Seed Steward, Mathematician, Rip-pall):", "Seed Steward") || "Rip-pall";
+      const revObj = {
+        revisionID: "REV-V2-" + Math.floor(1000 + Math.random() * 9000),
+        sourceTrackID: trk.trackID,
+        title: trk.title || "Untitled Revision Proposal",
+        author: authorName.trim(),
+        rank: authorRank.trim(),
+        created_at: new Date().toISOString(),
+        status: "proposed",
+        upvotes: 1,
+        targetParts: (trk.steps || []).map(s => s.pid),
+        rationale: trk.summary || "",
+        proposedEdit: (trk.steps || []).filter(s => s.note).map(s => `[${s.pid}] ${s.note}`).join(" | ") || "",
+        messages: []
+      };
+      upsertProposal(revObj);
+      if (confirm(`Proposal ${revObj.revisionID} submitted! Remove "${trk.title}" from your active Research Tracks now so it lives cleanly under Proposals?`)) {
+        researchTracks.splice(activeTrackIdx, 1);
+        activeTrackIdx = researchTracks.length > 0 ? 0 : -1;
+        saveTracks();
+      }
+      sideMode = "proposals";
+      renderSidebar();
+      const activeBtn = document.querySelector('#chapter-list button.active');
+      if (activeBtn) selectChapter(activeBtn.dataset.code);
+    };
+
+    window.postProposalMessage = function(revId, msgType) {
+      const rev = getAllProposals().find(r => r.revisionID === revId);
+      if (!rev) return;
+      const inp = document.getElementById("msg-input-" + revId);
+      const body = inp ? inp.value.trim() : "";
+      if (!body) return;
+      const author = msgType === "addendum"
+        ? (rev.author || "Author")
+        : (prompt("Your name for this reply:", "Rip-pall Reviewer") || "Rip-pall Reviewer");
+      const rank = msgType === "addendum"
+        ? (rev.rank || "Seed Steward")
+        : (prompt("Your rank (e.g. Mathematician, Rip-pall):", "Rip-pall") || "Rip-pall");
+      rev.messages = rev.messages || [];
+      rev.messages.push({
+        type: msgType,
+        author: author.trim(),
+        rank: rank.trim(),
+        created_at: new Date().toISOString(),
+        body: body
+      });
+      upsertProposal(rev);
+      renderSidebar();
+    };
+
+    window.toggleWithdrawProposal = function(revId) {
+      const rev = getAllProposals().find(r => r.revisionID === revId);
+      if (!rev) return;
+      rev.status = (rev.status === "withdrawn") ? "proposed" : "withdrawn";
+      upsertProposal(rev);
+      renderSidebar();
+      const activeBtn = document.querySelector('#chapter-list button.active');
+      if (activeBtn) selectChapter(activeBtn.dataset.code);
+    };
+
+    window.exportAllProposalsJson = function() {
+      const payload = {
+        workID: workID,
+        foundation_version: (manifestData && manifestData.foundation_version) || "1.0",
+        revisions: getAllProposals()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "revisions.json";
+      a.click();
+    };
+
+    function renderProposedRevisions(pid) {
+      const matches = getAllProposals()
+        .filter(r => r.status !== 'withdrawn' && Array.isArray(r.targetParts) && r.targetParts.includes(pid))
+        .sort((a, b) => (b.upvotes || 0) - (a.upvotes || 0));
+      if (!matches.length) return '';
+      const cards = matches.map(r => {
+        const voted = votedRevs.has(r.revisionID);
+        const msgCount = (r.messages || []).length;
+        return `
+          <div style="border:1px solid #d8b4fe; background:#faf5ff; border-radius:8px; padding:0.7rem 0.85rem; margin-top:0.5rem;" onclick="event.stopPropagation()">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem;">
+              <div>
+                <span style="font-size:0.71rem; font-weight:700; text-transform:uppercase; background:#f3e8ff; color:#6b21a8; padding:2px 6px; border-radius:4px;">${r.revisionID}</span>
+                <span style="font-size:0.71rem; font-weight:600; background:#e0e7ff; color:#3730a3; padding:2px 6px; border-radius:4px; margin-left:4px;">${r.rank || 'Rip-pall'}</span>
+                <div style="font-weight:700; color:#1e1b4b; margin-top:0.25rem; font-size:0.9rem;">${r.title}</div>
+                <div style="font-size:0.76rem; color:#6b7280;">By ${r.author || 'Rip-pall'} · ${msgCount} thread message(s)</div>
+              </div>
+              <div style="display:flex; gap:0.35rem; align-items:center;">
+                <button onclick="sideMode='proposals'; renderSidebar();" style="cursor:pointer; border:1px solid #d8b4fe; background:#fff; color:#6b21a8; border-radius:6px; padding:0.28rem 0.55rem; font-size:0.76rem; font-weight:600;">Open Board &rarr;</button>
+                <button onclick="toggleRevVote('${r.revisionID}', event)" style="cursor:pointer; border:1px solid ${voted ? '#7e22ce' : '#d1d5db'}; background:${voted ? '#7e22ce' : '#ffffff'}; color:${voted ? '#ffffff' : '#374151'}; border-radius:6px; padding:0.28rem 0.6rem; font-weight:700; font-size:0.8rem;">▲ ${r.upvotes || 0}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      return `<details open style="margin-top:0.65rem;" onclick="event.stopPropagation()"><summary style="cursor:pointer; font-size:0.8rem; font-weight:700; color:#6b21a8;">⚖ Active Proposals (${matches.length}) — View on Board or Upvote</summary>${cards}</details>`;
+    }
+
+    function renderProposalsBoard(tabsHtml) {
+      const all = getAllProposals();
+      const authors = Array.from(new Set(all.map(r => r.author).filter(Boolean)));
+      const ranks = Array.from(new Set(all.map(r => r.rank).filter(Boolean)));
+
+      const filtered = all.filter(r => {
+        if (!propShowWithdrawn && r.status === 'withdrawn') return false;
+        if (propFilterAuthor !== 'all' && r.author !== propFilterAuthor) return false;
+        if (propFilterRank !== 'all' && r.rank !== propFilterRank) return false;
+        if (propFilterScope === 'part' && !(r.targetParts || []).includes(activePid)) return false;
+        if (propFilterScope === 'chapter') {
+          const inCh = (r.targetParts || []).some(p => p.startsWith(`V2-${currentChapter}-`));
+          if (!inCh) return false;
+        }
+        if (propFilterScope === 'mine' && !(r.author || '').toLowerCase().includes('author') && !(r.rank || '').toLowerCase().includes('steward')) return false;
+        return true;
+      }).sort((a, b) => (b.upvotes || 0) - (a.upvotes || 0));
+
+      const cardsHtml = filtered.map(r => {
+        const voted = votedRevs.has(r.revisionID);
+        const isWithdrawn = r.status === 'withdrawn';
+        const partChips = (r.targetParts || []).map(tp =>
+          `<button class="part-pill jump-prop-part" data-pid="${tp}" style="font-size:0.74rem; margin:2px 3px 2px 0;">${tp} &rarr;</button>`
+        ).join('');
+        const threadHtml = (r.messages || []).map(m => {
+          const isAdd = m.type === 'addendum';
+          return `
+            <div style="margin-top:0.45rem; padding:0.5rem 0.65rem; border-radius:6px; background:${isAdd ? '#fefce8' : '#f8fafc'}; border-left:3px solid ${isAdd ? '#eab308' : '#94a3b8'}; font-size:0.82rem;">
+              <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:#475569; margin-bottom:0.2rem;">
+                <span><strong>${isAdd ? '📌 Author Addendum' : '💬 Reply'}</strong> · ${m.author} <span style="background:#e2e8f0; padding:1px 5px; border-radius:4px;">${m.rank || 'Rip-pall'}</span></span>
+                <span>${(m.created_at || '').slice(0, 10)}</span>
+              </div>
+              <div style="color:#1e293b; line-height:1.45;">${m.body}</div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div style="border:1px solid ${isWithdrawn ? '#cbd5e1' : '#d8b4fe'}; background:${isWithdrawn ? '#f8fafc' : '#ffffff'}; opacity:${isWithdrawn ? '0.75' : '1'}; border-radius:8px; padding:0.75rem; margin-bottom:0.75rem;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem;">
+              <div>
+                <span style="font-size:0.7rem; font-weight:700; text-transform:uppercase; background:${isWithdrawn ? '#e2e8f0' : '#f3e8ff'}; color:${isWithdrawn ? '#475569' : '#6b21a8'}; padding:2px 6px; border-radius:4px;">${r.revisionID} · ${r.status}</span>
+                <span style="font-size:0.7rem; font-weight:700; background:#e0e7ff; color:#3730a3; padding:2px 6px; border-radius:4px; margin-left:4px;">${r.rank || 'Rip-pall'}</span>
+                <div style="font-weight:700; color:#0f172a; font-size:0.92rem; margin-top:0.3rem;">${r.title}</div>
+                <div style="font-size:0.75rem; color:#64748b;">By <strong>${r.author}</strong> · Track ${r.sourceTrackID || '—'}</div>
+              </div>
+              <button onclick="toggleRevVote('${r.revisionID}', event)" ${isWithdrawn ? 'disabled' : ''} style="cursor:${isWithdrawn ? 'not-allowed' : 'pointer'}; border:1px solid ${voted ? '#7e22ce' : '#cbd5e1'}; background:${voted ? '#7e22ce' : '#fff'}; color:${voted ? '#fff' : '#334155'}; border-radius:6px; padding:0.25rem 0.55rem; font-weight:700; font-size:0.8rem;">▲ ${r.upvotes || 0}</button>
+            </div>
+            <div style="margin:0.4rem 0;">${partChips}</div>
+            <div style="font-size:0.83rem; color:#334155; line-height:1.45; margin-top:0.35rem; white-space:pre-line;">${r.rationale || ''}</div>
+            ${r.proposedEdit ? `<div style="font-size:0.8rem; background:#faf5ff; border-left:3px solid #9333ea; padding:0.4rem 0.6rem; margin-top:0.45rem; color:#1e1b4b;"><strong>Target edit:</strong> ${r.proposedEdit}</div>` : ''}
+            <div style="margin-top:0.5rem;">${threadHtml}</div>
+            <div style="margin-top:0.55rem; border-top:1px solid #e2e8f0; padding-top:0.5rem;">
+              <textarea id="msg-input-${r.revisionID}" rows="2" placeholder="Write an author addendum or peer reply..." style="width:100%; font-size:0.8rem; padding:0.35rem; border:1px solid #cbd5e1; border-radius:5px; box-sizing:border-box;"></textarea>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.35rem; margin-top:0.35rem; flex-wrap:wrap;">
+                <div style="display:flex; gap:0.35rem;">
+                  <button onclick="postProposalMessage('${r.revisionID}', 'addendum')" style="cursor:pointer; background:#fef08a; color:#854d0e; border:1px solid #fde047; border-radius:5px; padding:3px 8px; font-size:0.75rem; font-weight:600;">+ Addendum</button>
+                  <button onclick="postProposalMessage('${r.revisionID}', 'reply')" style="cursor:pointer; background:#e2e8f0; color:#1e293b; border:none; border-radius:5px; padding:3px 8px; font-size:0.75rem; font-weight:600;">💬 Reply</button>
+                </div>
+                <button onclick="toggleWithdrawProposal('${r.revisionID}')" style="cursor:pointer; background:none; border:none; color:${isWithdrawn ? '#0f766e' : '#dc2626'}; font-size:0.75rem; text-decoration:underline;">${isWithdrawn ? 'Reopen proposal' : 'Withdraw'}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return tabsHtml + `
+        <div style="font-family:system-ui,sans-serif;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+            <strong style="font-size:0.88rem; color:#1e1b4b;">⚖ Community Proposals (${filtered.length}/${all.length})</strong>
+            <button onclick="exportAllProposalsJson()" style="cursor:pointer; background:#0f766e; color:#fff; border:none; border-radius:5px; padding:3px 8px; font-size:0.75rem; font-weight:600;">Export revisions.json</button>
+          </div>
+          <div style="background:#f1f5f9; padding:0.5rem; border-radius:6px; margin-bottom:0.65rem; display:grid; grid-template-columns:1fr 1fr; gap:0.4rem; font-size:0.78rem;">
+            <select id="prop-filter-scope" style="padding:3px; border-radius:4px; border:1px solid #cbd5e1;">
+              <option value="all" ${propFilterScope === 'all' ? 'selected' : ''}>Scope: All parts</option>
+              <option value="part" ${propFilterScope === 'part' ? 'selected' : ''}>Scope: Selected part (${activePid})</option>
+              <option value="chapter" ${propFilterScope === 'chapter' ? 'selected' : ''}>Scope: Chapter ${currentChapter}</option>
+              <option value="mine" ${propFilterScope === 'mine' ? 'selected' : ''}>Scope: My proposals</option>
+            </select>
+            <select id="prop-filter-rank" style="padding:3px; border-radius:4px; border:1px solid #cbd5e1;">
+              <option value="all">Rank: All ranks</option>
+              ${ranks.map(rk => `<option value="${rk}" ${propFilterRank === rk ? 'selected' : ''}>Rank: ${rk}</option>`).join('')}
+            </select>
+            <select id="prop-filter-author" style="padding:3px; border-radius:4px; border:1px solid #cbd5e1;">
+              <option value="all">Author: All authors</option>
+              ${authors.map(au => `<option value="${au}" ${propFilterAuthor === au ? 'selected' : ''}>Author: ${au}</option>`).join('')}
+            </select>
+            <label style="display:flex; align-items:center; gap:4px; color:#334155; cursor:pointer;">
+              <input type="checkbox" id="prop-show-withdrawn" ${propShowWithdrawn ? 'checked' : ''} /> Show withdrawn
+            </label>
+          </div>
+          <div>${cardsHtml || '<p style="font-size:0.84rem; color:#64748b;">No proposals match the current filter criteria.</p>'}</div>
+        </div>
+      `;
+    }
+
+    """
+
+html = html[:oud_start] + board_engine_js + html[oud_end:]
+
+# 3. Voeg de 3e tab 'Proposals' toe in tabsHtml
+oud_tabs = '<button class="side-tab ${sideMode === "track" ? "active" : ""}" id="tab-track">My Research Track (${researchTracks.length})</button>'
+nieuw_tabs = (
+    oud_tabs +
+    '\n          <button class="side-tab ${sideMode === "proposals" ? "active" : ""}" id="tab-proposals">Proposals (${getAllProposals().filter(r => r.status !== "withdrawn").length})</button>'
+)
+if 'id="tab-proposals"' not in html:
+    html = html.replace(oud_tabs, nieuw_tabs, 1)
+
+# 4. Render het Proposals-board wanneer sideMode === "proposals"
+target_side_if = '      if (sideMode === "track") {'
+prop_branch = '''      if (sideMode === "proposals") {
+        box.innerHTML = renderProposalsBoard(tabsHtml);
+        if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([box]);
+        hookTabEvents();
+        return;
+      }
+
+'''
+if 'sideMode === "proposals"' not in html:
+    html = html.replace(target_side_if, prop_branch + target_side_if, 1)
+
+# 5. Vervang de knop in My Research Track door '⚖ Submit to Proposals'
+html = html.replace(
+    'onclick="exportTrackAsRevision()" style="background:#7e22ce;" title="Export this Track as a Proposed Revision for v1.1">⚖ Propose</button>',
+    'onclick="submitTrackToProposals()" style="background:#7e22ce;" title="Move this Track to the Proposals messageboard">⚖ Submit to Proposals</button>'
+)
+
+# 6. Koppel alle tab-, filter- en sprong-events in hookTabEvents()
+oud_hook = '      if (tTrk) tTrk.onclick = () => { sideMode = "track"; renderSidebar(); };'
+nieuw_hook = '''      if (tTrk) tTrk.onclick = () => { sideMode = "track"; renderSidebar(); };
+      const tProp = document.getElementById("tab-proposals");
+      if (tProp) tProp.onclick = () => { sideMode = "proposals"; renderSidebar(); };
+      const fScope = document.getElementById("prop-filter-scope");
+      if (fScope) fScope.onchange = (e) => { propFilterScope = e.target.value; renderSidebar(); };
+      const fRank = document.getElementById("prop-filter-rank");
+      if (fRank) fRank.onchange = (e) => { propFilterRank = e.target.value; renderSidebar(); };
+      const fAuthor = document.getElementById("prop-filter-author");
+      if (fAuthor) fAuthor.onchange = (e) => { propFilterAuthor = e.target.value; renderSidebar(); };
+      const fWith = document.getElementById("prop-show-withdrawn");
+      if (fWith) fWith.onchange = (e) => { propShowWithdrawn = e.target.checked; renderSidebar(); };
+      document.querySelectorAll(".jump-prop-part").forEach(btn => {
+        btn.onclick = () => {
+          const targetPid = btn.dataset.pid;
+          const m = targetPid.match(/^V2-([A-Z0-9]+)-/);
+          if (m && m[1] !== currentChapter) selectChapter(m[1]);
+          selectPart(targetPid, false);
+          const el = document.querySelector(`[data-pid="${targetPid}"]`);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        };
+      });'''
+
+if 'getElementById("tab-proposals")' not in html:
+    html = html.replace(oud_hook, nieuw_hook, 1)
+
+reader_pad.write_text(html, encoding="utf-8")
+print("[OK] Tab 'Proposals' met messageboard, rangen, filters, Addenda, Replies en Withdraw is gebouwd in docs/reader.html!")

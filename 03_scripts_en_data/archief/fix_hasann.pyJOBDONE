@@ -1,0 +1,25 @@
+from pathlib import Path
+
+pad = Path("docs/reader.html")
+html = pad.read_text(encoding="utf-8")
+
+# 1. Verwijder dubbele 'const ' bij hasAnn in de loop
+html = html.replace(
+    '        const hasAnn = Boolean(annotationsData[pid]);\n        if (onlyAnnotated && !hasAnn) return;',
+    '        const hasAnn = Boolean(annotationsData[pid]);\n        if (onlyAnnotated && !hasAnn) return;'
+)
+# Vervang alle volgende 'const hasAnn =' binnen selectChapter door 'hasAnn ='
+delen = html.split("entries.forEach(([pid, p]) => {")
+if len(delen) == 2:
+    delen[1] = delen[1].replace("const hasAnn =", "hasAnn =")
+    html = "entries.forEach(([pid, p]) => {".join(delen)
+
+# 2. Voorkom favicon.ico 404 in de browserconsole
+if 'rel="icon"' not in html:
+    html = html.replace(
+        "</head>",
+        '  <link rel="icon" href="data:," />\n</head>'
+    )
+
+pad.write_text(html, encoding="utf-8")
+print("Opgelost! Dubbele declaratie van hasAnn hersteld.")

@@ -85,6 +85,30 @@ def vervang_href(tekst: str) -> str:
             break
     return tekst
 
+def zet_lijsten_om(tekst: str) -> str:
+    def vervang_lijst(match):
+        omgeving = match.group(1)
+        inhoud = match.group(2)
+        tag = "ol" if omgeving == "enumerate" else "ul"
+        items = re.split(r"\\item(?:\[([^\]]*)\])?\s*", inhoud)
+        li_html = []
+        # items[0] is eventuele tekst vóór het eerste \item (meestal leeg)
+        idx = 1
+        while idx < len(items):
+            opt_label = items[idx]
+            item_tekst = items[idx + 1].strip() if idx + 1 < len(items) else ""
+            if item_tekst:
+                prefix = f"<strong>{opt_label}</strong> " if opt_label else ""
+                li_html.append(f"<li style=\"margin-bottom:0.35rem;\">{prefix}{item_tekst}</li>")
+            idx += 2
+        return f"<{tag} style=\"margin:0.5rem 0 0.5rem 1.35rem; padding:0;\">{''.join(li_html)}</{tag}>"
+
+    return re.sub(
+        r"\\begin\{(itemize|enumerate)\}([\s\S]*?)\\end\{\1\}",
+        vervang_lijst,
+        tekst,
+    )
+
 def latex_naar_html(tekst: str) -> str:
     tekst = re.sub(r"(?<!\\)%.*", "", tekst).replace(r"\xout{", r"\cancel{")
     tekst = re.sub(r"\$([^$]+)\$", lambda m: "$" + m.group(1).replace("<", " &lt; ").replace(">", " &gt; ") + "$", tekst)
@@ -110,6 +134,7 @@ def latex_naar_html(tekst: str) -> str:
     tekst = tekst.replace("---", "&mdash;").replace("--", "&ndash;")
     tekst = tekst.replace("``", "&ldquo;").replace("''", "&rdquo;")
     tekst = tekst.replace(r"\%", "%").replace(r"\&", "&").replace(r"\S ", "§").replace(r"\S", "§")
+    tekst = zet_lijsten_om(tekst)
     tekst = tekst.replace("~", " ")
     tekst = re.sub(r"\\\\\s*", " ", tekst)
     delen = re.split(r"(\$\$[\s\S]*?\$\$|\$[^$]+\$)", tekst)
@@ -305,6 +330,57 @@ if ann_path.exists():
     ann_data["foundation_version"] = "1.0"
     ann_data["annotations"] = nieuwe_ann
     ann_path.write_text(json.dumps(ann_data, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+# --- Zorg dat 'Open Mathematical Questions' een eigen hoofdstuk (OMQ) + 5 losse onderdelen krijgt ---
+cg_pad = tex_dir / "companion_guide.tex"
+if cg_pad.exists():
+    cg_txt = cg_pad.read_text(encoding="utf-8")
+    marker = r"\section*{Open Mathematical Questions: Roadmap Toward a Rigorous Hypothesis}"
+    if marker in cg_txt:
+        # Verwijder eventuele losse titel-part uit APP
+        for k in list(manifest["parts"].keys()):
+            if k.startswith("V2-APP-") and "Open Mathematical Questions" in str(manifest["parts"][k].get("title", "")):
+                del manifest["parts"][k]
+
+        if not any(c["code"] == "OMQ" for c in manifest["chapters"]):
+            manifest["chapters"].append({
+                "code": "OMQ",
+                "title": "Open Mathematical Questions",
+                "file": "companion_guide.tex"
+            })
+
+        omq_deel = cg_txt.split(marker, 1)[1]
+        omq_deel = re.sub(r"\\addcontentsline\{toc\}\{section\}\{[^}]+\}", "", omq_deel).strip()
+
+        # Splits in intro-alinea + de 5 losse \item-vragen uit \begin{enumerate}
+        m_enum = re.search(r"\\begin\{enumerate\}([\s\S]*?)\\end\{enumerate\}", omq_deel)
+        blokken_omq = []
+        if m_enum:
+            intro = omq_deel[:m_enum.start()].strip()
+            if intro:
+                blokken_omq.append(intro)
+            raw_items = re.split(r"\\item\s+", m_enum.group(1).strip())
+            nr = 1
+            for it in raw_items:
+                it_clean = it.strip()
+                if it_clean:
+                    blokken_omq.append(f"<strong>{nr}.</strong> " + it_clean)
+                    nr += 1
+        else:
+            blokken_omq.append(omq_deel)
+
+        for ruw_b in blokken_omq:
+            html_b = latex_naar_html(ruw_b)
+            h = kort_hash(html_b)
+            pid = f"V2-OMQ-P-{h}"
+            manifest["parts"][pid] = {
+                "type": "paragraph",
+                "chapter": "OMQ",
+                "section": None,
+                "source_file": "companion_guide.tex",
+                "text": html_b
+            }
 
 out_manifest.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
 print(f"Sync voltooid! {len(manifest['parts'])} verschuivingsvrije parts in manifest.json; handmatige plaatjes behouden.")

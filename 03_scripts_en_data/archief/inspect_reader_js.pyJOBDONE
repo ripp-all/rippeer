@@ -1,0 +1,10 @@
+import re
+from pathlib import Path
+
+html = Path("docs/reader.html").read_text(encoding="utf-8")
+script = html[html.find("<script>"):]
+
+print("=== Functies & fetch-regels in docs/reader.html ===")
+for i, line in enumerate(script.splitlines(), 1):
+    if any(k in line for k in ("function ", "fetch(", "annotations.json", "appendChild", "innerHTML")):
+        print(f"{i:03d}: {line.strip()[:110]}")

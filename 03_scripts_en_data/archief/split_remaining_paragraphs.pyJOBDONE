@@ -1,0 +1,97 @@
+import json
+import re
+import subprocess
+from pathlib import Path
+
+tex_dir = Path("02_volume_of_number/werkversie_v2/TeX_files")
+manifest_pad = Path("docs/works/V2-VON/foundation/manifest.json")
+
+doel_pids = [
+    "V2-C09-P-585d", "V2-C09-P-8d43", "V2-C09-P-a8b1", "V2-C08-P-8138",
+    "V2-C07-P-4f46", "V2-C07-P-7cc5", "V2-C07-P-40a0", "V2-C07-P-17fd",
+    "V2-C07-P-179f", "V2-C07-P-2afc", "V2-C07-P-d9de", "V2-C07-P-6e63",
+    "V2-C06-P-79d0", "V2-C06-P-1fd8", "V2-C06-P-04bd", "V2-C05-P-47b4",
+    "V2-C05-P-5919", "V2-C05-P-c1b7", "V2-C04-P-8209", "V2-C04-P-8735",
+    "V2-C04-P-21fd", "V2-C04-P-a6eb", "V2-C03-P-35e4", "V2-C05-P-9d67",
+]
+
+manifest = json.loads(manifest_pad.read_text(encoding="utf-8"))
+
+def breek_alinea_veilig(tekst: str, min_tekens: int = 320) -> str:
+    in_math = False
+    accolades = 0
+    zinnen = []
+    start = 0
+    i = 0
+    n = len(tekst)
+
+    while i < n:
+        ch = tekst[i]
+        if ch == "$" and (i == 0 or tekst[i - 1] != "\\"):
+            in_math = not in_math
+        elif not in_math:
+            if ch == "{":
+                accolades += 1
+            elif ch == "}" and accolades > 0:
+                accolades -= 1
+            elif ch in ".?!" and accolades == 0 and i + 1 < n and tekst[i + 1] == " ":
+                vooraf = tekst[max(0, i - 5):i + 1].lower()
+                if not re.search(r"\b(?:eq|fig|tab|sec|vs|ca|dr|mr|st|no)\.$|e\.g\.$|i\.e\.$", vooraf):
+                    zin = tekst[start:i + 1].strip()
+                    if zin:
+                        zinnen.append(zin)
+                    start = i + 2
+        i += 1
+
+    rest = tekst[start:].strip()
+    if rest:
+        zinnen.append(rest)
+
+    if len(zinnen) <= 2:
+        return tekst
+
+    blokken = []
+    huidig = []
+    lengte = 0
+    for idx, z in enumerate(zinnen):
+        huidig.append(z)
+        lengte += len(z)
+        overgebleven = sum(len(x) for x in zinnen[idx + 1:])
+        if lengte >= min_tekens and overgebleven >= 150:
+            blokken.append(" ".join(huidig))
+            huidig = []
+            lengte = 0
+    if huidig:
+        blokken.append(" ".join(huidig))
+
+    return "\n\n".join(blokken)
+
+opgesplitst = 0
+for pid in doel_pids:
+    item = manifest["parts"].get(pid)
+    if not item or item.get("type") != "paragraph":
+        continue
+    fpath = tex_dir / item["source_file"]
+    raw = fpath.read_text(encoding="utf-8")
+
+    # Pak de eerste 4 schone woorden (zonder HTML/LaTeX) als zoekanker in het .tex-bestand
+    schoon_txt = re.sub(r"<[^>]+>|\$[^$]+\$|\\[a-zA-Z]+", " ", item["text"])
+    woorden = [w for w in re.findall(r"[A-Za-z]{3,}", schoon_txt)][:4]
+    if len(woorden) < 3:
+        continue
+
+    zoek_re = re.compile(r"(?:^|\n)([^\n]*" + r".{0,40}?".join(re.escape(w) for w in woorden) + r"[^\n]+)")
+    m = zoek_re.search(raw)
+    if m:
+        origineel = m.group(1).strip()
+        if len(origineel) > 450 and not origineel.startswith("\\"):
+            gesplitst = breek_alinea_veilig(origineel)
+            if gesplitst != origineel:
+                raw = raw.replace(origineel, gesplitst, 1)
+                fpath.write_text(raw, encoding="utf-8")
+                opgesplitst += 1
+                print(f"[OK] {pid} ({item['source_file']}) -> {gesplitst.count(chr(10)*2) + 1} alinea's.")
+
+print(f"\nTotaal {opgesplitst} extra alinea's opgedeeld.")
+res = subprocess.run(["python", "03_scripts_en_data/sync_work.py"], capture_output=True, text=True)
+print(res.stdout.strip())

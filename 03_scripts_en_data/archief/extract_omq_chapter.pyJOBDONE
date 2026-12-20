@@ -1,0 +1,83 @@
+import re
+import subprocess
+from pathlib import Path
+
+sync_pad = Path("03_scripts_en_data/sync_work.py")
+scode = sync_pad.read_text(encoding="utf-8")
+
+# Verwijder eventueel mislukte eerdere toevoeging van add_omq_menu.py als die ergens half stond
+scode = scode.replace('if b.startswith(r"\\addcontentsline"):\n            continue\n        ', "")
+
+omq_builder_code = '''
+    # --- Zorg dat 'Open Mathematical Questions' een eigen hoofdstuk (OMQ) + 5 losse onderdelen krijgt ---
+    cg_pad = tex_dir / "companion_guide.tex"
+    if cg_pad.exists():
+        cg_txt = cg_pad.read_text(encoding="utf-8")
+        marker = r"\\section*{Open Mathematical Questions: Roadmap Toward a Rigorous Hypothesis}"
+        if marker in cg_txt:
+            # Verwijder eventuele losse titel-part uit APP
+            for k in list(manifest["parts"].keys()):
+                if k.startswith(f"{work_id}-APP-") and "Open Mathematical Questions" in str(manifest["parts"][k].get("title", "")):
+                    del manifest["parts"][k]
+
+            if not any(c["code"] == "OMQ" for c in manifest["chapters"]):
+                manifest["chapters"].append({
+                    "code": "OMQ",
+                    "title": "Open Mathematical Questions",
+                    "file": "companion_guide.tex"
+                })
+
+            omq_deel = cg_txt.split(marker, 1)[1]
+            omq_deel = re.sub(r"\\\\addcontentsline\\{toc\\}\\{section\\}\\{[^}]+\\}", "", omq_deel).strip()
+
+            # Splits in intro-alinea + de 5 losse \\item-vragen uit \\begin{enumerate}
+            m_enum = re.search(r"\\\\begin\\{enumerate\\}([\\s\\S]*?)\\\\end\\{enumerate\\}", omq_deel)
+            blokken_omq = []
+            if m_enum:
+                intro = omq_deel[:m_enum.start()].strip()
+                if intro:
+                    blokken_omq.append(intro)
+                raw_items = re.split(r"\\\\item\\s+", m_enum.group(1).strip())
+                nr = 1
+                for it in raw_items:
+                    it_clean = it.strip()
+                    if it_clean:
+                        blokken_omq.append(f"<strong>{nr}.</strong> " + it_clean)
+                        nr += 1
+            else:
+                blokken_omq.append(omq_deel)
+
+            for ruw_b in blokken_omq:
+                html_b = latex_naar_html(ruw_b)
+                h = kort_hash(html_b)
+                pid = f"{work_id}-OMQ-P-{h}"
+                manifest["parts"][pid] = {
+                    "type": "paragraph",
+                    "chapter": "OMQ",
+                    "section": None,
+                    "source_file": "companion_guide.tex",
+                    "text": html_b
+                }
+'''
+
+# Zoek de plek in sync_work.py waar manifest.json wordt weggeschreven en plaats omq_builder_code vlak daarvoor
+if "Open Mathematical Questions: Roadmap Toward a Rigorous Hypothesis" not in scode:
+    if "manifest_pad.write_text(" in scode:
+        scode = scode.replace("    manifest_pad.write_text(", omq_builder_code + "\n    manifest_pad.write_text(", 1)
+    elif 'write_text(json.dumps(manifest' in scode:
+        idx = scode.find('write_text(json.dumps(manifest')
+        line_start = scode.rfind("\n", 0, idx) + 1
+        scode = scode[:line_start] + omq_builder_code + "\n" + scode[line_start:]
+    else:
+        raise RuntimeError("Kon schrijfpunt van manifest.json niet automatisch vinden in sync_work.py.")
+
+    sync_pad.write_text(scode, encoding="utf-8")
+    print("[OK] sync_work.py bijgewerkt met eigen hoofdstuk OMQ + 5 afzonderlijke open problemen.")
+else:
+    print("[INFO] OMQ-builder staat al in sync_work.py.")
+
+# Draai sync_work.py direct
+res = subprocess.run(["python", str(sync_pad)], capture_output=True, text=True)
+print(res.stdout.strip())
+if res.stderr:
+    print("Waarschuwing:", res.stderr.strip())

@@ -1,0 +1,75 @@
+import re
+from pathlib import Path
+
+reader_pad = Path("docs/reader.html")
+html = reader_pad.read_text(encoding="utf-8")
+
+# 1. Voeg id toe aan proposal-kaarten in renderProposalsBoard zodat Open Board erheen kan scrollen
+html = html.replace(
+    '<div style="border:1px solid ${isWithdrawn ? \'#cbd5e1\' : \'#d8b4fe\'}',
+    '<div id="prop-card-${r.revisionID}" style="border:1px solid ${isWithdrawn ? \'#cbd5e1\' : \'#d8b4fe\'}'
+)
+
+# 2. Koppel 'Open Board' aan een globale helper binnen dezelfde script-scope
+html = html.replace(
+    "onclick=\"sideMode='proposals'; renderSidebar();\"",
+    "onclick=\"window.openProposalsBoard('${r.revisionID}')\""
+)
+
+# 3. Zorg dat renderSidebar() bij sideMode === 'proposals' het messageboard tekent
+if 'sideMode === "proposals"' not in html:
+    html, n_side = re.subn(
+        r'([ \t]*if\s*\(\s*sideMode\s*===\s*["\']track["\']\s*\)\s*\{)',
+        r'''      if (sideMode === "proposals") {
+        box.innerHTML = renderProposalsBoard(tabsHtml);
+        if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([box]);
+        hookTabEvents();
+        return;
+      }
+
+\1''',
+        html,
+        count=1
+    )
+    assert n_side == 1, "Kon sideMode === 'track' niet vinden in renderSidebar()"
+
+# 4. Bind tab-proposals, de 4 filters, jump-prop-part en window.openProposalsBoard in hookTabEvents()
+if 'window.openProposalsBoard' not in html:
+    html, n_hook = re.subn(
+        r'(if\s*\(\s*tTrk\s*\)\s*tTrk\.onclick\s*=\s*\(\)\s*=>\s*\{\s*sideMode\s*=\s*["\']track["\'];\s*renderSidebar\(\);\s*\};)',
+        r'''\1
+      window.openProposalsBoard = function(focusRevId) {
+        sideMode = "proposals";
+        renderSidebar();
+        if (focusRevId) {
+          const card = document.getElementById("prop-card-" + focusRevId);
+          if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      };
+      const tProp = document.getElementById("tab-proposals");
+      if (tProp) tProp.onclick = () => { sideMode = "proposals"; renderSidebar(); };
+      const fScope = document.getElementById("prop-filter-scope");
+      if (fScope) fScope.onchange = (e) => { propFilterScope = e.target.value; renderSidebar(); };
+      const fRank = document.getElementById("prop-filter-rank");
+      if (fRank) fRank.onchange = (e) => { propFilterRank = e.target.value; renderSidebar(); };
+      const fAuthor = document.getElementById("prop-filter-author");
+      if (fAuthor) fAuthor.onchange = (e) => { propFilterAuthor = e.target.value; renderSidebar(); };
+      const fWith = document.getElementById("prop-show-withdrawn");
+      if (fWith) fWith.onchange = (e) => { propShowWithdrawn = e.target.checked; renderSidebar(); };
+      document.querySelectorAll(".jump-prop-part").forEach(btn => {
+        btn.onclick = () => {
+          const targetPid = btn.dataset.pid;
+          const m = targetPid.match(/^V2-([A-Z0-9]+)-/);
+          if (m && m[1] !== currentChapter) selectChapter(m[1]);
+          selectPart(targetPid, false);
+          const el = document.querySelector(`[data-pid="${targetPid}"]`);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        };
+      });''',
+        html,
+        count=1
+    )
+    assert n_hook == 1, "Kon tTrk.onclick in hookTabEvents() niet vinden"
+
+reader_pad.write_text(html, encoding="utf-8")
+print("[OK] Tab 'Proposals (1)', de 4 filters én de knop 'Open Board' zijn nu volledig gekoppeld!")

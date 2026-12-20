@@ -1,0 +1,15 @@
+from pathlib import Path
+
+pad = Path("docs/reader.html")
+html = pad.read_text(encoding="utf-8")
+
+modal_start = html.find('  <div class="modal-backdrop" id="track-modal">')
+modal_end = html.find("</body>")
+
+if modal_start != -1 and modal_end != -1:
+    modal_html = html[modal_start:modal_end]
+    html = html[:modal_start] + html[modal_end:]
+    script_pos = html.rfind("  <script>")
+    html = html[:script_pos] + modal_html + "\n" + html[script_pos:]
+    pad.write_text(html, encoding="utf-8")
+    print("Opgelost! De modal staat nu boven <script> in docs/reader.html.")

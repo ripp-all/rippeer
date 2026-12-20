@@ -1,0 +1,114 @@
+from pathlib import Path
+
+pad = Path("docs/reader.html")
+html = pad.read_text(encoding="utf-8")
+
+# 1. Helper voor uniek trackID + migratie van bestaande tracks in localStorage
+id_helper_js = """    function genTrackID() {
+      const hex = Math.floor(Math.random() * 0xffff).toString(16).toUpperCase().padStart(4, "0");
+      return `TRK-${workID.split("-")[0]}-${hex}`;
+    }
+
+    let researchTracks = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    let migrated = false;
+    researchTracks.forEach(t => {
+      if (!t.trackID) {
+        t.trackID = genTrackID();
+        migrated = true;
+      }
+    });
+    if (migrated) localStorage.setItem(storageKey, JSON.stringify(researchTracks));"""
+
+oud_tracks_init = '    let researchTracks = JSON.parse(localStorage.getItem(storageKey) || "[]");'
+if oud_tracks_init in html and "function genTrackID" not in html:
+    html = html.replace(oud_tracks_init, id_helper_js)
+
+# 2. trackID meegeven bij aanmaken en bij JSON-export
+html = html.replace(
+    '      researchTracks.push({\n        workID: workID,',
+    '      researchTracks.push({\n        trackID: genTrackID(),\n        workID: workID,'
+)
+
+html = html.replace(
+    '      const safeName = (tr.title || "track").toLowerCase().replace(/[^a-z0-9]+/g, "_");\n      a.download = `rippeer_track_${workID}_${safeName}.json`;',
+    '      a.download = `rippeer_track_${tr.trackID}.json`;'
+)
+
+# 3. Dropdown met [trackID], Delete-knop, Kopieer-ID knop & MathJax preview toevoegen
+oud_track_view = """            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; margin-bottom:0.5rem;">
+              <select id="track-selector" style="font-size:0.85rem; padding:0.25rem; flex:1;">
+                ${researchTracks.map((t, idx) => `<option value="${idx}" ${idx === activeTrackIdx ? "selected" : ""}>${t.title}</option>`).join("")}
+              </select>
+              <button class="track-btn" id="export-track-btn" style="background:#0f766e;">Export .json</button>
+            </div>"""
+
+nieuw_track_view = """            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; margin-bottom:0.45rem;">
+              <select id="track-selector" style="font-size:0.84rem; padding:0.25rem; flex:1;">
+                ${researchTracks.map((t, idx) => `<option value="${idx}" ${idx === activeTrackIdx ? "selected" : ""}>[${t.trackID}] ${t.title}</option>`).join("")}
+              </select>
+              <button class="track-btn" id="export-track-btn" style="background:#0f766e;">Export .json</button>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <button class="part-pill" id="copy-track-id" title="Copy trackID">${tr.trackID} (Copy)</button>
+              <button id="delete-track-btn" style="background:none; border:none; color:#dc2626; font-size:0.78rem; cursor:pointer; text-decoration:underline;">Delete track</button>
+            </div>"""
+
+if oud_track_view in html:
+    html = html.replace(oud_track_view, nieuw_track_view)
+
+# 4. MathJax preview onder Overall Track Findings toevoegen
+oud_summary = """            <label style="font-size:0.8rem; font-weight:600; display:block; margin-top:0.7rem;">Overall Track Findings / Synthesis</label>
+            <textarea id="track-summary-input" class="track-area" rows="3" placeholder="Summarize your findings before sharing centrally...">${tr.summary || ""}</textarea>
+          </div>`;"""
+
+nieuw_summary = """            <label style="font-size:0.8rem; font-weight:600; display:block; margin-top:0.7rem;">Overall Track Findings / Synthesis (LaTeX supported)</label>
+            <textarea id="track-summary-input" class="track-area" rows="3" placeholder="Summarize your findings before sharing centrally...">${tr.summary || ""}</textarea>
+            <div id="track-summary-preview" style="margin-top:0.45rem; padding:0.5rem; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:4px; font-size:0.85rem;">${tr.summary || ""}</div>
+          </div>`;"""
+
+if oud_summary in html:
+    html = html.replace(oud_summary, nieuw_summary)
+
+# 5. Event-hooks voor Copy trackID, Delete track en live MathJax-preview
+oud_sum_hook = """      const sumInp = document.getElementById("track-summary-input");
+      if (sumInp) sumInp.oninput = (e) => { researchTracks[activeTrackIdx].summary = e.target.value; saveTracks(); };"""
+
+nieuw_sum_hook = """      const copyTrk = document.getElementById("copy-track-id");
+      if (copyTrk) {
+        copyTrk.onclick = () => {
+          const tid = researchTracks[activeTrackIdx].trackID;
+          navigator.clipboard.writeText(tid);
+          copyTrk.textContent = `Copied: ${tid}!`;
+          setTimeout(() => { copyTrk.textContent = `${tid} (Copy)`; }, 1500);
+        };
+      }
+      const delTrk = document.getElementById("delete-track-btn");
+      if (delTrk) {
+        delTrk.onclick = () => {
+          if (confirm(`Delete research track ${researchTracks[activeTrackIdx].trackID}?`)) {
+            researchTracks.splice(activeTrackIdx, 1);
+            activeTrackIdx = researchTracks.length > 0 ? 0 : -1;
+            saveTracks();
+            renderSidebar();
+          }
+        };
+      }
+      const sumInp = document.getElementById("track-summary-input");
+      const sumPrev = document.getElementById("track-summary-preview");
+      if (sumInp) {
+        if (sumPrev && window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([sumPrev]);
+        sumInp.oninput = (e) => {
+          researchTracks[activeTrackIdx].summary = e.target.value;
+          saveTracks();
+          if (sumPrev) {
+            sumPrev.textContent = e.target.value;
+            if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([sumPrev]);
+          }
+        };
+      }"""
+
+if oud_sum_hook in html:
+    html = html.replace(oud_sum_hook, nieuw_sum_hook)
+
+pad.write_text(html, encoding="utf-8")
+print("Klaar! Unieke trackID's, Delete-knop en live MathJax-preview zijn toegevoegd.")

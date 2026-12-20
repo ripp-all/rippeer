@@ -1,0 +1,62 @@
+from pathlib import Path
+
+pad = Path("docs/reader.html")
+html = pad.read_text(encoding="utf-8")
+
+# 1. CSS voor de compacte beeld-toggle en de 4 schaalstanden (hide, 25%, 50%, 100%)
+img_css = """    .img-toggle-group { display: inline-flex; align-items: center; background: #1e293b; border: 1px solid #334155; border-radius: 5px; overflow: hidden; margin-right: 0.6rem; }
+    .img-toggle-group span { font-size: 0.75rem; color: #94a3b8; padding: 0 0.45rem; }
+    .img-scale-btn { background: none; border: none; color: #cbd5e1; font-size: 0.75rem; font-weight: 600; padding: 0.28rem 0.5rem; cursor: pointer; }
+    .img-scale-btn:hover { background: #334155; color: #ffffff; }
+    .img-scale-btn.active { background: #2563eb; color: #ffffff; }
+    .inline-asset-wrap { margin-top: 0.65rem; text-align: center; }
+    .inline-asset-wrap img { border: 1px solid #cbd5e1; border-radius: 6px; background: #ffffff; transition: width 0.15s ease; }
+    body.img-hide .inline-asset-wrap { display: none; }
+    body.img-25 .inline-asset-wrap img { width: 25%; max-height: none; }
+    body.img-50 .inline-asset-wrap img { width: 50%; max-height: none; }
+    body.img-100 .inline-asset-wrap img { width: 100%; max-height: none; }
+  </style>"""
+
+if ".img-toggle-group" not in html:
+    html = html.replace("  </style>", img_css)
+
+# 2. Plaats de 4-standen knopgroep in de bovenbalk naast '+ Add Research Track'
+toggle_html = """<div class="img-toggle-group" title="Inline image size in reading pane">
+        <span>Images:</span>
+        <button class="img-scale-btn" data-scale="hide">Hide</button>
+        <button class="img-scale-btn" data-scale="25">25%</button>
+        <button class="img-scale-btn active" data-scale="50">50%</button>
+        <button class="img-scale-btn" data-scale="100">100%</button>
+      </div>
+      <button class="track-btn" id="open-track-modal">+ Add Research Track</button>"""
+
+if 'class="img-toggle-group"' not in html:
+    html = html.replace('<button class="track-btn" id="open-track-modal">+ Add Research Track</button>', toggle_html)
+
+# 3. Geef de inline afbeeldingen de nieuwe wrapper-class 'inline-asset-wrap'
+oud_inline = '<div style="margin-top:0.65rem; text-align:center;"><img src="${p.rendered_img}" alt="${pid}" style="max-width:100%; max-height:440px; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff;" /></div>'
+nieuw_inline = '<div class="inline-asset-wrap"><img src="${p.rendered_img}" alt="${pid}" /></div>'
+if oud_inline in html:
+    html = html.replace(oud_inline, nieuw_inline)
+
+# 4. JavaScript voor schakelen en onthouden van de beeldgrootte
+scale_js = """    function setInlineImageScale(scale) {
+      document.body.classList.remove("img-hide", "img-25", "img-50", "img-100");
+      document.body.classList.add(`img-${scale}`);
+      document.querySelectorAll(".img-scale-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.scale === scale);
+      });
+      localStorage.setItem("rippeer_img_scale", scale);
+    }
+
+    document.querySelectorAll(".img-scale-btn").forEach(btn => {
+      btn.onclick = () => setInlineImageScale(btn.dataset.scale);
+    });
+    setInlineImageScale(localStorage.getItem("rippeer_img_scale") || "50");
+"""
+
+if "function setInlineImageScale" not in html:
+    html = html.replace("    init();", scale_js + "\n    init();")
+
+pad.write_text(html, encoding="utf-8")
+print("Klaar! De beeld-toggle (Hide | 25% | 50% | 100%) is toegevoegd aan docs/reader.html.")

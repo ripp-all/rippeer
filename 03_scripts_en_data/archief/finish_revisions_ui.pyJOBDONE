@@ -1,0 +1,43 @@
+from pathlib import Path
+
+reader_pad = Path("docs/reader.html")
+html = reader_pad.read_text(encoding="utf-8")
+
+# 1. Lees rRes uit in init()
+html = html.replace(
+    "const [mRes, aRes] = await Promise.all([",
+    "const [mRes, aRes, rRes] = await Promise.all(["
+)
+if "revisionsList = rJson.revisions" not in html:
+    html = html.replace(
+        "annotationsData = aJson.annotations || {};",
+        "annotationsData = aJson.annotations || {};\n        if (rRes && rRes.ok) { const rJson = await rRes.json(); revisionsList = rJson.revisions || []; }"
+    )
+
+# 2. Hang renderProposedRevisions(pid) aan het einde van elke kaart in selectChapter()
+oud_append = '        div.onclick = () => { returnContext = null; selectPart(pid, false); };\n        pane.appendChild(div);'
+nieuw_append = (
+    '        const revHtml = renderProposedRevisions(pid);\n'
+    '        if (revHtml) div.insertAdjacentHTML("beforeend", revHtml);\n'
+    '        div.onclick = () => { returnContext = null; selectPart(pid, false); };\n'
+    '        pane.appendChild(div);'
+)
+if "renderProposedRevisions(pid)" not in html.split("function selectChapter", 1)[1]:
+    html = html.replace(oud_append, nieuw_append, 1)
+
+# 3. Gebruik researchTracks[activeTrackIdx] in exportTrackAsRevision() en plaats de knop naast Export .json
+html = html.replace(
+    "const trk = tracks.find(t => t.trackID === activeTrackID);",
+    "const trk = researchTracks[activeTrackIdx];"
+)
+oud_export_btn = '<button class="track-btn" id="export-track-btn" style="background:#0f766e;">Export .json</button>'
+nieuw_export_btn = (
+    '<button class="track-btn" onclick="exportTrackAsRevision()" style="background:#7e22ce;" '
+    'title="Export this Track as a Proposed Revision for v1.1">⚖ Propose</button>'
+    + oud_export_btn
+)
+if "exportTrackAsRevision()" not in html.split("function renderSidebar", 1)[1]:
+    html = html.replace(oud_export_btn, nieuw_export_btn, 1)
+
+reader_pad.write_text(html, encoding="utf-8")
+print("[OK] docs/reader.html is nu 100% bedraad voor Proposed Revisions, Upvotes en ⚖ Propose!")

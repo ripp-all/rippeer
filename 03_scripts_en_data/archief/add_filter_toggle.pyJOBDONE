@@ -1,0 +1,99 @@
+from pathlib import Path
+
+pad = Path("docs/reader.html")
+html = pad.read_text(encoding="utf-8")
+
+# 1. Voeg filter-checkbox toe bovenin de linker <aside class="chapter-nav">
+oud_nav_aside = """    <aside class="chapter-nav">
+      <h4>Chapters</h4>
+      <div id="chapter-list">Loading...</div>
+    </aside>"""
+
+nieuw_nav_aside = """    <aside class="chapter-nav">
+      <div style="padding: 0 0.4rem 0.75rem; margin-bottom: 0.75rem; border-bottom: 1px solid #cbd5e1;">
+        <label style="display:flex; align-items:flex-start; gap:0.45rem; font-size:0.8rem; font-weight:600; color:#0f766e; cursor:pointer; line-height:1.35;">
+          <input type="checkbox" id="filter-annotated-cb" style="margin-top:0.15rem; cursor:pointer;" />
+          <span id="filter-label-text">Only Rode Draad &amp; Explained</span>
+        </label>
+      </div>
+      <h4>Chapters</h4>
+      <div id="chapter-list">Loading...</div>
+    </aside>"""
+
+if oud_nav_aside in html:
+    html = html.replace(oud_nav_aside, nieuw_nav_aside)
+
+# 2. Voeg state variabele onlyAnnotated toe
+if "let onlyAnnotated = false;" not in html:
+    html = html.replace(
+        "let explainOpen = false;",
+        "let explainOpen = false;\n    let onlyAnnotated = false;"
+    )
+
+# 3. Werk init() bij zodat de filter-teller en checkbox worden gekoppeld
+oud_init_end = """        renderChapterNav();
+        if (manifestData.chapters && manifestData.chapters.length > 0) {
+          selectChapter(manifestData.chapters[0].code);
+        }"""
+
+nieuw_init_end = """        const totalAnn = Object.keys(annotationsData).length;
+        const lblEl = document.getElementById("filter-label-text");
+        if (lblEl) lblEl.textContent = `Only Rode Draad & Explained (${totalAnn})`;
+
+        const filterCb = document.getElementById("filter-annotated-cb");
+        if (filterCb) {
+          filterCb.onchange = (e) => {
+            onlyAnnotated = e.target.checked;
+            renderChapterNav();
+            const zichtbareKnop = document.querySelector(".ch-btn");
+            if (zichtbareKnop) {
+              const doelCode = document.querySelector(`.ch-btn[data-code="${currentChapter}"]`)
+                ? currentChapter
+                : zichtbareKnop.dataset.code;
+              selectChapter(doelCode);
+            }
+          };
+        }
+
+        renderChapterNav();
+        if (manifestData.chapters && manifestData.chapters.length > 0) {
+          selectChapter(manifestData.chapters[0].code);
+        }"""
+
+if oud_init_end in html:
+    html = html.replace(oud_init_end, nieuw_init_end)
+
+# 4. Filter hoofdstukken in renderChapterNav() wanneer onlyAnnotated actief is
+oud_render_nav = """      manifestData.chapters.forEach(ch => {
+        const btn = document.createElement("button");"""
+
+nieuw_render_nav = """      const prefix = workID.split("-")[0];
+      manifestData.chapters.forEach(ch => {
+        if (onlyAnnotated) {
+          const chPid = `${prefix}-${ch.code}`;
+          const hasCh = Boolean(annotationsData[chPid]);
+          const hasPart = Object.entries(manifestData.parts).some(
+            ([pid, p]) => p.chapter === ch.code && Boolean(annotationsData[pid])
+          );
+          if (!hasCh && !hasPart) return;
+        }
+        const btn = document.createElement("button");"""
+
+if oud_render_nav in html:
+    html = html.replace(oud_render_nav, nieuw_render_nav)
+
+# 5. Filter onderdelen in selectChapter() wanneer onlyAnnotated actief is
+oud_entries_loop = """      entries.forEach(([pid, p]) => {
+        if (p.type === "section") {"""
+
+nieuw_entries_loop = """      entries.forEach(([pid, p]) => {
+        const hasAnn = Boolean(annotationsData[pid]);
+        if (onlyAnnotated && !hasAnn) return;
+
+        if (p.type === "section") {"""
+
+if oud_entries_loop in html:
+    html = html.replace(oud_entries_loop, nieuw_entries_loop)
+
+pad.write_text(html, encoding="utf-8")
+print("Klaar! De filterknop 'Only Rode Draad & Explained' is toegevoegd aan docs/reader.html.")

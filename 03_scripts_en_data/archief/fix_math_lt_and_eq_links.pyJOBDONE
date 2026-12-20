@@ -1,0 +1,52 @@
+import subprocess
+from pathlib import Path
+
+# 1. Update 03_scripts_en_data/sync_work.py
+sync_pad = Path("03_scripts_en_data/sync_work.py")
+scode = sync_pad.read_text(encoding="utf-8")
+
+# A) Escape < en > binnen inline math ($...$) zodat HTML er geen <s>-tag van maakt
+oud_math_start = 'def latex_naar_html(tekst: str) -> str:\n    tekst = re.sub(r"(?<!\\\\)%.*", "", tekst)'
+nieuw_math_start = '''def latex_naar_html(tekst: str) -> str:
+    tekst = re.sub(r"(?<!\\\\)%.*", "", tekst)
+    tekst = re.sub(r"\\$([^$]+)\\$", lambda m: "$" + m.group(1).replace("<", " &lt; ").replace(">", " &gt; ") + "$", tekst)'''
+
+if oud_math_start in scode:
+    scode = scode.replace(oud_math_start, nieuw_math_start)
+
+# B) Sla \ref{...} labels binnen equations op in een lijst 'refs'
+oud_eq_dict = '''            manifest["parts"][pid] = {
+                "type": "equation",'''
+nieuw_eq_dict = '''            eq_refs = re.findall(r"\\\\ref\\{([^}]+)\\}", b)
+            manifest["parts"][pid] = {
+                "type": "equation",
+                "refs": eq_refs,'''
+
+if oud_eq_dict in scode and '"refs": eq_refs' not in scode:
+    scode = scode.replace(oud_eq_dict, nieuw_eq_dict)
+
+sync_pad.write_text(scode, encoding="utf-8")
+print("[OK] sync_work.py bijgewerkt (<s-tag fix + equation refs).")
+
+# 2. Update docs/reader.html zodat equation-verwijzingen als klikbare badges naast Equation (4.9) staan
+reader_pad = Path("docs/reader.html")
+rhtml = reader_pad.read_text(encoding="utf-8")
+
+oud_eq_render = 'if (p.type === "equation") body = `<strong>Equation (${p.number || \'\'})</strong>: $$${p.latex}$$`;'
+nieuw_eq_render = '''if (p.type === "equation") {
+          const refPills = (p.refs || []).map(lbl => {
+            const m = Object.entries(manifestData.parts).find(([_, it]) => it.latex_label === lbl);
+            const num = m ? (m[1].number || "?") : "?";
+            return `<span class="ref-badge" data-label="${lbl}" title="${lbl}">Ref: ${num}</span>`;
+          }).join(" ");
+          body = `<strong>Equation (${p.number || ''})</strong> ${refPills}: $$${p.latex}$$`;
+        }'''
+
+if oud_eq_render in rhtml:
+    rhtml = rhtml.replace(oud_eq_render, nieuw_eq_render)
+    reader_pad.write_text(rhtml, encoding="utf-8")
+    print("[OK] docs/reader.html bijgewerkt met klikbare equation-referenties.")
+
+# 3. Draai sync_work.py direct om manifest.json te verversen
+res = subprocess.run(["python", str(sync_pad)], capture_output=True, text=True)
+print(res.stdout.strip())

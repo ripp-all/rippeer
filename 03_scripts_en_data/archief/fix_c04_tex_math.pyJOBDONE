@@ -1,0 +1,21 @@
+from pathlib import Path
+
+pad = Path("02_volume_of_number/werkversie_v2/TeX_files/chapter04.tex")
+tekst = pad.read_text(encoding="utf-8")
+
+oud = r"The affected area $A_{\Delta} = 100 The hypotenuse from a=\sqrt{2}^{\thinspace-1} to b=\sqrt{2}^{\thinspace-1} is of course c=a\sqrt{2}=1 , the hypotenuse of the mathematical universe A_{\square}=\pi^2$."
+
+nieuw = (
+    "% @partID: cb72\n"
+    r"The affected area $A_{\Delta} = 100$. The hypotenuse from "
+    r"$a=\sqrt{2}^{\thinspace-1}$ to $b=\sqrt{2}^{\thinspace-1}$ is of course "
+    r"$c=a\sqrt{2}=1$, the hypotenuse of the mathematical universe "
+    r"$A_{\square}=\pi^2$."
+)
+
+if oud in tekst:
+    tekst = tekst.replace(oud, nieuw)
+    pad.write_text(tekst, encoding="utf-8")
+    print("Opgelost! chapter04.tex is hersteld en vastgepind op V2-C04-P-cb72.")
+else:
+    print("Let op: exacte regel niet gevonden (mogelijk al deels aangepast in chapter04.tex).")

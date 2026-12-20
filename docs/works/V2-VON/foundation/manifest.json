@@ -58,6 +58,11 @@
       "code": "APP",
       "file": "companion_guide.tex",
       "title": "Companion Reading Guide"
+    },
+    {
+      "code": "OMQ",
+      "title": "Open Mathematical Questions",
+      "file": "companion_guide.tex"
     }
   ],
   "parts": {
@@ -1072,11 +1077,11 @@
       "text": "Table <span class=\"ref-badge\" data-label=\"tab:primorialroot2approach\" title=\"tab:primorialroot2approach\">3.1</span> lists:",
       "source_file": "chapter03.tex"
     },
-    "V2-C03-P-6be8": {
+    "V2-C03-P-584a": {
       "type": "paragraph",
       "chapter": "C03",
       "section": "V2-C03-S00",
-      "text": "$P_{n}$ , the consecutive primes $P_{n}\\#$ , the primorials $\\left(P_{n}\\#\\right)^{-1}$ , the inverse primorials $P_{s}$ , the partial sum of $\\left(P_{n}\\#\\right)^{-1}$ up to $P_{n}$ $\\Delta P_{s}$ , the difference $\\frac{\\left(\\sqrt{2}\\right)^{-1}}{P_{s}}$ $\\uparrow\\downarrow$ , upper and lower bound alternating odd/even n",
+      "text": "<ol style=\"margin:0.5rem 0 0.5rem 1.35rem; padding:0;\"><li style=\"margin-bottom:0.35rem;\">$P_{n}$ , the consecutive primes</li><li style=\"margin-bottom:0.35rem;\">$P_{n}\\#$ , the primorials</li><li style=\"margin-bottom:0.35rem;\">$\\left(P_{n}\\#\\right)^{-1}$ , the inverse primorials</li><li style=\"margin-bottom:0.35rem;\">$P_{s}$ , the partial sum of $\\left(P_{n}\\#\\right)^{-1}$ up to $P_{n}$</li><li style=\"margin-bottom:0.35rem;\">$\\Delta P_{s}$ , the difference $\\frac{\\left(\\sqrt{2}\\right)^{-1}}{P_{s}}$</li><li style=\"margin-bottom:0.35rem;\">$\\uparrow\\downarrow$ , upper and lower bound alternating odd/even n</li></ol>",
       "source_file": "chapter03.tex"
     },
     "V2-C03-T-primorialroot2approach": {
@@ -1139,7 +1144,7 @@
       "type": "paragraph",
       "chapter": "C03",
       "section": "V2-C03-S-02",
-      "text": "Table <span class=\"ref-badge\" data-label=\"tab:primoriallbuboscillation\" title=\"tab:primoriallbuboscillation\">3.2</span> lists the partial sum increment for each row in table <span class=\"ref-badge\" data-label=\"tab:primorialroot2approach\" title=\"tab:primorialroot2approach\">3.1</span> in the column $P_{s}\\:increment$. $P_{n}$, the consecutive primes $\\uparrow\\downarrow$, upper and lower bound alternating odd / even n $P_{s}\\:increment$, the stepwise increment in $P_{s}$ from previous to current row $\\frac{lb}{ub}$, the ratio between the $P_{s}\\:increment$ for grouped rows $\\frac{\\left(2n\\right)}{\\left(2n\\right)-1}$ $\\Delta\\frac{lb}{ub}$, the ratio between the first row and current row $\\frac{\\left(2n\\right)}{\\left(n=1\\right)}$",
+      "text": "Table <span class=\"ref-badge\" data-label=\"tab:primoriallbuboscillation\" title=\"tab:primoriallbuboscillation\">3.2</span> lists the partial sum increment for each row in table <span class=\"ref-badge\" data-label=\"tab:primorialroot2approach\" title=\"tab:primorialroot2approach\">3.1</span> in the column $P_{s}\\:increment$. <ol style=\"margin:0.5rem 0 0.5rem 1.35rem; padding:0;\"><li style=\"margin-bottom:0.35rem;\">$P_{n}$, the consecutive primes</li><li style=\"margin-bottom:0.35rem;\">$\\uparrow\\downarrow$, upper and lower bound alternating odd / even n</li><li style=\"margin-bottom:0.35rem;\">$P_{s}\\:increment$, the stepwise increment in $P_{s}$ from previous to current row</li><li style=\"margin-bottom:0.35rem;\">$\\frac{lb}{ub}$, the ratio between the $P_{s}\\:increment$ for grouped rows $\\frac{\\left(2n\\right)}{\\left(2n\\right)-1}$</li><li style=\"margin-bottom:0.35rem;\">$\\Delta\\frac{lb}{ub}$, the ratio between the first row and current row $\\frac{\\left(2n\\right)}{\\left(n=1\\right)}$</li></ol>",
       "source_file": "chapter03.tex"
     },
     "V2-C03-T-primoriallbuboscillation": {
@@ -1644,7 +1649,7 @@
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-06",
-      "text": "See table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span>. Each triangular number can be expressed as a set of discrete areas, e.g. the 6 filled squares in the $3\\times3$ grid contained in quadrant III for n=3. The total affected area can be expressed in relation to: The projection plane: $T_{n=3}\\rightarrow A_{\\square}=\\frac{6}{4\\times9}=\\frac{6}{36}=\\frac{1}{6}$ The triangular plane: $T_{n=3}\\rightarrow A_{\\Delta}=\\frac{6}{9}$",
+      "text": "See table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span>. Each triangular number can be expressed as a set of discrete areas, e.g. the 6 filled squares in the $3\\times3$ grid contained in quadrant III for n=3. The total affected area can be expressed in relation to: <ul style=\"margin:0.5rem 0 0.5rem 1.35rem; padding:0;\"><li style=\"margin-bottom:0.35rem;\">The projection plane: $T_{n=3}\\rightarrow A_{\\square}=\\frac{6}{4\\times9}=\\frac{6}{36}=\\frac{1}{6}$</li><li style=\"margin-bottom:0.35rem;\">The triangular plane: $T_{n=3}\\rightarrow A_{\\Delta}=\\frac{6}{9}$</li></ul>",
       "source_file": "chapter04.tex"
     },
     "V2-C04-S-07": {
@@ -1657,7 +1662,7 @@
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-07",
-      "text": "Except for the limiting case $\\lim_{n\\rightarrow\\infty}$, there is a portion of the affected area that projects above the hypotenuse. The sum of the triangles projected above the hypotenuse also add up to an area, for $n=3$ this adds up to: Proportional to the projection plane: $T_{n=3}\\rightarrow A_{\\square}=\\frac{n}{2}\\left(2n\\right)^{-2}=\\frac{1}{24}$ Proportional to the triangular plane: $T_{n=3}\\rightarrow A_{\\Delta}=\\frac{n}{2}\\left(n\\right)^{-2}=\\frac{1}{6}$",
+      "text": "Except for the limiting case $\\lim_{n\\rightarrow\\infty}$, there is a portion of the affected area that projects above the hypotenuse. The sum of the triangles projected above the hypotenuse also add up to an area, for $n=3$ this adds up to: <ul style=\"margin:0.5rem 0 0.5rem 1.35rem; padding:0;\"><li style=\"margin-bottom:0.35rem;\">Proportional to the projection plane: $T_{n=3}\\rightarrow A_{\\square}=\\frac{n}{2}\\left(2n\\right)^{-2}=\\frac{1}{24}$</li><li style=\"margin-bottom:0.35rem;\">Proportional to the triangular plane: $T_{n=3}\\rightarrow A_{\\Delta}=\\frac{n}{2}\\left(n\\right)^{-2}=\\frac{1}{6}$</li></ul>",
       "source_file": "chapter04.tex"
     },
     "V2-C04-S-08": {
@@ -1801,11 +1806,11 @@
       "rendered_img": "works/V2-VON/foundation/assets/V2-C04-T01.png",
       "source_file": "chapter04.tex"
     },
-    "V2-C04-P-48c1": {
+    "V2-C04-P-584a": {
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-11",
-      "text": "section $A_{\\Delta}Triangular\\,plane$: “Discrete” lists the area affected, “Continuous” lists the associated right angle sides $a=b$ for the projection (fig. <span class=\"ref-badge\" data-label=\"fig:triangular2projectionplane\" title=\"fig:triangular2projectionplane\">4.4</span>, onto the projection plane. section $A_{\\square}Projection\\,plane$: “Closed” lists the from “n” derived “intermediate radius” as the closed formula $r_{q}=\\sqrt{\\frac{n}{n+1}}$, the “Calculated” value for $r_{q}=\\sqrt{\\frac{n}{n+1}}$ is derived from the ratio to which the limit is approached, $r_{q}=\\frac{0.5}{\\sqrt{2\\times A}}$ (eq. <span class=\"ref-badge\" data-label=\"eq:primorial-relation-triangular-spherical\" title=\"eq:primorial-relation-triangular-spherical\">4.4</span>) section $Proportional\\,SA$: the conversion of the “intermediate radius” using the primorial structure. Listed is the proportional surface area associated with the radius $r_{x}=\\frac{r_{q}}{\\sqrt{P\\Delta\\left(\\looparrowright^{-1}\\right)}}$. By ratio $SA\\propto\\frac{4\\pi\\left(r_{x}\\right)^{2}}{\\pi^{2}}$ we find that the mapping for $T_{n=3}$ relates to $SA=\\pi^{2}$ by application of the primorial ratios $P\\Delta$ and $\\looparrowright$.",
+      "text": "<ol style=\"margin:0.5rem 0 0.5rem 1.35rem; padding:0;\"><li style=\"margin-bottom:0.35rem;\">section $A_{\\Delta}Triangular\\,plane$: “Discrete” lists the area affected, “Continuous” lists the associated right angle sides $a=b$ for the projection (fig. <span class=\"ref-badge\" data-label=\"fig:triangular2projectionplane\" title=\"fig:triangular2projectionplane\">4.4</span>, onto the projection plane.</li><li style=\"margin-bottom:0.35rem;\">section $A_{\\square}Projection\\,plane$: “Closed” lists the from “n” derived “intermediate radius” as the closed formula $r_{q}=\\sqrt{\\frac{n}{n+1}}$, the “Calculated” value for $r_{q}=\\sqrt{\\frac{n}{n+1}}$ is derived from the ratio to which the limit is approached, $r_{q}=\\frac{0.5}{\\sqrt{2\\times A}}$ (eq. <span class=\"ref-badge\" data-label=\"eq:primorial-relation-triangular-spherical\" title=\"eq:primorial-relation-triangular-spherical\">4.4</span>)</li><li style=\"margin-bottom:0.35rem;\">section $Proportional\\,SA$: the conversion of the “intermediate radius” using the primorial structure. Listed is the proportional surface area associated with the radius $r_{x}=\\frac{r_{q}}{\\sqrt{P\\Delta\\left(\\looparrowright^{-1}\\right)}}$. By ratio $SA\\propto\\frac{4\\pi\\left(r_{x}\\right)^{2}}{\\pi^{2}}$ we find that the mapping for $T_{n=3}$ relates to $SA=\\pi^{2}$ by application of the primorial ratios $P\\Delta$ and $\\looparrowright$.</li></ol>",
       "source_file": "chapter04.tex"
     },
     "V2-C04-E-primorial-relation-triangular-spherical": {
@@ -1975,7 +1980,7 @@
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-14",
-      "text": "First identify the static numerical pattern that seems to occur at the point of equilibrium for the ratio affected area: For the projection plane $A_{\\square}$, numerator and denominator are $A_{\\square}\\rightarrow\\frac{6^{n}}{6}$ For the triangular plane $A_{\\Delta}$, numerator and denominator are $A_{\\Delta}\\rightarrow\\frac{6^{n+1}}{9}$ Thus the increase of the affected area progresses in a $1:4$ ratio (see eq. <span class=\"ref-badge\" data-label=\"eq:spatialratio\" title=\"eq:spatialratio\">2.17</span>),",
+      "text": "First identify the static numerical pattern that seems to occur at the point of equilibrium for the ratio affected area: <ul style=\"margin:0.5rem 0 0.5rem 1.35rem; padding:0;\"><li style=\"margin-bottom:0.35rem;\">For the projection plane $A_{\\square}$, numerator and denominator are $A_{\\square}\\rightarrow\\frac{6^{n}}{6}$</li><li style=\"margin-bottom:0.35rem;\">For the triangular plane $A_{\\Delta}$, numerator and denominator are $A_{\\Delta}\\rightarrow\\frac{6^{n+1}}{9}$</li></ul> Thus the increase of the affected area progresses in a $1:4$ ratio (see eq. <span class=\"ref-badge\" data-label=\"eq:spatialratio\" title=\"eq:spatialratio\">2.17</span>),",
       "source_file": "chapter04.tex"
     },
     "V2-C04-E-06": {
@@ -2603,7 +2608,7 @@
       "type": "paragraph",
       "chapter": "C05",
       "section": "V2-C05-S-03",
-      "text": "The triangular projection (tbl. <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span>) for $n=\\infty$ lists the values $a=\\sqrt{2A}=0.5$ and $r_{q}=\\frac{0.5}{a}=1$. In fig. <span class=\"ref-badge\" data-label=\"fig:plottriangularn1andn2\" title=\"fig:plottriangularn1andn2\">5.4</span> two ranges are projected. Range x-axis $a\\rightarrow\\left[\\sqrt{2}^{\\thinspace-1},0.5\\right]$ Range y-axis $r_{q}\\rightarrow\\left[\\sqrt{2}^{\\thinspace-1},1\\right]$ This sliding ratio defines a range for modeling the triangular projection as a succession of chords ranging between length $\\sqrt{\\left(\\sqrt{2}^{-1}\\right)^{2}+\\left(\\sqrt{2}^{-1}\\right)^{2}}=1$ and $\\sqrt{\\left(\\frac{1}{2}\\right)^{2}+1^{2}}=\\frac{\\sqrt{5}}{2}$. Figure <span class=\"ref-badge\" data-label=\"fig:plottriangularrange\" title=\"fig:plottriangularrange\">5.3</span> shows both extremes and their intersection at $\\sim54.74^{\\circ}$. The gradient shows the chord density for $n\\rightarrow[1,...,80]$ and the migration of the intersection point along the arc, which in the limit, approaches $90^{\\circ}$.",
+      "text": "The triangular projection (tbl. <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span>) for $n=\\infty$ lists the values $a=\\sqrt{2A}=0.5$ and $r_{q}=\\frac{0.5}{a}=1$. In fig. <span class=\"ref-badge\" data-label=\"fig:plottriangularn1andn2\" title=\"fig:plottriangularn1andn2\">5.4</span> two ranges are projected. <ol style=\"margin:0.5rem 0 0.5rem 1.35rem; padding:0;\"><li style=\"margin-bottom:0.35rem;\">Range x-axis $a\\rightarrow\\left[\\sqrt{2}^{\\thinspace-1},0.5\\right]$</li><li style=\"margin-bottom:0.35rem;\">Range y-axis $r_{q}\\rightarrow\\left[\\sqrt{2}^{\\thinspace-1},1\\right]$</li></ol> This sliding ratio defines a range for modeling the triangular projection as a succession of chords ranging between length $\\sqrt{\\left(\\sqrt{2}^{-1}\\right)^{2}+\\left(\\sqrt{2}^{-1}\\right)^{2}}=1$ and $\\sqrt{\\left(\\frac{1}{2}\\right)^{2}+1^{2}}=\\frac{\\sqrt{5}}{2}$. Figure <span class=\"ref-badge\" data-label=\"fig:plottriangularrange\" title=\"fig:plottriangularrange\">5.3</span> shows both extremes and their intersection at $\\sim54.74^{\\circ}$. The gradient shows the chord density for $n\\rightarrow[1,...,80]$ and the migration of the intersection point along the arc, which in the limit, approaches $90^{\\circ}$.",
       "source_file": "chapter05.tex"
     },
     "V2-C05-F-plottriangularrange": {
@@ -3282,7 +3287,7 @@
       "type": "paragraph",
       "chapter": "C07",
       "section": "V2-C07-S-01",
-      "text": "The illustration shows chords within the bounds of the pole $\\left(2\\pi\\,and\\,2.5^{2}\\right)$ and chords stretching out beyond the pole, also indicated is a chord at infinity orthogonal to the x-axis. The chords belong to n-gon that have two identities. Scale invariant. The scale invariant coordinates for the n-gon are simply the x-coordinate x=n for the circumscribed circle, this is the identity from which the chord length is calculated. Absolute. Because the pole at $\\frac{25}{25}=2.5^{2}=1$ all n have an absolute coordinate relative to the (chosen) pole. The absolute coordinate for an $n$-gon is $q=\\frac{n}{2.5^{2}}$, e.g. $n=6\\rightarrow q=\\frac{6}{2.5^{2}}=\\frac{24}{25}=0.96$",
+      "text": "The illustration shows chords within the bounds of the pole $\\left(2\\pi\\,and\\,2.5^{2}\\right)$ and chords stretching out beyond the pole, also indicated is a chord at infinity orthogonal to the x-axis. The chords belong to n-gon that have two identities. <ul style=\"margin:0.5rem 0 0.5rem 1.35rem; padding:0;\"><li style=\"margin-bottom:0.35rem;\">Scale invariant. The scale invariant coordinates for the n-gon are simply the x-coordinate x=n for the circumscribed circle, this is the identity from which the chord length is calculated.</li><li style=\"margin-bottom:0.35rem;\">Absolute. Because the pole at $\\frac{25}{25}=2.5^{2}=1$ all n have an absolute coordinate relative to the (chosen) pole. The absolute coordinate for an $n$-gon is $q=\\frac{n}{2.5^{2}}$, e.g. $n=6\\rightarrow q=\\frac{6}{2.5^{2}}=\\frac{24}{25}=0.96$</li></ul>",
       "source_file": "chapter07.tex"
     },
     "V2-C07-S-02": {
@@ -4191,7 +4196,7 @@
       "type": "paragraph",
       "chapter": "C07",
       "section": "V2-C07-S-19",
-      "text": "In fact there are more numbers interlaced in the range for $n=8\\thinspace\\thinspace\\blacksquare$. From the first 950 zeta zeros (up to 9 decimal places suffices in this region), 134 zeros spread over the first 4 levels are included in the range $n=8\\rightarrow Z_{29}$ to $Z_{36}$. 1 zero from level 1, our $n=2\\rightarrow Z_{2}$ 8 zeros from the second level (obviously) 32 zeros from level 3 93 zeros from level 4 All between $n=8\\rightarrow Z_{29}$ to $Z_{36}$, see the diagonal indicated by $\\star$ in matrix [eq:n-in-pieces].",
+      "text": "In fact there are more numbers interlaced in the range for $n=8\\thinspace\\thinspace\\blacksquare$. From the first 950 zeta zeros (up to 9 decimal places suffices in this region), 134 zeros spread over the first 4 levels are included in the range $n=8\\rightarrow Z_{29}$ to $Z_{36}$. <ul style=\"margin:0.5rem 0 0.5rem 1.35rem; padding:0;\"><li style=\"margin-bottom:0.35rem;\">1 zero from level 1, our $n=2\\rightarrow Z_{2}$</li><li style=\"margin-bottom:0.35rem;\">8 zeros from the second level (obviously)</li><li style=\"margin-bottom:0.35rem;\">32 zeros from level 3</li><li style=\"margin-bottom:0.35rem;\">93 zeros from level 4</li></ul> All between $n=8\\rightarrow Z_{29}$ to $Z_{36}$, see the diagonal indicated by $\\star$ in matrix [eq:n-in-pieces].",
       "source_file": "chapter07.tex"
     },
     "V2-C07-E-n-in-pieces": {
@@ -4482,7 +4487,7 @@
       "type": "paragraph",
       "chapter": "C08",
       "section": "V2-C08-S00",
-      "text": "Thus a diagonal of 7 primes plus the initial lower left 1 is formed summing up to $1+5+7+11+13+17+19+23=96$. The total of primes in this $8\\times8=64$ configuration sum up to 100 (excluding the lower left 1), including primes 2 and 3 not on the orthogonal diagonal. This gives a $\\frac{96}{100}$ ratio that we register as the primorial delta $P\\Delta=\\frac{24}{25}$. The pattern follows figure <span class=\"ref-badge\" data-label=\"fig:projectionplaneregression\" title=\"fig:projectionplaneregression\">4.9</span> in its stacking of affected area, $\\left\\{ \\left[1\\right],\\left[2,3\\right],\\left[4,5,6\\right]\\right\\} $ $\\left\\{ \\left[7\\right],\\left[8,9\\right],\\left[10,11,12\\right]\\right\\} $ $\\left\\{ \\left[13\\right],\\left[14,15\\right],\\left[16,17,18\\right]\\right\\} $ $\\left\\{ \\left[19\\right],\\left[20,21\\right],\\left[22,23,24\\right]\\right\\}$ and causes the primes $\\left\\{ 5,7,11,13,17,19,23\\right\\}$ to line up along the diagonal.",
+      "text": "Thus a diagonal of 7 primes plus the initial lower left 1 is formed summing up to $1+5+7+11+13+17+19+23=96$. The total of primes in this $8\\times8=64$ configuration sum up to 100 (excluding the lower left 1), including primes 2 and 3 not on the orthogonal diagonal. This gives a $\\frac{96}{100}$ ratio that we register as the primorial delta $P\\Delta=\\frac{24}{25}$. The pattern follows figure <span class=\"ref-badge\" data-label=\"fig:projectionplaneregression\" title=\"fig:projectionplaneregression\">4.9</span> in its stacking of affected area, <ul style=\"margin:0.5rem 0 0.5rem 1.35rem; padding:0;\"><li style=\"margin-bottom:0.35rem;\">$\\left\\{ \\left[1\\right],\\left[2,3\\right],\\left[4,5,6\\right]\\right\\} $</li><li style=\"margin-bottom:0.35rem;\">$\\left\\{ \\left[7\\right],\\left[8,9\\right],\\left[10,11,12\\right]\\right\\} $</li><li style=\"margin-bottom:0.35rem;\">$\\left\\{ \\left[13\\right],\\left[14,15\\right],\\left[16,17,18\\right]\\right\\} $</li><li style=\"margin-bottom:0.35rem;\">$\\left\\{ \\left[19\\right],\\left[20,21\\right],\\left[22,23,24\\right]\\right\\}$</li></ul> and causes the primes $\\left\\{ 5,7,11,13,17,19,23\\right\\}$ to line up along the diagonal.",
       "source_file": "chapter08.tex"
     },
     "V2-C08-P-8041": {
@@ -5263,11 +5268,11 @@
       "title": "1. Chapter 2 (§2.3 & §2.4): Geometric Progression and Making Sense of Zeta",
       "source_file": "companion_guide.tex"
     },
-    "V2-APP-P-cca9": {
+    "V2-APP-P-f037": {
       "type": "paragraph",
       "chapter": "APP",
       "section": "V2-APP-S-01",
-      "text": "<strong>Core Question:</strong> How can a purely arithmetic value ($\\zeta(2) = \\frac{\\pi^2}{6}$) mirror three-dimensional spherical inflation without smuggling in unverified spatial assumptions? <strong>Visual & Tabular Map:</strong> Follow Equations (2.3)&ndash;(2.16) alongside Figure <span class=\"ref-badge\" data-label=\"fig:volumembranemonosheet\" title=\"fig:volumembranemonosheet\">2.1</span> (the three-dimensional spiral surface). <strong>Key Back-References:</strong> Anchored in Equation (<span class=\"ref-badge\" data-label=\"eq:volumeoverzeta\" title=\"eq:volumeoverzeta\">2.3</span>) ($\\frac{V_{sa}}{\\zeta(2)} = 2r_{sa}$) and the scale-invariant doubling ratios ($V: 1 \\to 8 \\to 64$; $SA: 1 \\to 4 \\to 16$). <strong>Reflection:</strong> The algebra reveals a constant surface-scaling ratio of $4$. Rather than a physical sphere expanding into empty space, the progression behaves like a two-dimensional spiral sheet whose inward contraction projects the appearance of three-dimensional volume&mdash;the quantitative counterpart to the &ldquo;deflating balloon nozzle&rdquo; in Volume I.",
+      "text": "<ul style=\"margin:0.5rem 0 0.5rem 1.35rem; padding:0;\"><li style=\"margin-bottom:0.35rem;\"><strong>Core Question:</strong> How can a purely arithmetic value ($\\zeta(2) = \\frac{\\pi^2}{6}$) mirror three-dimensional spherical inflation without smuggling in unverified spatial assumptions?</li><li style=\"margin-bottom:0.35rem;\"><strong>Visual & Tabular Map:</strong> Follow Equations (2.3)&ndash;(2.16) alongside Figure <span class=\"ref-badge\" data-label=\"fig:volumembranemonosheet\" title=\"fig:volumembranemonosheet\">2.1</span> (the three-dimensional spiral surface).</li><li style=\"margin-bottom:0.35rem;\"><strong>Key Back-References:</strong> Anchored in Equation (<span class=\"ref-badge\" data-label=\"eq:volumeoverzeta\" title=\"eq:volumeoverzeta\">2.3</span>) ($\\frac{V_{sa}}{\\zeta(2)} = 2r_{sa}$) and the scale-invariant doubling ratios ($V: 1 \\to 8 \\to 64$; $SA: 1 \\to 4 \\to 16$).</li><li style=\"margin-bottom:0.35rem;\"><strong>Reflection:</strong> The algebra reveals a constant surface-scaling ratio of $4$. Rather than a physical sphere expanding into empty space, the progression behaves like a two-dimensional spiral sheet whose inward contraction projects the appearance of three-dimensional volume&mdash;the quantitative counterpart to the &ldquo;deflating balloon nozzle&rdquo; in Volume I.</li></ul>",
       "source_file": "companion_guide.tex"
     },
     "V2-APP-S-02": {
@@ -5276,11 +5281,11 @@
       "title": "2. Chapter 3 (§3.2 & §3.3): The Quadrature Constant and Mapping the Continuum",
       "source_file": "companion_guide.tex"
     },
-    "V2-APP-P-c69a": {
+    "V2-APP-P-f037-2": {
       "type": "paragraph",
       "chapter": "APP",
       "section": "V2-APP-S-02",
-      "text": "<strong>Core Question:</strong> How do discrete prime-reciprocal sums connect to the circular horizon $2\\pi$? <strong>Visual & Tabular Map:</strong> Read Table <span class=\"ref-badge\" data-label=\"tab:primorialroot2approach\" title=\"tab:primorialroot2approach\">3.1</span> ($\\Delta P_s$) and Table <span class=\"ref-badge\" data-label=\"tab:primoriallbuboscillation\" title=\"tab:primoriallbuboscillation\">3.2</span> ($P_\\Delta = \\frac{24}{25} = 0.96$) alongside Figures <span class=\"ref-badge\" data-label=\"fig:quadratureconstantleap\" title=\"fig:quadratureconstantleap\">3.1</span>&ndash;<span class=\"ref-badge\" data-label=\"fig:primorialhexagon\" title=\"fig:primorialhexagon\">3.4</span>. <strong>Key Back-References:</strong> Connects Euler's product identity (<span class=\"ref-badge\" data-label=\"eq:sumproductequality_2\" title=\"eq:sumproductequality_2\">3.3</span>) with the compass construction of $2.5^2 = 6.25$ and the hexagonal chord $0.96$. <strong>Reflection:</strong> The Quadrature Constant $\\looparrowright = \\frac{2\\pi}{2.5^2}$ acts as a projective lens between the discrete rational grid $\\mathbb{Q}$ (radius $\\looparrowright^{-1}$) and its circular horizon in $\\mathbb{R}$ (radius $1$), allowing compass-and-straightedge geometry to address continuous boundaries without invoking set-theoretic paradoxes.",
+      "text": "<ul style=\"margin:0.5rem 0 0.5rem 1.35rem; padding:0;\"><li style=\"margin-bottom:0.35rem;\"><strong>Core Question:</strong> How do discrete prime-reciprocal sums connect to the circular horizon $2\\pi$?</li><li style=\"margin-bottom:0.35rem;\"><strong>Visual & Tabular Map:</strong> Read Table <span class=\"ref-badge\" data-label=\"tab:primorialroot2approach\" title=\"tab:primorialroot2approach\">3.1</span> ($\\Delta P_s$) and Table <span class=\"ref-badge\" data-label=\"tab:primoriallbuboscillation\" title=\"tab:primoriallbuboscillation\">3.2</span> ($P_\\Delta = \\frac{24}{25} = 0.96$) alongside Figures <span class=\"ref-badge\" data-label=\"fig:quadratureconstantleap\" title=\"fig:quadratureconstantleap\">3.1</span>&ndash;<span class=\"ref-badge\" data-label=\"fig:primorialhexagon\" title=\"fig:primorialhexagon\">3.4</span>.</li><li style=\"margin-bottom:0.35rem;\"><strong>Key Back-References:</strong> Connects Euler's product identity (<span class=\"ref-badge\" data-label=\"eq:sumproductequality_2\" title=\"eq:sumproductequality_2\">3.3</span>) with the compass construction of $2.5^2 = 6.25$ and the hexagonal chord $0.96$.</li><li style=\"margin-bottom:0.35rem;\"><strong>Reflection:</strong> The Quadrature Constant $\\looparrowright = \\frac{2\\pi}{2.5^2}$ acts as a projective lens between the discrete rational grid $\\mathbb{Q}$ (radius $\\looparrowright^{-1}$) and its circular horizon in $\\mathbb{R}$ (radius $1$), allowing compass-and-straightedge geometry to address continuous boundaries without invoking set-theoretic paradoxes.</li></ul>",
       "source_file": "companion_guide.tex"
     },
     "V2-APP-S-03": {
@@ -5289,11 +5294,11 @@
       "title": "3. Chapter 4 (§4.6&ndash;§4.8): Zeta for $s \\neq 2$, Surface Asymptote, and Fractal Argument",
       "source_file": "companion_guide.tex"
     },
-    "V2-APP-P-3ab1": {
+    "V2-APP-P-f037-3": {
       "type": "paragraph",
       "chapter": "APP",
       "section": "V2-APP-S-03",
-      "text": "<strong>Core Question:</strong> How does the triangular grid in Quadrant III extend to all $s$, and where does the $SA = V$ equilibrium emerge? <strong>Visual & Tabular Map:</strong> Trace Table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span> ($T_n$ to $r_x$) $\\to$ Figure <span class=\"ref-badge\" data-label=\"fig:exceedindtriangularplane\" title=\"fig:exceedindtriangularplane\">4.5</span> ($\\frac{1}{8} + \\frac{1}{24} + \\frac{1}{12} = \\frac{1}{4}$) $\\to$ Table <span class=\"ref-badge\" data-label=\"tab:projectionplanerangeforalls\" title=\"tab:projectionplanerangeforalls\">4.2</span> ($s = 1 \\dots \\infty$) $\\to$ Figures <span class=\"ref-badge\" data-label=\"fig:projectionplanebulk\" title=\"fig:projectionplanebulk\">4.7</span>&ndash;<span class=\"ref-badge\" data-label=\"fig:fractalstack\" title=\"fig:fractalstack\">4.10</span> and Table <span class=\"ref-badge\" data-label=\"tab:zetathesavolumeequilibrium\" title=\"tab:zetathesavolumeequilibrium\">4.4</span>. <strong>Key Back-References:</strong> Builds on the continuous diagonal coordinate $a = \\sqrt{2A}$ and the saturation boundary $\\zeta(1) \\equiv \\frac{\\pi^2}{4}$. <strong>Reflection:</strong> Only $\\zeta(2)$ and the boundary $\\zeta(1)$ fit inside the discrete triangular cycle; all $s &gt; 2$ compress below $a = 0.5$. Recursive scaling by $\\frac{1}{9}$ in Quadrant III establishes the $1 : \\frac{1}{9}$ surface-to-volume ratio ($T_h = \\frac{10}{9}$).",
+      "text": "<ul style=\"margin:0.5rem 0 0.5rem 1.35rem; padding:0;\"><li style=\"margin-bottom:0.35rem;\"><strong>Core Question:</strong> How does the triangular grid in Quadrant III extend to all $s$, and where does the $SA = V$ equilibrium emerge?</li><li style=\"margin-bottom:0.35rem;\"><strong>Visual & Tabular Map:</strong> Trace Table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span> ($T_n$ to $r_x$) $\\to$ Figure <span class=\"ref-badge\" data-label=\"fig:exceedindtriangularplane\" title=\"fig:exceedindtriangularplane\">4.5</span> ($\\frac{1}{8} + \\frac{1}{24} + \\frac{1}{12} = \\frac{1}{4}$) $\\to$ Table <span class=\"ref-badge\" data-label=\"tab:projectionplanerangeforalls\" title=\"tab:projectionplanerangeforalls\">4.2</span> ($s = 1 \\dots \\infty$) $\\to$ Figures <span class=\"ref-badge\" data-label=\"fig:projectionplanebulk\" title=\"fig:projectionplanebulk\">4.7</span>&ndash;<span class=\"ref-badge\" data-label=\"fig:fractalstack\" title=\"fig:fractalstack\">4.10</span> and Table <span class=\"ref-badge\" data-label=\"tab:zetathesavolumeequilibrium\" title=\"tab:zetathesavolumeequilibrium\">4.4</span>.</li><li style=\"margin-bottom:0.35rem;\"><strong>Key Back-References:</strong> Builds on the continuous diagonal coordinate $a = \\sqrt{2A}$ and the saturation boundary $\\zeta(1) \\equiv \\frac{\\pi^2}{4}$.</li><li style=\"margin-bottom:0.35rem;\"><strong>Reflection:</strong> Only $\\zeta(2)$ and the boundary $\\zeta(1)$ fit inside the discrete triangular cycle; all $s &gt; 2$ compress below $a = 0.5$. Recursive scaling by $\\frac{1}{9}$ in Quadrant III establishes the $1 : \\frac{1}{9}$ surface-to-volume ratio ($T_h = \\frac{10}{9}$).</li></ul>",
       "source_file": "companion_guide.tex"
     },
     "V2-APP-S-04": {
@@ -5302,11 +5307,11 @@
       "title": "4. Chapter 5 (§5.2 & §5.3): Unity Chords and Root-2 Equilibrium",
       "source_file": "companion_guide.tex"
     },
-    "V2-APP-P-06e2": {
+    "V2-APP-P-f037-4": {
       "type": "paragraph",
       "chapter": "APP",
       "section": "V2-APP-S-04",
-      "text": "<strong>Core Question:</strong> How do flat triangular chords generate the geometry of spherical curvature? <strong>Visual & Tabular Map:</strong> Pair Table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span> and Table <span class=\"ref-badge\" data-label=\"tab:hexagonalequilibrium\" title=\"tab:hexagonalequilibrium\">5.1</span> ($\\sqrt{2}^{-n}$) with Figures <span class=\"ref-badge\" data-label=\"fig:hexchordvshbar\" title=\"fig:hexchordvshbar\">5.1</span>&ndash;<span class=\"ref-badge\" data-label=\"fig:root2equilibrium\" title=\"fig:root2equilibrium\">5.6</span> and Figure <span class=\"ref-badge\" data-label=\"fig:sphericaltriangle\" title=\"fig:sphericaltriangle\">5.7</span> ($270^\\circ$ octant). <strong>Key Back-References:</strong> Re-indexes the hexagonal chord ($c=1$) and half-base ($a=0.5$) from Figure <span class=\"ref-badge\" data-label=\"fig:primorialhexagon\" title=\"fig:primorialhexagon\">3.4</span> into the unity chord $c_{\\hbar} = \\frac{\\sqrt{5}}{2}$. <strong>Reflection:</strong> As $(a, r_q)$ slides from $45^\\circ$ to $63.43^\\circ$ (&ldquo;like a ladder up the wall&rdquo;), chords exceeding the unit-square diagonal $1$ can no longer lie flat in the Cartesian universe&mdash;forcing them to manifest as great-circle arcs on a sphere.",
+      "text": "<ul style=\"margin:0.5rem 0 0.5rem 1.35rem; padding:0;\"><li style=\"margin-bottom:0.35rem;\"><strong>Core Question:</strong> How do flat triangular chords generate the geometry of spherical curvature?</li><li style=\"margin-bottom:0.35rem;\"><strong>Visual & Tabular Map:</strong> Pair Table <span class=\"ref-badge\" data-label=\"tab:discretetriangularcontinuesprojectionplane\" title=\"tab:discretetriangularcontinuesprojectionplane\">4.1</span> and Table <span class=\"ref-badge\" data-label=\"tab:hexagonalequilibrium\" title=\"tab:hexagonalequilibrium\">5.1</span> ($\\sqrt{2}^{-n}$) with Figures <span class=\"ref-badge\" data-label=\"fig:hexchordvshbar\" title=\"fig:hexchordvshbar\">5.1</span>&ndash;<span class=\"ref-badge\" data-label=\"fig:root2equilibrium\" title=\"fig:root2equilibrium\">5.6</span> and Figure <span class=\"ref-badge\" data-label=\"fig:sphericaltriangle\" title=\"fig:sphericaltriangle\">5.7</span> ($270^\\circ$ octant).</li><li style=\"margin-bottom:0.35rem;\"><strong>Key Back-References:</strong> Re-indexes the hexagonal chord ($c=1$) and half-base ($a=0.5$) from Figure <span class=\"ref-badge\" data-label=\"fig:primorialhexagon\" title=\"fig:primorialhexagon\">3.4</span> into the unity chord $c_{\\hbar} = \\frac{\\sqrt{5}}{2}$.</li><li style=\"margin-bottom:0.35rem;\"><strong>Reflection:</strong> As $(a, r_q)$ slides from $45^\\circ$ to $63.43^\\circ$ (&ldquo;like a ladder up the wall&rdquo;), chords exceeding the unit-square diagonal $1$ can no longer lie flat in the Cartesian universe&mdash;forcing them to manifest as great-circle arcs on a sphere.</li></ul>",
       "source_file": "companion_guide.tex"
     },
     "V2-APP-S-05": {
@@ -5315,11 +5320,11 @@
       "title": "5. Chapter 7 (§7.7): Zeta Zeros to Proportional QGF Chords",
       "source_file": "companion_guide.tex"
     },
-    "V2-APP-P-077b": {
+    "V2-APP-P-f037-5": {
       "type": "paragraph",
       "chapter": "APP",
       "section": "V2-APP-S-05",
-      "text": "<strong>Core Question:</strong> How do the non-trivial zeros of the Riemann zeta function organize inside the QGF compression box $[6, 2\\pi]$? <strong>Visual & Tabular Map:</strong> Follow Table <span class=\"ref-badge\" data-label=\"tab:nontrivialzerotounitychord\" title=\"tab:nontrivialzerotounitychord\">7.3</span> (fourth-root normalization $d = \\sqrt[4]{|s_n|}$) $\\to$ Table <span class=\"ref-badge\" data-label=\"tab:nontrivialzerolevels\" title=\"tab:nontrivialzerolevels\">7.4</span> (triangular shells $L_0 \\dots L_4$) $\\to$ Matrix (<span class=\"ref-badge\" data-label=\"eq:n-in-pieces\" title=\"eq:n-in-pieces\">7.16</span>) $\\to$ Figures <span class=\"ref-badge\" data-label=\"fig:zetazeroasproportionalchord\" title=\"fig:zetazeroasproportionalchord\">7.10</span>&ndash;<span class=\"ref-badge\" data-label=\"fig:zetazeroswalkabout\" title=\"fig:zetazeroswalkabout\">7.15</span> and Table <span class=\"ref-badge\" data-label=\"tab:level1coordinatelisting\" title=\"tab:level1coordinatelisting\">7.5</span>. <strong>Key Back-References:</strong> Links the Montgomery&ndash;Dyson pair-correlation curve (Figures <span class=\"ref-badge\" data-label=\"fig:pair-correlation-numerical-calculation-by-odlyzko\" title=\"fig:pair-correlation-numerical-calculation-by-odlyzko\">7.6</span>&ndash;<span class=\"ref-badge\" data-label=\"fig:paircorrelationproportionalchord\" title=\"fig:paircorrelationproportionalchord\">7.8</span>) to the $n$-gon compression box (<span class=\"ref-badge\" data-label=\"eq:chord-diagonal-matrix\" title=\"eq:chord-diagonal-matrix\">7.12</span>). <strong>Reflection:</strong> Grouping the normalized zero moduli into triangular shells ($1, 20, 90, 258, 535, \\dots$) reveals a structured, interlaced repulsion pattern along $\\operatorname{Re}(s) = \\frac{1}{2}$ that unfolds visually as a deterministic polygonal spiral walk.",
+      "text": "<ul style=\"margin:0.5rem 0 0.5rem 1.35rem; padding:0;\"><li style=\"margin-bottom:0.35rem;\"><strong>Core Question:</strong> How do the non-trivial zeros of the Riemann zeta function organize inside the QGF compression box $[6, 2\\pi]$?</li><li style=\"margin-bottom:0.35rem;\"><strong>Visual & Tabular Map:</strong> Follow Table <span class=\"ref-badge\" data-label=\"tab:nontrivialzerotounitychord\" title=\"tab:nontrivialzerotounitychord\">7.3</span> (fourth-root normalization $d = \\sqrt[4]{|s_n|}$) $\\to$ Table <span class=\"ref-badge\" data-label=\"tab:nontrivialzerolevels\" title=\"tab:nontrivialzerolevels\">7.4</span> (triangular shells $L_0 \\dots L_4$) $\\to$ Matrix (<span class=\"ref-badge\" data-label=\"eq:n-in-pieces\" title=\"eq:n-in-pieces\">7.16</span>) $\\to$ Figures <span class=\"ref-badge\" data-label=\"fig:zetazeroasproportionalchord\" title=\"fig:zetazeroasproportionalchord\">7.10</span>&ndash;<span class=\"ref-badge\" data-label=\"fig:zetazeroswalkabout\" title=\"fig:zetazeroswalkabout\">7.15</span> and Table <span class=\"ref-badge\" data-label=\"tab:level1coordinatelisting\" title=\"tab:level1coordinatelisting\">7.5</span>.</li><li style=\"margin-bottom:0.35rem;\"><strong>Key Back-References:</strong> Links the Montgomery&ndash;Dyson pair-correlation curve (Figures <span class=\"ref-badge\" data-label=\"fig:pair-correlation-numerical-calculation-by-odlyzko\" title=\"fig:pair-correlation-numerical-calculation-by-odlyzko\">7.6</span>&ndash;<span class=\"ref-badge\" data-label=\"fig:paircorrelationproportionalchord\" title=\"fig:paircorrelationproportionalchord\">7.8</span>) to the $n$-gon compression box (<span class=\"ref-badge\" data-label=\"eq:chord-diagonal-matrix\" title=\"eq:chord-diagonal-matrix\">7.12</span>).</li><li style=\"margin-bottom:0.35rem;\"><strong>Reflection:</strong> Grouping the normalized zero moduli into triangular shells ($1, 20, 90, 258, 535, \\dots$) reveals a structured, interlaced repulsion pattern along $\\operatorname{Re}(s) = \\frac{1}{2}$ that unfolds visually as a deterministic polygonal spiral walk.</li></ul>",
       "source_file": "companion_guide.tex"
     },
     "V2-APP-S-06": {
@@ -5328,18 +5333,54 @@
       "title": "6. Chapter 9 (§9.3 & §9.4): Spectrum Midfield Composite and Edge of Chaos",
       "source_file": "companion_guide.tex"
     },
-    "V2-APP-P-6edb": {
+    "V2-APP-P-f037-6": {
       "type": "paragraph",
       "chapter": "APP",
       "section": "V2-APP-S-06",
-      "text": "<strong>Core Question:</strong> How do $50 \\times 50$ modular phase spectra bridge prime arithmetic and cosmological conservation laws? <strong>Visual & Tabular Map:</strong> Combine Matrix (<span class=\"ref-badge\" data-label=\"eq:block-stamp\" title=\"eq:block-stamp\">8.2</span>) ($D_0, D_1, D_2$) and Figure <span class=\"ref-badge\" data-label=\"fig:orthogonalfractalstackzeta\" title=\"fig:orthogonalfractalstackzeta\">8.4</span> (from Chapter 8) with Figures <span class=\"ref-badge\" data-label=\"fig:spectrumcoreorthogonaldiagonal\" title=\"fig:spectrumcoreorthogonaldiagonal\">9.1</span>&ndash;<span class=\"ref-badge\" data-label=\"fig:qgfsolution\" title=\"fig:qgfsolution\">9.8</span>. <strong>Key Back-References:</strong> Uses the $U_{\\text{arc}} = 7.2^\\circ$ Archimedean spiral step (Table <span class=\"ref-badge\" data-label=\"tab:spectrumorthogonaldiagonalfullcycle\" title=\"tab:spectrumorthogonaldiagonalfullcycle\">9.1</span>) and the $1:3$ equilibrium geometry (Figure <span class=\"ref-badge\" data-label=\"fig:mbranemonosurfacedetail9over60\" title=\"fig:mbranemonosurfacedetail9over60\">6.6</span>). <strong>Reflection:</strong> Stepping along $\\theta(q,n) = q \\cdot n \\cdot 7.2^\\circ \\bmod 360^\\circ$ separates primes, composite chain links, and primorials ($\\frac{1}{6}P_n\\#$) into distinct interference regimes, culminating in the bow-shock model of energy conservation and Dirac's large numbers.",
+      "text": "<ul style=\"margin:0.5rem 0 0.5rem 1.35rem; padding:0;\"><li style=\"margin-bottom:0.35rem;\"><strong>Core Question:</strong> How do $50 \\times 50$ modular phase spectra bridge prime arithmetic and cosmological conservation laws?</li><li style=\"margin-bottom:0.35rem;\"><strong>Visual & Tabular Map:</strong> Combine Matrix (<span class=\"ref-badge\" data-label=\"eq:block-stamp\" title=\"eq:block-stamp\">8.2</span>) ($D_0, D_1, D_2$) and Figure <span class=\"ref-badge\" data-label=\"fig:orthogonalfractalstackzeta\" title=\"fig:orthogonalfractalstackzeta\">8.4</span> (from Chapter 8) with Figures <span class=\"ref-badge\" data-label=\"fig:spectrumcoreorthogonaldiagonal\" title=\"fig:spectrumcoreorthogonaldiagonal\">9.1</span>&ndash;<span class=\"ref-badge\" data-label=\"fig:qgfsolution\" title=\"fig:qgfsolution\">9.8</span>.</li><li style=\"margin-bottom:0.35rem;\"><strong>Key Back-References:</strong> Uses the $U_{\\text{arc}} = 7.2^\\circ$ Archimedean spiral step (Table <span class=\"ref-badge\" data-label=\"tab:spectrumorthogonaldiagonalfullcycle\" title=\"tab:spectrumorthogonaldiagonalfullcycle\">9.1</span>) and the $1:3$ equilibrium geometry (Figure <span class=\"ref-badge\" data-label=\"fig:mbranemonosurfacedetail9over60\" title=\"fig:mbranemonosurfacedetail9over60\">6.6</span>).</li><li style=\"margin-bottom:0.35rem;\"><strong>Reflection:</strong> Stepping along $\\theta(q,n) = q \\cdot n \\cdot 7.2^\\circ \\bmod 360^\\circ$ separates primes, composite chain links, and primorials ($\\frac{1}{6}P_n\\#$) into distinct interference regimes, culminating in the bow-shock model of energy conservation and Dirac's large numbers.</li></ul>",
       "source_file": "companion_guide.tex"
     },
-    "V2-APP-S-07": {
-      "type": "section",
-      "chapter": "APP",
-      "title": "Open Mathematical Questions: Roadmap Toward a Rigorous Hypothesis",
-      "source_file": "companion_guide.tex"
+    "V2-OMQ-P-bd77": {
+      "type": "paragraph",
+      "chapter": "OMQ",
+      "section": null,
+      "source_file": "companion_guide.tex",
+      "text": "The geometric constructions, numerical resonances, and visual patterns presented in this work originate from an exploratory, compass-and-straightedge perspective rather than formal analytic proof. For mathematically trained readers&mdash;and for collaborative exploration within the <em>RipPeer</em> framework&mdash;the following five open problems define the exact work required to elevate these geometric intuitions into a rigorous mathematical hypothesis:"
+    },
+    "V2-OMQ-P-8627": {
+      "type": "paragraph",
+      "chapter": "OMQ",
+      "section": null,
+      "source_file": "companion_guide.tex",
+      "text": "<strong>1.</strong> <strong>Asymptotic Convergence of the Primorial Discrepancy ($\\Delta P_s$):</strong> In Chapter 3, the relative discrepancy between $\\frac{1}{\\sqrt{2}}$ and the converged sum of reciprocal primorials $P_s = \\sum_{k=1}^{\\infty} (P_k\\#)^{-1}$ matches $\\sqrt{\\looparrowright} = \\sqrt{\\frac{2\\pi}{2.5^2}}$ to four decimal places ($\\Delta \\approx 9.68 \\times 10^{-6}$). A formal analytic derivation is needed to determine whether this proximity stems from a deeper series expansion connecting Euler products and $\\pi$, or remains a high-precision numerical coincidence."
+    },
+    "V2-OMQ-P-a822": {
+      "type": "paragraph",
+      "chapter": "OMQ",
+      "section": null,
+      "source_file": "companion_guide.tex",
+      "text": "<strong>2.</strong> <strong>Analytical Continuation Beyond the $s=2$ Projection Frame:</strong> Chapter 4 maps $\\zeta(2) = \\frac{\\pi^2}{6}$ onto a discrete triangular grid ($T_3 = 6$) and defines $\\zeta(1) \\equiv \\frac{\\pi^2}{4}$ as the geometric saturation boundary of Quadrant III. Extending this mapping to general complex arguments $s = \\sigma + it$ requires a formal operator or transform that bridges discrete area partitioning with classical Dirichlet series and analytic continuation."
+    },
+    "V2-OMQ-P-1872": {
+      "type": "paragraph",
+      "chapter": "OMQ",
+      "section": null,
+      "source_file": "companion_guide.tex",
+      "text": "<strong>3.</strong> <strong>Canonical Derivation of the $T_h = \\frac{10}{9}$ Equilibrium:</strong> Across Chapters 4, 5, and 7, three distinct geometric paths&mdash;surface-to-volume scaling ($T_h = 1 + \\frac{1}{9}$), the unity chord ($c_{\\hbar} = \\frac{\\sqrt{5}}{2}$), and the hexagonal pair-correlation limit ($\\rho_{\\infty} = \\frac{\\pi}{3}$)&mdash;converge closely on the dimensionless mantissa of Planck's constant ($6.626\\dots$). Rigorous dimensional analysis and a unique variational principle are required to establish why these three projections cluster around the same constant and how the physical scale factor ($10^{-34}\\;\\mathrm{J\\cdot s}$) emerges."
+    },
+    "V2-OMQ-P-153f": {
+      "type": "paragraph",
+      "chapter": "OMQ",
+      "section": null,
+      "source_file": "companion_guide.tex",
+      "text": "<strong>4.</strong> <strong>Statistical Significance of the Triangular Zeta-Zero Shells ($L_0, L_1, \\dots$):</strong> In Chapter 7, normalizing the fourth root of the non-trivial zeta-zero moduli $d = \\sqrt[4]{|s_n|}$ groups the zeros into concentric shells ($1, 20, 90, 258, 535, \\dots$) exhibiting pair-correlation repulsion. Testing this shell structure against large-scale zero datasets ($n &gt; 10^6$) and comparing the resulting spacing statistics directly with the Gaussian Unitary Ensemble (GUE) predictions of Montgomery and Odlyzko will clarify whether the QGF lattice captures a genuine structural invariant of the critical line $\\operatorname{Re}(s) = \\frac{1}{2}$."
+    },
+    "V2-OMQ-P-d55a": {
+      "type": "paragraph",
+      "chapter": "OMQ",
+      "section": null,
+      "source_file": "companion_guide.tex",
+      "text": "<strong>5.</strong> <strong>Modular Group Structure of the $50 \\times 50$ Phase Spectra:</strong> Chapters 8 and 9 explore visual interference patterns generated by $\\theta(q,n) = q \\cdot n \\cdot 7.2^\\circ \\bmod 360^\\circ$ across primes, composite chain links, and primorial quotients $\\frac{1}{6}P_n\\#$. Formulating these visual symmetries in the language of finite cyclic groups ($\\mathbb{Z}/50\\mathbb{Z}$), character sums, and discrete Fourier transforms will provide a rigorous algebraic foundation for the observed &ldquo;strange attractor&rdquo; patterns."
     }
   }
 }

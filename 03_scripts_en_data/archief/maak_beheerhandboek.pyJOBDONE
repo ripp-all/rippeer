@@ -1,0 +1,92 @@
+import fitz  # PyMuPDF
+from pathlib import Path
+
+inhoud = """RIPPEER — BEHEERHANDBOEK, WORKFLOW & STARTPROMPT
+Versie: December 2026 | Projectlocatie: C:\\dev\\project_rippeer\\rippeer
+
+====================================================================
+1. ARCHITECTUUR & MAPPENSTRUCTUUR (SINGLE SOURCE OF TRUTH)
+====================================================================
+- De .tex-bestanden en main.pdf zijn ALTIJD de enige bron van waarheid.
+- De map docs/ is een afgeleide web-export voor de interactieve reader.
+
+  C:\\dev\\project_rippeer\\rippeer\\
+  |-- README.md                 (Voordeur & filosofie op GitHub)
+  |-- CONTRIBUTING.md           (Spelregels voor 'vleeshersenen' & Pre-Flight Checklist)
+  |-- .gitignore                (Houdt *.aux, *.log en EenmaligGebruikt_opruimen/ buiten Git)
+  |-- 01_scaffold_of_witan\\     (Boek 1: The Scaffold of Witan)
+  |-- 02_volume_of_number\\
+  |   |-- 2020_archief_onbewerkt\\  (Onbewerkt tijdsdocument - NIET wijzigen)
+  |   +-- werkversie_v2\\           (Aangescherpte editie + Preface + Epiloog + Companion Guide)
+  |-- 03_scripts_en_data\\
+  |   |-- rippeer_preflight.py    (Keurmeester voor nieuwe .tex-inzendingen)
+  |   +-- sync_work.py            (Zet .tex om naar verschuivingsvrije manifest.json)
+  +-- docs\\
+      |-- index.html              (Startportaal)
+      |-- reader.html             (Interactieve reader met MathJax, partID & zijbalk)
+      |-- works_index.json        (Overzicht van alle werken op het platform)
+      +-- works\\
+          |-- V1-SOW\\             (Boek 1: foundation/ + reviews/)
+          +-- V2-VON\\             (Boek 2: foundation/ + reviews/)
+
+====================================================================
+2. DAGELIJKSE WORKFLOW BIJ WIJZIGINGEN IN BOEK 2 (V2-VON)
+====================================================================
+Stap 1: Bewerk je .tex-bestanden in 02_volume_of_number\\werkversie_v2\\TeX_files\\.
+Stap 2: Compileer main.tex in TeXstudio (2x F5 voor inhoudsopgave en .aux-nummers).
+Stap 3: Kopieer de nieuwe main.pdf naar docs\\works\\V2-VON\\foundation\\document.pdf.
+Stap 4: Draai vanuit de hoofdmap (C:\\dev\\project_rippeer\\rippeer):
+        python 03_scripts_en_data\\sync_work.py
+        (Dit werkt manifest.json bij met behoud van handmatige plaatjes in assets/
+         en migreert bestaande annotaties in reviews\\annotations.json automatisch.)
+Stap 5: Lokaal testen in je browser:
+        cd docs
+        python -m http.server 8000
+        Open: http://localhost:8000/reader.html?work=V2-VON
+Stap 6: Commit & Sync Changes in VS Code naar GitHub (virgorises/rippeer).
+
+====================================================================
+3. BEHEER VAN PART-ID'S, ANNOTATIES & VERSIES
+====================================================================
+- Verschuivingsvrije ID's:
+  * Figuren/tabellen/vergelijkingen gebruiken hun vaste \\label (bijv. V2-C07-F-qgfnatural...).
+  * Alinea's gebruiken een 4-teken SHA1-hash van de eerste 60 letters (V2-C09-P-8f2a),
+    of een handmatig anker via '% @partID: eigen-naam' boven de alinea.
+- Bevroren Foundation vs. Reviews:
+  * Zodra reviewers (Rip-palls) reageren, blijft v1.0 bevroren onder foundation/.
+  * Uitlegkaarten (3 stappen: Intuitive -> Formal -> Verdict) staan in reviews/annotations.json.
+  * Bij overeenstemming voor een nieuwe ronde wordt een volgende versie (v1.1) aangemaakt.
+- Nieuwe inzendingen keuren:
+  * Draai: python 03_scripts_en_data\\rippeer_preflight.py pad\\naar\\map
+
+====================================================================
+4. STARTPROMPT VOOR EEN NIEUWE CHAT (KOPIEER & PLAK)
+====================================================================
+Ik werk aan Project RipPeer (Review In Parts PEER) in C:\\dev\\project_rippeer\\rippeer
+(Python 3.8 op Windows, VS Code + TeXstudio).
+
+Huidige status:
+- Boek 2 (V2-VON, On the Volume of Number): werkversie_v2 is inhoudelijk en wiskundig
+  opgeschoond (incl. Preface, Epiloog en Companion Reading Guide met 5 Open Vragen)
+  en staat in docs/works/V2-VON/ met verschuivingsvrije partID's, handmatig bijgesneden
+  figuren/tabellen en MathJax in docs/reader.html.
+- Boek 1 (V1-SOW, The Scaffold of Witan): grotendeels af, nog 2 kleine lay-outpuntjes
+  (Figure 3.3 legenda en Figure 4.3 TikZ) en daarna inladen in docs/works/V1-SOW/.
+- Werkwijze: vanwege parkinsonisme werk ik bij voorkeur met compacte Python-scripts
+  om wijzigingen automatisch door te voeren in plaats van groot handmatig knip- en plakwerk.
+
+We gaan nu verder met: [KIES HIER JE VOLGENDE STAP, bv. Boek 1 afwerken en inladen in reader.html].
+"""
+
+doc = fitz.open()
+regels = inhoud.splitlines()
+regels_per_pagina = 54
+
+for start in range(0, len(regels), regels_per_pagina):
+    page = doc.new_page(width=595, height=842)  # A4
+    blok = "\n".join(regels[start:start + regels_per_pagina])
+    page.insert_text((42, 48), blok, fontsize=9.2, fontname="cour")
+
+uitvoer = Path("RIPPEER_BEHEER_EN_WORKFLOW.pdf")
+doc.save(uitvoer)
+print(f"Klaar! PDF opgeslagen als: {uitvoer.resolve()}")

@@ -1,0 +1,35 @@
+from pathlib import Path
+
+pad = Path("docs/reader.html")
+html = pad.read_text(encoding="utf-8")
+
+oud_step_render = """        const stepsHtml = tr.steps.map((st, i) => `
+          <div class="track-step">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <button class="part-pill jump-track-step" data-pid="${st.pid}" data-ch="${st.chapter}" title="Navigate to this part">${i + 1}. ${st.pid} &rarr;</button>
+              <button class="del-track-step" data-idx="${i}" style="background:none;border:none;color:#dc2626;cursor:pointer;font-size:0.8rem;">Remove</button>
+            </div>
+            <textarea class="step-note-input" data-idx="${i}" rows="2" placeholder="Findings for ${st.pid}...">${st.note || ""}</textarea>
+          </div>`).join("");"""
+
+nieuw_step_render = """        const stepsHtml = tr.steps.map((st, i) => {
+          const existsNow = Boolean(manifestData.parts[st.pid]) || st.pid.split("-").length === 2;
+          const badgeHtml = existsNow
+            ? `<button class="part-pill jump-track-step" data-pid="${st.pid}" data-ch="${st.chapter}" title="Navigate to this part">${i + 1}. ${st.pid} &rarr;</button>`
+            : `<span class="part-pill" style="background:#fef3c7; color:#92400e; border-color:#fcd34d; cursor:default;" title="Revised or removed in current version">${i + 1}. ${st.pid} (Revised / v1.0)</span>`;
+          return `
+          <div class="track-step" style="${existsNow ? '' : 'border-color:#fcd34d; background:#fffbeb;'}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+              ${badgeHtml}
+              <button class="del-track-step" data-idx="${i}" style="background:none;border:none;color:#dc2626;cursor:pointer;font-size:0.8rem;">Remove</button>
+            </div>
+            <textarea class="step-note-input" data-idx="${i}" rows="2" placeholder="Findings for ${st.pid}...">${st.note || ""}</textarea>
+          </div>`;
+        }).join("");"""
+
+if oud_step_render in html:
+    html = html.replace(oud_step_render, nieuw_step_render)
+    pad.write_text(html, encoding="utf-8")
+    print("Klaar! Verouderde/herziene partID's in Research Tracks krijgen nu automatisch het label (Revised / v1.0).")
+else:
+    print("Let op: doelblok niet gevonden in docs/reader.html.")
