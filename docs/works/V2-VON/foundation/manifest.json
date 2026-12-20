@@ -91,7 +91,7 @@
       "type": "paragraph",
       "chapter": "PREF",
       "section": "V2-PREF-S-02",
-      "text": "Because several chapters weave together earlier tables and diagrams across multiple sections, Appendix <span class=\"ref-badge\" data-label=\"app:companion_guide\" title=\"app:companion_guide\">9.5</span> provides a <strong>Companion Reading Guide</strong> mapping the six densest crossroads in the text, followed by a concise list of <strong>Open Mathematical Questions</strong> where formal analytic work is needed.",
+      "text": "Because several chapters weave together earlier tables and diagrams across multiple sections, Appendix <span class=\"ref-badge\" data-label=\"app:companion_guide\" title=\"app:companion_guide\">9.6</span> provides a <strong>Companion Reading Guide</strong> mapping the six densest crossroads in the text, followed by a concise list of <strong>Open Mathematical Questions</strong> where formal analytic work is needed.",
       "source_file": "preface.tex"
     },
     "V2-PREF-P-4f38": {
@@ -313,7 +313,14 @@
       "type": "paragraph",
       "chapter": "C01",
       "section": "V2-C01-S-05",
-      "text": "To explore this question without complex analysis, we must examine the geometric footprint of the Basel problem as shown in Figures <span class=\"ref-badge\" data-label=\"fig:sumformula\" title=\"fig:sumformula\">1.1</span> and <span class=\"ref-badge\" data-label=\"fig:prodformula\" title=\"fig:prodformula\">1.2</span>. In Chapter 2, we translate the numerical result $\\zeta(2) = \\frac{\\pi^{2}}{6}$ directly into three-dimensional spherical geometry. By comparing this area against the surface and volume of a sphere, a scale-invariant ratio emerges&mdash;revealing that the infinite series behaves as if it were a reflection of an underlying physical, spatial object. Rather than approaching the infinite series as a mathematical description of such an object, the series itself is caused by first principles. This geometric bridge will lay the groundwork for linking prime distributions, triangular grids, and the non-trivial zeros of the zeta function in the chapters that follow.",
+      "text": "To explore this question without complex analysis, we must examine the geometric footprint of the Basel problem as shown in Figures <span class=\"ref-badge\" data-label=\"fig:sumformula\" title=\"fig:sumformula\">1.1</span> and <span class=\"ref-badge\" data-label=\"fig:prodformula\" title=\"fig:prodformula\">1.2</span>. In Chapter 2, we translate the numerical result $\\zeta(2) = \\frac{\\pi^{2}}{6}$ directly into three-dimensional spherical geometry. By comparing this area against the surface and volume of a sphere, a scale-invariant ratio emerges&mdash;revealing that the infinite series behaves as if it were a reflection of an underlying physical, spatial object.",
+      "source_file": "chapter01.tex"
+    },
+    "V2-C01-P-350d": {
+      "type": "paragraph",
+      "chapter": "C01",
+      "section": "V2-C01-S-05",
+      "text": "Rather than approaching the infinite series as a mathematical description of such an object, the series itself is caused by first principles. This geometric bridge will lay the groundwork for linking prime distributions, triangular grids, and the non-trivial zeros of the zeta function in the chapters that follow.",
       "source_file": "chapter01.tex"
     },
     "V2-C02-T-zetafunctionvalues": {
@@ -756,7 +763,21 @@
       "type": "paragraph",
       "chapter": "C02",
       "section": "V2-C02-S-06",
-      "text": "Abstract concepts do not have spatial properties nor do they exhibit dynamic behavior in any physical sense, so what does '<em>some volume expands by doubling of its radius</em>' in essence mean? Postulated is an abstract spatial object underlying the nature of numbers. This abstraction exposes spherical properties like radius, circumference and volume <em>detached from any apparent physical context</em>. The detachment from spatial dimensions is clear because the zeta algorithm does not operate on a data set obtained from a spatial context, be it sampled from nature or derived from some abstract model of nature. All that is derived from the function value $\\zeta\\left(2\\right)=\\frac{\\pi^2}{6}$ are patterns that match geometric sequences and an apparently Real number function value that might be an infinitely close rational approximation.",
+      "text": "Abstract concepts do not have spatial properties nor do they exhibit dynamic behavior in any physical sense, so what does '<em>some volume expands by doubling of its radius</em>' in essence mean?",
+      "source_file": "chapter02.tex"
+    },
+    "V2-C02-P-e47a": {
+      "type": "paragraph",
+      "chapter": "C02",
+      "section": "V2-C02-S-06",
+      "text": "Postulated is an abstract spatial object underlying the nature of numbers. This abstraction exposes spherical properties like radius, circumference and volume <em>detached from any apparent physical context</em>.",
+      "source_file": "chapter02.tex"
+    },
+    "V2-C02-P-65db": {
+      "type": "paragraph",
+      "chapter": "C02",
+      "section": "V2-C02-S-06",
+      "text": "The detachment from spatial dimensions is clear because the zeta algorithm does not operate on a data set obtained from a spatial context, be it sampled from nature or derived from some abstract model of nature. All that is derived from the function value $\\zeta\\left(2\\right)=\\frac{\\pi^2}{6}$ are patterns that match geometric sequences and an apparently Real number function value that might be an infinitely close rational approximation.",
       "source_file": "chapter02.tex"
     },
     "V2-C02-P-33ea": {
@@ -1913,7 +1934,14 @@
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-13",
-      "text": "In this sense the triangular numbers projected onto the projection plane $A_{\\square}$ can be interpreted as <em>a scale invariant snapshot of any stage in hypothesized state of continuous collapse</em>. Which, of course, implies that for this to be true, also the natural numbers $n\\in\\mathbb{N}$ must be interpreted as a set of labels attached to relative positions on a gliding scale. For now we assume this dynamical aspect as a given, and proceed under the assumption that this geometric model represents a phase shift in the mathematical universe that, during hypothesized collapse, geometrically fixates the relative positions of those labels.",
+      "text": "In this sense the triangular numbers projected onto the projection plane $A_{\\square}$ can be interpreted as <em>a scale invariant snapshot of any stage in hypothesized state of continuous collapse</em>. Which, of course, implies that for this to be true, also the natural numbers $n\\in\\mathbb{N}$ must be interpreted as a set of labels attached to relative positions on a gliding scale.",
+      "source_file": "chapter04.tex"
+    },
+    "V2-C04-P-1b65": {
+      "type": "paragraph",
+      "chapter": "C04",
+      "section": "V2-C04-S-13",
+      "text": "For now we assume this dynamical aspect as a given, and proceed under the assumption that this geometric model represents a phase shift in the mathematical universe that, during hypothesized collapse, geometrically fixates the relative positions of those labels.",
       "source_file": "chapter04.tex"
     },
     "V2-C04-S-14": {
@@ -2117,7 +2145,14 @@
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-17",
-      "text": "However, lacking a reference frame like the projection/triangular plane assembly would make it impossible to say if this surface area is defined by a mapping to $T_{n}$, or falls outside the static bounds of the phase shift. In such case all hypotenuses do seem to be created equal. This is not a trivial observation, because it brings us to the Riemann hypothesis, can it simply be that a proof for the Riemann hypothesis, ‘All non trivial zeros have real part one half’, is unobtainable because the tool of complex analysis simply lacks the proper reference frame to distinguish between classes of non trivial zeros? In chapter 7 a proposition to answer this question will be formulated.",
+      "text": "However, lacking a reference frame like the projection/triangular plane assembly would make it impossible to say if this surface area is defined by a mapping to $T_{n}$, or falls outside the static bounds of the phase shift. In such case all hypotenuses do seem to be created equal.",
+      "source_file": "chapter04.tex"
+    },
+    "V2-C04-P-d39a": {
+      "type": "paragraph",
+      "chapter": "C04",
+      "section": "V2-C04-S-17",
+      "text": "This is not a trivial observation, because it brings us to the Riemann hypothesis, can it simply be that a proof for the Riemann hypothesis, ‘All non trivial zeros have real part one half’, is unobtainable because the tool of complex analysis simply lacks the proper reference frame to distinguish between classes of non trivial zeros? In chapter 7 a proposition to answer this question will be formulated.",
       "source_file": "chapter04.tex"
     },
     "V2-C04-S-18": {
@@ -2209,7 +2244,14 @@
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S-19",
-      "text": "The cutoff value $\\zeta\\left(1\\right) \\equiv \\frac{\\pi^{2}}{4}$ completes the geometric boundary pattern for $\\zeta\\left(s\\right)\\forall s\\in\\mathbb{N}$ and seems sufficiently justified. Crucial is that only $\\zeta\\left(2\\right)$ maps to a discrete solution in $T_n$. Also does $\\zeta\\left(1\\right)$ but this is by completing the pattern. What is special about $\\zeta\\left(2\\right)=\\frac{\\pi^2}{6}$ operating on a unit surface area $\\pi^{2}$ is the ratio $\\left(\\frac{1}{8}+\\frac{1}{24}=\\frac{1}{6}\\right)$. Herein we find a profound key to the solution, one that is of significance in connecting the dots between $\\zeta\\left(2\\right)$ and physics.",
+      "text": "The cutoff value $\\zeta\\left(1\\right) \\equiv \\frac{\\pi^{2}}{4}$ completes the geometric boundary pattern for $\\zeta\\left(s\\right)\\forall s\\in\\mathbb{N}$ and seems sufficiently justified. Crucial is that only $\\zeta\\left(2\\right)$ maps to a discrete solution in $T_n$. Also does $\\zeta\\left(1\\right)$ but this is by completing the pattern.",
+      "source_file": "chapter04.tex"
+    },
+    "V2-C04-P-73ff": {
+      "type": "paragraph",
+      "chapter": "C04",
+      "section": "V2-C04-S-19",
+      "text": "What is special about $\\zeta\\left(2\\right)=\\frac{\\pi^2}{6}$ operating on a unit surface area $\\pi^{2}$ is the ratio $\\left(\\frac{1}{8}+\\frac{1}{24}=\\frac{1}{6}\\right)$. Herein we find a profound key to the solution, one that is of significance in connecting the dots between $\\zeta\\left(2\\right)$ and physics.",
       "source_file": "chapter04.tex"
     },
     "V2-C04-P-cb04": {
@@ -2667,7 +2709,14 @@
       "type": "paragraph",
       "chapter": "C05",
       "section": "V2-C05-S-04",
-      "text": "The angles $\\angle CAB\\,\\,and\\,\\,\\angle EDB$ are both $90^{\\circ}$ and $\\angle ABC\\,\\,and\\,\\,\\angle EBD$ are both $60^{\\circ}$. Further, the point of origin for both triangles is B. It is easy to see that by decreasing segment $\\overline{CE}$, labeled $\\Delta\\zeta\\left(2\\right)$, will map both triangles in one to one correspondence. We recognize the chord $\\overline{BC}$ in a somewhat peculiar place for a hexagonal chord in figure <span class=\"ref-badge\" data-label=\"fig:planckbaseunitychord\" title=\"fig:planckbaseunitychord\">5.2</span>, namely it is the chord $h_{init}$ between $r_{q}=\\sqrt{2}^{\\thinspace-1}$ and $a=\\sqrt{2}^{\\thinspace-1}$ that corresponds with the hypotenuse in figure <span class=\"ref-badge\" data-label=\"fig:projectionplaneextendedzeta\" title=\"fig:projectionplaneextendedzeta\">4.6</span>, at the extend of $\\zeta\\left(1\\right)$.",
+      "text": "The angles $\\angle CAB\\,\\,and\\,\\,\\angle EDB$ are both $90^{\\circ}$ and $\\angle ABC\\,\\,and\\,\\,\\angle EBD$ are both $60^{\\circ}$. Further, the point of origin for both triangles is B. It is easy to see that by decreasing segment $\\overline{CE}$, labeled $\\Delta\\zeta\\left(2\\right)$, will map both triangles in one to one correspondence.",
+      "source_file": "chapter05.tex"
+    },
+    "V2-C05-P-c3d3": {
+      "type": "paragraph",
+      "chapter": "C05",
+      "section": "V2-C05-S-04",
+      "text": "We recognize the chord $\\overline{BC}$ in a somewhat peculiar place for a hexagonal chord in figure <span class=\"ref-badge\" data-label=\"fig:planckbaseunitychord\" title=\"fig:planckbaseunitychord\">5.2</span>, namely it is the chord $h_{init}$ between $r_{q}=\\sqrt{2}^{\\thinspace-1}$ and $a=\\sqrt{2}^{\\thinspace-1}$ that corresponds with the hypotenuse in figure <span class=\"ref-badge\" data-label=\"fig:projectionplaneextendedzeta\" title=\"fig:projectionplaneextendedzeta\">4.6</span>, at the extend of $\\zeta\\left(1\\right)$.",
       "source_file": "chapter05.tex"
     },
     "V2-C05-P-3ee5": {
@@ -2841,7 +2890,14 @@
       "type": "paragraph",
       "chapter": "C05",
       "section": "V2-C05-S-06",
-      "text": "This is an M-brane mono surface with a bulk (void) separating the surface layers wrapping over and over. The shape of the surface area of this (two hemisphere) structure, given the bulk infinitely thin and ignoring the subsurface spiral, is approaching that of a sphere. With the singularity as center of this structure, any perfect sphere with fixed radius will cut as a ghost through this surface and only have two (2) coordinates in common with that surface, those are the conjoined surface coordinate(s) $\\left\\{ C,E\\right\\}$ and the coordinate at the absolute center B, see figure <span class=\"ref-badge\" data-label=\"fig:root2equilibrium\" title=\"fig:root2equilibrium\">5.6</span>.",
+      "text": "This is an M-brane mono surface with a bulk (void) separating the surface layers wrapping over and over. The shape of the surface area of this (two hemisphere) structure, given the bulk infinitely thin and ignoring the subsurface spiral, is approaching that of a sphere.",
+      "source_file": "chapter05.tex"
+    },
+    "V2-C05-P-1f09": {
+      "type": "paragraph",
+      "chapter": "C05",
+      "section": "V2-C05-S-06",
+      "text": "With the singularity as center of this structure, any perfect sphere with fixed radius will cut as a ghost through this surface and only have two (2) coordinates in common with that surface, those are the conjoined surface coordinate(s) $\\left\\{ C,E\\right\\}$ and the coordinate at the absolute center B, see figure <span class=\"ref-badge\" data-label=\"fig:root2equilibrium\" title=\"fig:root2equilibrium\">5.6</span>.",
       "source_file": "chapter05.tex"
     },
     "V2-C05-S-07": {
@@ -2868,7 +2924,14 @@
       "type": "paragraph",
       "chapter": "C05",
       "section": "V2-C05-S-07",
-      "text": "At certain radial distances it must be the case that the shared coordinate is at the point of equilibrium, see figure <span class=\"ref-badge\" data-label=\"fig:projectionplaneregression\" title=\"fig:projectionplaneregression\">4.9</span> and table <span class=\"ref-badge\" data-label=\"tab:zetathesavolumeequilibrium\" title=\"tab:zetathesavolumeequilibrium\">4.4</span>. In principle the decreasing radius paints the surface of the spiral as a space filling curve, linear and missing no spot. This is what we see expressed in figure <span class=\"ref-badge\" data-label=\"fig:root2equilibrium\" title=\"fig:root2equilibrium\">5.6</span>, only from that perspective it is the sphere's surface being painted, after all, we are dealing with an infinite set of orthogonal unity chords, see figure <span class=\"ref-badge\" data-label=\"fig:planckbaseunitychord\" title=\"fig:planckbaseunitychord\">5.2</span> for $h_{init}=h_{lim}=\\frac{\\sqrt{5}}{2}$. The question to ask is however, “did you not notice your radius decreasing?”",
+      "text": "At certain radial distances it must be the case that the shared coordinate is at the point of equilibrium, see figure <span class=\"ref-badge\" data-label=\"fig:projectionplaneregression\" title=\"fig:projectionplaneregression\">4.9</span> and table <span class=\"ref-badge\" data-label=\"tab:zetathesavolumeequilibrium\" title=\"tab:zetathesavolumeequilibrium\">4.4</span>. In principle the decreasing radius paints the surface of the spiral as a space filling curve, linear and missing no spot.",
+      "source_file": "chapter05.tex"
+    },
+    "V2-C05-P-d40f": {
+      "type": "paragraph",
+      "chapter": "C05",
+      "section": "V2-C05-S-07",
+      "text": "This is what we see expressed in figure <span class=\"ref-badge\" data-label=\"fig:root2equilibrium\" title=\"fig:root2equilibrium\">5.6</span>, only from that perspective it is the sphere's surface being painted, after all, we are dealing with an infinite set of orthogonal unity chords, see figure <span class=\"ref-badge\" data-label=\"fig:planckbaseunitychord\" title=\"fig:planckbaseunitychord\">5.2</span> for $h_{init}=h_{lim}=\\frac{\\sqrt{5}}{2}$. The question to ask is however, “did you not notice your radius decreasing?”",
       "source_file": "chapter05.tex"
     },
     "V2-C06-P-9982": {
@@ -3123,14 +3186,28 @@
       "type": "paragraph",
       "chapter": "C06",
       "section": "V2-C06-S-04",
-      "text": "The fractal argument for zeta just tells us that there exists one specific point at which: $A_{\\square}\\, is\\,to\\,\\zeta\\left(2\\right)\\,as\\,\\zeta\\left(2\\right)\\, is\\,to\\,\\frac{1}{9}A_{\\triangle}$, at which point an equilibrium exists between the (intra dimensional) interface, surface area is volume and vice versa. At no point this fact tells us how this can be the cause for any natural process to ‘react to or branch off’, no matter if Planck’s constant appears in such a geometric construction.",
+      "text": "The fractal argument for zeta just tells us that there exists one specific point at which: $A_{\\square}\\, is\\,to\\,\\zeta\\left(2\\right)\\,as\\,\\zeta\\left(2\\right)\\, is\\,to\\,\\frac{1}{9}A_{\\triangle}$, at which point an equilibrium exists between the (intra dimensional) interface, surface area is volume and vice versa.",
+      "source_file": "chapter06.tex"
+    },
+    "V2-C06-P-74fe": {
+      "type": "paragraph",
+      "chapter": "C06",
+      "section": "V2-C06-S-04",
+      "text": "At no point this fact tells us how this can be the cause for any natural process to ‘react to or branch off’, no matter if Planck’s constant appears in such a geometric construction.",
       "source_file": "chapter06.tex"
     },
     "V2-C06-P-846f": {
       "type": "paragraph",
       "chapter": "C06",
       "section": "V2-C06-S-04",
-      "text": "The real question that comes up is, why does observation of nature lead to answers indicative of constant recurrence of what mathematically seems to express one extremely rare instance in some continuous flow. $\\zeta\\left(2\\right)=\\frac{\\pi^{2}}{6}$ has a very specific role to play in the envisioned structure. The fractal siblings projection plane $A_{\\square}=\\frac{\\pi^{2}}{6}$ and the triangular plane $A_{\\triangle}=\\frac{\\pi^{2}}{4}$ represent a continuously collapsing structure, it is $\\zeta\\left(2\\right)=\\frac{\\pi^{2}}{6}$ that represents the configuration that is at the cusp of each discrete moment in time.",
+      "text": "The real question that comes up is, why does observation of nature lead to answers indicative of constant recurrence of what mathematically seems to express one extremely rare instance in some continuous flow. $\\zeta\\left(2\\right)=\\frac{\\pi^{2}}{6}$ has a very specific role to play in the envisioned structure.",
+      "source_file": "chapter06.tex"
+    },
+    "V2-C06-P-fe5e": {
+      "type": "paragraph",
+      "chapter": "C06",
+      "section": "V2-C06-S-04",
+      "text": "The fractal siblings projection plane $A_{\\square}=\\frac{\\pi^{2}}{6}$ and the triangular plane $A_{\\triangle}=\\frac{\\pi^{2}}{4}$ represent a continuously collapsing structure, it is $\\zeta\\left(2\\right)=\\frac{\\pi^{2}}{6}$ that represents the configuration that is at the cusp of each discrete moment in time.",
       "source_file": "chapter06.tex"
     },
     "V2-C06-P-36ff": {
@@ -3515,7 +3592,14 @@
       "type": "paragraph",
       "chapter": "C07",
       "section": "V2-C07-S-07",
-      "text": "By some measure, the chords expand or decrease in size with a factor 10 and everything apparently blows up. But there is a solution that at its core has dark energy and zeta zeros intimately entangled in a numerical expansion that will make perfect sense. But first why chords do not resize absolutely, only relatively. In the QGF configuration the length of the chords of each n-gon is $cl_{n}=2n\\times c_{n}$ and approaches a length of $2\\pi$, $\\lim_{n\\rightarrow\\infty}cl_{n}=2\\pi$.",
+      "text": "By some measure, the chords expand or decrease in size with a factor 10 and everything apparently blows up. But there is a solution that at its core has dark energy and zeta zeros intimately entangled in a numerical expansion that will make perfect sense.",
+      "source_file": "chapter07.tex"
+    },
+    "V2-C07-P-1c13": {
+      "type": "paragraph",
+      "chapter": "C07",
+      "section": "V2-C07-S-07",
+      "text": "But first why chords do not resize absolutely, only relatively. In the QGF configuration the length of the chords of each n-gon is $cl_{n}=2n\\times c_{n}$ and approaches a length of $2\\pi$, $\\lim_{n\\rightarrow\\infty}cl_{n}=2\\pi$.",
       "source_file": "chapter07.tex"
     },
     "V2-C07-P-3c85": {
@@ -4268,7 +4352,14 @@
       "type": "paragraph",
       "chapter": "C07",
       "section": "V2-C07-S-21",
-      "text": "The zeros are grouped according to the triangular schema, but each zeta zero produces a unique chord length. Because of this unique chord length the zeta zeros cannot form a regular n-gon. We know however by the triangular order that they are n-gon like. One interpretation is that the deflection of the angles is as expected for an n-gon $\\angle\\theta=\\frac{2\\pi}{n}$, and thus the discrepancy in size must be due to “departing the circumscribed arc at $\\angle\\theta$” under condition of an actively shrinking radius and “landing on the circumscribed arc at $\\angle\\theta$” . This is what is modeled in figure <span class=\"ref-badge\" data-label=\"fig:zetazeroswalkabout\" title=\"fig:zetazeroswalkabout\">7.15</span>.",
+      "text": "The zeros are grouped according to the triangular schema, but each zeta zero produces a unique chord length. Because of this unique chord length the zeta zeros cannot form a regular n-gon. We know however by the triangular order that they are n-gon like.",
+      "source_file": "chapter07.tex"
+    },
+    "V2-C07-P-23ef": {
+      "type": "paragraph",
+      "chapter": "C07",
+      "section": "V2-C07-S-21",
+      "text": "One interpretation is that the deflection of the angles is as expected for an n-gon $\\angle\\theta=\\frac{2\\pi}{n}$, and thus the discrepancy in size must be due to “departing the circumscribed arc at $\\angle\\theta$” under condition of an actively shrinking radius and “landing on the circumscribed arc at $\\angle\\theta$” . This is what is modeled in figure <span class=\"ref-badge\" data-label=\"fig:zetazeroswalkabout\" title=\"fig:zetazeroswalkabout\">7.15</span>.",
       "source_file": "chapter07.tex"
     },
     "V2-C07-F-zetazeroswalkabout": {
@@ -4360,7 +4451,14 @@
       "type": "paragraph",
       "chapter": "C08",
       "section": "V2-C08-S00",
-      "text": "The prime number ‘5’ takes a pivotal role and presents itself in eight identities, one in its original role as the prime number 5, and then consecutive as the multiples $5\\times5=25,5\\times7=35,5\\times11=55,5\\times13=65,5\\times17=85,5\\times19=95,5\\times23=115$ Also we see 5 extra identities for prime 7, of which $7\\times5=35$ is just the same as $5\\times7=35$, further $7\\times11=77,7\\times13=91,7\\times17=119$ complete the range of composites for this section. The prime distribution for the triangular plane starts with the stacking of the familiar triangular plane $\\frac{6}{9}$ occupied cells along the orthogonal diagonal, see figure <span class=\"ref-badge\" data-label=\"fig:primenumberstackingthecore\" title=\"fig:primenumberstackingthecore\">8.2</span>.",
+      "text": "The prime number ‘5’ takes a pivotal role and presents itself in eight identities, one in its original role as the prime number 5, and then consecutive as the multiples $5\\times5=25,5\\times7=35,5\\times11=55,5\\times13=65,5\\times17=85,5\\times19=95,5\\times23=115$ Also we see 5 extra identities for prime 7, of which $7\\times5=35$ is just the same as $5\\times7=35$, further $7\\times11=77,7\\times13=91,7\\times17=119$ complete the range of composites for this section.",
+      "source_file": "chapter08.tex"
+    },
+    "V2-C08-P-f38a": {
+      "type": "paragraph",
+      "chapter": "C08",
+      "section": "V2-C08-S00",
+      "text": "The prime distribution for the triangular plane starts with the stacking of the familiar triangular plane $\\frac{6}{9}$ occupied cells along the orthogonal diagonal, see figure <span class=\"ref-badge\" data-label=\"fig:primenumberstackingthecore\" title=\"fig:primenumberstackingthecore\">8.2</span>.",
       "source_file": "chapter08.tex"
     },
     "V2-C08-F-primenumberstackingthecore": {
@@ -4384,7 +4482,14 @@
       "type": "paragraph",
       "chapter": "C08",
       "section": "V2-C08-S00",
-      "text": "Thus a diagonal of 7 primes plus the initial lower left 1 is formed summing up to $1+5+7+11+13+17+19+23=96$. The total of primes in this $8\\times8=64$ configuration sum up to 100 (excluding the lower left 1), including primes 2 and 3 not on the orthogonal diagonal. This gives a $\\frac{96}{100}$ ratio that we register as the primorial delta $P\\Delta=\\frac{24}{25}$. The pattern follows figure <span class=\"ref-badge\" data-label=\"fig:projectionplaneregression\" title=\"fig:projectionplaneregression\">4.9</span> in its stacking of affected area, $\\left\\{ \\left[1\\right],\\left[2,3\\right],\\left[4,5,6\\right]\\right\\} $ $\\left\\{ \\left[7\\right],\\left[8,9\\right],\\left[10,11,12\\right]\\right\\} $ $\\left\\{ \\left[13\\right],\\left[14,15\\right],\\left[16,17,18\\right]\\right\\} $ $\\left\\{ \\left[19\\right],\\left[20,21\\right],\\left[22,23,24\\right]\\right\\}$ and causes the primes $\\left\\{ 5,7,11,13,17,19,23\\right\\}$ to line up along the diagonal. In the next image, <span class=\"ref-badge\" data-label=\"fig:primenumberorthogonalsuccession\" title=\"fig:primenumberorthogonalsuccession\">8.3</span>, on the left the ordering of the zeta zeros is superimposed on the triangular plane. On the right we find numerically a bad fit for the stack of primes to the zeta zero indices, however, the affected area did not change, merely a swapping of square units occurred .",
+      "text": "Thus a diagonal of 7 primes plus the initial lower left 1 is formed summing up to $1+5+7+11+13+17+19+23=96$. The total of primes in this $8\\times8=64$ configuration sum up to 100 (excluding the lower left 1), including primes 2 and 3 not on the orthogonal diagonal. This gives a $\\frac{96}{100}$ ratio that we register as the primorial delta $P\\Delta=\\frac{24}{25}$. The pattern follows figure <span class=\"ref-badge\" data-label=\"fig:projectionplaneregression\" title=\"fig:projectionplaneregression\">4.9</span> in its stacking of affected area, $\\left\\{ \\left[1\\right],\\left[2,3\\right],\\left[4,5,6\\right]\\right\\} $ $\\left\\{ \\left[7\\right],\\left[8,9\\right],\\left[10,11,12\\right]\\right\\} $ $\\left\\{ \\left[13\\right],\\left[14,15\\right],\\left[16,17,18\\right]\\right\\} $ $\\left\\{ \\left[19\\right],\\left[20,21\\right],\\left[22,23,24\\right]\\right\\}$ and causes the primes $\\left\\{ 5,7,11,13,17,19,23\\right\\}$ to line up along the diagonal.",
+      "source_file": "chapter08.tex"
+    },
+    "V2-C08-P-8041": {
+      "type": "paragraph",
+      "chapter": "C08",
+      "section": "V2-C08-S00",
+      "text": "In the next image, <span class=\"ref-badge\" data-label=\"fig:primenumberorthogonalsuccession\" title=\"fig:primenumberorthogonalsuccession\">8.3</span>, on the left the ordering of the zeta zeros is superimposed on the triangular plane. On the right we find numerically a bad fit for the stack of primes to the zeta zero indices, however, the affected area did not change, merely a swapping of square units occurred .",
       "source_file": "chapter08.tex"
     },
     "V2-C08-F-primenumberorthogonalsuccession": {
@@ -4676,7 +4781,14 @@
       "type": "paragraph",
       "chapter": "C09",
       "section": "V2-C09-S-01",
-      "text": "The division in 4 quadrants is present in all spectra, the least discernible in q=25. There is an evolution visible in Cartesian patterns and patterns of spherical geometry. It seems that at the transition between q=23 and q=25 Descartes wins the fight. This is the core set, A to D, eight transitions $\\{1,5\\},\\{5,7\\}, \\{7,11\\},\\{11,13\\}, \\{13,17\\},\\{17,19\\}, \\{19,23\\},\\{23,25\\}$, at transition $\\frac{6}{9}\\rightarrow\\{13,17\\}$ we find the clearest intermediate pattern between Cartesian and spherical features.",
+      "text": "The division in 4 quadrants is present in all spectra, the least discernible in q=25. There is an evolution visible in Cartesian patterns and patterns of spherical geometry. It seems that at the transition between q=23 and q=25 Descartes wins the fight.",
+      "source_file": "chapter09.tex"
+    },
+    "V2-C09-P-83e6": {
+      "type": "paragraph",
+      "chapter": "C09",
+      "section": "V2-C09-S-01",
+      "text": "This is the core set, A to D, eight transitions $\\{1,5\\},\\{5,7\\}, \\{7,11\\},\\{11,13\\}, \\{13,17\\},\\{17,19\\}, \\{19,23\\},\\{23,25\\}$, at transition $\\frac{6}{9}\\rightarrow\\{13,17\\}$ we find the clearest intermediate pattern between Cartesian and spherical features.",
       "source_file": "chapter09.tex"
     },
     "V2-C09-S-02": {
