@@ -1,0 +1,132 @@
+from pathlib import Path
+
+reader_pad = Path("docs/reader.html")
+html = reader_pad.read_text(encoding="utf-8")
+
+# 1. Vervang Nederlandse UI-strings door strak Engels + ondersteuning voor EN/NL toggle
+vervangingen = [
+    ("Rode Draad &amp; Explain", "Core Thread &amp; Explain"),
+    ("Rode Draad Mindmap (Klik op een stap)", "Core Thread Map (Click a step)"),
+    ("Only Rode Draad & Explained", "Only Core Thread & Explained"),
+]
+for oud, nieuw in vervangingen:
+    html = html.replace(oud, nieuw)
+
+# 2. Voeg EN | NL taalkeuze toe in de bovenbalk naast Volume I (Coming Soon)
+oud_top = '<span class="top-link" style="opacity:0.45; cursor:default;" title="The Scaffold of Witan — parked until Volume II review round matures">Volume I (Coming Soon)</span>'
+nieuw_top = (
+    oud_top +
+    '\n      <span style="margin-left:10px; font-size:0.78rem; background:rgba(255,255,255,0.12); padding:2px 6px; border-radius:4px;">'
+    '<button id="lang-en-btn" onclick="setUiLang(\'en\')" style="background:none;border:none;color:#fff;font-weight:700;cursor:pointer;padding:0 3px;">EN</button>|'
+    '<button id="lang-nl-btn" onclick="setUiLang(\'nl\')" style="background:none;border:none;color:#cbd5e1;font-weight:400;cursor:pointer;padding:0 3px;">NL</button>'
+    '</span>'
+)
+if 'id="lang-en-btn"' not in html and oud_top in html:
+    html = html.replace(oud_top, nieuw_top, 1)
+
+# 3. Voeg de inklapbare Reader's Notice + Escalation Stage banner toe bovenaan #text-pane
+notice_banner_html = """
+        <details id="readers-notice-box" open style="background:#fffbeb; border:1px solid #fcd34d; border-left:4px solid #d97706; border-radius:8px; padding:0.75rem 1rem; margin-bottom:1.1rem; font-family:system-ui,sans-serif; font-size:0.86rem; color:#1e293b;">
+          <summary style="cursor:pointer; font-weight:700; color:#92400e; display:flex; justify-content:space-between; align-items:center;">
+            <span id="notice-summary-title">📋 Reader's Notice: Unverified Speculative Work · Stage 2 (The Workbench)</span>
+            <span style="font-size:0.75rem; font-weight:600; background:#fef3c7; padding:2px 7px; border-radius:4px;">Click to toggle</span>
+          </summary>
+          <div id="notice-body-en" style="margin-top:0.6rem; line-height:1.5;">
+            <p style="margin:0 0 0.45rem 0;"><strong>On the Volume of Number</strong> is the unverified work of an independent outsider. At first glance, its equations may intimidate non-specialists, while its unconventional leaps may give seasoned mathematicians a cold shiver. That tension is intentional—and it is the exact reason this work is hosted on <strong>RipPeer</strong>.</p>
+            <ul style="margin:0.35rem 0 0.45rem 1.2rem; padding:0;">
+              <li><strong>Curious Layperson or Lecturer:</strong> Skip the heavy notation, follow the <em>Core Thread</em> and figures, and tell me where intuition breaks down or where a clearer analogy is needed.</li>
+              <li><strong>Mathematician or Physicist:</strong> No proof of perfection is claimed here. Treat this manuscript as a structured hypothesis under stress-test—pick a single <code>partID</code> or jump to <strong>OMQ (Open Mathematical Questions)</strong> to test where it holds or fails.</li>
+            </ul>
+            <p style="margin:0; font-style:italic; color:#78350f;">Only after open, part-by-part review will we know whether this turns out to be a genuine insight or a well-documented brain-fart. Both outcomes are a win for honest inquiry.</p>
+          </div>
+          <div id="notice-body-nl" style="display:none; margin-top:0.6rem; line-height:1.5;">
+            <p style="margin:0 0 0.45rem 0;"><strong>On the Volume of Number</strong> is het niet-geverifieerde werk van een onafhankelijke buitenstaander. Op het eerste gezicht kunnen de vergelijkingen leken afschrikken, terwijl de onconventionele stappen doorgewinterde wiskundigen een koude rilling kunnen bezorgen. Die spanning is precies waarom dit manuscript op <strong>RipPeer</strong> staat.</p>
+            <ul style="margin:0.35rem 0 0.45rem 1.2rem; padding:0;">
+              <li><strong>Nieuwsgierige Leek of Docent (Lecturer):</strong> Sla de zware notatie gerust over, volg de <em>Core Thread</em> en figuren, en laat weten waar de intuïtie hapert of waar een betere analogie nodig is.</li>
+              <li><strong>Wiskundige of Natuurkundige:</strong> Hier wordt geen onfeilbaar bewijs geclaimd. Behandel dit manuscript als een gestructureerde hypothese op de pijnbank—kies één <code>partID</code> of ga direct naar <strong>OMQ (Open Mathematical Questions)</strong> om te toetsen waar het houdt of breekt.</li>
+            </ul>
+            <p style="margin:0; font-style:italic; color:#78350f;">Pas na open, stapsgewijze review weten we of dit een waardevol inzicht blijkt of een goed gedocumenteerde brain-fart. Beide uitkomsten zijn winst voor eerlijk onderzoek.</p>
+          </div>
+        </details>
+"""
+
+if 'id="readers-notice-box"' not in html:
+    # Plaats de banner in selectChapter() direct boven de hoofdstuktitel
+    target_ch = 'pane.innerHTML = `<h2 class="ch-header"'
+    assert target_ch in html, "Kon pane.innerHTML in selectChapter() niet vinden"
+    html = html.replace(target_ch, 'pane.innerHTML = `' + notice_banner_html + '<h2 class="ch-header"', 1)
+
+# 4. Voeg setUiLang('en'|'nl') functie toe
+lang_js = """
+    let uiLang = localStorage.getItem('rippeer_ui_lang') || 'en';
+    window.setUiLang = function(lang) {
+      uiLang = (lang === 'nl') ? 'nl' : 'en';
+      localStorage.setItem('rippeer_ui_lang', uiLang);
+      const enBtn = document.getElementById('lang-en-btn');
+      const nlBtn = document.getElementById('lang-nl-btn');
+      if (enBtn && nlBtn) {
+        enBtn.style.color = uiLang === 'en' ? '#ffffff' : '#cbd5e1';
+        enBtn.style.fontWeight = uiLang === 'en' ? '700' : '400';
+        nlBtn.style.color = uiLang === 'nl' ? '#ffffff' : '#cbd5e1';
+        nlBtn.style.fontWeight = uiLang === 'nl' ? '700' : '400';
+      }
+      const bEn = document.getElementById('notice-body-en');
+      const bNl = document.getElementById('notice-body-nl');
+      const sTitle = document.getElementById('notice-summary-title');
+      if (bEn && bNl) {
+        bEn.style.display = uiLang === 'en' ? 'block' : 'none';
+        bNl.style.display = uiLang === 'nl' ? 'block' : 'none';
+      }
+      if (sTitle) {
+        sTitle.textContent = uiLang === 'nl'
+          ? "📋 Bijsluiter voor de Lezer: Niet-geverifieerd Speculatief Werk · Trede 2 (De Werkbank)"
+          : "📋 Reader's Notice: Unverified Speculative Work · Stage 2 (The Workbench)";
+      }
+      const flbl = document.getElementById('filter-label-text');
+      if (flbl && typeof annotationsData !== 'undefined') {
+        const tot = Object.keys(annotationsData).length;
+        flbl.textContent = uiLang === 'nl'
+          ? `Alleen Core Thread & Uitleg (${tot})`
+          : `Only Core Thread & Explained (${tot})`;
+      }
+    };
+"""
+
+if "window.setUiLang" not in html:
+    html = html.replace("async function init() {", lang_js + "\n    async function init() {", 1)
+    html = html.replace("renderChapterNav();", "renderChapterNav();\n        setUiLang(uiLang);", 1)
+
+reader_pad.write_text(html, encoding="utf-8")
+print("[OK] docs/reader.html is nu 100% consistent Engels met EN/NL switcher en Reader's Notice banner!")
+
+# 5. Genereer README.md voor de GitHub-repository
+readme_txt = """# RipPeer — Review In Parts PEER
+### Flagship Foundation v1.0: *On the Volume of Number* (`V2-VON`)
+
+> **Reader's Notice: Unverified Speculative Work · Escalation Stage 2 (The Workbench)**
+>
+> *On the Volume of Number* is the unverified work of an independent outsider. At first glance, its equations may intimidate non-specialists, while its unconventional leaps may give seasoned mathematicians a cold shiver. That tension is intentional—and it is the exact reason this work is hosted on **RipPeer**.
+>
+> - **Curious Layperson or Lecturer:** Skip the heavy notation, follow the *Core Thread* and figures, and point out where intuition breaks down or where a clearer analogy is needed.
+> - **Mathematician or Physicist:** No proof of perfection is claimed here. Treat this manuscript as a structured hypothesis under stress-test—pick a single `partID` or jump straight to **OMQ (Open Mathematical Questions)** to test where it holds or fails.
+>
+> *Only after open, part-by-part review will we know whether this turns out to be a genuine insight or a well-documented brain-fart. Both outcomes are a win for honest inquiry.*
+
+---
+
+## How RipPeer Works
+
+1. **Addressable Parts (`partID`):** Every paragraph, equation, figure, and table has a stable hash-based identifier (e.g., `V2-APP-P-f037`).
+2. **My Research Track (`TRK-V2-...`):** Readers can pin parts while reading, take structured notes, and export or submit their investigation.
+3. **Proposals Messageboard (`REV-V2-...`):** Submitted tracks become immutable revision proposals where contributors—tagged with self-selected community flairs (*Layperson*, *Autodidact*, *Expert*, *Lecturer*, *Scientist*, *Journalist*)—can upvote, add author addenda, reply, or close dead-end threads (*Closed — Divergent View*).
+4. **Escalation Ladder:** Works progress transparently from **Stage 1 (The Café)** → **Stage 2 (The Workbench)** → **Stage 3 (The Touchstone)** → **Stage 4 (Consolidation `v1.1`)** → **Stage 5 (Verified Edition)**.
+
+## Local Development
+
+```bash
+cd docs
+python -m http.server 8000 --bind 127.0.0.1
+# Open http://127.0.0
+"""
+Path("README.md").write_text(readme_txt, encoding="utf-8")
+print("[OK] README.md aangemaakt in de hoofdmap.")

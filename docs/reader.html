@@ -110,7 +110,7 @@
       <div style="padding: 0 0.4rem 0.75rem; margin-bottom: 0.75rem; border-bottom: 1px solid #cbd5e1;">
         <label style="display:flex; align-items:flex-start; gap:0.45rem; font-size:0.8rem; font-weight:600; color:#0f766e; cursor:pointer; line-height:1.35;">
           <input type="checkbox" id="filter-annotated-cb" style="margin-top:0.15rem; cursor:pointer;" />
-          <span id="filter-label-text">Only Rode Draad &amp; Explained</span>
+          <span id="filter-label-text">Only Core Thread &amp; Explained</span>
         </label>
       </div>
       <h4>Chapters</h4>
@@ -457,6 +457,40 @@
       `;
     }
 
+    
+    let uiLang = localStorage.getItem('rippeer_ui_lang') || 'en';
+    window.setUiLang = function(lang) {
+      uiLang = (lang === 'nl') ? 'nl' : 'en';
+      localStorage.setItem('rippeer_ui_lang', uiLang);
+      const enBtn = document.getElementById('lang-en-btn');
+      const nlBtn = document.getElementById('lang-nl-btn');
+      if (enBtn && nlBtn) {
+        enBtn.style.color = uiLang === 'en' ? '#ffffff' : '#cbd5e1';
+        enBtn.style.fontWeight = uiLang === 'en' ? '700' : '400';
+        nlBtn.style.color = uiLang === 'nl' ? '#ffffff' : '#cbd5e1';
+        nlBtn.style.fontWeight = uiLang === 'nl' ? '700' : '400';
+      }
+      const bEn = document.getElementById('notice-body-en');
+      const bNl = document.getElementById('notice-body-nl');
+      const sTitle = document.getElementById('notice-summary-title');
+      if (bEn && bNl) {
+        bEn.style.display = uiLang === 'en' ? 'block' : 'none';
+        bNl.style.display = uiLang === 'nl' ? 'block' : 'none';
+      }
+      if (sTitle) {
+        sTitle.textContent = uiLang === 'nl'
+          ? "📋 Bijsluiter voor de Lezer: Niet-geverifieerd Speculatief Werk · Trede 2 (De Werkbank)"
+          : "📋 Reader's Notice: Unverified Speculative Work · Stage 2 (The Workbench)";
+      }
+      const flbl = document.getElementById('filter-label-text');
+      if (flbl && typeof annotationsData !== 'undefined') {
+        const tot = Object.keys(annotationsData).length;
+        flbl.textContent = uiLang === 'nl'
+          ? `Alleen Core Thread & Uitleg (${tot})`
+          : `Only Core Thread & Explained (${tot})`;
+      }
+    };
+
     async function init() {
       try {
         const [mRes, aRes, rRes] = await Promise.all([
@@ -472,13 +506,14 @@
         document.getElementById("nav-title").textContent = `RipPeer Reader — ${manifestData.title}`;
         const totalAnn = Object.keys(annotationsData).length;
         const lblEl = document.getElementById("filter-label-text");
-        if (lblEl) lblEl.textContent = `Only Rode Draad & Explained (${totalAnn})`;
+        if (lblEl) lblEl.textContent = `Only Core Thread & Explained (${totalAnn})`;
 
         const filterCb = document.getElementById("filter-annotated-cb");
         if (filterCb) {
           filterCb.onchange = (e) => {
             onlyAnnotated = e.target.checked;
             renderChapterNav();
+        setUiLang(uiLang);
             const zichtbareKnop = document.querySelector(".ch-btn");
             if (zichtbareKnop) {
               const doelCode = document.querySelector(`.ch-btn[data-code="${currentChapter}"]`)
@@ -554,7 +589,30 @@
       const chPid = `${workID.split("-")[0]}-${code}`;
       const hasChAnn = Boolean(annotationsData[chPid]);
 
-      pane.innerHTML = `<h2 class="ch-header" data-pid="${chPid}">${chInfo ? chInfo.title : code}${hasChAnn ? '<span class="ann-pill">Chapter Rode Draad</span>' : ''}</h2>`;
+      pane.innerHTML = `
+        <details id="readers-notice-box" open style="background:#fffbeb; border:1px solid #fcd34d; border-left:4px solid #d97706; border-radius:8px; padding:0.75rem 1rem; margin-bottom:1.1rem; font-family:system-ui,sans-serif; font-size:0.86rem; color:#1e293b;">
+          <summary style="cursor:pointer; font-weight:700; color:#92400e; display:flex; justify-content:space-between; align-items:center;">
+            <span id="notice-summary-title">📋 Reader's Notice: Unverified Speculative Work · Stage 2 (The Workbench)</span>
+            <span style="font-size:0.75rem; font-weight:600; background:#fef3c7; padding:2px 7px; border-radius:4px;">Click to toggle</span>
+          </summary>
+          <div id="notice-body-en" style="margin-top:0.6rem; line-height:1.5;">
+            <p style="margin:0 0 0.45rem 0;"><strong>On the Volume of Number</strong> is the unverified work of an independent outsider. At first glance, its equations may intimidate non-specialists, while its unconventional leaps may give seasoned mathematicians a cold shiver. That tension is intentional—and it is the exact reason this work is hosted on <strong>RipPeer</strong>.</p>
+            <ul style="margin:0.35rem 0 0.45rem 1.2rem; padding:0;">
+              <li><strong>Curious Layperson or Lecturer:</strong> Skip the heavy notation, follow the <em>Core Thread</em> and figures, and tell me where intuition breaks down or where a clearer analogy is needed.</li>
+              <li><strong>Mathematician or Physicist:</strong> No proof of perfection is claimed here. Treat this manuscript as a structured hypothesis under stress-test—pick a single <code>partID</code> or jump to <strong>OMQ (Open Mathematical Questions)</strong> to test where it holds or fails.</li>
+            </ul>
+            <p style="margin:0; font-style:italic; color:#78350f;">Only after open, part-by-part review will we know whether this turns out to be a genuine insight or a well-documented brain-fart. Both outcomes are a win for honest inquiry.</p>
+          </div>
+          <div id="notice-body-nl" style="display:none; margin-top:0.6rem; line-height:1.5;">
+            <p style="margin:0 0 0.45rem 0;"><strong>On the Volume of Number</strong> is het niet-geverifieerde werk van een onafhankelijke buitenstaander. Op het eerste gezicht kunnen de vergelijkingen leken afschrikken, terwijl de onconventionele stappen doorgewinterde wiskundigen een koude rilling kunnen bezorgen. Die spanning is precies waarom dit manuscript op <strong>RipPeer</strong> staat.</p>
+            <ul style="margin:0.35rem 0 0.45rem 1.2rem; padding:0;">
+              <li><strong>Nieuwsgierige Leek of Docent (Lecturer):</strong> Sla de zware notatie gerust over, volg de <em>Core Thread</em> en figuren, en laat weten waar de intuïtie hapert of waar een betere analogie nodig is.</li>
+              <li><strong>Wiskundige of Natuurkundige:</strong> Hier wordt geen onfeilbaar bewijs geclaimd. Behandel dit manuscript als een gestructureerde hypothese op de pijnbank—kies één <code>partID</code> of ga direct naar <strong>OMQ (Open Mathematical Questions)</strong> om te toetsen waar het houdt of breekt.</li>
+            </ul>
+            <p style="margin:0; font-style:italic; color:#78350f;">Pas na open, stapsgewijze review weten we of dit een waardevol inzicht blijkt of een goed gedocumenteerde brain-fart. Beide uitkomsten zijn winst voor eerlijk onderzoek.</p>
+          </div>
+        </details>
+<h2 class="ch-header" data-pid="${chPid}">${chInfo ? chInfo.title : code}${hasChAnn ? '<span class="ann-pill">Chapter Rode Draad</span>' : ''}</h2>`;
       pane.querySelector(".ch-header").onclick = () => { returnContext = null; selectPart(chPid, false); };
 
       const entries = Object.entries(manifestData.parts).filter(([_, p]) => p.chapter === code);
@@ -567,7 +625,7 @@
           h3.className = "sec-header";
           h3.dataset.pid = pid;
           hasAnn = Boolean(annotationsData[pid]);
-          h3.innerHTML = `${p.title}${hasAnn ? '<span class="ann-pill">Rode Draad &amp; Explain</span>' : ''}`;
+          h3.innerHTML = `${p.title}${hasAnn ? '<span class="ann-pill">Core Thread &amp; Explain</span>' : ''}`;
           h3.onclick = () => { returnContext = null; selectPart(pid, false); };
           pane.appendChild(h3);
           return;
@@ -647,7 +705,7 @@
       });
       return `
         <div class="thread-box">
-          <div class="thread-title">Rode Draad Mindmap (Klik op een stap)</div>
+          <div class="thread-title">Core Thread Map (Click a step)</div>
           <svg viewBox="0 0 ${totalW} 56" style="width:100%; height:auto; background:transparent; border:none; margin:0;">
             <defs>
               <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
