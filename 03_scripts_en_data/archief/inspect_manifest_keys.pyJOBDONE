@@ -1,0 +1,10 @@
+import json
+from pathlib import Path
+
+m = json.loads(Path("docs/works/V2-VON/foundation/manifest.json").read_text(encoding="utf-8"))
+print("Top keys:", list(m.keys()))
+ch0 = m["chapters"][0]
+print("Chapter[0] keys:", list(ch0.keys()))
+for k, v in ch0.items():
+    if isinstance(v, list) and v:
+        print(f"Eerste item in '{k}':", v[0])

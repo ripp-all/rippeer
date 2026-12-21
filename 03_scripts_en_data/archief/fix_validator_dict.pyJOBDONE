@@ -1,0 +1,34 @@
+from pathlib import Path
+import subprocess
+import sys
+
+val_pad = Path("03_scripts_en_data/validate_submission.py")
+code = val_pad.read_text(encoding="utf-8")
+
+oud_blok = """    # Verzamel alle onderdelen: zowel top-level 'parts' als eventueel geneste 'ch["parts"]'
+    all_parts: list[dict] = []
+    if isinstance(data.get("parts"), list):
+        all_parts.extend(data["parts"])
+    for ch in chapters:
+        if isinstance(ch, dict) and isinstance(ch.get("parts"), list):
+            all_parts.extend(ch["parts"])"""
+
+nieuw_blok = """    # Verzamel alle onderdelen: dict of list op top-level 'parts', plus eventueel geneste 'ch["parts"]'
+    all_parts: list[dict] = []
+    top_parts = data.get("parts")
+    if isinstance(top_parts, dict):
+        for k, v in top_parts.items():
+            item = dict(v) if isinstance(v, dict) else {"text": str(v)}
+            item.setdefault("partID", k)
+            all_parts.append(item)
+    elif isinstance(top_parts, list):
+        all_parts.extend(top_parts)
+    for ch in chapters:
+        if isinstance(ch, dict) and isinstance(ch.get("parts"), list):
+            all_parts.extend(ch["parts"])"""
+
+assert oud_blok in code, "Kon het parts-blok in validate_submission.py niet vinden."
+val_pad.write_text(code.replace(oud_blok, nieuw_blok, 1), encoding="utf-8")
+print("[OK] validate_submission.py ondersteunt nu ook dictionary-gebaseerde 'parts'.")
+
+subprocess.run([sys.executable, "03_scripts_en_data/validate_submission.py"])
