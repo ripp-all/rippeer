@@ -1,0 +1,11 @@
+from pathlib import Path
+
+studio_pad = Path("docs/studio.html")
+html = studio_pad.read_text(encoding="utf-8")
+
+oud_tag = '<script id="MathJax-script" async src="https://jsdelivr.net"></script>'
+nieuw_tag = '<script id="MathJax-script" async src="https://jsdelivr.net" onload="typesetMath(document.getElementById(\'parts-container\'))"></script>'
+
+assert oud_tag in html, "Kon de oude MathJax-script tag niet vinden."
+studio_pad.write_text(html.replace(oud_tag, nieuw_tag, 1), encoding="utf-8")
+print("[OK] MathJax 3 CDN-pad gecorrigeerd in docs/studio.html.")
