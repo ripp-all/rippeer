@@ -3,64 +3,429 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RipPeer — Review In Parts PEER</title>
+  <title>The RipPeer Strip — Cafés &amp; Bars for Open Review</title>
   <style>
-    :root { --bg:#f8f9fb; --card:#ffffff; --ink:#1e293b; --muted:#475569; --accent:#1d4ed8; --border:#e2e8f0; }
-    body { font-family: Georgia, 'Times New Roman', serif; background: var(--bg); color: var(--ink); margin: 0; line-height: 1.65; }
-    header { background: #0f172a; color: #f8fafc; padding: 3.5rem 1.5rem; text-align: center; }
-    header h1 { margin: 0 0 0.5rem; font-size: 2.4rem; letter-spacing: 0.03em; }
-    header p { max-width: 680px; margin: 0 auto; color: #cbd5e1; font-style: italic; font-size: 1.1rem; }
-    main { max-width: 960px; margin: 2.5rem auto; padding: 0 1.5rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
-    .card h2 { margin-top: 0; font-size: 1.25rem; color: #0f172a; }
-    .tag { display: inline-block; font-family: system-ui, sans-serif; font-size: 0.75rem; font-weight: 600; background: #eff6ff; color: var(--accent); padding: 0.2rem 0.6rem; border-radius: 999px; margin-bottom: 0.6rem; }
-    .btn { display: inline-block; margin-top: 0.8rem; padding: 0.55rem 1.1rem; background: var(--accent); color: #fff; text-decoration: none; border-radius: 6px; font-family: system-ui, sans-serif; font-size: 0.9rem; font-weight: 500; }
-    .btn.secondary { background: #334155; margin-left: 0.4rem; }
-    footer { text-align: center; padding: 2.5rem 1rem; color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.85rem; }
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #7e22ce;
+      --accent-soft: #f3e8ff;
+      --gold: #d97706;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f8fafc;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header.strip-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #3b0764 100%);
+      color: #ffffff;
+      padding: 2.2rem 1.5rem 2rem;
+      border-bottom: 3px solid #9333ea;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .brand-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #e9d5ff;
+    }
+    .hero-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.85rem;
+      margin-left: 1rem;
+      font-weight: 600;
+    }
+    .hero-links a:hover { color: #ffffff; text-decoration: underline; }
+    h1 {
+      margin: 0.3rem 0 0.5rem;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+    }
+    .hero-sub {
+      margin: 0 0 1.25rem;
+      color: #cbd5e1;
+      max-width: 720px;
+      font-size: 1rem;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.55);
+      padding: 0.75rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .filter-bar input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 0.9rem;
+    }
+    .cafe-pill {
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      color: #f8fafc;
+      padding: 0.42rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .cafe-pill.active, .cafe-pill:hover {
+      background: #9333ea;
+      border-color: #c084fc;
+      color: #ffffff;
+    }
+    main {
+      padding: 1.8rem 1.5rem 3rem;
+    }
+    .cafe-section {
+      margin-bottom: 2.2rem;
+    }
+    .cafe-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.45rem;
+      margin-bottom: 1rem;
+    }
+    .cafe-header h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      color: #1e1b4b;
+    }
+    .cafe-desc {
+      margin: 0.2rem 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .bars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 1.1rem;
+    }
+    .bar-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+    }
+    .bar-card.parked {
+      opacity: 0.72;
+      background: #f8fafc;
+    }
+    .bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .work-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .stage-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .bar-card h3 {
+      margin: 0.2rem 0 0.15rem;
+      font-size: 1.15rem;
+      color: #0f172a;
+    }
+    .bar-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.65rem;
+    }
+    .bar-quote {
+      font-style: italic;
+      font-size: 0.86rem;
+      color: #334155;
+      background: #f8fafc;
+      border-left: 3px solid #cbd5e1;
+      padding: 0.45rem 0.7rem;
+      margin: 0 0 0.7rem;
+    }
+    .hot-puzzle {
+      font-size: 0.82rem;
+      background: #faf5ff;
+      border: 1px solid #e9d5ff;
+      color: #581c87;
+      padding: 0.45rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+    }
+    .flairs-row {
+      margin-bottom: 0.85rem;
+      font-size: 0.76rem;
+      color: #475569;
+    }
+    .flair-chip {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 4px;
+      margin: 2px 3px 2px 0;
+    }
+    .bar-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: auto;
+    }
+    .btn-primary {
+      flex: 1;
+      text-align: center;
+      background: #7e22ce;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+    }
+    .btn-primary:hover { background: #6b21a8; }
+    .btn-secondary {
+      text-align: center;
+      background: #f1f5f9;
+      color: #1e293b;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.84rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+    }
+    .btn-secondary:hover { background: #e2e8f0; }
+    .merch-strip {
+      margin-top: 2.5rem;
+      background: #1e293b;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 1.4rem 1.5rem;
+    }
+    .merch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .merch-card {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 8px;
+      padding: 1rem;
+      border-bottom: 4px solid #9333ea;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .merch-quote {
+      font-weight: 800;
+      font-size: 1rem;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+    }
+    .merch-sig {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #7e22ce;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 0.4rem;
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>RipPeer</h1>
-    <p>Review In Parts PEER — "Show, Don't Tell. Curious minds exploring unconventional patterns, one verifiable piece at a time."</p>
-  </header>
-
-  <main>
-    <section class="card">
-      <span class="tag">Human-First Research Network</span>
-      <h2>Welcome to RipPeer (Vleeshersenen)</h2>
-      <p>RipPeer is an open, modular research environment for independent autodidacts, educators, students, and academic specialists. Complex works are preserved in their original exploratory form alongside refined editions, broken down into addressable parts for focused peer verification.</p>
-      <a class="btn" href="reader.html">Open Interactive Companion Reader (Prototype)</a>
-    </section>
-
-    <div class="grid">
-      <div class="card">
-        <span class="tag">Volume I</span>
-        <h2>The Scaffold of Witan</h2>
-        <p>Historical metrology, compass-and-straightedge quadrature (78.125 vs. 25&pi;), and Younger Dryas paleoclimate boundary analysis (11,637 yr BP).</p>
-        <a class="btn secondary" href="works/V1-SOW/foundation/document.pdf">Read PDF (Place in docs/pdf/)</a>
+  <header class="strip-hero">
+    <div class="container">
+      <div class="hero-top">
+        <span class="brand-badge">🎰 The RipPeer Strip · Open Review Boulevard</span>
+        <nav class="hero-links">
+          <a href="#cafes-root">Cafés &amp; Bars</a>
+          <a href="#merch-corner">Loesje-Style Merch</a>
+          <a href="https://github.com" target="_blank" rel="noopener">GitHub Discussions ↗</a>
+        </nav>
       </div>
-
-      <div class="card">
-        <span class="tag">Volume II — Independent</span>
-        <h2>On the Volume of Number</h2>
-        <p>Geometric decomposition of &zeta;(2), triangular lattices, non-trivial zeta-zero shells, and 50&times;50 phase spectra—standing entirely on its own mathematical merits.</p>
-        <a class="btn" href="reader.html">Interactive Guide</a>
-        <a class="btn secondary" href="works/V2-VON/foundation/document.pdf">Read PDF v2</a>
-      </div>
-
-      <div class="card">
-        <span class="tag">Community &amp; Working Groups</span>
-        <h2>Rip-palls, Schools &amp; Universities</h2>
-        <p>Join as a private researcher (<em>Rip-pall</em>), lead a secondary-school geometry project, or tackle one of the five Open Mathematical Questions.</p>
-        <a class="btn secondary" href="https://github.com">View Repository &amp; Guidelines</a>
+      <h1>The RipPeer Strip</h1>
+      <p class="hero-sub">Every unverified manuscript is a gamble. Stroll through our thematic <strong>Cafés</strong>, pull up a stool at a <strong>Bar</strong>, and help stress-test ideas—part by part—before deciding whether they are brilliant or a well-documented brain-fart.</p>
+      <div class="filter-bar">
+        <input type="search" id="strip-search" placeholder="Search Bars by title, topic, question, or flair (e.g. Scientist, Layperson, Prime)..." />
+        <div id="cafe-pills"></div>
       </div>
     </div>
+  </header>
+
+  <main class="container">
+    <div id="cafes-root">Loading The RipPeer Strip...</div>
+
+    <section class="merch-strip" id="merch-corner">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <div>
+          <strong style="font-size:1.1rem;">🏷️ The RipPeer Print &amp; Merch Corner</strong>
+          <div style="font-size:0.84rem; color:#cbd5e1;">Quotes &amp; diagrams licensed by authors to keep RipPeer 100% free for readers and contributors.</div>
+        </div>
+        <span style="font-size:0.78rem; background:rgba(255,255,255,0.12); padding:4px 10px; border-radius:999px;">Every item carries its source · RipPeer.com</span>
+      </div>
+      <div class="merch-grid" id="merch-grid"></div>
+    </section>
   </main>
 
-  <footer>
-    RipPeer Framework &bull; Preserving the exploratory trail alongside formal rigor.
-  </footer>
+  <script>
+    let catalog = null;
+    let activeCafe = "all";
+    let searchQuery = "";
+
+    async function loadStrip() {
+      const res = await fetch(`works/catalog.json?v=${Date.now()}`);
+      catalog = await res.json();
+      renderPills();
+      renderStrip();
+      renderMerch();
+    }
+
+    function renderPills() {
+      const wrap = document.getElementById("cafe-pills");
+      const allBtn = `<button class="cafe-pill ${activeCafe === 'all' ? 'active' : ''}" data-cafe="all">All Cafés (${catalog.bars.length})</button>`;
+      const cafeBtns = catalog.cafes.map(c => {
+        const count = catalog.bars.filter(b => b.cafeID === c.id).length;
+        return `<button class="cafe-pill ${activeCafe === c.id ? 'active' : ''}" data-cafe="${c.id}">${c.icon} ${c.name} (${count})</button>`;
+      }).join("");
+      wrap.innerHTML = allBtn + cafeBtns;
+      wrap.querySelectorAll(".cafe-pill").forEach(btn => {
+        btn.onclick = () => { activeCafe = btn.dataset.cafe; renderPills(); renderStrip(); };
+      });
+    }
+
+    function renderStrip() {
+      const root = document.getElementById("cafes-root");
+      const q = searchQuery.trim().toLowerCase();
+      const visibleCafes = catalog.cafes.filter(c => activeCafe === "all" || c.id === activeCafe);
+
+      const sections = visibleCafes.map(cafe => {
+        const bars = catalog.bars.filter(b => {
+          if (b.cafeID !== cafe.id) return false;
+          if (!q) return true;
+          const hay = [b.workID, b.title, b.subtitle, b.author, b.hookQuote, b.hotPuzzle, ...(b.solicitingFlairs || [])].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+        if (!bars.length && q) return "";
+
+        const cards = bars.map(b => {
+          const isParked = b.status === "parked";
+          const flairs = (b.solicitingFlairs || []).map(f => `<span class="flair-chip">${f}</span>`).join("");
+          return `
+            <article class="bar-card ${isParked ? 'parked' : ''}">
+              <div>
+                <div class="bar-top">
+                  <span class="work-tag">${b.workID}</span>
+                  <span class="stage-badge">${b.stage}</span>
+                </div>
+                <h3>${b.title}</h3>
+                <div class="bar-sub">${b.subtitle} · By ${b.author}</div>
+                <blockquote class="bar-quote">“${b.hookQuote}”</blockquote>
+                <div class="hot-puzzle"><strong>🔥 On the Table:</strong> ${b.hotPuzzle}</div>
+                <div class="flairs-row"><strong>Soliciting flairs:</strong> ${flairs}</div>
+              </div>
+              <div class="bar-actions">
+                ${isParked
+                  ? `<span class="btn-secondary" style="flex:1; cursor:default;">Parked · Coming Soon</span>`
+                  : `<a class="btn-primary" href="${b.readerUrl}">Pull up a Stool (Open Reader) &rarr;</a>`
+                }
+                <a class="btn-secondary" href="${b.discussUrl}" target="_blank" rel="noopener">Discuss</a>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        return `
+          <section class="cafe-section">
+            <div class="cafe-header">
+              <div>
+                <h2>${cafe.icon} ${cafe.name}</h2>
+                <p class="cafe-desc">${cafe.description}</p>
+              </div>
+              <span style="font-size:0.82rem; color:#64748b; font-weight:600;">${bars.length} Bar(s) open</span>
+            </div>
+            <div class="bars-grid">${cards || '<p style="color:#64748b; font-size:0.9rem;">No Bars open in this Café yet—submit the first manuscript!</p>'}</div>
+          </section>
+        `;
+      }).join("");
+
+      root.innerHTML = sections || '<p style="color:#64748b;">No Bars match your search query.</p>';
+    }
+
+    function renderMerch() {
+      const grid = document.getElementById("merch-grid");
+      grid.innerHTML = (catalog.merchShowcase || []).map(m => `
+        <div class="merch-card">
+          <div class="merch-quote">“${m.quote}”</div>
+          <div class="merch-sig">
+            <span>${m.item}</span>
+            <span>${m.code}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("strip-search").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderStrip();
+    });
+
+    loadStrip();
+  </script>
 </body>
 </html>
