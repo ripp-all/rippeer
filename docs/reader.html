@@ -351,7 +351,7 @@
                 <div style="font-size:0.76rem; color:#6b7280;">By ${r.author || 'Rip-pall'} · ${msgCount} thread message(s)</div>
               </div>
               <div style="display:flex; gap:0.35rem; align-items:center;">
-                <button onclick="event.stopPropagation(); window.openProposalsBoard('${r.revisionID}');" style="cursor:pointer; border:1px solid #d8b4fe; background:#fff; color:#6b21a8; border-radius:6px; padding:0.28rem 0.55rem; font-size:0.76rem; font-weight:600;">Open Board &rarr;</button>
+                <button type="button" class="open-board-btn" data-rev-id="${r.revisionID}" style="cursor:pointer; border:1px solid #d8b4fe; background:#fff; color:#6b21a8; border-radius:6px; padding:0.28rem 0.55rem; font-size:0.76rem; font-weight:600;">Open Board &rarr;</button>
                 <button onclick="toggleRevVote('${r.revisionID}', event)" style="cursor:pointer; border:1px solid ${voted ? '#7e22ce' : '#d1d5db'}; background:${voted ? '#7e22ce' : '#ffffff'}; color:${voted ? '#ffffff' : '#374151'}; border-radius:6px; padding:0.28rem 0.6rem; font-weight:700; font-size:0.8rem;">▲ ${r.upvotes || 0}</button>
               </div>
             </div>
@@ -493,6 +493,29 @@
         if (manifestData.chapters && manifestData.chapters.length > 0) {
           selectChapter(manifestData.chapters[0].code);
         }
+
+        // Centrale delegatie voor alle 'Open Board ->' knoppen in het leesvenster
+        const textPane = document.getElementById("text-pane");
+        if (textPane && !textPane.dataset.boardBound) {
+          textPane.dataset.boardBound = "true";
+          textPane.addEventListener("click", (e) => {
+            const btn = e.target.closest(".open-board-btn");
+            if (btn) {
+              e.preventDefault();
+              e.stopPropagation();
+              const revId = btn.dataset.revId;
+              sideMode = "proposals";
+              renderSidebar();
+              if (revId) {
+                setTimeout(() => {
+                  const card = document.getElementById("prop-card-" + revId);
+                  if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                }, 50);
+              }
+            }
+          }, true); // true = capturing phase, vangt de klik vóór de alinea-kaart op!
+        }
+
       } catch (err) {
         document.getElementById("text-pane").innerHTML = `
           <h3>Load Error</h3>

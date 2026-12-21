@@ -1,0 +1,49 @@
+import re
+from pathlib import Path
+
+reader_pad = Path("docs/reader.html")
+html = reader_pad.read_text(encoding="utf-8")
+
+# 1. Vervang de inline onclick op 'Open Board' door een schone class + data-rev-id
+oud_btn_patroon = r'<button onclick="[^"]*openProposalsBoard\(\'\$\{r\.revisionID\}\'\)[^"]*"([^>]*)>Open Board &rarr;</button>'
+nieuw_btn = r'<button type="button" class="open-board-btn" data-rev-id="${r.revisionID}"\1>Open Board &rarr;</button>'
+
+html, n_vervangen = re.subn(oud_btn_patroon, nieuw_btn, html)
+print(f"[INFO] {n_vervangen} 'Open Board' knop(pen) voorzien van schone data-attributen.")
+
+# 2. Voeg centrale click-delegation toe onderaan in init()
+delegation_js = """
+        // Centrale delegatie voor alle 'Open Board ->' knoppen in het leesvenster
+        const textPane = document.getElementById("text-pane");
+        if (textPane && !textPane.dataset.boardBound) {
+          textPane.dataset.boardBound = "true";
+          textPane.addEventListener("click", (e) => {
+            const btn = e.target.closest(".open-board-btn");
+            if (btn) {
+              e.preventDefault();
+              e.stopPropagation();
+              const revId = btn.dataset.revId;
+              sideMode = "proposals";
+              renderSidebar();
+              if (revId) {
+                setTimeout(() => {
+                  const card = document.getElementById("prop-card-" + revId);
+                  if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                }, 50);
+              }
+            }
+          }, true); // true = capturing phase, vangt de klik vóór de alinea-kaart op!
+        }
+"""
+
+if "textPane.dataset.boardBound" not in html:
+    # Plaats dit net voor het einde van init()
+    m_init_end = re.search(r'(if\s*\(manifestData\.chapters\s*&&\s*manifestData\.chapters\.length\s*>\s*0\)\s*\{[^}]+\})', html)
+    if m_init_end:
+        html = html.replace(m_init_end.group(1), m_init_end.group(1) + "\n" + delegation_js, 1)
+        print("[OK] Capturing event-listener toegevoegd in init().")
+    else:
+        raise RuntimeError("Kon het einde van init() niet vinden.")
+
+reader_pad.write_text(html, encoding="utf-8")
+print("[OK] docs/reader.html succesvol bijgewerkt!")
