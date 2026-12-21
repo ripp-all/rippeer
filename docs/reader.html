@@ -258,8 +258,9 @@
     window.submitTrackToProposals = function() {
       const trk = researchTracks[activeTrackIdx];
       if (!trk) return;
-      const authorName = prompt("Your display name for this Proposal:", "Author / Seed Steward") || "Rip-pall Contributor";
-      const authorRank = prompt("Your community rank (e.g. Seed Steward, Mathematician, Rip-pall):", "Seed Steward") || "Rip-pall";
+      const authorName = prompt("Your display name for this Proposal:", "Author / Seed Steward") || "Contributor";
+      const authorRank = prompt("Choose your self-selected flair (Layperson, Autodidact, Lecturer, Expert, Scientist, Journalist, Seed Steward):", "Seed Steward") || "Layperson";
+      const solicitStr = prompt("Which flairs are you soliciting answers from? (comma-separated: Scientist, Lecturer, Layperson, Autodidact, Expert, Journalist):", "Scientist, Lecturer, Layperson") || "Scientist, Layperson";
       const revObj = {
         revisionID: "REV-V2-" + Math.floor(1000 + Math.random() * 9000),
         sourceTrackID: trk.trackID,
@@ -271,6 +272,7 @@
         upvotes: 1,
         targetParts: (trk.steps || []).map(s => s.pid),
         rationale: trk.summary || "",
+        soliciting: solicitStr.split(",").map(s => s.trim()).filter(Boolean),
         proposedEdit: (trk.steps || []).filter(s => s.note).map(s => `[${s.pid}] ${s.note}`).join(" | ") || "",
         messages: []
       };
@@ -297,7 +299,7 @@
         : (prompt("Your name for this reply:", "Rip-pall Reviewer") || "Rip-pall Reviewer");
       const rank = msgType === "addendum"
         ? (rev.rank || "Seed Steward")
-        : (prompt("Your rank (e.g. Mathematician, Rip-pall):", "Rip-pall") || "Rip-pall");
+        : (prompt("Choose your flair for this reply (Layperson, Autodidact, Lecturer, Expert, Scientist, Journalist):", "Layperson") || "Layperson");
       rev.messages = rev.messages || [];
       rev.messages.push({
         type: msgType,
@@ -364,7 +366,7 @@
     function renderProposalsBoard(tabsHtml) {
       const all = getAllProposals();
       const authors = Array.from(new Set(all.map(r => r.author).filter(Boolean)));
-      const ranks = Array.from(new Set(all.map(r => r.rank).filter(Boolean)));
+      const ranks = Array.from(new Set(["Layperson", "Autodidact", "Lecturer", "Expert", "Scientist", "Journalist", "Seed Steward", ...all.map(r => r.rank).filter(Boolean)]));
 
       const filtered = all.filter(r => {
         if (!propShowWithdrawn && r.status === 'withdrawn') return false;
@@ -406,6 +408,7 @@
                 <span style="font-size:0.7rem; font-weight:700; background:#e0e7ff; color:#3730a3; padding:2px 6px; border-radius:4px; margin-left:4px;">${r.rank || 'Rip-pall'}</span>
                 <div style="font-weight:700; color:#0f172a; font-size:0.92rem; margin-top:0.3rem;">${r.title}</div>
                 <div style="font-size:0.75rem; color:#64748b;">By <strong>${r.author}</strong> · Track ${r.sourceTrackID || '—'}</div>
+                ${(r.soliciting && r.soliciting.length) ? `<div style="font-size:0.72rem; color:#4338ca; margin-top:2px;">🎯 Soliciting: <strong>${r.soliciting.join(", ")}</strong></div>` : ""}
               </div>
               <button onclick="toggleRevVote('${r.revisionID}', event)" ${isWithdrawn ? 'disabled' : ''} style="cursor:${isWithdrawn ? 'not-allowed' : 'pointer'}; border:1px solid ${voted ? '#7e22ce' : '#cbd5e1'}; background:${voted ? '#7e22ce' : '#fff'}; color:${voted ? '#fff' : '#334155'}; border-radius:6px; padding:0.25rem 0.55rem; font-weight:700; font-size:0.8rem;">▲ ${r.upvotes || 0}</button>
             </div>

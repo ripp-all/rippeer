@@ -16,8 +16,13 @@
       ],
       "rationale": "The reflection on the two-dimensional spiral sheet in v1.0 is inaccurate. Unlike classical M-theory (Neil Turok, Perimeter Institute), which models two parallel 2D world-sheets colliding across 'the bulk', Figure 2.1 (V2-C02-F-volumembranemonosheet) models a SINGLE M-brane mono-sheet spiraling inward on itself, giving simultaneous structure to both the sheet and the bulk. What propagates toward the center is a spherical wavefront of dissipating flux within a dimensionless point (energy potential / Time), pushing surplus energy orthogonally through the bulk and radially along the mono-sheet; propagation time between events creates the emergent illusion of distance/dimensionality.",
       "proposedEdit": "Replace the Reflection bullet in V2-APP-P-f037 with the single M-brane mono-sheet wavefront formulation and remove the reference 'the quantitative counterpart to the “deflating balloon nozzle” in Volume I.'",
-      "rank": "Seed Steward",
-      "messages": []
+      "rank": "Seed Steward · Scientist",
+      "messages": [],
+      "soliciting": [
+        "Scientist",
+        "Lecturer",
+        "Layperson"
+      ]
     }
   ]
 }

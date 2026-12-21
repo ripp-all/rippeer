@@ -1,0 +1,541 @@
+import json
+import re
+from pathlib import Path
+
+# 1. Verwijder 'Loesje' uit catalog.json (en eventuele backup) en vervang door RipPeer Signature Merch
+for c_name in ["docs/works/catalog.json", "docs/works/catalog.backup.json"]:
+    cp = Path(c_name)
+    if cp.exists():
+        txt = cp.read_text(encoding="utf-8")
+        txt = txt.replace("Loesje-Style", "RipPeer Signature").replace("Loesje-style", "RipPeer Signature").replace("Loesje", "RipPeer")
+        cp.write_text(txt, encoding="utf-8")
+
+# 2. Verrijk revisions.json met community-flair en 'soliciting' veld
+rev_pad = Path("docs/works/V2-VON/reviews/revisions.json")
+if rev_pad.exists():
+    rdata = json.loads(rev_pad.read_text(encoding="utf-8"))
+    for r in rdata.get("revisions", []):
+        if r.get("rank") == "Seed Steward":
+            r["rank"] = "Seed Steward · Scientist"
+        r.setdefault("soliciting", ["Scientist", "Lecturer", "Layperson"])
+    rev_pad.write_text(json.dumps(rdata, indent=2, ensure_ascii=False), encoding="utf-8")
+
+# 3. Schrijf AUTHOR_TERMS.md (zonder externe merknamen, 100% RipPeer Signature model)
+author_terms = """# RipPeer Author Submission & Signature Merch Terms
+
+**Version 1.0 · Effective for all submissions to The RipPeer Strip (`RipPeer.com`)**
+
+RipPeer (*Review In Parts PEER*) is an open, community-driven review boulevard where unverified manuscripts, speculative theories, and creative drafts are stress-tested part by part (`partID`). To keep the platform **100% free of charge** for authors, readers, and contributors without administrative overhead, submissions operate under the following straightforward terms:
+
+## 1. Full Copyright Remains with the Author
+- **100% Ownership:** You retain full copyright and moral rights over your manuscript, equations, code, and illustrations.
+- **Non-Exclusivity:** Submitting a work to RipPeer does not restrict you from publishing, selling, or distributing your work elsewhere before, during, or after review.
+
+## 2. Non-Exclusive License for Open Review & RipPeer Signature Merch
+- **Display & Part-by-Part Review:** You grant RipPeer a worldwide, non-exclusive, royalty-free license to host, format into addressable `partID`s, and display your submitted work for public peer commentary and versioned consolidation.
+- **RipPeer Signature Prints & Merchandise:** To fund platform infrastructure and generate organic traffic back to your work without charging author fees, you grant RipPeer a non-exclusive, royalty-free license to select, typeset, and sell merchandise (such as posters, mugs, notebooks, stickers, and apparel) featuring short excerpts, aphorisms, equations, or diagrams from your submission.
+- **Attribution Signature:** Every RipPeer Signature item carries a clear source attribution (e.g., `RipPeer.com · V2-C05`) so viewers can trace the quote or visual directly back to your work and its ongoing discussion.
+
+## 3. Unverified Status & Originality Warranty
+- **Speculative & Unverified Framing:** All works on *The RipPeer Strip* are explicitly labeled by their Escalation Stage (from *Stage 1: The Café* to *Stage 5: Verified Edition*). RipPeer makes no warranty of scientific, mathematical, financial, or factual accuracy.
+- **Originality:** By submitting a manuscript or revision, you warrant that you are the original creator of the content (or hold explicit permission to share it under these terms) and that it does not infringe third-party intellectual property rights.
+
+## 4. Notice & 24-Hour Takedown Policy
+- If you believe any content hosted on RipPeer infringes your copyright or violates applicable law, please open a removal request via our repository issue tracker or contact the platform maintainer. Verified infringement claims are removed within **24 hours**.
+- Authors may also request to archive or withdraw their own work from active review at any time.
+"""
+Path("AUTHOR_TERMS.md").write_text(author_terms, encoding="utf-8")
+print("[OK] AUTHOR_TERMS.md aangemaakt (RipPeer Signature Merch & 24-uurs takedown).")
+
+# 4. Upgrade docs/index.html (The RipPeer Strip) met Stage-filter, Compact/Cards toggle en RipPeer Signature branding
+index_html = """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The RipPeer Strip — Cafés &amp; Bars for Open Review</title>
+  <style>
+    :root {
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #7e22ce;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f8fafc;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header.strip-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #3b0764 100%);
+      color: #ffffff;
+      padding: 2rem 1.5rem 1.8rem;
+      border-bottom: 3px solid #9333ea;
+    }
+    .container { max-width: 1140px; margin: 0 auto; }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 0.85rem;
+    }
+    .brand-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #e9d5ff;
+    }
+    .hero-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.85rem;
+      margin-left: 1rem;
+      font-weight: 600;
+    }
+    .hero-links a:hover { color: #ffffff; text-decoration: underline; }
+    h1 { margin: 0.25rem 0 0.45rem; font-size: 1.95rem; letter-spacing: -0.02em; }
+    .hero-sub { margin: 0 0 1.15rem; color: #cbd5e1; max-width: 760px; font-size: 0.98rem; }
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      background: rgba(15, 23, 42, 0.6);
+      padding: 0.8rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+    .filter-bar input, .filter-bar select {
+      padding: 0.48rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 0.88rem;
+    }
+    .filter-bar input { flex: 1; min-width: 220px; }
+    .cafe-pill, .view-btn {
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.08);
+      color: #f8fafc;
+      padding: 0.38rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .cafe-pill.active, .cafe-pill:hover, .view-btn.active {
+      background: #9333ea;
+      border-color: #c084fc;
+      color: #ffffff;
+    }
+    main { padding: 1.6rem 1.5rem 3rem; }
+    .status-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+      font-size: 0.85rem;
+      color: #475569;
+      font-weight: 600;
+    }
+    .cafe-section { margin-bottom: 2.1rem; }
+    .cafe-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.4rem;
+      margin-bottom: 0.95rem;
+    }
+    .cafe-header h2 { margin: 0; font-size: 1.25rem; color: #1e1b4b; }
+    .cafe-desc { margin: 0.15rem 0 0; font-size: 0.86rem; color: var(--muted); }
+    .bars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 1rem;
+    }
+    .bars-grid.compact {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .bar-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.05rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+    }
+    .bars-grid.compact .bar-card {
+      flex-direction: row;
+      align-items: center;
+      padding: 0.65rem 1rem;
+      gap: 1rem;
+    }
+    .bars-grid.compact .bar-quote,
+    .bars-grid.compact .hot-puzzle { display: none; }
+    .bars-grid.compact .bar-actions { margin-top: 0; flex-shrink: 0; }
+    .bar-card.parked { opacity: 0.72; background: #f8fafc; }
+    .bar-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.45rem; }
+    .work-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .stage-badge {
+      font-size: 0.73rem;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .bar-card h3 { margin: 0.15rem 0; font-size: 1.12rem; color: #0f172a; }
+    .bar-sub { font-size: 0.79rem; color: var(--muted); margin-bottom: 0.6rem; }
+    .bar-quote {
+      font-style: italic;
+      font-size: 0.85rem;
+      color: #334155;
+      background: #f8fafc;
+      border-left: 3px solid #cbd5e1;
+      padding: 0.45rem 0.7rem;
+      margin: 0 0 0.65rem;
+    }
+    .hot-puzzle {
+      font-size: 0.81rem;
+      background: #faf5ff;
+      border: 1px solid #e9d5ff;
+      color: #581c87;
+      padding: 0.45rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.7rem;
+    }
+    .flairs-row { margin-bottom: 0.8rem; font-size: 0.75rem; color: #475569; }
+    .bars-grid.compact .flairs-row { margin-bottom: 0; }
+    .flair-chip {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin: 2px 3px 2px 0;
+    }
+    .bar-actions { display: flex; gap: 0.5rem; margin-top: auto; }
+    .btn-primary {
+      flex: 1;
+      text-align: center;
+      background: #7e22ce;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.83rem;
+      padding: 0.48rem 0.75rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { background: #6b21a8; }
+    .btn-secondary {
+      text-align: center;
+      background: #f1f5f9;
+      color: #1e293b;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.83rem;
+      padding: 0.48rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      white-space: nowrap;
+    }
+    .btn-secondary:hover { background: #e2e8f0; }
+    .merch-strip {
+      margin-top: 2.5rem;
+      background: #1e293b;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 1.4rem 1.5rem;
+    }
+    .merch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .merch-card {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 8px;
+      padding: 1rem;
+      border-bottom: 4px solid #9333ea;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .merch-quote { font-weight: 800; font-size: 1rem; line-height: 1.35; margin-bottom: 0.75rem; }
+    .merch-sig {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #7e22ce;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 0.4rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="strip-hero">
+    <div class="container">
+      <div class="hero-top">
+        <span class="brand-badge">🎰 The RipPeer Strip · Open Review Boulevard</span>
+        <nav class="hero-links">
+          <a href="#cafes-root">Cafés &amp; Bars</a>
+          <a href="#merch-corner">RipPeer Signature Merch</a>
+          <a href="https://github.com" target="_blank" rel="noopener">GitHub Discussions ↗</a>
+        </nav>
+      </div>
+      <h1>The RipPeer Strip</h1>
+      <p class="hero-sub">Every unverified manuscript is a gamble. Stroll through our thematic <strong>Cafés</strong>, pull up a stool at a <strong>Bar</strong>, and help stress-test ideas—part by part—before deciding whether they are brilliant or a well-documented brain-fart.</p>
+      <div class="filter-bar">
+        <div class="filter-row">
+          <input type="search" id="strip-search" placeholder="Search Bars by title, topic, question, or flair (e.g. Scientist, Layperson, Prime)..." />
+          <select id="stage-filter">
+            <option value="all">All Escalation Stages</option>
+            <option value="Stage 1">Stage 1 · The Café</option>
+            <option value="Stage 2">Stage 2 · The Workbench</option>
+            <option value="Stage 3">Stage 3 · The Touchstone</option>
+            <option value="Stage 4">Stage 4 · Consolidation</option>
+            <option value="Stage 5">Stage 5 · Verified Edition</option>
+          </select>
+          <button type="button" class="view-btn active" id="view-cards-btn">Cards</button>
+          <button type="button" class="view-btn" id="view-compact-btn">Compact List</button>
+        </div>
+        <div class="filter-row" id="cafe-pills"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="status-strip">
+      <span id="strip-count-label">Loading Bars...</span>
+      <span>Free for authors &amp; reviewers · Funded by RipPeer Signature Merch</span>
+    </div>
+    <div id="cafes-root"></div>
+
+    <section class="merch-strip" id="merch-corner">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <div>
+          <strong style="font-size:1.1rem;">🏷️ RipPeer Signature Prints &amp; Merch</strong>
+          <div style="font-size:0.84rem; color:#cbd5e1;">Quotes &amp; diagrams licensed by authors to keep RipPeer 100% free for readers and contributors.</div>
+        </div>
+        <span style="font-size:0.78rem; background:rgba(255,255,255,0.12); padding:4px 10px; border-radius:999px;">Every item carries its source · RipPeer.com</span>
+      </div>
+      <div class="merch-grid" id="merch-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    let catalog = null;
+    let activeCafe = "all";
+    let activeStage = "all";
+    let searchQuery = "";
+    let compactView = false;
+
+    async function loadStrip() {
+      const res = await fetch(`works/catalog.json?v=${Date.now()}`);
+      catalog = await res.json();
+      renderPills();
+      renderStrip();
+      renderMerch();
+    }
+
+    function matchesFilters(b) {
+      if (activeStage !== "all" && !(b.stage || "").startsWith(activeStage)) return false;
+      const q = searchQuery.trim().toLowerCase();
+      if (!q) return true;
+      const hay = [b.workID, b.title, b.subtitle, b.author, b.stage, b.hookQuote, b.hotPuzzle, ...(b.solicitingFlairs || [])].join(" ").toLowerCase();
+      return hay.includes(q);
+    }
+
+    function renderPills() {
+      const wrap = document.getElementById("cafe-pills");
+      const allCount = catalog.bars.filter(matchesFilters).length;
+      const allBtn = `<button class="cafe-pill ${activeCafe === 'all' ? 'active' : ''}" data-cafe="all">All Cafés (${allCount})</button>`;
+      const cafeBtns = catalog.cafes.map(c => {
+        const count = catalog.bars.filter(b => b.cafeID === c.id && matchesFilters(b)).length;
+        return `<button class="cafe-pill ${activeCafe === c.id ? 'active' : ''}" data-cafe="${c.id}">${c.icon} ${c.name} (${count})</button>`;
+      }).join("");
+      wrap.innerHTML = allBtn + cafeBtns;
+      wrap.querySelectorAll(".cafe-pill").forEach(btn => {
+        btn.onclick = () => { activeCafe = btn.dataset.cafe; renderPills(); renderStrip(); };
+      });
+    }
+
+    function renderStrip() {
+      const root = document.getElementById("cafes-root");
+      const visibleCafes = catalog.cafes.filter(c => activeCafe === "all" || c.id === activeCafe);
+      let totalShown = 0;
+
+      const sections = visibleCafes.map(cafe => {
+        const bars = catalog.bars.filter(b => b.cafeID === cafe.id && matchesFilters(b));
+        totalShown += bars.length;
+        if (!bars.length && (searchQuery.trim() || activeStage !== "all")) return "";
+
+        const cards = bars.map(b => {
+          const isParked = b.status === "parked";
+          const flairs = (b.solicitingFlairs || []).map(f => `<span class="flair-chip">${f}</span>`).join("");
+          return `
+            <article class="bar-card ${isParked ? 'parked' : ''}">
+              <div style="flex:1;">
+                <div class="bar-top">
+                  <span class="work-tag">${b.workID}</span>
+                  <span class="stage-badge">${b.stage}</span>
+                </div>
+                <h3>${b.title}</h3>
+                <div class="bar-sub">${b.subtitle} · By ${b.author}</div>
+                <blockquote class="bar-quote">“${b.hookQuote}”</blockquote>
+                <div class="hot-puzzle"><strong>🔥 On the Table:</strong> ${b.hotPuzzle}</div>
+                <div class="flairs-row"><strong>Soliciting:</strong> ${flairs}</div>
+              </div>
+              <div class="bar-actions">
+                ${isParked
+                  ? `<span class="btn-secondary" style="flex:1; cursor:default;">Parked · Coming Soon</span>`
+                  : `<a class="btn-primary" href="${b.readerUrl}">Pull up a Stool &rarr;</a>`
+                }
+                <a class="btn-secondary" href="${b.discussUrl}" target="_blank" rel="noopener">Discuss</a>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        return `
+          <section class="cafe-section">
+            <div class="cafe-header">
+              <div>
+                <h2>${cafe.icon} ${cafe.name}</h2>
+                <p class="cafe-desc">${cafe.description}</p>
+              </div>
+              <span style="font-size:0.82rem; color:#64748b; font-weight:600;">${bars.length} Bar(s) open</span>
+            </div>
+            <div class="bars-grid ${compactView ? 'compact' : ''}">${cards || '<p style="color:#64748b; font-size:0.9rem;">No Bars open in this Café yet—submit the first manuscript!</p>'}</div>
+          </section>
+        `;
+      }).join("");
+
+      document.getElementById("strip-count-label").textContent = `Showing ${totalShown} of ${catalog.bars.length} Bars across The Strip`;
+      root.innerHTML = sections || '<p style="color:#64748b;">No Bars match your current filter criteria.</p>';
+    }
+
+    function renderMerch() {
+      const grid = document.getElementById("merch-grid");
+      grid.innerHTML = (catalog.merchShowcase || []).map(m => `
+        <div class="merch-card">
+          <div class="merch-quote">“${m.quote}”</div>
+          <div class="merch-sig">
+            <span>${m.item}</span>
+            <span>${m.code}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("strip-search").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderPills();
+      renderStrip();
+    });
+    document.getElementById("stage-filter").addEventListener("change", (e) => {
+      activeStage = e.target.value;
+      renderPills();
+      renderStrip();
+    });
+    document.getElementById("view-cards-btn").onclick = () => {
+      compactView = false;
+      document.getElementById("view-cards-btn").classList.add("active");
+      document.getElementById("view-compact-btn").classList.remove("active");
+      renderStrip();
+    };
+    document.getElementById("view-compact-btn").onclick = () => {
+      compactView = true;
+      document.getElementById("view-compact-btn").classList.add("active");
+      document.getElementById("view-cards-btn").classList.remove("active");
+      renderStrip();
+    };
+
+    loadStrip();
+  </script>
+</body>
+</html>
+"""
+Path("docs/index.html").write_text(index_html, encoding="utf-8")
+print("[OK] docs/index.html geüpgraded met Stage-filter, Compact/Cards toggle en RipPeer Signature branding.")
+
+# 5. Voeg de 6 community-flairs + Soliciting-keuze toe aan het Proposals-board in docs/reader.html
+reader_pad = Path("docs/reader.html")
+r_html = reader_pad.read_text(encoding="utf-8")
+
+# Vervang prompts bij submitTrackToProposals en postProposalMessage door gestructureerde flair-keuze + soliciting
+oud_submit = '''      const authorName = prompt("Your display name for this Proposal:", "Author / Seed Steward") || "Rip-pall Contributor";
+      const authorRank = prompt("Your community rank (e.g. Seed Steward, Mathematician, Rip-pall):", "Seed Steward") || "Rip-pall";'''
+nieuw_submit = '''      const authorName = prompt("Your display name for this Proposal:", "Author / Seed Steward") || "Contributor";
+      const authorRank = prompt("Choose your self-selected flair (Layperson, Autodidact, Lecturer, Expert, Scientist, Journalist, Seed Steward):", "Seed Steward") || "Layperson";
+      const solicitStr = prompt("Which flairs are you soliciting answers from? (comma-separated: Scientist, Lecturer, Layperson, Autodidact, Expert, Journalist):", "Scientist, Lecturer, Layperson") || "Scientist, Layperson";'''
+
+if oud_submit in r_html:
+    r_html = r_html.replace(oud_submit, nieuw_submit, 1)
+    r_html = r_html.replace(
+        'proposedEdit: (trk.steps || []).filter(s => s.note).map(s => `[${s.pid}] ${s.note}`).join(" | ") || "",',
+        'soliciting: solicitStr.split(",").map(s => s.trim()).filter(Boolean),\n        proposedEdit: (trk.steps || []).filter(s => s.note).map(s => `[${s.pid}] ${s.note}`).join(" | ") || "",',
+        1
+    )
+
+oud_reply_prompt = '''      const rank = msgType === "addendum"
+        ? (rev.rank || "Seed Steward")
+        : (prompt("Your rank (e.g. Mathematician, Rip-pall):", "Rip-pall") || "Rip-pall");'''
+nieuw_reply_prompt = '''      const rank = msgType === "addendum"
+        ? (rev.rank || "Seed Steward")
+        : (prompt("Choose your flair for this reply (Layperson, Autodidact, Lecturer, Expert, Scientist, Journalist):", "Layperson") || "Layperson");'''
+if oud_reply_prompt in r_html:
+    r_html = r_html.replace(oud_reply_prompt, nieuw_reply_prompt, 1)
+
+# Toon de Soliciting-flairs ook op de proposal-kaart in renderProposalsBoard
+oud_card_header = '<div style="font-size:0.75rem; color:#64748b;">By <strong>${r.author}</strong> · Track ${r.sourceTrackID || \'—\'}</div>'
+nieuw_card_header = oud_card_header + '''
+                ${(r.soliciting && r.soliciting.length) ? `<div style="font-size:0.72rem; color:#4338ca; margin-top:2px;">🎯 Soliciting: <strong>${r.soliciting.join(", ")}</strong></div>` : ""}'''
+if 'Soliciting:' not in r_html and oud_card_header in r_html:
+    r_html = r_html.replace(oud_card_header, nieuw_card_header, 1)
+
+# Zorg dat alle 6 standaard community-flairs altijd in de Rank-filter dropdown staan
+oud_ranks_line = 'const ranks = Array.from(new Set(all.map(r => r.rank).filter(Boolean)));'
+nieuw_ranks_line = 'const ranks = Array.from(new Set(["Layperson", "Autodidact", "Lecturer", "Expert", "Scientist", "Journalist", "Seed Steward", ...all.map(r => r.rank).filter(Boolean)]));'
+if oud_ranks_line in r_html:
+    r_html = r_html.replace(oud_ranks_line, nieuw_ranks_line, 1)
+
+reader_pad.write_text(r_html, encoding="utf-8")
+print("[OK] docs/reader.html voorzien van de 6 community-flairs + Soliciting-labels.")
