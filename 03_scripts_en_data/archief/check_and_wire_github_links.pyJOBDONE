@@ -1,0 +1,36 @@
+import re
+import subprocess
+from pathlib import Path
+
+# 1. Lees de exacte GitHub repository-URL uit git remote
+res = subprocess.run(["git", "remote", "get-url", "origin"], capture_output=True, text=True)
+raw_remote = res.stdout.strip()
+repo_url = re.sub(r"\.git$", "", raw_remote)
+if repo_url.startswith("git@github.com:"):
+    repo_url = "https://github.com" + repo_url.split(":", 1)[1]
+
+print(f"[INFO] Gedetecteerde GitHub Repository: {repo_url}")
+discussions_url = f"{repo_url}/discussions"
+
+# 2. Check & update docs/index.html en docs/reader.html
+for bestand in ["docs/index.html", "docs/reader.html"]:
+    p = Path(bestand)
+    if not p.exists():
+        continue
+    html = p.read_text(encoding="utf-8")
+
+    # Vind alle bestaande github.com links om te tonen wat er nu staat
+    gevonden = sorted(set(re.findall(r'https://github\.com[^"\'\s<>]*', html)))
+    print(f"\n[{bestand}] Huidige GitHub-links:")
+    for g in gevonden:
+        print("  ->", g)
+
+    # Vervang algemene 'https://github.com"' (zonder pad) door jouw exacte /discussions link
+    nieuw_html = html.replace('href="https://github.com"', f'href="{discussions_url}"')
+    nieuw_html = nieuw_html.replace('href="https://github.com"', f'href="{discussions_url}"')
+
+    if nieuw_html != html:
+        p.write_text(nieuw_html, encoding="utf-8")
+        print(f"[OK] Algemene GitHub-link in {bestand} gekoppeld aan: {discussions_url}")
+    else:
+        print(f"[OK] Geen losse algemene github.com-link meer in {bestand}.")
