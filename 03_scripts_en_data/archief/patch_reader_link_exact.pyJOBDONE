@@ -1,0 +1,33 @@
+import re
+from pathlib import Path
+
+reader_pad = Path("docs/reader.html")
+r_html = reader_pad.read_text(encoding="utf-8")
+
+# 1. Bouw de YouTube-URL's via veilige string-samenvoeging
+r_html = re.sub(
+    r'src="https://youtube-nocookie\.com[^"]*"',
+    'src="https://youtube-nocookie.com{ytId}?start=${startSec}&end=${endSec}&autoplay=1&rel=0"',
+    r_html
+)
+r_html = re.sub(
+    r'const directYt = ytId \? `https://youtube\.com[^`]*`',
+    'const directYt = ytId ? `https://youtube.com{ytId}&t=${sSec}s`',
+    r_html
+)
+
+# 2. Zoek de part-id badge in docs/reader.html (ongeacht of de variabele pid, partId of id heet)
+m = re.search(r'<span[^>]*class="[^"]*part-id[^"]*"[^>]*>\$\{([^}]+)\}</span>', r_html)
+assert m, "Geen span met class part-id gevonden in docs/reader.html"
+
+var_naam = m.group(1)
+print(f"[INFO] Gevonden part-id badge: {m.group(0)}")
+
+if "copyPartDeeplink" not in r_html[m.start():m.end() + 120]:
+    knop = f' <button type="button" onclick="copyPartDeeplink(\'${{{var_naam}}}\')" title="Copy direct link for Discord / GitHub" style="cursor:pointer; background:transparent; border:1px solid #cbd5e1; border-radius:4px; font-size:0.7rem; padding:1px 5px; color:#475569; margin-left:4px;">🔗</button>'
+
+    r_html = r_html[:m.end()] + knop + r_html[m.end():]
+    reader_pad.write_text(r_html, encoding="utf-8")
+    print(f"[OK] 🔗-deeplinkknop toegevoegd achter ${{{var_naam}}} in docs/reader.html!")
+else:
+    print("[INFO] 🔗-knop stond er al.")

@@ -654,7 +654,7 @@
         if (p.type === "table") body = `<strong>Table ${p.number || ''}</strong>: ${p.caption}${inlineImg}`;
 
         hasAnn = Boolean(annotationsData[pid]);
-        div.innerHTML = `<span class="part-tag">${pid}${hasAnn ? '<span class="ann-pill">Explain available</span>' : ''}</span>${body}`;
+        div.innerHTML = `<span class="part-tag">${pid} <button type="button" onclick="event.stopPropagation(); copyPartDeeplink('${pid}', this)" title="Copy direct link for Discord / GitHub" style="cursor:pointer; background:transparent; border:1px solid #cbd5e1; border-radius:4px; font-size:0.7rem; padding:0px 5px; color:#475569; margin-left:4px;">🔗</button>${hasAnn ? '<span class="ann-pill">Explain available</span>' : ''}</span>${body}`;
         const revHtml = renderProposedRevisions(pid);
         if (revHtml) div.insertAdjacentHTML("beforeend", revHtml);
         div.onclick = () => { returnContext = null; selectPart(pid, false); };
@@ -1052,6 +1052,46 @@
     setInlineImageScale(localStorage.getItem("rippeer_img_scale") || "50");
 
     init();
+  
+    function copyPartDeeplink(pid, btnEl) {
+      const url = new URL(window.location.href);
+      url.hash = pid;
+      const fullUrl = url.toString();
+
+      const confirmCopied = () => {
+        if (btnEl) {
+          const orig = btnEl.innerHTML;
+          btnEl.innerHTML = "✓ Copied";
+          btnEl.style.borderColor = "#16a34a";
+          btnEl.style.color = "#15803d";
+          setTimeout(() => {
+            btnEl.innerHTML = orig;
+            btnEl.style.borderColor = "#cbd5e1";
+            btnEl.style.color = "#475569";
+          }, 1600);
+        }
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(fullUrl).then(confirmCopied).catch(() => fallbackCopy(fullUrl, confirmCopied));
+      } else {
+        fallbackCopy(fullUrl, confirmCopied);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      if (cb) cb();
+    }
+
   </script>
 </body>
 </html>

@@ -1,0 +1,75 @@
+
+import shutil
+from pathlib import Path
+
+reader_pad = Path("docs/reader.html")
+r_html = reader_pad.read_text(encoding="utf-8")
+
+# Verwijder eventueel een oude versie van copyPartDeeplink als die er al staat
+if "function copyPartDeeplink" in r_html:
+    start_idx = r_html.index("function copyPartDeeplink")
+    end_idx = r_html.index("}", r_html.index("alert(", start_idx)) + 1
+    r_html = r_html[:start_idx] + r_html[end_idx:]
+
+deeplink_js = """
+    function copyPartDeeplink(pid, btnEl) {
+      const url = new URL(window.location.href);
+      url.hash = pid;
+      const fullUrl = url.toString();
+
+      const confirmCopied = () => {
+        if (btnEl) {
+          const orig = btnEl.innerHTML;
+          btnEl.innerHTML = "✓ Copied";
+          btnEl.style.borderColor = "#16a34a";
+          btnEl.style.color = "#15803d";
+          setTimeout(() => {
+            btnEl.innerHTML = orig;
+            btnEl.style.borderColor = "#cbd5e1";
+            btnEl.style.color = "#475569";
+          }, 1600);
+        }
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(fullUrl).then(confirmCopied).catch(() => fallbackCopy(fullUrl, confirmCopied));
+      } else {
+        fallbackCopy(fullUrl, confirmCopied);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      if (cb) cb();
+    }
+"""
+
+# Geef ook 'this' mee aan copyPartDeeplink zodat de knop zelf ✓ Copied toont
+r_html = r_html.replace(
+    "copyPartDeeplink('${pid}')",
+    "copyPartDeeplink('${pid}', this)"
+)
+
+# Injecteer vlak voor het laatste </script>
+last_script_close = r_html.rfind("</script>")
+assert last_script_close != -1, "Kon </script> niet vinden in docs/reader.html"
+r_html = r_html[:last_script_close] + deeplink_js + "\n  " + r_html[last_script_close:]
+
+reader_pad.write_text(r_html, encoding="utf-8")
+print("[OK] copyPartDeeplink() + fallback + ✓ Copied feedback geactiveerd in docs/reader.html!")
+
+# Berg eerdere eenmalige scripts op in 03_scripts_en_data/archief/
+archief = Path("03_scripts_en_data/archief")
+archief.mkdir(parents=True, exist_ok=True)
+for old_py in ["apply_reader_link_final.py"]:
+    p = Path(old_py)
+    if p.exists():
+        shutil.move(str(p), str(archief / p.name))

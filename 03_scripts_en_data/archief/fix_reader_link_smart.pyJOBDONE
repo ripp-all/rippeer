@@ -1,0 +1,26 @@
+import re
+from pathlib import Path
+
+reader_pad = Path("docs/reader.html")
+r_html = reader_pad.read_text(encoding="utf-8")
+
+# Zoek in renderChapter / de part-rendering hoe de part-header wordt opgebouwd
+matches = [line.strip() for line in r_html.splitlines() if ("part-header" in line or "part-meta" in line or "pid" in line or "partId" in line) and "<" in line]
+print("Gevonden HTML-regels met partID:")
+for ln in matches[:8]:
+    print(" ->", ln)
+
+# Pak de eerste HTML-tag die de part-ID variabele toont (ongeacht tagnaam of classnaam)
+m = re.search(r'(<(?:span|div|code|strong|small)[^>]*>\$\{(pid|partId|partID|id)\}</span>|<code[^>]*>\$\{(pid|partId|partID|id)\}</code>)', r_html)
+if m:
+    tag_tekst = m.group(1)
+    var_naam = m.group(2) or m.group(3)
+    knop = f' <button type="button" onclick="copyPartDeeplink(\'${{{var_naam}}}\')" title="Copy direct link for Discord / GitHub" style="cursor:pointer; background:transparent; border:1px solid #cbd5e1; border-radius:4px; font-size:0.7rem; padding:1px 5px; color:#475569; margin-left:4px;">🔗</button>'
+    if "copyPartDeeplink" not in r_html[m.start():m.end() + 140]:
+        r_html = r_html[:m.end()] + knop + r_html[m.end():]
+        reader_pad.write_text(r_html, encoding="utf-8")
+        print(f"\n[OK] 🔗-knop toegevoegd achter: {tag_tekst}")
+    else:
+        print("\n[INFO] 🔗-knop was al toegevoegd.")
+else:
+    print("\n[LET OP] Plak bovenstaande '->' regels even in de chat, dan zet ik hem er op de millimeter precies in!")

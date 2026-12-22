@@ -1,0 +1,28 @@
+import re
+from pathlib import Path
+
+reader_pad = Path("docs/reader.html")
+r_html = reader_pad.read_text(encoding="utf-8")
+
+# 1. Zorg dat de YouTube embed-URL en directe YouTube-URL volledig zijn
+r_html = r_html.replace(
+    'src="https://youtube-nocookie.com{ytId}?start=',
+    'src="https://youtube-nocookie.com{ytId}?start='
+).replace(
+    'const directYt = ytId ? `https://youtube.com{ytId}&t=${sSec}s`',
+    'const directYt = ytId ? `https://youtube.com{ytId}&t=${sSec}s`'
+)
+
+# 2. Voeg het 🔗-icoon direct naast elke <span ...>${pid}</span> badge toe
+if "copyPartDeeplink('${pid}')" not in r_html:
+    nieuw_html, aantal = re.subn(
+        r'(<span[^>]*>\$\{pid\}</span>)',
+        r'\1 <button type="button" onclick="copyPartDeeplink(\'${pid}\')" title="Copy direct link for Discord / GitHub" style="cursor:pointer; background:transparent; border:1px solid #cbd5e1; border-radius:4px; font-size:0.7rem; padding:1px 5px; color:#475569; margin-left:4px;">🔗</button>',
+        r_html,
+        count=1
+    )
+    assert aantal == 1, "Kon de ${pid}-span niet vinden in docs/reader.html."
+    r_html = nieuw_html
+
+reader_pad.write_text(r_html, encoding="utf-8")
+print("[OK] 🔗-deeplinkknop en YouTube-citaat URL's staan nu live in docs/reader.html!")

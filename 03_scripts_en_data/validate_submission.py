@@ -6,6 +6,20 @@ import sys
 from pathlib import Path
 
 MAX_WORK_MB = 50.0
+MAX_CLIP_SECONDS = 45
+FORBIDDEN_MEDIA_EXTS = {".mp4", ".mov", ".avi", ".mkv", ".webm", ".mp3", ".wav", ".flac", ".ogg", ".m4a"}
+ALLOWED_VIDEO_HOSTS = ("youtube.com", "youtube.com", "youtube.com", "youtu.be", "youtube-nocookie.com")
+
+def parse_timestamp_sec(ts: str) -> int | None:
+    if not isinstance(ts, str):
+        return None
+    parts = ts.strip().split(":")
+    if len(parts) == 2 and all(p.isdigit() for p in parts):
+        return int(parts[0]) * 60 + int(parts[1])
+    if len(parts) == 3 and all(p.isdigit() for p in parts):
+        return int(parts[0]) * 3600 + int(parts[1]) * 60 + int(parts[2])
+    return None
+
 FORBIDDEN_HTML = re.compile(r"<\s*(script|iframe|object|embed|form)\b", re.IGNORECASE)
 ALLOWED_STAGES = {
     "Stage 1 · The Café",
@@ -46,7 +60,11 @@ def validate_manifest_file(manifest_path: Path, seen_global_pids: set[str], park
         print(f"[SKIP] {work_id}: Geparkeerd werk (Coming Soon) overgeslagen.")
         return errors, warnings
 
-    total_bytes = sum(f.stat().st_size for f in work_dir.rglob("*") if f.is_file())
+    all_files = [f for f in work_dir.rglob("*") if f.is_file()]
+    for f in all_files:
+        if f.suffix.lower() in FORBIDDEN_MEDIA_EXTS:
+            errors.append(f"[{work_id}] Verboden audio/videobestand '{f.name}' gevonden — gebruik uitsluitend timestamped 'media_ref' citaten.")
+    total_bytes = sum(f.stat().st_size for f in all_files)
     total_mb = total_bytes / (1024 * 1024)
     if total_mb > MAX_WORK_MB:
         errors.append(f"[{work_id}] Totale grootte ({total_mb:.2f} MB) overschrijdt limiet van {MAX_WORK_MB} MB.")
@@ -108,7 +126,20 @@ def validate_manifest_file(manifest_path: Path, seen_global_pids: set[str], park
         if word_count > 180 and ptype in ("P", "paragraph", "text"):
             long_paras += 1
 
-        media_rel = p.get("image") or p.get("asset") or p.get("audio") or p.get("src")
+        if ptype == "media_ref":
+            src_url = str(p.get("source_url") or "")
+            if not any(h in src_url.lower() for h in ALLOWED_VIDEO_HOSTS):
+                errors.append(f"[{work_id}] {pid} (media_ref) moet verwijzen naar een geldige YouTube-URL.")
+            s_sec = parse_timestamp_sec(str(p.get("start_time") or ""))
+            e_sec = parse_timestamp_sec(str(p.get("end_time") or ""))
+            if s_sec is None or e_sec is None or e_sec <= s_sec:
+                errors.append(f"[{work_id}] {pid} (media_ref) heeft ongeldige start_time/end_time (gebruik MM:SS).")
+            elif (e_sec - s_sec) > MAX_CLIP_SECONDS:
+                errors.append(f"[{work_id}] {pid} (media_ref) duurt {e_sec - s_sec}s — maximum is {MAX_CLIP_SECONDS}s (fair-use citaatlimiet).")
+            if len(str(p.get("caption") or "").strip()) < 12:
+                errors.append(f"[{work_id}] {pid} (media_ref) mist een inhoudelijke citaat-toelichting ('caption').")
+
+        media_rel = p.get("rendered_img") or p.get("image") or p.get("asset") or p.get("src")
         if media_rel and not str(media_rel).startswith(("http://", "https://", "data:")):
             candidates = [
                 manifest_path.parent / media_rel,

@@ -25,3 +25,12 @@
 cd docs
 python -m http.server 8000 --bind 127.0.0.1
 # Open http://127.0.0
+
+## Two Arenas: The Social Strip (Discord) & The Workbench (GitHub)
+- **The Workbench (GitHub):** Acts as the *administrative trail enforcer*. Formal `partID` Proposals, versioned revisions, and gatekeeper checks require a free GitHub account so every accepted change has a permanent, verifiable provenance trail.
+- **The Social Strip (Discord):** Open to the public without Git knowledge. Mirroring the Cafés on *The Strip*, Discord hosts:
+  - `#the-strip-lobby` — Stage 1 first impressions, wild ideas, and informal sparring.
+  - `#daily-digest-press` — Summaries by *Journalists* and *Orators* translating dense `partID` battles into accessible daily briefings.
+  - `#bounties-and-touchstones` — Open challenges where authors drop a `🔗 partID` deeplink from the Reader for community stress-testing.
+  - `#cafe-exact-theory`, `#cafe-witan-history`, `#cafe-literature-genre` — Topic-specific lounges.
+- **Golden Rule:** *Discord is for the conversation; GitHub is for the record.* Only proposals logged with a `partID` on GitHub enter Stage 4 (`v1.1`) consolidation.
