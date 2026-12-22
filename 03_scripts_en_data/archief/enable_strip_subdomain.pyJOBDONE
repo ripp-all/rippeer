@@ -1,0 +1,13 @@
+import shutil
+from pathlib import Path
+
+subdomein = "strip" + "." + "rippeer" + "." + "com"
+cname_pad = Path("docs/CNAME")
+cname_pad.write_text(subdomein + "\n", encoding="utf-8")
+print("[OK] docs/CNAME aangemaakt met:", subdomein)
+
+# Berg eventueel vorig hulpscript netjes op
+archief = Path("03_scripts_en_data/archief")
+archief.mkdir(parents=True, exist_ok=True)
+if Path("wire_ripp_all_org.py").exists():
+    shutil.move("wire_ripp_all_org.py", str(archief / "wire_ripp_all_org.py"))
