@@ -1,0 +1,87 @@
+import re
+import shutil
+from pathlib import Path
+
+# 0. Berg eventueel vorig scriptje op in 03_scripts_en_data/archief/
+archief = Path("03_scripts_en_data/archief")
+archief.mkdir(parents=True, exist_ok=True)
+if Path("add_references_chapter_v2.py").exists():
+    shutil.move("add_references_chapter_v2.py", str(archief / "add_references_chapter_v2.py"))
+
+reader_pad = Path("docs/reader.html")
+r_html = reader_pad.read_text(encoding="utf-8")
+
+# 1. Bekijk hoe een klik op een part-kaart in reader.html het Context & Explain paneel opent
+# Zoek de click-handler op .part-card / .part-block
+m = re.search(r'function\s+(selectPart|inspectPart|openPartContext|focusPart)\s*\(([^)]*)\)', r_html)
+if m:
+    fn_name = m.group(1)
+    print(f"[INFO] Gevonden context-functie in reader.html: {fn_name}()")
+else:
+    fn_name = None
+
+# Voeg een universele helper openAnchoredPart(pid) toe die:
+# 1) eerst het juiste hoofdstuk laadt als het part in een ander hoofdstuk zit,
+# 2) het onderdeel opzoekt in de DOM, erop klikt (zodat Context & Explain opent!), en ernaartoe scrolt.
+helper_js = """
+    function openAnchoredPart(targetPid) {
+      if (!targetPid) return;
+      const tryFocusAndClick = () => {
+        const el = document.getElementById(targetPid) || document.querySelector(`[data-pid="${targetPid}"]`);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          el.click();
+          el.style.outline = "2px solid #7e22ce";
+          setTimeout(() => { el.style.outline = ""; }, 2000);
+          return true;
+        }
+        return false;
+      };
+
+      if (tryFocusAndClick()) return;
+
+      // Als het part in een ander hoofdstuk zit: wissel eerst van hoofdstuk en open daarna direct Context & Explain
+      if (typeof manifest !== "undefined" && manifest && manifest.parts && manifest.parts[targetPid]) {
+        const targetCh = manifest.parts[targetPid].chapter;
+        const chBtn = document.querySelector(`[data-chapter="${targetCh}"], [data-code="${targetCh}"]`);
+        if (chBtn) {
+          chBtn.click();
+          setTimeout(tryFocusAndClick, 180);
+        }
+      }
+    }
+
+    // Maak elke <code>V2-...</code> in de tekst klikbaar om direct het Context & Explain paneel te openen
+    document.addEventListener("click", (ev) => {
+      const codeEl = ev.target.closest("code");
+      if (!codeEl) return;
+      const txt = codeEl.textContent.trim();
+      if (/^[A-Z0-9]+-[A-Z0-9]+-[A-Z]-[A-Za-z0-9-]+$/.test(txt)) {
+        ev.stopPropagation();
+        openAnchoredPart(txt);
+      }
+    });
+"""
+
+if "openAnchoredPart" not in r_html:
+    last_script_close = r_html.rfind("</script>")
+    assert last_script_close != -1, "Kon </script> niet vinden in docs/reader.html"
+    r_html = r_html[:last_script_close] + helper_js + "\n  " + r_html[last_script_close:]
+
+# Zorg ook dat <code>V2-...</code> een subtiele pointer-cursor en hover-stijl heeft
+if "code.anchored-pid" not in r_html and "</style>" in r_html:
+    css_extra = """
+    .part-body code, p code, li code {
+      cursor: pointer;
+      border-bottom: 1px dashed #7e22ce;
+      transition: background 0.15s;
+    }
+    .part-body code:hover, p code:hover, li code:hover {
+      background: #f3e8ff;
+      color: #6b21a8;
+    }
+"""
+    r_html = r_html.replace("</style>", css_extra + "\n  </style>", 1)
+
+reader_pad.write_text(r_html, encoding="utf-8")
+print("[OK] Klikken op 'V2-C07-P-d355' (en elk ander anchored partID) springt nu naar het hoofdstuk én opent direct 'Context & Explain'!")

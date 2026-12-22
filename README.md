@@ -34,3 +34,8 @@ python -m http.server 8000 --bind 127.0.0.1
   - `#bounties-and-touchstones` — Open challenges where authors drop a `🔗 partID` deeplink from the Reader for community stress-testing.
   - `#cafe-exact-theory`, `#cafe-witan-history`, `#cafe-literature-genre` — Topic-specific lounges.
 - **Golden Rule:** *Discord is for the conversation; GitHub is for the record.* Only proposals logged with a `partID` on GitHub enter Stage 4 (`v1.1`) consolidation.
+
+## How to Submit a Work (3 Steps)
+1. **Copy the Template:** Duplicate `submissions/EXAMPLE_SUBMISSION.md` into `submissions/<YOUR-WORK-ID>.md` (or `.tex`) and fill in your `workID`, `cafeID`, `solicitingFlairs`, and `acceptedAuthorTerms: true`.
+2. **Keep Media Lightweight:** Follow our *Citaat-only Media Policy* (no `.mp4`/`.mp3` uploads; use timestamped YouTube `media_ref` clips ≤ 45 seconds with an analytical caption).
+3. **Open a Pull Request:** Submit your file via GitHub Pull Request. The **RipPeer Gatekeeper Action** (`validate_submission.py`) automatically checks your frontmatter, math syntax, and media rules before your work goes live on *The Strip*.

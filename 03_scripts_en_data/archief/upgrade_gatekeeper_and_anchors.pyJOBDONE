@@ -1,0 +1,191 @@
+import json
+import re
+import shutil
+import subprocess
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+# 0. Berg vorig audit-script netjes op in 03_scripts_en_data/archief/
+archief = Path("03_scripts_en_data/archief")
+archief.mkdir(parents=True, exist_ok=True)
+if Path("audit_originality_and_refs.py").exists():
+    shutil.move("audit_originality_and_refs.py", str(archief / "audit_originality_and_refs.py"))
+
+# 1. Bouw volledig overzicht van Historical Anchors in V2-VON -> 03_scripts_en_data/V2-VON_historical_anchors.md
+manifest_pad = Path("docs/works/V2-VON/foundation/manifest.json")
+data = json.loads(manifest_pad.read_text(encoding="utf-8"))
+parts = data.get("parts", {})
+
+ANCHOR_CATALOG = {
+    "Euler": "Leonhard Euler (1734/1740), *De summis serierum reciprocarum* (Basel problem & $\\zeta(2) = \\pi^2/6$).",
+    "Basel": "Leonhard Euler (1734), solution to the Basel problem ($\\sum_{n=1}^{\\infty} n^{-2} = \\pi^2/6$).",
+    "Bernoulli": "Jacob & Johann Bernoulli (1689), *Tractatus de Seriebus Infinitis* (divergence of the harmonic series).",
+    "Riemann": "Bernhard Riemann (1859), *Über die Anzahl der Primzahlen unter einer gegebenen Grösse* (analytic continuation of $\\zeta(s)$ & Riemann Hypothesis).",
+    "Euclid": "Euclid (c. 300 BCE), *Elements* (geometric proportions, irrationality, and infinitude of primes).",
+    "Archimedes": "Archimedes of Syracuse (c. 250 BCE), *Measurement of a Circle* (polygonal bounds for $\\pi$).",
+    "Gauss": "Carl Friedrich Gauss (1801), *Disquisitiones Arithmeticae* / Prime Number Theorem.",
+    "Leibniz": "Gottfried Wilhelm Leibniz (1673/1682), alternating series for $\\pi/4$.",
+    "Newton": "Isaac Newton (1665/1671), fluxions & binomial series approximations for $\\pi$.",
+    "Pythagoras": "Pythagorean theorem & right-triangle geometric ratios.",
+    "Fermat": "Pierre de Fermat, number-theoretic congruences & sums of squares.",
+    "Ramanujan": "Srinivasa Ramanujan (1914), modular equations and approximations to $\\pi$.",
+    "Fourier": "Joseph Fourier (1822), *Théorie analytique de la chaleur* (harmonic decomposition).",
+    "Dirichlet": "Peter Gustav Lejeune Dirichlet (1837), Dirichlet series and primes in arithmetic progressions.",
+    "Hardy": "G. H. Hardy (1914), infinitely many zeros of $\\zeta(s)$ on the critical line $\\operatorname{Re}(s) = 1/2$.",
+}
+
+hits_per_anchor = defaultdict(list)
+for pid, obj in parts.items():
+    txt = str(obj.get("text") or obj.get("caption") or "")
+    for term in ANCHOR_CATALOG:
+        if re.search(rf"\b{term}\b", txt, re.IGNORECASE):
+            hits_per_anchor[term].append((pid, obj.get("chapter", "?"), txt[:120].replace("\n", " ")))
+
+report_lines = [
+    "# Historical Anchors & Suggested Bibliography — `V2-VON`",
+    "",
+    "Overzicht van alle historische wiskundigen en klassieke mijlpalen die in `V2-VON` worden genoemd, gekoppeld aan de exacte `partID`'s zodat ze zonder het betoog te onderbreken in een centrale `References`-sectie (of als Stage 4 `v1.1` verrijking) kunnen worden opgenomen.",
+    "",
+]
+
+for term, ref_suggestion in ANCHOR_CATALOG.items():
+    occurrences = hits_per_anchor.get(term, [])
+    if not occurrences:
+        continue
+    report_lines.append(f"## {term} ({len(occurrences)} vermeldingen)")
+    report_lines.append(f"- **Standaardreferentie:** {ref_suggestion}")
+    report_lines.append("- **Gevonden in `partID`'s:**")
+    for pid, ch, snippet in occurrences:
+        report_lines.append(f"  - `{pid}` (`{ch}`): *\"{snippet}...\"*")
+    report_lines.append("")
+
+anchors_out = Path("03_scripts_en_data/V2-VON_historical_anchors.md")
+anchors_out.write_text("\n".join(report_lines), encoding="utf-8")
+print(f"[OK] Historical Anchors rapport gegenereerd: {anchors_out} ({len(hits_per_anchor)} ankers gevonden).")
+
+# 2. Voeg 5-gram plagiaatdetectie + referentie-waarschuwing toe aan 03_scripts_en_data/validate_submission.py
+val_pad = Path("03_scripts_en_data/validate_submission.py")
+val_code = val_pad.read_text(encoding="utf-8")
+
+plagiarism_engine = '''
+HISTORICAL_TERMS = (
+    "Euler", "Riemann", "Bernoulli", "Euclid", "Archimedes", "Gauss",
+    "Leibniz", "Newton", "Pythagoras", "Fermat", "Ramanujan", "Dirichlet", "Basel"
+)
+
+def _clean_words(text: str) -> list[str]:
+    t = re.sub(r"\\$\\$?[^$]+\\$\\$?", " MATH ", text)
+    t = re.sub(r"\\\\[a-zA-Z]+\\{([^}]*)\\}", r" \\1 ", t)
+    t = re.sub(r"\\\\[a-zA-Z]+", " ", t)
+    t = re.sub(r"[^a-zA-Z0-9\\s-]", " ", t).lower()
+    return [w for w in t.split() if len(w) > 1]
+
+def _five_grams(words: list[str]) -> set[tuple[str, ...]]:
+    if len(words) < 5:
+        return set()
+    return {tuple(words[i:i+5]) for i in range(len(words) - 4)}
+
+def build_existing_corpus_index() -> list[tuple[str, str, set[tuple[str, ...]]]]:
+    corpus = []
+    for m_file in Path("docs/works").rglob("manifest.json"):
+        try:
+            m_data = json.loads(m_file.read_text(encoding="utf-8"))
+            w_id = m_data.get("workID", m_file.parent.parent.name)
+            for pid, p_obj in (m_data.get("parts") or {}).items():
+                if p_obj.get("type") == "paragraph":
+                    grams = _five_grams(_clean_words(p_obj.get("text", "")))
+                    if len(grams) >= 8:
+                        corpus.append((w_id, pid, grams))
+        except Exception:
+            continue
+    return corpus
+
+def check_originality_and_refs(sub_path: Path, body: str, work_id: str, corpus: list) -> tuple[list[str], list[str]]:
+    errs, warns = [], []
+    paras = [p.strip() for p in re.split(r"\\n\\s*\\n", body) if len(p.strip()) > 60 and not p.strip().startswith("#")]
+
+    # A. Interne 5-gram plagiaatcheck tegen andere werken op RipPeer
+    for idx, para in enumerate(paras, 1):
+        g_new = _five_grams(_clean_words(para))
+        if len(g_new) < 8:
+            continue
+        for other_work, other_pid, g_old in corpus:
+            if other_work == work_id:
+                continue
+            inter = len(g_new & g_old)
+            if inter > 0:
+                sim = inter / len(g_new | g_old)
+                if sim >= 0.35:
+                    errs.append(
+                        f"[{sub_path.name}] Alinea {idx} heeft {sim*100:.0f}% tekstuele overlap met bestaand werk '{other_work}' ({other_pid}). Citeer expliciet of herschrijf."
+                    )
+
+    # B. Referentie-check bij historische stellingen
+    mentioned = [t for t in HISTORICAL_TERMS if re.search(rf"\\b{t}\\b", body)]
+    has_refs = bool(re.search(r"(?im)^#+\\s*(references|bibliography|sources)|\\\\cite\\{|\\[\\d+\\]", body))
+    if mentioned and not has_refs:
+        warns.append(
+            f"[{sub_path.name}] Noemt historische ankers ({', '.join(mentioned[:5])}) zonder '## References'-sectie of bronverwijzing."
+        )
+
+    # C. Print 3 karakteristieke Steward-verificatiezinnen voor nieuwe inzendingen
+    if sub_path.name != "EXAMPLE_SUBMISSION.md":
+        zinnen = [
+            z.strip() for z in re.split(r"(?<=[.!?])\\s+", re.sub(r"\\$\\$?[^$]+\\$\\$?", "", body))
+            if 70 <= len(z.strip()) <= 200 and not z.strip().startswith("#")
+        ]
+        zinnen.sort(key=len, reverse=True)
+        if zinnen:
+            print(f"[STEWARD-FINGERPRINTS] {sub_path.name} — top verificatiezinnen:")
+            for z in zinnen[:3]:
+                print(f'   -> "{z}"')
+
+    return errs, warns
+'''
+
+if "build_existing_corpus_index" not in val_code:
+    val_code = val_code.replace("def validate_submission_file(", plagiarism_engine + "\ndef validate_submission_file(", 1)
+
+# Koppel check_originality_and_refs in validate_submission_file en main()
+val_code = val_code.replace(
+    "def validate_submission_file(sub_path: Path) -> list[str]:",
+    "def validate_submission_file(sub_path: Path, corpus: list | None = None) -> tuple[list[str], list[str]]:"
+)
+
+oud_sub_return = """    return errors"""
+nieuw_sub_return = """    orig_errs, orig_warns = check_originality_and_refs(sub_path, body, str(fm.get("workID", "")), corpus or [])
+    errors.extend(orig_errs)
+    return errors, orig_warns"""
+
+if "orig_errs, orig_warns =" not in val_code:
+    # Vervang alleen de return aan het einde van validate_submission_file (de tweede return errors in het bestand)
+    parts_split = val_code.split("def validate_submission_file")
+    parts_split[1] = parts_split[1].replace(oud_sub_return, nieuw_sub_return, 1)
+    val_code = "def validate_submission_file".join(parts_split)
+
+# Pas de aanroep in main() aan zodat warnings netjes worden geprint zonder build te breken
+oud_main_call = """        all_errors.extend(validate_submission_file(sub_file))"""
+nieuw_main_call = """        sub_errs, sub_warns = validate_submission_file(sub_file, corpus_index)
+        all_errors.extend(sub_errs)
+        all_warnings.extend(sub_warns)"""
+
+if "corpus_index" not in val_code:
+    val_code = val_code.replace(
+        "    all_errors = []",
+        "    all_errors = []\n    all_warnings = []\n    corpus_index = build_existing_corpus_index()",
+        1
+    )
+    val_code = val_code.replace(oud_main_call, nieuw_main_call, 1)
+    val_code = val_code.replace(
+        "    if all_errors:",
+        "    for w in all_warnings:\n        print(f'[WARN] {w}')\n    if all_errors:",
+        1
+    )
+
+val_pad.write_text(val_code, encoding="utf-8")
+print("[OK] 03_scripts_en_data/validate_submission.py uitgebreid met 5-gram plagiaatdetectie, referentiecheck & Steward-fingerprints!")
+
+# 3. Draai de Gatekeeper Validator meteen als live zelftest
+print("\n--- Live Gatekeeper Test ---")
+subprocess.run([sys.executable, "03_scripts_en_data/validate_submission.py"])

@@ -1,0 +1,86 @@
+import re
+import shutil
+from pathlib import Path
+
+# 0. Berg vorig scriptje op in 03_scripts_en_data/archief/
+archief = Path("03_scripts_en_data/archief")
+archief.mkdir(parents=True, exist_ok=True)
+if Path("fix_anchored_pid_click.py").exists():
+    shutil.move("fix_anchored_pid_click.py", str(archief / "fix_anchored_pid_click.py"))
+
+reader_pad = Path("docs/reader.html")
+r_html = reader_pad.read_text(encoding="utf-8")
+
+# Zoek hoe hoofdstukknoppen in de linker zijbalk zijn opgebouwd
+m_ch = re.search(r'(class="ch-item[^"]*"|data-ch="[^"]*"|renderChapter\([^)]*\))', r_html)
+print("[INFO] Gevonden hoofdstuk-selector:", m_ch.group(0) if m_ch else "onbekend")
+
+# Vervang openAnchoredPart door een versie die in capture-fase werkt (vóór de omliggende kaart!)
+# en zowel de rechterzijde (Context & Explain) als de hoofdstuknavigatie direct aanstuurt.
+oude_start = r_html.find("function openAnchoredPart(targetPid)")
+if oude_start != -1:
+    oude_eind = r_html.find("</script>", oude_start)
+    r_html = r_html[:oude_start] + r_html[oude_eind:]
+
+nieuwe_js = """
+    function openAnchoredPart(targetPid) {
+      if (!targetPid) return;
+      const tryFocus = () => {
+        const el = document.getElementById(targetPid)
+          || document.querySelector(`[data-pid="${targetPid}"]`)
+          || Array.from(document.querySelectorAll(".part-tag")).find(t => t.textContent.includes(targetPid))?.parentElement;
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          el.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+          el.style.outline = "2px solid #7e22ce";
+          setTimeout(() => { el.style.outline = ""; }, 2200);
+          return true;
+        }
+        return false;
+      };
+
+      if (tryFocus()) return;
+
+      // Zoek in het geladen manifest in welk hoofdstuk targetPid zit
+      const manifestObj = window.currentManifest || (typeof manifest !== "undefined" ? manifest : null);
+      const partObj = manifestObj && manifestObj.parts ? manifestObj.parts[targetPid] : null;
+      const targetCh = partObj ? partObj.chapter : (targetPid.split("-")[1] || "");
+
+      if (targetCh) {
+        // Klik op de hoofdstuk-knop in de linker zijbalk (bijv. "C09: ...")
+        const sideItems = Array.from(document.querySelectorAll("aside button, aside a, aside li, .chapter-item, .ch-btn, [data-ch], [data-chapter]"));
+        const chBtn = sideItems.find(b =>
+          b.dataset.ch === targetCh ||
+          b.dataset.chapter === targetCh ||
+          b.textContent.trim().startsWith(targetCh + ":")
+        );
+        if (chBtn) {
+          chBtn.click();
+          setTimeout(tryFocus, 250);
+          return;
+        }
+        if (typeof renderChapter === "function") {
+          renderChapter(targetCh);
+          setTimeout(tryFocus, 250);
+        }
+      }
+    }
+
+    // Gebruik capture = true zodat de klik op <code>V2-...</code> ALTIJD voorrang krijgt boven het omliggende alinea-blok
+    document.addEventListener("click", (ev) => {
+      const codeEl = ev.target.closest("code");
+      if (!codeEl) return;
+      const txt = codeEl.textContent.trim();
+      if (/^[A-Z0-9]+-[A-Z0-9]+-[A-Z]-[A-Za-z0-9-]+$/.test(txt)) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        openAnchoredPart(txt);
+      }
+    }, true);
+"""
+
+last_script_close = r_html.rfind("</script>")
+r_html = r_html[:last_script_close] + nieuwe_js + "\n  " + r_html[last_script_close:]
+
+reader_pad.write_text(r_html, encoding="utf-8")
+print("[OK] Capture-fase klikhandler voor <code>V2-...</code> + hoofdstukwissel geïnstalleerd in docs/reader.html!")

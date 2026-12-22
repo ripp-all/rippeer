@@ -41,6 +41,81 @@ def check_balanced_math(text: str) -> list[str]:
     return issues
 
 
+
+HISTORICAL_TERMS = (
+    "Euler", "Riemann", "Bernoulli", "Euclid", "Archimedes", "Gauss",
+    "Leibniz", "Newton", "Pythagoras", "Fermat", "Ramanujan", "Dirichlet", "Basel"
+)
+
+def _clean_words(text: str) -> list[str]:
+    t = re.sub(r"\$\$?[^$]+\$\$?", " MATH ", text)
+    t = re.sub(r"\\[a-zA-Z]+\{([^}]*)\}", r" \1 ", t)
+    t = re.sub(r"\\[a-zA-Z]+", " ", t)
+    t = re.sub(r"[^a-zA-Z0-9\s-]", " ", t).lower()
+    return [w for w in t.split() if len(w) > 1]
+
+def _five_grams(words: list[str]) -> set[tuple[str, ...]]:
+    if len(words) < 5:
+        return set()
+    return {tuple(words[i:i+5]) for i in range(len(words) - 4)}
+
+def build_existing_corpus_index() -> list[tuple[str, str, set[tuple[str, ...]]]]:
+    corpus = []
+    for m_file in Path("docs/works").rglob("manifest.json"):
+        try:
+            m_data = json.loads(m_file.read_text(encoding="utf-8"))
+            w_id = m_data.get("workID", m_file.parent.parent.name)
+            for pid, p_obj in (m_data.get("parts") or {}).items():
+                if p_obj.get("type") == "paragraph":
+                    grams = _five_grams(_clean_words(p_obj.get("text", "")))
+                    if len(grams) >= 8:
+                        corpus.append((w_id, pid, grams))
+        except Exception:
+            continue
+    return corpus
+
+def check_originality_and_refs(sub_path: Path, body: str, work_id: str, corpus: list) -> tuple[list[str], list[str]]:
+    errs, warns = [], []
+    paras = [p.strip() for p in re.split(r"\n\s*\n", body) if len(p.strip()) > 60 and not p.strip().startswith("#")]
+
+    # A. Interne 5-gram plagiaatcheck tegen andere werken op RipPeer
+    for idx, para in enumerate(paras, 1):
+        g_new = _five_grams(_clean_words(para))
+        if len(g_new) < 8:
+            continue
+        for other_work, other_pid, g_old in corpus:
+            if other_work == work_id:
+                continue
+            inter = len(g_new & g_old)
+            if inter > 0:
+                sim = inter / len(g_new | g_old)
+                if sim >= 0.35:
+                    errs.append(
+                        f"[{sub_path.name}] Alinea {idx} heeft {sim*100:.0f}% tekstuele overlap met bestaand werk '{other_work}' ({other_pid}). Citeer expliciet of herschrijf."
+                    )
+
+    # B. Referentie-check bij historische stellingen
+    mentioned = [t for t in HISTORICAL_TERMS if re.search(rf"\b{t}\b", body)]
+    has_refs = bool(re.search(r"(?im)^#+\s*(references|bibliography|sources)|\\cite\{|\[\d+\]", body))
+    if mentioned and not has_refs:
+        warns.append(
+            f"[{sub_path.name}] Noemt historische ankers ({', '.join(mentioned[:5])}) zonder '## References'-sectie of bronverwijzing."
+        )
+
+    # C. Print 3 karakteristieke Steward-verificatiezinnen voor nieuwe inzendingen
+    if sub_path.name != "EXAMPLE_SUBMISSION.md":
+        zinnen = [
+            z.strip() for z in re.split(r"(?<=[.!?])\s+", re.sub(r"\$\$?[^$]+\$\$?", "", body))
+            if 70 <= len(z.strip()) <= 200 and not z.strip().startswith("#")
+        ]
+        zinnen.sort(key=len, reverse=True)
+        if zinnen:
+            print(f"[STEWARD-FINGERPRINTS] {sub_path.name} — top verificatiezinnen:")
+            for z in zinnen[:3]:
+                print(f'   -> "{z}"')
+
+    return errs, warns
+
 def validate_manifest_file(manifest_path: Path, seen_global_pids: set[str], parked_works: set[str]) -> tuple[list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
@@ -277,6 +352,20 @@ def main() -> int:
 
     for w in all_warnings:
         print(f"[WARN] {w}")
+
+
+    corpus_index = build_existing_corpus_index()
+    sub_dir = Path("submissions")
+    if sub_dir.exists():
+        for sf in sorted(sub_dir.glob("*.md")):
+            raw_txt = sf.read_text(encoding="utf-8")
+            m_wid = re.search(r"(?m)^workID:\s*([A-Za-z0-9_-]+)", raw_txt)
+            w_id = m_wid.group(1) if m_wid else sf.stem
+            body_part = raw_txt.split("---", 2)[-1] if raw_txt.startswith("---") and raw_txt.count("---") >= 2 else raw_txt
+            o_errs, o_warns = check_originality_and_refs(sf, body_part, w_id, corpus_index)
+            all_errors.extend(o_errs)
+            for w in o_warns:
+                print(f"[WARN] {w}")
 
     if all_errors:
         for err in all_errors:

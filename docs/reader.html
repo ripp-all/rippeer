@@ -67,6 +67,17 @@
     body.img-25 .inline-asset-wrap img { width: 25%; max-height: none; }
     body.img-50 .inline-asset-wrap img { width: 50%; max-height: none; }
     body.img-100 .inline-asset-wrap img { width: 100%; max-height: none; }
+  
+    .part-body code, p code, li code {
+      cursor: pointer;
+      border-bottom: 1px dashed #7e22ce;
+      transition: background 0.15s;
+    }
+    .part-body code:hover, p code:hover, li code:hover {
+      background: #f3e8ff;
+      color: #6b21a8;
+    }
+
   </style>
   <script>
     window.MathJax = {
@@ -1091,6 +1102,63 @@
       document.body.removeChild(ta);
       if (cb) cb();
     }
+
+  
+    
+    function openAnchoredPart(targetPid) {
+      if (!targetPid) return;
+      const tryFocus = () => {
+        const el = document.getElementById(targetPid)
+          || document.querySelector(`[data-pid="${targetPid}"]`)
+          || Array.from(document.querySelectorAll(".part-tag")).find(t => t.textContent.includes(targetPid))?.parentElement;
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          el.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+          el.style.outline = "2px solid #7e22ce";
+          setTimeout(() => { el.style.outline = ""; }, 2200);
+          return true;
+        }
+        return false;
+      };
+
+      if (tryFocus()) return;
+
+      // Zoek in het geladen manifest in welk hoofdstuk targetPid zit
+      const manifestObj = window.currentManifest || (typeof manifest !== "undefined" ? manifest : null);
+      const partObj = manifestObj && manifestObj.parts ? manifestObj.parts[targetPid] : null;
+      const targetCh = partObj ? partObj.chapter : (targetPid.split("-")[1] || "");
+
+      if (targetCh) {
+        // Klik op de hoofdstuk-knop in de linker zijbalk (bijv. "C09: ...")
+        const sideItems = Array.from(document.querySelectorAll("aside button, aside a, aside li, .chapter-item, .ch-btn, [data-ch], [data-chapter]"));
+        const chBtn = sideItems.find(b =>
+          b.dataset.ch === targetCh ||
+          b.dataset.chapter === targetCh ||
+          b.textContent.trim().startsWith(targetCh + ":")
+        );
+        if (chBtn) {
+          chBtn.click();
+          setTimeout(tryFocus, 250);
+          return;
+        }
+        if (typeof renderChapter === "function") {
+          renderChapter(targetCh);
+          setTimeout(tryFocus, 250);
+        }
+      }
+    }
+
+    // Gebruik capture = true zodat de klik op <code>V2-...</code> ALTIJD voorrang krijgt boven het omliggende alinea-blok
+    document.addEventListener("click", (ev) => {
+      const codeEl = ev.target.closest("code");
+      if (!codeEl) return;
+      const txt = codeEl.textContent.trim();
+      if (/^[A-Z0-9]+-[A-Z0-9]+-[A-Z]-[A-Za-z0-9-]+$/.test(txt)) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        openAnchoredPart(txt);
+      }
+    }, true);
 
   </script>
 </body>
