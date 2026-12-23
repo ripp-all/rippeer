@@ -1,0 +1,48 @@
+name: UrBits et Orbits — AI Journalist
+
+on:
+  discussion_comment:
+    types: [created]
+  schedule:
+    - cron: '0 19 * * 0'
+  workflow_dispatch:
+    inputs:
+      seed_mode:
+        description: 'Forceer een Cold-Start Touchstone bericht als er nog geen discussie is'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  discussions: read
+
+jobs:
+  publish-dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run UrBits et Orbits AI Journalist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event.inputs.seed_mode }}" = "true" ]; then
+            python 03_scripts_en_data/ai_journalist.py --seed
+          else
+            python 03_scripts_en_data/ai_journalist.py
+          fi
+
+      - name: Commit updated journalist state
+        run: |
+          git config user.name "ripp-all-journalist[bot]"
+          git config user.email "41898282+github-actions[bot]@github.com"
+          git add 03_scripts_en_data/journalist_state.json
+          git diff --staged --quiet || (git commit -m "chore(journalist): update UrBits et Orbits state" && git push)

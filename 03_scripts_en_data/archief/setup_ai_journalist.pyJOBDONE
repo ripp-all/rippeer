@@ -1,0 +1,288 @@
+from pathlib import Path
+
+Path("03_scripts_en_data/ai_journalist.py").write_text(r'''import argparse
+import json
+import os
+import random
+import re
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+REPO_OWNER = "ripp-all"
+REPO_NAME = "rippeer"
+SITE_BASE = "https://rippeer.com"
+STATE_FILE = Path("03_scripts_en_data/journalist_state.json")
+
+FRICTION_WORDS = re.compile(
+    r"\b(contradict|impossible|flaw|counterexample|gap|undefined|circular|"
+    r"tegenstrijdig|onmogelijk|fout|tegenvoorbeeld|gat|ontbreekt|bewijs)\b",
+    re.IGNORECASE,
+)
+PART_ID_RE = re.compile(r"\b(V\d+-C\d+-[PEFST]-\w+)\b")
+
+
+def load_all_manifests() -> dict:
+    parts_index = {}
+    for m_path in sorted(Path("docs/works").glob("*/foundation/manifest.json")):
+        data = json.loads(m_path.read_text(encoding="utf-8"))
+        work_id = data.get("workID", m_path.parent.parent.name)
+        title = data.get("title", work_id)
+        for pid, item in data.get("parts", {}).items():
+            if item.get("type") in ("paragraph", "equation", "figure", "table"):
+                parts_index[pid] = {
+                    "workID": work_id,
+                    "workTitle": title,
+                    "chapter": item.get("chapter", ""),
+                    "type": item.get("type", ""),
+                    "text": item.get("text") or item.get("latex") or item.get("caption") or "",
+                }
+    return parts_index
+
+
+def fetch_github_discussions(token: str) -> list:
+    if not token:
+        return []
+    query = """
+    query($owner: String!, $name: String!) {
+      repository(owner: $owner, name: $name) {
+        discussions(first: 25, orderBy: {field: UPDATED_AT, direction: DESC}) {
+          nodes {
+            number
+            title
+            url
+            body
+            updatedAt
+            comments(first: 30) {
+              nodes {
+                author { login }
+                body
+                createdAt
+              }
+            }
+          }
+        }
+      }
+    }
+    """
+    payload = json.dumps({"query": query, "variables": {"owner": REPO_OWNER, "name": REPO_NAME}}).encode("utf-8")
+    req = urllib.request.Request(
+        "https://github.com",
+        data=payload,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "User-Agent": "RipPeer-AI-Journalist",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        res = json.loads(resp.read().decode("utf-8"))
+    return res.get("data", {}).get("repository", {}).get("discussions", {}).get("nodes", [])
+
+
+def find_hotspot(discussions: list, parts_index: dict) -> dict | None:
+    best = None
+    best_score = 0
+    for d in discussions:
+        comments = d.get("comments", {}).get("nodes", [])
+        full_blob = d.get("title", "") + "\n" + d.get("body", "") + "\n" + "\n".join(c.get("body", "") for c in comments)
+        found_pids = [p for p in PART_ID_RE.findall(full_blob) if p in parts_index]
+        friction_hits = len(FRICTION_WORDS.findall(full_blob))
+        score = len(comments) * 2 + friction_hits * 3 + (2 if found_pids else 0)
+        if len(comments) >= 2 and score > best_score:
+            best_score = score
+            target_pid = found_pids[0] if found_pids else None
+            best = {
+                "mode": "hotspot",
+                "score": score,
+                "discussion": d,
+                "pid": target_pid,
+                "part": parts_index.get(target_pid) if target_pid else None,
+                "excerpt": full_blob[:3500],
+            }
+    return best
+
+
+def pick_seed_urbit(parts_index: dict, seen_pids: list) -> dict:
+    candidates = [
+        (pid, info) for pid, info in parts_index.items()
+        if pid not in seen_pids and info["type"] in ("paragraph", "equation") and len(info["text"]) > 180
+    ]
+    if not candidates:
+        candidates = list(parts_index.items())
+    pid, info = random.choice(candidates)
+    return {"mode": "seed_touchstone", "pid": pid, "part": info}
+
+
+def build_prompt(candidate: dict) -> str:
+    pid = candidate["pid"]
+    part = candidate.get("part") or {}
+    work_id = part.get("workID", "V2-VON")
+    reader_link = f"{SITE_BASE}/reader.html?work={work_id}#{pid}" if pid else SITE_BASE
+
+    if candidate["mode"] == "hotspot":
+        disc = candidate["discussion"]
+        context_block = (
+            f"HOTSPOT DISCUSSION (#{disc['number']}: {disc['title']})\n"
+            f"URL: {disc['url']}\n"
+            f"TARGET partID: {pid or 'General'} ({reader_link})\n"
+            f"SOURCE EXCERPT:\n{part.get('text', '')[:1200]}\n\n"
+            f"COMMUNITY DEBATE:\n{candidate['excerpt']}"
+        )
+    else:
+        context_block = (
+            f"COLD-START TOUCHSTONE INVITATION\n"
+            f"WORK: {part.get('workTitle', work_id)} ({work_id})\n"
+            f"TARGET partID: {pid} ({reader_link})\n"
+            f"SOURCE EXCERPT:\n{part.get('text', '')[:1500]}"
+        )
+
+    return f"""You are the autonomous AI journalist for RipPeer's publication 'UrBits et Orbits' in #daily-digest-press.
+The author explicitly invites partial specialists and curious outsiders to stress-test, dismantle, or refine isolated claims ('UrBits') without needing to read an entire book.
+
+Write a crisp, high-signal Discord dispatch in ENGLISH (under 1,750 characters total so it fits cleanly in one Discord post) with these exact sections:
+
+**UrBits et Orbits — [Punchy Headline]**
+* **The UrBit (Anchor):** Link directly to `<{reader_link}>` and state in 1 sentence what claim or mechanism is on the workbench.
+* **Plain-Language View (For Curious Outsiders):** 2–3 jargon-free sentences explaining what is at stake and why it is intriguing or contested.
+* **Specialist Entry Point (Math / Physics / Formal):** 2–3 sentences identifying the exact assumption, equation, or boundary condition where a partial specialist can try to break or verify the argument.
+* **The Wider Orbit (Sociology / Psychology / Philosophy of Science):** 2–3 sentences reflecting on the human, cognitive, or epistemic questions this raises (e.g. intuition vs. formalism, amateur-specialist dialogue, or how conceptual metaphors shape reasoning).
+* **Where to Step In:** One clear call to action pointing to `#cafe-exact-theory` for discussion and GitHub Discussions (`{pid or 'ripp-all/rippeer'}`) for the permanent record.
+
+DATA:
+{context_block}
+"""
+
+
+def call_gemini(prompt: str, api_key: str) -> str:
+    url = f"https://googleapis.com{api_key}"
+    payload = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
+    req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+
+
+def post_to_discord(webhook_url: str, content: str):
+    payload = json.dumps({"content": content[:1990]}).encode("utf-8")
+    req = urllib.request.Request(
+        webhook_url,
+        data=payload,
+        headers={"Content-Type": "application/json", "User-Agent": "RipPeer-AI-Journalist"},
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        if resp.status not in (200, 204):
+            raise RuntimeError(f"Discord webhook status {resp.status}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="RipPeer AI Journalist — UrBits et Orbits")
+    parser.add_argument("--dry-run", action="store_true", help="Print draft locally without posting to Discord")
+    parser.add_argument("--seed", action="store_true", help="Allow generating a Cold-Start Touchstone if no hot debate exists")
+    args = parser.parse_args()
+
+    parts_index = load_all_manifests()
+    state = json.loads(STATE_FILE.read_text(encoding="utf-8")) if STATE_FILE.exists() else {"seen_pids": [], "last_hotspot_id": None}
+
+    gh_token = os.environ.get("GITHUB_TOKEN", "")
+    llm_key = os.environ.get("LLM_API_KEY", "")
+    webhook = os.environ.get("DISCORD_WEBHOOK_URL", "")
+
+    discussions = fetch_github_discussions(gh_token)
+    candidate = find_hotspot(discussions, parts_index)
+
+    if candidate and candidate["discussion"]["number"] == state.get("last_hotspot_id") and not args.dry_run:
+        print("Hotspot already reported. Exiting cleanly (0 tokens spent).")
+        return
+
+    if not candidate:
+        if not (args.seed or args.dry_run):
+            print("No new debate hotspot above threshold. Exiting cleanly (0 tokens spent).")
+            return
+        candidate = pick_seed_urbit(parts_index, state.get("seen_pids", []))
+
+    prompt = build_prompt(candidate)
+
+    if not llm_key:
+        print("=== DRY RUN (Geen LLM_API_KEY ingesteld — toont de exacte prompt die naar de AI gaat) ===\n")
+        print(prompt)
+        return
+
+    article = call_gemini(prompt, llm_key)
+    print("=== GEGENEREERDE AFLEVERING: URBITS ET ORBITS ===\n")
+    print(article)
+
+    if args.dry_run:
+        print("\n[DRY RUN] Niet naar Discord verzonden.")
+        return
+
+    if not webhook:
+        raise RuntimeError("DISCORD_WEBHOOK_URL ontbreekt in environment variables.")
+
+    post_to_discord(webhook, article)
+    if candidate["pid"]:
+        state.setdefault("seen_pids", []).append(candidate["pid"])
+    if candidate["mode"] == "hotspot":
+        state["last_hotspot_id"] = candidate["discussion"]["number"]
+    state["last_run"] = datetime.now(timezone.utc).isoformat()
+    STATE_FILE.write_text(json.dumps(state, indent=2), encoding="utf-8")
+    print("[OK] Gepubliceerd in #daily-digest-press en state opgeslagen.")
+
+
+if __name__ == "__main__":
+    main()
+''', encoding="utf-8")
+
+wf_dir = Path(".github/workflows")
+wf_dir.mkdir(parents=True, exist_ok=True)
+(wf_dir / "ai_journalist.yml").write_text("""name: UrBits et Orbits — AI Journalist
+
+on:
+  discussion_comment:
+    types: [created]
+  schedule:
+    - cron: '0 19 * * 0'
+  workflow_dispatch:
+    inputs:
+      seed_mode:
+        description: 'Forceer een Cold-Start Touchstone bericht als er nog geen discussie is'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  discussions: read
+
+jobs:
+  publish-dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run UrBits et Orbits AI Journalist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event.inputs.seed_mode }}" = "true" ]; then
+            python 03_scripts_en_data/ai_journalist.py --seed
+          else
+            python 03_scripts_en_data/ai_journalist.py
+          fi
+
+      - name: Commit updated journalist state
+        run: |
+          git config user.name "ripp-all-journalist[bot]"
+          git config user.email "41898282+github-actions[bot]@github.com"
+          git add 03_scripts_en_data/journalist_state.json
+          git diff --staged --quiet || (git commit -m "chore(journalist): update UrBits et Orbits state" && git push)
+""", encoding="utf-8")
+
+print("[OK] AI-journalist en GitHub Action zijn aangemaakt!")
