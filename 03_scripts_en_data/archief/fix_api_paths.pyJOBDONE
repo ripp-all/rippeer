@@ -1,0 +1,16 @@
+from pathlib import Path
+
+p = Path("03_scripts_en_data/ai_journalist.py")
+code = p.read_text(encoding="utf-8")
+
+code = code.replace(
+    '"https://" + "api." + "github.com"',
+    '"https://" + "api." + "github.com" + "/graphql"',
+)
+code = code.replace(
+    '"https://" + "generativelanguage." + "googleapis.com',
+    '"https://" + "generativelanguage." + "googleapis.com" + "/v1beta/models/gemini-2.5-flash:generateContent?key=" + api_key  #',
+)
+
+p.write_text(code, encoding="utf-8")
+print("[OK] /graphql en /v1beta/... paden zijn toegevoegd!")
