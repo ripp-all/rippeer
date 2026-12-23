@@ -1160,6 +1160,14 @@
       }
     }, true);
 
+  
+    window.addEventListener("load", () => {
+      const h = window.location.hash ? window.location.hash.replace(/^#/, "").trim() : "";
+      if (h && typeof openAnchoredPart === "function") {
+        setTimeout(() => openAnchoredPart(h), 350);
+      }
+    });
+
   </script>
 </body>
 </html>

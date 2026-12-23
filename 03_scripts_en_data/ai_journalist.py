@@ -164,6 +164,9 @@ def call_gemini(prompt: str, api_key: str) -> str:
 
 def clean_for_discord(text: str) -> str:
     replacements = [
+        (r"\\frac\{([^}]+)\}\{([^}]+)\}", r"(\1)/(\2)"),
+        (r"\\propto", "∝"), (r"\\hbar", "ℏ"), (r"\\rightarrow", "→"),
+        (r"\\sim", "∼"), (r"\\looparrowright", "↻"), (r"\\times", "×"),
         (r"\\neq", "≠"), (r"\\approx", "≈"), (r"\\to", "→"), (r"\\infty", "∞"),
         (r"\\pi", "π"), (r"\\zeta", "ζ"), (r"\\sin", "sin"), (r"\\cos", "cos"),
         (r"\\sqrt\{([^}]+)\}", r"√(\1)"), (r"\$", ""),

@@ -1,0 +1,33 @@
+from pathlib import Path
+
+# 1. Laat docs/reader.html bij het openen direct naar eventuele #partID hash in de URL springen
+reader_pad = Path("docs/reader.html")
+r_html = reader_pad.read_text(encoding="utf-8")
+
+hash_loader = """
+    window.addEventListener("load", () => {
+      const h = window.location.hash ? window.location.hash.replace(/^#/, "").trim() : "";
+      if (h && typeof openAnchoredPart === "function") {
+        setTimeout(() => openAnchoredPart(h), 350);
+      }
+    });
+"""
+
+if "window.location.hash" not in r_html:
+    idx = r_html.rfind("</script>")
+    r_html = r_html[:idx] + hash_loader + "\n  " + r_html[idx:]
+    reader_pad.write_text(r_html, encoding="utf-8")
+    print("[OK] URL-hash deeplink (#V2-...) toegevoegd aan docs/reader.html!")
+
+# 2. Breid clean_for_discord in ai_journalist.py uit voor breuken (\frac), \propto, \hbar, \rightarrow, etc.
+j_pad = Path("03_scripts_en_data/ai_journalist.py")
+j_code = j_pad.read_text(encoding="utf-8")
+
+extra_rules = '''        (r"\\\\frac\\{([^}]+)\\}\\{([^}]+)\\}", r"(\\1)/(\\2)"),
+        (r"\\\\propto", "∝"), (r"\\\\hbar", "ℏ"), (r"\\\\rightarrow", "→"),
+        (r"\\\\sim", "∼"), (r"\\\\looparrowright", "↻"), (r"\\\\times", "×"),'''
+
+if r"\\frac" not in j_code and "replacements = [" in j_code:
+    j_code = j_code.replace("replacements = [", "replacements = [\n" + extra_rules, 1)
+    j_pad.write_text(j_code, encoding="utf-8")
+    print("[OK] Extra LaTeX->Unicode regels toegevoegd aan ai_journalist.py!")
