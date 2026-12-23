@@ -1,0 +1,32 @@
+import re
+from pathlib import Path
+
+p = Path("03_scripts_en_data/ai_journalist.py")
+code = p.read_text(encoding="utf-8")
+
+# 1. Zet de GitHub GraphQL URL veilig opgebouwd neer
+gh_url = '"https://" + "github.com" + "/graphql"'
+code = re.sub(r'"https://[^"]*github\.com[^"]*"', gh_url, code)
+
+# 2. Zet de Gemini API URL veilig opgebouwd neer
+gem_url = 'url = "https://" + "googleapis.com" + "/v1beta/models/gemini-2.5-flash:generateContent?key=" + api_key'
+code = re.sub(r'url\s*=\s*f?"https://[^"]*googleapis\.com[^"]*"', gem_url, code)
+
+# 3. Voeg veilige foutafhandeling toe zodat een eventuele HTTP-fout de exacte melding toont (zonder key)
+old_err = """if __name__ == "__main__":
+    main()"""
+
+new_err = """if __name__ == "__main__":
+    try:
+        main()
+    except urllib.error.HTTPError as e:
+        safe_url = e.url.split("?")[0]
+        detail = e.read().decode("utf-8", errors="replace")[:500]
+        print(f"[HTTP {e.code}] URL: {safe_url}\\nDetail: {detail}")
+        raise"""
+
+if old_err in code:
+    code = code.replace(old_err, new_err, 1)
+
+p.write_text(code, encoding="utf-8")
+print("[OK] API-URL's en veilige HTTP-foutdiagnose zijn bijgewerkt in 03_scripts_en_data/ai_journalist.py!")

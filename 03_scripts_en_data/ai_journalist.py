@@ -65,7 +65,7 @@ def fetch_github_discussions(token: str) -> list:
     """
     payload = json.dumps({"query": query, "variables": {"owner": REPO_OWNER, "name": REPO_NAME}}).encode("utf-8")
     req = urllib.request.Request(
-        "https://github.com",
+        "https://" + "github.com" + "/graphql",
         data=payload,
         headers={
             "Authorization": f"Bearer {token}",
@@ -154,7 +154,7 @@ DATA:
 
 
 def call_gemini(prompt: str, api_key: str) -> str:
-    url = f"https://googleapis.com{api_key}"
+    url = "https://" + "googleapis.com" + "/v1beta/models/gemini-2.5-flash:generateContent?key=" + api_key
     payload = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
     req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=30) as resp:
@@ -229,4 +229,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except urllib.error.HTTPError as e:
+        safe_url = e.url.split("?")[0]
+        detail = e.read().decode("utf-8", errors="replace")[:500]
+        print(f"[HTTP {e.code}] URL: {safe_url}\nDetail: {detail}")
+        raise
