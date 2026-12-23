@@ -379,3 +379,27 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+MAX_SUBMISSION_PARTS = 60
+
+def check_bulk_limit(target_path: Path) -> None:
+    if target_path.name == "EXAMPLE_SUBMISSION.md":
+        return
+    for mf in target_path.rglob("manifest.json") if target_path.is_dir() else []:
+        data = json.loads(mf.read_text(encoding="utf-8"))
+        part_count = len(data.get("parts", {}))
+        if part_count > MAX_SUBMISSION_PARTS:
+            raise ValueError(
+                f"Inzending bevat {part_count} parts (limiet voor externe PR's is {MAX_SUBMISSION_PARTS}). "
+                "Splits grote werken op in compacte, falsifieerbare deelhoofdstukken."
+            )
+    md_files = [target_path] if target_path.is_file() and target_path.suffix == ".md" else list(target_path.rglob("*.md"))
+    for md in md_files:
+        if md.name.upper() == "AUTHOR_TERMS.MD":
+            continue
+        blocks = [b for b in md.read_text(encoding="utf-8").split("\n\n") if b.strip() and not b.strip().startswith("#")]
+        if len(blocks) > MAX_SUBMISSION_PARTS:
+            raise ValueError(
+                f"{md.name} telt {len(blocks)} tekstblokken (limiet is {MAX_SUBMISSION_PARTS}). "
+                "RipPeer accepteert geen bulkuploads van volledige bronteksten."
+            )

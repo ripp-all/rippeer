@@ -25,3 +25,6 @@ RipPeer (*Review In Parts PEER*) is an open, community-driven review boulevard w
 ## 5. Notice & 24-Hour Takedown Policy
 - If you believe any content hosted on RipPeer infringes your copyright or violates applicable law, please open a removal request via our repository issue tracker or contact the platform maintainer. Verified infringement claims are removed within **24 hours**.
 - Authors may also request to archive or withdraw their own work from active review at any time.
+
+## Scope & Originality (No Primary Scripture / Text Dumps)
+RipPeer hosts original analytical arguments, formal models, and speculative hypotheses intended for falsification—not verbatim mirrors or full-text editions of existing religious, literary, or legal scriptures. External primary texts must be referenced via external links or brief analytical quotations.

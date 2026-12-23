@@ -10,6 +10,7 @@ from pathlib import Path
 REPO_OWNER = "ripp-all"
 REPO_NAME = "rippeer"
 SITE_BASE = "https://" + "strip." + "rippeer.com"
+ALLOWED_SEED_CAFES = {"exact-theory", "witan-history"}
 STATE_FILE = Path("03_scripts_en_data/journalist_state.json")
 
 FRICTION_WORDS = re.compile(
@@ -31,6 +32,7 @@ def load_all_manifests() -> dict:
                 parts_index[pid] = {
                     "workID": work_id,
                     "workTitle": title,
+                    "cafeID": data.get("cafeID", "exact-theory"),
                     "chapter": item.get("chapter", ""),
                     "type": item.get("type", ""),
                     "text": item.get("text") or item.get("latex") or item.get("caption") or "",
@@ -104,7 +106,7 @@ def find_hotspot(discussions: list, parts_index: dict) -> dict | None:
 def pick_seed_urbit(parts_index: dict, seen_pids: list) -> dict:
     candidates = [
         (pid, info) for pid, info in parts_index.items()
-        if pid not in seen_pids and info["type"] in ("paragraph", "equation") and len(info["text"]) > 180
+        if pid not in seen_pids and info.get("cafeID", "exact-theory") in ALLOWED_SEED_CAFES and info["type"] in ("paragraph", "equation") and len(info["text"]) > 180
     ]
     if not candidates:
         candidates = list(parts_index.items())
