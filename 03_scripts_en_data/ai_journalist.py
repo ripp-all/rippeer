@@ -154,7 +154,7 @@ DATA:
 
 
 def call_gemini(prompt: str, api_key: str) -> str:
-    url = "https://" + "generativelanguage." + "googleapis.com" + "/v1beta/models/gemini-2.5-flash:generateContent?key=" + api_key  #models/gemini-2.5-flash:generateContent?key=" + api_key
+    url = "https://" + "generativelanguage." + "googleapis.com" + "/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + api_key
     payload = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
     req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=30) as resp:
