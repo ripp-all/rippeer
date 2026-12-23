@@ -9,7 +9,7 @@ from pathlib import Path
 
 REPO_OWNER = "ripp-all"
 REPO_NAME = "rippeer"
-SITE_BASE = "https://rippeer.com"
+SITE_BASE = "https://" + "strip." + "rippeer.com"
 STATE_FILE = Path("03_scripts_en_data/journalist_state.json")
 
 FRICTION_WORDS = re.compile(
