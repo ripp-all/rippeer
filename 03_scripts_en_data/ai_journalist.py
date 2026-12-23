@@ -139,7 +139,7 @@ def build_prompt(candidate: dict) -> str:
 You are NOT the author's spokesperson: maintain strict journalistic distance, name potential weak spots candidly, and invite partial specialists and curious outsiders to stress-test, dismantle, or refine isolated claims ('UrBits').
 Use clean Unicode math symbols (e.g., ζ(2), π²/6, √(2A), → ∞) instead of raw LaTeX backslashes so the text renders cleanly in Discord.
 
-Write a crisp, high-signal Discord dispatch in ENGLISH (under 1,750 characters total so it fits cleanly in one Discord post) with these exact sections:
+Write a crisp, high-signal Discord dispatch in ENGLISH (STRICTLY under 1,450 characters total (including spaces and markdown) so ALL 5 bullets fit completely inside one Discord message without truncation. NEVER use '$' or '\' LaTeX syntax—always write clean Unicode (e.g., ≠, π/3, √(3/4), r_q)) with these exact sections:
 
 **UrBits et Orbits — [Punchy Headline]**
 * **The UrBit (Anchor):** Link directly to `<{reader_link}>` and state in 1 sentence what claim or mechanism is on the workbench.
@@ -161,6 +161,17 @@ def call_gemini(prompt: str, api_key: str) -> str:
         data = json.loads(resp.read().decode("utf-8"))
     return data["candidates"][0]["content"]["parts"][0]["text"].strip()
 
+
+def clean_for_discord(text: str) -> str:
+    replacements = [
+        (r"\\neq", "≠"), (r"\\approx", "≈"), (r"\\to", "→"), (r"\\infty", "∞"),
+        (r"\\pi", "π"), (r"\\zeta", "ζ"), (r"\\sin", "sin"), (r"\\cos", "cos"),
+        (r"\\sqrt\{([^}]+)\}", r"√(\1)"), (r"\$", ""),
+    ]
+    out = text
+    for pat, rep in replacements:
+        out = re.sub(pat, rep, out)
+    return out.strip()
 
 def post_to_discord(webhook_url: str, content: str):
     payload = json.dumps({"content": content[:1990]}).encode("utf-8")
@@ -218,7 +229,7 @@ def main():
     if not webhook:
         raise RuntimeError("DISCORD_WEBHOOK_URL ontbreekt in environment variables.")
 
-    post_to_discord(webhook, article)
+    post_to_discord(webhook, clean_for_discord(article))
     if candidate["pid"]:
         state.setdefault("seen_pids", []).append(candidate["pid"])
     if candidate["mode"] == "hotspot":

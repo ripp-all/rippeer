@@ -1,0 +1,37 @@
+import re
+from pathlib import Path
+
+p = Path("03_scripts_en_data/ai_journalist.py")
+code = p.read_text(encoding="utf-8")
+
+# 1. Vervang de tekenlimiet-instructie in de prompt door een keiharde woord-/tekenlimiet per bullet
+code = re.sub(
+    r"under 1,750 characters total[^\"']*",
+    "STRICTLY under 1,350 characters total (max 25 words per bullet) so ALL 5 sections fit completely inside one Discord post without ever cutting off. NEVER output '$' or '\\\\' LaTeX syntax—write plain Unicode (Δ, ×, ≠, π, ζ, √, → ∞)",
+    code,
+)
+
+# 2. Voeg de volledige LaTeX->Unicode opschoner + veilige zinsafbreking toe
+cleaner_block = '''def clean_for_discord(text: str) -> str:
+    replacements = [
+        (r"\\\\Delta", "Δ"), (r"\\\\times", "×"), (r"\\\\neq", "≠"),
+        (r"\\\\approx", "≈"), (r"\\\\to", "→"), (r"\\\\infty", "∞"),
+        (r"\\\\pi", "π"), (r"\\\\zeta", "ζ"), (r"\\\\sin", "sin"), (r"\\\\cos", "cos"),
+        (r"\\\\sqrt\\{([^}]+)\\}", r"√(\\1)"), (r"[\\$\\{\\}]", ""),
+    ]
+    out = text
+    for pat, rep in replacements:
+        out = re.sub(pat, rep, out)
+    out = out.strip()
+    if len(out) > 1950:
+        out = out[:1950].rsplit(".", 1)[0] + "."
+    return out
+
+def post_to_discord(webhook_url: str, content: str):'''
+
+if "def clean_for_discord" not in code:
+    code = code.replace("def post_to_discord(webhook_url: str, content: str):", cleaner_block, 1)
+    code = code.replace("post_to_discord(webhook, article)", "post_to_discord(webhook, clean_for_discord(article))", 1)
+
+p.write_text(code, encoding="utf-8")
+print("[OK] Limiet (1350 tekens) & volledige Unicode-opschoner (Δ, ×, ≠, enz.) zijn actief in ai_journalist.py!")
