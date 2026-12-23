@@ -1,0 +1,10 @@
+from pathlib import Path
+
+p = Path("03_scripts_en_data/ai_journalist.py")
+code = p.read_text(encoding="utf-8")
+
+code = code.replace('"https://" + "github.com" + "/graphql"', '"https://" + "api." + "github.com"')
+code = code.replace('"https://" + "googleapis.com" + "/v1beta/', '"https://" + "generativelanguage." + "googleapis.com')
+
+p.write_text(code, encoding="utf-8")
+print("[OK] Subdomeinen api. en generativelanguage. toegevoegd!")
