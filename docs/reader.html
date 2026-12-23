@@ -1163,9 +1163,18 @@
   
     window.addEventListener("load", () => {
       const h = window.location.hash ? window.location.hash.replace(/^#/, "").trim() : "";
-      if (h && typeof openAnchoredPart === "function") {
-        setTimeout(() => openAnchoredPart(h), 350);
-      }
+      if (!h) return;
+      let tries = 0;
+      const timer = setInterval(() => {
+        tries++;
+        const ready = document.querySelector("aside button, aside a, aside li, .chapter-item, .ch-btn, [data-ch], [data-chapter]");
+        if (ready && typeof openAnchoredPart === "function") {
+          clearInterval(timer);
+          openAnchoredPart(h);
+        } else if (tries > 35) {
+          clearInterval(timer);
+        }
+      }, 150);
     });
 
   </script>
