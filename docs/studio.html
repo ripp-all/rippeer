@@ -250,6 +250,15 @@
       aside.sidebar { position: static; height: auto; }
     }
   </style>
+
+<script src="https://cloudflare.com"></script>
+<script src="https://cloudflare.com"></script>
+<script>
+  if (window.pdfjsLib) {
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cloudflare.com";
+  }
+</script>
+
 </head>
 <body>
   <header class="topbar">
@@ -716,7 +725,7 @@
     return (h >>> 0).toString(16).padStart(8, "0").slice(0, 4);
   }
 
-  function resolveTexIncludes(filesMap) {
+  window.resolveTexIncludes = function resolveTexIncludes(filesMap) {
     const keys = Object.keys(filesMap);
     const mainKey = keys.find(k => k.split("/").pop().toLowerCase() === "main.tex") || keys[0];
     const visited = new Set();
@@ -794,7 +803,7 @@
     return tex;
   }
 
-  function parseDraftToManifest(rawText, primaryKey) {
+  window.parseDraftToManifest = function parseDraftToManifest(rawText, primaryKey) {
     const isTex = primaryKey.toLowerCase().endsWith(".tex");
     let meta = {};
     let body = rawText;
@@ -954,31 +963,7 @@
     };
   }
 
-  document.addEventListener("change", function(e) {
-    const inp = e.target;
-    if (!inp || inp.type !== "file" || !inp.files || !inp.files.length) return;
-    const files = Array.from(inp.files);
-    const hasDraft = files.some(f => f.name.toLowerCase().endsWith(".md") || f.name.toLowerCase().endsWith(".tex"));
-    if (!hasDraft) return;
-
-    e.stopImmediatePropagation();
-    Promise.all(files.map(f => f.text().then(t => [f._relPath || f.webkitRelativePath || f.name, t])))
-      .then(entries => {
-        const filesMap = Object.fromEntries(entries);
-        const { mergedText, primaryKey } = resolveTexIncludes(filesMap);
-        const manifestObj = parseDraftToManifest(mergedText, primaryKey);
-        const jsonBlob = new File(
-          [JSON.stringify(manifestObj, null, 2)],
-          primaryKey.split("/").pop().replace(/\.(md|tex)$/i, ".json"),
-          { type: "application/json" }
-        );
-        const dt = new DataTransfer();
-        dt.items.add(jsonBlob);
-        inp.files = dt.files;
-        inp.dispatchEvent(new Event("change", { bubbles: true }));
-      })
-      .catch(err => alert("Could not parse draft file(s): " + err.message));
-  }, true);
+  
 })();
 </script>
 
@@ -999,7 +984,7 @@
       return new Promise(resolve => {
         entry.file(file => {
           const lower = file.name.toLowerCase();
-          if (lower.endsWith(".tex") || lower.endsWith(".md") || lower.endsWith(".json")) {
+          if (lower.endsWith(".tex") || lower.endsWith(".md") || lower.endsWith(".json") || lower.endsWith(".aux") || lower.endsWith(".pdf")) {
             Object.defineProperty(file, "_relPath", { value: pathPrefix + file.name });
             resolve([file]);
           } else {
@@ -1073,6 +1058,223 @@
     fileInput.files = dt.files;
     fileInput.dispatchEvent(new Event("change", { bubbles: true }));
   });
+})();
+</script>
+
+
+<script>
+(function() {
+  window.__rippeerCroppedAssets = window.__rippeerCroppedAssets || {};
+
+  function parseAuxFiguresClient(auxTexts) {
+    const map = {};
+    const rx = /\\newlabel\{([^}]+)\}\{\{([^}]*)\}\{([^}]*)\}/g;
+    for (const txt of auxTexts) {
+      let m;
+      while ((m = rx.exec(txt)) !== null) {
+        const lbl = m[1].trim();
+        const num = m[2].trim();
+        const page = parseInt(m[3].trim(), 10);
+        if (!isNaN(page)) map[lbl] = { num, page };
+      }
+    }
+    return map;
+  }
+
+  async function autoCropPdfFigures(pdfFile, auxMap, manifestObj) {
+    if (!pdfFile || !window.pdfjsLib) return 0;
+    const arrayBuf = await pdfFile.arrayBuffer();
+    const pdfDoc = await window.pdfjsLib.getDocument({ data: arrayBuf }).promise;
+    const workID = manifestObj.workID || "WORK";
+    let count = 0;
+
+    for (const [pid, part] of Object.entries(manifestObj.parts || {})) {
+      if (part.type !== "figure" || !part.label || !auxMap[part.label]) continue;
+      const { num, page: pageNum } = auxMap[part.label];
+      if (pageNum < 1 || pageNum > pdfDoc.numPages) continue;
+
+      const page = await pdfDoc.getPage(pageNum);
+      const scale = 2.2;
+      const viewport = page.getViewport({ scale });
+      const textContent = await page.getTextContent();
+
+      // Zoek de Y-positie van "Figure X" in canvas-coördinaten
+      let captionCanvasY = null;
+      const targets = [`Figure ${num}:`, `Figure ${num}.`, `Fig. ${num}`, `Figuur ${num}`];
+      for (const item of textContent.items) {
+        const str = item.str || "";
+        if (targets.some(t => str.includes(t))) {
+          const pdfY = item.transform[5];
+          captionCanvasY = viewport.height - (pdfY * scale);
+          break;
+        }
+      }
+
+      const fullCanvas = document.createElement("canvas");
+      fullCanvas.width = Math.floor(viewport.width);
+      fullCanvas.height = Math.floor(viewport.height);
+      const ctx = fullCanvas.getContext("2d");
+      await page.render({ canvasContext: ctx, viewport }).promise;
+
+      // Scan op niet-witte pixels boven de caption om het diagram strak bij te snijden
+      const topBound = Math.floor(fullCanvas.height * 0.06);
+      const bottomBound = captionCanvasY
+        ? Math.max(topBound + 60, Math.floor(captionCanvasY - 18))
+        : Math.floor(fullCanvas.height * 0.62);
+
+      const imgData = ctx.getImageData(0, topBound, fullCanvas.width, bottomBound - topBound);
+      const data = imgData.data;
+      let minX = fullCanvas.width, minY = bottomBound - topBound, maxX = 0, maxY = 0;
+      let foundInk = false;
+
+      for (let y = 0; y < imgData.height; y += 2) {
+        for (let x = 0; x < imgData.width; x += 2) {
+          const idx = (y * imgData.width + x) * 4;
+          if (data[idx] < 245 || data[idx + 1] < 245 || data[idx + 2] < 245) {
+            foundInk = true;
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+
+      const pad = 20;
+      const cropX = foundInk ? Math.max(0, minX - pad) : Math.floor(fullCanvas.width * 0.08);
+      const cropY = foundInk ? Math.max(0, topBound + minY - pad) : topBound;
+      const cropW = foundInk
+        ? Math.min(fullCanvas.width - cropX, (maxX - minX) + pad * 2)
+        : Math.floor(fullCanvas.width * 0.84);
+      const cropH = foundInk
+        ? Math.min(fullCanvas.height - cropY, (maxY - minY) + pad * 2)
+        : (bottomBound - topBound);
+
+      const outCanvas = document.createElement("canvas");
+      outCanvas.width = Math.max(40, cropW);
+      outCanvas.height = Math.max(40, cropH);
+      outCanvas.getContext("2d").drawImage(fullCanvas, cropX, cropY, cropW, cropH, 0, 0, cropW, cropH);
+
+      const blob = await new Promise(res => outCanvas.toBlob(res, "image/png"));
+      if (blob) {
+        const assetRelPath = `works/${workID}/foundation/assets/${pid}.png`;
+        part.src = assetRelPath;
+        part.figNumber = num;
+        window.__rippeerCroppedAssets[pid] = {
+          fileName: `${pid}.png`,
+          relPath: assetRelPath,
+          blob,
+          objectUrl: URL.createObjectURL(blob)
+        };
+        count++;
+      }
+    }
+    return count;
+  }
+
+  // Onderschep folder- en bestandsselecties met .tex/.md + optionele .aux/.pdf
+  document.addEventListener("change", function(e) {
+    const inp = e.target;
+    if (!inp || inp.type !== "file" || !inp.files || !inp.files.length) return;
+    const files = Array.from(inp.files);
+    const draftFiles = files.filter(f => {
+      const l = f.name.toLowerCase();
+      return l.endsWith(".md") || l.endsWith(".tex");
+    });
+    if (!draftFiles.length) return;
+
+    e.stopImmediatePropagation();
+    const auxFiles = files.filter(f => f.name.toLowerCase().endsWith(".aux"));
+    const pdfFile = files.find(f => f.name.toLowerCase().endsWith(".pdf"));
+
+    Promise.all([
+      Promise.all(draftFiles.map(f => f.text().then(t => [f._relPath || f.webkitRelativePath || f.name, t]))),
+      Promise.all(auxFiles.map(f => f.text()))
+    ]).then(async ([draftEntries, auxTexts]) => {
+      window.__rippeerCroppedAssets = {};
+      const filesMap = Object.fromEntries(draftEntries);
+      const { mergedText, primaryKey } = resolveTexIncludes(filesMap);
+      const manifestObj = parseDraftToManifest(mergedText, primaryKey);
+
+      if (pdfFile && auxTexts.length) {
+        const auxMap = parseAuxFiguresClient(auxTexts);
+        await autoCropPdfFigures(pdfFile, auxMap, manifestObj);
+      }
+
+      const jsonBlob = new File(
+        [JSON.stringify(manifestObj, null, 2)],
+        primaryKey.split("/").pop().replace(/\.(md|tex)$/i, ".json"),
+        { type: "application/json" }
+      );
+      const dt = new DataTransfer();
+      dt.items.add(jsonBlob);
+      inp.files = dt.files;
+      inp.dispatchEvent(new Event("change", { bubbles: true }));
+
+      // Toon de uitgeknipte previews direct in de Studio-kaarten
+      setTimeout(() => {
+        for (const [pid, asset] of Object.entries(window.__rippeerCroppedAssets)) {
+          const card = document.querySelector(`[data-pid="${pid}"]`) ||
+                       Array.from(document.querySelectorAll(".part-card, div")).find(el => el.textContent.includes(pid));
+          if (card) {
+            const existingImg = card.querySelector("img");
+            if (existingImg) {
+              existingImg.src = asset.objectUrl;
+              existingImg.style.display = "block";
+            } else {
+              const img = document.createElement("img");
+              img.src = asset.objectUrl;
+              img.style.maxWidth = "100%";
+              img.style.maxHeight = "260px";
+              img.style.borderRadius = "8px";
+              img.style.marginTop = "8px";
+              img.style.border = "1px solid #cbd5e1";
+              card.appendChild(img);
+            }
+          }
+        }
+      }, 150);
+    }).catch(err => alert("Error processing draft/PDF: " + err.message));
+  }, true);
+
+  // Sla ook handmatig vervangen lokale afbeeldingen op voor de ZIP-export
+  const origPreview = window.previewLocalImage;
+  window.previewLocalImage = function(ev, pid) {
+    const file = ev?.target?.files?.[0];
+    if (file && window.manifest) {
+      const workID = window.manifest.workID || "WORK";
+      const ext = (file.name.split(".").pop() || "png").toLowerCase();
+      window.__rippeerCroppedAssets[pid] = {
+        fileName: `${pid}.${ext}`,
+        relPath: `works/${workID}/foundation/assets/${pid}.${ext}`,
+        blob: file,
+        objectUrl: URL.createObjectURL(file)
+      };
+    }
+    if (typeof origPreview === "function") origPreview(ev, pid);
+  };
+
+  // Bundel manifest.json + assets/*.png in één ZIP wanneer er afbeeldingen zijn
+  const origExport = window.exportManifest;
+  window.exportManifest = async function() {
+    const assets = Object.values(window.__rippeerCroppedAssets || {});
+    if (!assets.length || !window.JSZip || !window.manifest) {
+      if (typeof origExport === "function") return origExport();
+      return;
+    }
+    const zip = new window.JSZip();
+    const cleanCopy = JSON.parse(JSON.stringify(window.manifest));
+    zip.file("manifest.json", JSON.stringify(cleanCopy, null, 2) + "\n");
+    const assetsFolder = zip.folder("assets");
+    for (const a of assets) {
+      assetsFolder.file(a.fileName, a.blob);
+    }
+    const zipBlob = await zip.generateAsync({ type: "blob" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(zipBlob);
+    a.download = `${cleanCopy.workID || "rippeer"}-submission.zip`;
+    a.click();
+  };
 })();
 </script>
 
