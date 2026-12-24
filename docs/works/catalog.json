@@ -6,19 +6,22 @@
       "id": "exact-theory",
       "name": "The Zeta & Number Café",
       "icon": "🧮",
-      "description": "Speculative mathematics, geometric number theory, and unverified theoretical blueprints."
+      "description": "Speculative mathematics, geometric number theory, and unverified theoretical blueprints.",
+      "bars": []
     },
     {
       "id": "nonfiction-history",
       "name": "The Witan & History Café",
       "icon": "📜",
-      "description": "Historical essays, philosophy of science, and conceptual non-fiction."
+      "description": "Historical essays, philosophy of science, and conceptual non-fiction.",
+      "bars": []
     },
     {
       "id": "literature-fiction",
       "name": "The Literature & Genre Café",
       "icon": "🕯️",
-      "description": "Sci-fi, horror, and experimental fiction tested for pacing, voice, and worldbuilding."
+      "description": "Sci-fi, horror, and experimental fiction tested for pacing, voice, and worldbuilding.",
+      "bars": []
     }
   ],
   "bars": [
