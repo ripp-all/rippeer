@@ -740,6 +740,31 @@
     return (h >>> 0).toString(16).padStart(8, "0").slice(0, 4);
   }
 
+  function extractBracedArg(str, startIdx) {
+    if (str[startIdx] !== "{") return null;
+    let depth = 0;
+    for (let i = startIdx; i < str.length; i++) {
+      if (str[i] === "\\" && (str[i + 1] === "{" || str[i + 1] === "}")) { i++; continue; }
+      if (str[i] === "{") depth++;
+      else if (str[i] === "}") {
+        depth--;
+        if (depth === 0) return { content: str.slice(startIdx + 1, i), endIdx: i };
+      }
+    }
+    return null;
+  }
+
+  function extractPreambleMacros(preamble) {
+    const macros = {};
+    const cmdRx = /\\(?:re)?newcommand\*?\{\\([a-zA-Z]+)\}(?:\[\d+\])?\{/g;
+    let m;
+    while ((m = cmdRx.exec(preamble)) !== null) {
+      const arg = extractBracedArg(preamble, m.index + m[0].length - 1);
+      if (arg) macros[m[1]] = arg.content.trim();
+    }
+    return macros;
+  }
+
   window.resolveTexIncludes = function resolveTexIncludes(filesMap) {
     const keys = Object.keys(filesMap);
     const mainKey = keys.find(k => k.split("/").pop().toLowerCase() === "main.tex") || keys[0];
@@ -856,12 +881,8 @@
 
     if (isTex) {
       body = body.replace(/(^|[^\\])%.*$/gm, "$1");
-      const preambleMacros = {};
       const preambleText = body.includes("\\begin{document}") ? body.slice(0, body.indexOf("\\begin{document}")) : "";
-      preambleText.replace(/\\(?:re)?newcommand\*?\{\\([a-zA-Z]+)\}(?:\[\d+\])?\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}/g, (_, mName, mBody) => {
-        preambleMacros[mName] = mBody.trim();
-        return "";
-      });
+      const preambleMacros = extractPreambleMacros(preambleText);
       const expandCustomMacros = (txt) => {
         let out = txt;
         for (const [mName, mBody] of Object.entries(preambleMacros)) {
@@ -877,9 +898,14 @@
       body = expandCustomMacros(body).replace(/\\(?:maketitle|tableofcontents|newpage|clearpage|frontmatter|mainmatter|backmatter)\b/g, "").replace(/\\(?:begin|end)\{samepage\}/g, "");
 
       body = body.replace(/\\begin\{figure\*?\}(?:\[[^\]]*\])?([\s\S]*?)\\end\{figure\*?\}/g, (_, inner) => {
-        const capMatch = inner.match(/\\caption\{([\s\S]*?)\}/);
+        let rawCap = "";
+        const capIdx = inner.indexOf("\\caption{");
+        if (capIdx !== -1) {
+          const braced = extractBracedArg(inner, capIdx + 8);
+          if (braced) rawCap = braced.content;
+        }
         const lblMatch = inner.match(/\\label\{([^}]+)\}/);
-        const caption = capMatch ? cleanTexProse(capMatch[1].replace(/\s+/g, " ")) : "Figure (attach cropped PDF image)";
+        const caption = rawCap ? cleanTexProse(rawCap.replace(/\s+/g, " ")) : "Figure (attach cropped PDF image)";
         const label = lblMatch ? lblMatch[1].trim() : "";
         return stash({ type: "figure", caption, label, src: "", text: caption });
       });
@@ -1105,7 +1131,7 @@
   async function autoCropPdfFigures(pdfFile, auxMap, manifestObj) {
     if (!pdfFile || !window.pdfjsLib) return 0;
     const arrayBuf = await pdfFile.arrayBuffer();
-    const pdfDoc = await window.pdfjsLib.getDocument({ data: arrayBuf }).promise;
+    const pdfDoc = await window.pdfjsLib.getDocument({ data: arrayBuf, disableWorker: true }).promise;
     const workID = manifestObj.workID || "WORK";
     let count = 0;
 
@@ -1257,29 +1283,29 @@
 
       // Toon de uitgeknipte previews direct in de Studio-kaarten
       setTimeout(() => {
-        for (const [pid, asset] of Object.entries(window.__rippeerCroppedAssets)) {
-          const card = document.querySelector(`[data-pid="${pid}"]`) ||
-                       Array.from(document.querySelectorAll(".part-card, div")).find(el => el.textContent.includes(pid));
-          if (card) {
-            const existingImg = card.querySelector("img");
-            if (existingImg) {
-              existingImg.src = asset.objectUrl;
-              existingImg.style.display = "block";
-              const txtInp = card.querySelector('input[type="text"]');
-              if (txtInp) txtInp.value = asset.relPath;
-            } else {
-              const img = document.createElement("img");
-              img.src = asset.objectUrl;
-              img.style.maxWidth = "100%";
-              img.style.maxHeight = "260px";
-              img.style.borderRadius = "8px";
-              img.style.marginTop = "8px";
-              img.style.border = "1px solid #cbd5e1";
-              card.appendChild(img);
-            }
+        for (const [pid, asset] of Object.entries(window.__rippeerCroppedAssets || {})) {
+          const cards = Array.from(document.querySelectorAll(".part-card, div")).filter(el =>
+            el.querySelector && el.querySelector('input[type="text"]') && el.textContent.includes(pid)
+          );
+          const card = cards[cards.length - 1];
+          if (!card) continue;
+          const txtInp = card.querySelector('input[type="text"]');
+          if (txtInp) txtInp.value = asset.relPath;
+          let img = card.querySelector("img.rippeer-auto-preview");
+          if (!img) {
+            img = document.createElement("img");
+            img.className = "rippeer-auto-preview";
+            img.style.maxWidth = "100%";
+            img.style.maxHeight = "260px";
+            img.style.display = "block";
+            img.style.borderRadius = "8px";
+            img.style.marginTop = "10px";
+            img.style.border = "1px solid #cbd5e1";
+            card.appendChild(img);
           }
+          img.src = asset.objectUrl;
         }
-      }, 150);
+      }, 250);
     }).catch(err => alert("Error processing draft/PDF: " + err.message));
   }, true);
 
