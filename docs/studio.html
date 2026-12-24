@@ -263,6 +263,11 @@
     window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cloudflare.com";
   }
 </script>
+<script>
+  if (window.pdfjsLib) {
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cloudflare.com";
+  }
+</script>
 
 </head>
 <body>
@@ -775,7 +780,8 @@
       }
     }
     const texTitleMatch = rawText.match(/\\title\{([^}]+)\}/);
-    const title = meta.title || (texTitleMatch ? texTitleMatch[1].replace(/\\\\/g, " ").trim() : workID);
+    const rawTexTitle = texTitleMatch ? texTitleMatch[1].replace(/\\(?:Huge|huge|LARGE|Large|large|textbf|textit|emph)\b/g, "").replace(/[{}]/g, "").replace(/\\\\/g, " ").replace(/\s+/g, " ").trim() : "";
+    const title = meta.title || rawTexTitle || workID;
     return { workID, title };
   }
 
@@ -1233,6 +1239,8 @@
             if (existingImg) {
               existingImg.src = asset.objectUrl;
               existingImg.style.display = "block";
+              const txtInp = card.querySelector('input[type="text"]');
+              if (txtInp) txtInp.value = asset.relPath;
             } else {
               const img = document.createElement("img");
               img.src = asset.objectUrl;
