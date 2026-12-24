@@ -1221,7 +1221,8 @@
 
       if (pdfFile && auxTexts.length) {
         const auxMap = parseAuxFiguresClient(auxTexts);
-        await autoCropPdfFigures(pdfFile, auxMap, manifestObj);
+        const croppedCount = await autoCropPdfFigures(pdfFile, auxMap, manifestObj);
+        console.log('[RipPeer Studio] Auto-cropped PDF figures:', croppedCount);
       }
 
       const jsonBlob = new File(
