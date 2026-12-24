@@ -1110,10 +1110,30 @@
     let count = 0;
 
     for (const [pid, part] of Object.entries(manifestObj.parts || {})) {
-      if (part.type !== "figure" || !part.label || !auxMap[part.label]) continue;
-      const { num, page: pageNum } = auxMap[part.label];
-      if (pageNum < 1 || pageNum > pdfDoc.numPages) continue;
-
+      if (part.type !== "figure") continue;
+      let num = "";
+      let pageNum = null;
+      if (part.label && auxMap[part.label]) {
+        num = auxMap[part.label].num;
+        pageNum = auxMap[part.label].page;
+      } else {
+        // Fallback: zoek op de eerste 35 schone tekens van de caption door alle pagina's van de PDF
+        const probe = (part.caption || "").replace(/<[^>]+>/g, "").replace(/\$[^$]+\$/g, "").replace(/[^a-zA-Z0-9 ]/g, " ").replace(/\s+/g, " ").trim().slice(0, 32);
+        if (probe.length >= 6) {
+          for (let p = 1; p <= pdfDoc.numPages; p++) {
+            const pg = await pdfDoc.getPage(p);
+            const tc = await pg.getTextContent();
+            const joined = tc.items.map(it => it.str || "").join(" ").replace(/\s+/g, " ");
+            if (joined.includes(probe)) {
+              pageNum = p;
+              const mFig = joined.match(/Figure\s+(\d+(?:\.\d+)?)/i);
+              if (mFig) num = mFig[1];
+              break;
+            }
+          }
+        }
+      }
+      if (!pageNum || pageNum < 1 || pageNum > pdfDoc.numPages) continue;
       const page = await pdfDoc.getPage(pageNum);
       const scale = 2.2;
       const viewport = page.getViewport({ scale });
@@ -1219,7 +1239,7 @@
       const { mergedText, primaryKey } = resolveTexIncludes(filesMap);
       const manifestObj = parseDraftToManifest(mergedText, primaryKey);
 
-      if (pdfFile && auxTexts.length) {
+      if (pdfFile) {
         const auxMap = parseAuxFiguresClient(auxTexts);
         const croppedCount = await autoCropPdfFigures(pdfFile, auxMap, manifestObj);
         console.log('[RipPeer Studio] Auto-cropped PDF figures:', croppedCount);
