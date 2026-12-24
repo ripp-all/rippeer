@@ -859,6 +859,12 @@
       .replace(/\\(?:noindent|vspace\*?\{[^}]*\}|hspace\*?\{[^}]*\}|label\{[^}]*\}|centering|enquote)\b/g, "")
       .replace(/\\&/g, "&amp;")
       .replace(/\\%/g, "%")
+      .replace(/\\o(?![a-zA-Z])/g, "ø")
+      .replace(/\\O(?![a-zA-Z])/g, "Ø")
+      .replace(/\\"([aouAOU])/g, (_, ch) => ({a:"ä",o:"ö",u:"ü",A:"Ä",O:"Ö",U:"Ü"}[ch]))
+      .replace(/\\'([aeiouAEIOU])/g, (_, ch) => ({a:"á",e:"é",i:"í",o:"ó",u:"ú",A:"Á",E:"É",I:"Í",O:"Ó",U:"Ú"}[ch]))
+      .replace(/---/g, "—")
+      .replace(/--/g, "–")
       .replace(/\\subsection\*?\{([^}]+)\}/g, "<h4>$1</h4>")
       .replace(/\\ref\{([^}]+)\}/g, "[$1]")
       .replace(/\\eqref\{([^}]+)\}/g, "($1)")
@@ -961,7 +967,7 @@
       });
 
       body = body.replace(/\\begin\{table\*?\}(?:\[[^\]]*\])?([\s\S]*?)\\end\{table\*?\}/g, (_, inner) => {
-        return stash({ type: "paragraph", text: convertTexTableToHtml(inner) });
+        return stash({ type: "table", text: convertTexTableToHtml(inner) });
       });
 
       body = convertListsToProse(body, protectedBlocks);
@@ -1232,9 +1238,11 @@
       linesByY.sort((a, b) => a.y - b.y);
 
       let captionCanvasY = null;
-      const numEsc = num ? num.replace(/\./g, "\\.") : "\\d+(?:\\.\\d+)?";
-      const capRx = new RegExp("(?:Figure|Fig\\.?|Figuur)\\s+" + numEsc + "\\s*[:.]", "i");
-      const capLine = linesByY.find(l => capRx.test(l.text));
+      const capLine = linesByY.find(l => {
+        const m = l.text.match(/(?:Figure|Fig\.?|Figuur)\s+(\d+(?:\.\d+)?)\s*[:.]/i);
+        if (!m) return false;
+        return !num || m[1] === num;
+      });
       if (capLine) {
         captionCanvasY = capLine.y;
       } else {
