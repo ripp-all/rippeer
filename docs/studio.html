@@ -1221,14 +1221,15 @@
 
     for (const [pid, part] of Object.entries(manifestObj.parts || {})) {
       if (part.type !== "figure") continue;
-      const cleanCap = (part.caption || "")
-        .replace(/<[^>]+>/g, "")
-        .replace(/\$[^$]+\$/g, "")
-        .replace(/!+\s*VERNIEUWEN\s*!+/gi, "")
-        .replace(/[^a-zA-Z0-9 ]/g, " ")
-        .replace(/\s+/g, " ")
-        .trim();
-      const probe = cleanCap.slice(0, 24).toLowerCase();
+      // Pak de langste aaneengesloten woordenreeks zonder wiskunde (bijv. "diagonal halving of the egyptian")
+      const textChunks = (part.caption || "")
+        .replace(/<[^>]+>/g, " ")
+        .replace(/!+\s*VERNIEUWEN\s*!+/gi, " ")
+        .split(/\$[^$]+\$/)
+        .map(s => s.replace(/[^a-zA-Z0-9 ]/g, " ").replace(/\s+/g, " ").trim().toLowerCase())
+        .filter(s => s.length >= 10)
+        .sort((a, b) => b.length - a.length);
+      const probe = (textChunks[0] || "").slice(0, 26);
 
       let targetPage = null;
       let capLine = null;
@@ -1239,19 +1240,20 @@
         const entry = pagesCache[pNum - 1];
         if (entry) {
           targetPage = entry;
-          capLine = entry.linesByY.find(l => new RegExp(`^(?:Figure|Fig\\.?|Figuur)\\s+${num.replace(".", "\\.")}\\b`, "i").test(l.text)) ||
-                    entry.linesByY.find(l => /^(?:Figure|Fig\.?|Figuur)\s+\d+/i.test(l.text)) || null;
+          capLine = entry.linesByY.find(l => l.text.includes(num) && /fig/i.test(l.text)) ||
+                    entry.linesByY.find(l => /fig/i.test(l.text)) || null;
         }
       }
 
-      // 2. Anders zoek alleen op pagina's (vanaf p.5) waar een regel BEGINT met 'Figure X:' + de beginwoorden van deze caption
-      if (!targetPage && probe.length >= 6) {
+      // 2. Anders zoek op pagina's (vanaf p.4) waar een 'Figure'-regel staat met deze woordenreeks erin of eronder
+      if (!targetPage && probe.length >= 8) {
         for (const entry of pagesCache) {
-          if (entry.pageNum < 5) continue;
+          if (entry.pageNum < 4) continue;
           const idx = entry.linesByY.findIndex((l, i) => {
-            if (!/^(?:Figure|Fig\.?|Figuur)\s+\d+(?:\.\d+)?\s*[:.]/i.test(l.text)) return false;
-            const twoLines = (l.text + " " + (entry.linesByY[i + 1]?.text || "")).toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ");
-            return twoLines.includes(probe.slice(0, 18));
+            if (!/(?:Figure|Fig\.?|Figuur)\s+\d+/i.test(l.text)) return false;
+            const windowText = (l.text + " " + (entry.linesByY[i + 1]?.text || "") + " " + (entry.linesByY[i + 2]?.text || ""))
+              .toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ");
+            return windowText.includes(probe);
           });
           if (idx !== -1) {
             targetPage = entry;
@@ -1261,7 +1263,7 @@
         }
       }
 
-      if (!targetPage || !capLine) continue;
+      if (!targetPage) continue;
 
       const { pg, viewport, linesByY } = targetPage;
       const captionCanvasY = capLine ? capLine.y : Math.floor(viewport.height * 0.65);
