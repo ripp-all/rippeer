@@ -110,8 +110,10 @@
         <button class="img-scale-btn" data-scale="100">100%</button>
       </div>
       <button class="track-btn" id="open-track-modal">+ Add Research Track</button>
-      <a href="reader.html?work=V1-SOW">Volume I</a>
-      <a href="reader.html?work=V2-VON">Volume II</a>
+      <div id="viewModeToggle" style="display:inline-flex; gap:4px; background:rgba(15,23,42,0.85); padding:3px; border-radius:8px; border:1px solid rgba(148,163,184,0.25);">
+  <button id="btnModeWorkbench" type="button" onclick="setReaderViewMode('workbench')" style="padding:4px 10px; border-radius:6px; border:none; cursor:pointer; font-size:12px; font-weight:600; background:#7c3aed; color:#fff;">Workbench</button>
+  <button id="btnModePdf" type="button" onclick="setReaderViewMode('pdf')" style="display:none; padding:4px 10px; border-radius:6px; border:none; cursor:pointer; font-size:12px; font-weight:600; background:transparent; color:#cbd5e1;">PDF</button>
+</div>
       <a href="index.html">&larr; Portal</a>
     </div>
   </nav>
@@ -1178,5 +1180,51 @@
     });
 
   </script>
+
+<div id="pdfViewerPane" style="display:none; position:fixed; top:56px; left:0; right:0; bottom:0; z-index:40; background:#0b1120;">
+  <iframe id="pdfViewerFrame" src="" style="width:100%; height:100%; border:none;" title="Original PDF Document"></iframe>
+</div>
+
+<script>
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const workId = params.get("work") || "V2-VON";
+  const pdfUrl = `works/${encodeURIComponent(workId)}/foundation/document.pdf`;
+  const btnPdf = document.getElementById("btnModePdf");
+  const btnWb = document.getElementById("btnModeWorkbench");
+  const pdfPane = document.getElementById("pdfViewerPane");
+  const pdfFrame = document.getElementById("pdfViewerFrame");
+
+  // Toon de PDF-knop alleen als document.pdf daadwerkelijk bestaat voor dit werk
+  fetch(pdfUrl, { method: "HEAD" })
+    .then(res => {
+      if (res.ok && btnPdf) {
+        btnPdf.style.display = "inline-block";
+      }
+    })
+    .catch(() => {});
+
+  window.setReaderViewMode = function(mode) {
+    if (!pdfPane || !btnPdf || !btnWb) return;
+    if (mode === "pdf") {
+      if (!pdfFrame.getAttribute("src")) {
+        pdfFrame.setAttribute("src", pdfUrl);
+      }
+      pdfPane.style.display = "block";
+      btnPdf.style.background = "#7c3aed";
+      btnPdf.style.color = "#ffffff";
+      btnWb.style.background = "transparent";
+      btnWb.style.color = "#cbd5e1";
+    } else {
+      pdfPane.style.display = "none";
+      btnWb.style.background = "#7c3aed";
+      btnWb.style.color = "#ffffff";
+      btnPdf.style.background = "transparent";
+      btnPdf.style.color = "#cbd5e1";
+    }
+  };
+})();
+</script>
+
 </body>
 </html>
