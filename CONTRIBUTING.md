@@ -4,7 +4,7 @@ Welcome to **RipPeer** (*Review In Parts PEER*). Whether you are an independent 
 
 ---
 
-## 1. The Golden Rule: Keep It Human (*MeatBrains*), this is Silly-cone-vally.
+## 1. The Golden Rule: Keep It Human (*MeatBrains* over Bot-Floods).
 * **Write in your own voice:** Do not paste unedited AI-generated essays or generic summaries into discussions.
 * **Use AI and code as instruments, not ghostwriters:** Using Python, GeoGebra, or an AI assistant to verify an integral, check prime sequences, or test statistical significance is encouraged—just explain *what you tested* and *what you concluded* in your own words.
 * **Show your work:** Hand-drawn sketches, compass-and-straightedge photos, Python snippets, and honest doubts are valued just as highly as formal proofs.
@@ -22,13 +22,10 @@ To keep discussions productive and free of dogmatism:
 
 ---
 
-## 3. Submitting Work to the AI Press Room
-1. Prepare a clear draft in **PDF**, **Markdown (`.md`)**, **Word (`.docx`)**, or a **LaTeX `.zip` bundle** (including all figures and tables).
-2. State clearly:
-   * What your core observation or hypothesis is.
-   * Which parts you consider solid and where you suspect weak spots.
-   * What kind of feedback or expertise you are looking for.
-3. Submissions that gather sufficient community interest are promoted to the **Permanent Granular Archive** and assigned dedicated working-group threads.
+## 3. Submitting a New Work to The RipPeer Strip
+1. **Format your draft:** Either build and export a `manifest.json` directly in **Workbench Studio** (`https://rippeer.com`), or prepare a Markdown file following `submissions/EXAMPLE_SUBMISSION.md` (maximum 60 parts per initial Stage 1 submission; no full-text dumps of existing scriptures or external books).
+2. **State your falsification target (`onTheTable`):** Clearly define your core hypothesis, identify suspected weak spots, and select the `solicitingFlairs` you invite to stress-test the work.
+3. **Open a Pull Request:** Place your submission inside `submissions/<WORK-ID>/` with `acceptedAuthorTerms: true`. Once the automated **Gatekeeper** (`validate_submission.py`) passes, the Seed Steward promotes it via `promote_submission.py` onto live *The RipPeer Strip*.
 
 ---
 

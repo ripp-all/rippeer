@@ -1,35 +1,32 @@
-# Project RipPeer — Actuele Projectstatus & Architectuuranker
+# Project RipPeer — Current Project State & Architecture Anchor
 
-## 1. Platformarchitectuur & Granulariteit (*The RipPeer Strip*)
-- **The RipPeer Strip (`docs/index.html` + `docs/works/catalog.json`):** Centrale etalage met zoekbalk, **Escalation Stage-filter**, **Cards / Compact List**-weergave en de **RipPeer Signature Prints & Merch**-hoek.
-- **Thematische Cafés (Documenttypes):**
+## 1. Platform Architecture & Granularity (*The RipPeer Strip*)
+- **Live Domain:** `https://rippeer.com` (hosted via GitHub Pages from `/docs`).
+- **The RipPeer Strip (`docs/index.html` + `docs/works/catalog.json`):** Central showcase with live search, **Escalation Stage filter**, **Cards / Compact List** toggle, and the **RipPeer Signature Prints & Merch** showcase.
+- **Thematic Cafés:**
   - `exact-theory` (*The Zeta & Number Café*)
   - `nonfiction-history` (*The Witan & History Café*)
   - `literature-fiction` (*The Literature & Genre Café*)
-- **De Bars (Individuele werken):** Elke Bar toont zijn Escalation Stage, *On the Table*-vraag en de gevraagde **Soliciting Flairs** (*Layperson*, *Autodidact*, *Lecturer*, *Expert*, *Scientist*, *Journalist*).
-- **De Werkbank (`docs/reader.html`):** Tweetalige (`EN | NL`) webreader met eerlijke *Reader's Notice* banner, terugknop `← The Strip`, MathJax 3, 4-standen beeld-toggle, *Core Thread*-filter, *My Research Track* (`TRK-...`) en het *Proposals*-messageboard (`REV-...`) met flair-selectie en *Soliciting*-labels.
+- **The Interactive Workbench (`docs/reader.html`):** Bilingual (`EN | NL`) web reader with *Reader's Notice* banner, direct `#partID` deep-linking, **Workbench ↔ Original PDF** view toggle, MathJax 3 rendering, 4-state figure toggle, *Core Thread* filter, *My Research Track* (`TRK-...`), and the *Proposals* messageboard (`REV-...`) with community flairs.
+- **Workbench Studio (`docs/studio.html`):** Browser-based authoring and formatting tool to split manuscripts into addressable `partID`s and export `manifest.json` packages.
 
-## 2. Escalatieladder & Governance
-1. **Stage 1 · The Café:** Vrijblijvende smaaktest en ruwe ideeën.
-2. **Stage 2 · The Workbench:** Gestructureerde part-by-part review op unieke `partID`'s (`V2-VON`: 12 hoofdstukken, **704 unieke `partID`'s**).
-3. **Stage 3 · The Touchstone:** Gerichte stresstest door gevraagde flairs; doodlopende discussies sluiten na 3 rondes als `Closed — Divergent View`.
-4. **Stage 4 · Consolidation (`v1.1`):** Traceerbare verwerking van winnende proposals.
-5. **Stage 5 · Verified Edition:** Gecertificeerde eindversie.
+## 2. Escalation Ladder & Contemplation Governance
+1. **Stage 1 · The Café:** Initial exploratory essays and falsifiable hypotheses (capped at 60 parts per external PR).
+2. **Stage 2 · The Workbench:** Granular part-by-part stress-testing on unique `partID`s.
+3. **Stage 3 · The Touchstone:** Targeted review by solicited flairs; dead-end threads close after 3 rounds as `Closed — Divergent View`.
+4. **Stage 4 · Consolidation (`v1.1`):** Traceable integration of accepted revision proposals.
+5. **Stage 5 · Verified Edition:** Community-verified release.
+- **Contemplation Friction:** Discord topic lounges enforce Slowmode as a deliberate feature to protect deep human reasoning over knee-jerk reactions.
 
-## 3. Verdienmodel & Licentiestructuur (`AUTHOR_TERMS.md`)
-- **Gratis voor auteurs en reviewers:** Nul facturatie- of administratielast.
-- **100% Auteursrecht bij de schrijver** + niet-exclusieve licentie voor **RipPeer Signature Prints & Merch** (herkenbare oneliners en diagrammen met bronvermelding `RipPeer.com · partID`) ter financiering en promotie van het platform, inclusief 24-uurs *Notice & Takedown*-policy.
+## 3. Licensing & Sustainability (`AUTHOR_TERMS.md`)
+- **Free for Authors & Reviewers:** Zero submission fees or administrative overhead.
+- **100% Author Copyright:** Authors retain full ownership alongside a non-exclusive license for **RipPeer Signature Prints & Merch** (attributed with `RipPeer.com · partID`), a *Citaat-only Media Policy* (≤ 45s timestamped external clips), a 24-hour *Notice & Takedown* policy, and a strict ban on primary scripture/text dumps.
 
-## 4. Geautomatiseerde Gatekeeper & Tooling
-- `03_scripts_en_data/validate_submission.py`: Controleert `catalog.json`, alle actieve `manifest.json`-bestanden (dict- en list-`parts`, unieke `partID`'s, MathJax-balans, HTML-veiligheid, assets en bestandsgrootte) én ruwe `.md`/`.tex`-inzendingen.
-- `.github/workflows/validate_rippeer.yml`: GitHub Action die automatisch draait bij wijzigingen in `docs/works/**` en `submissions/**`.
-- `03_scripts_en_data/stress_test_strip.py`: Omkeerbare 100-Bars stresstest voor `docs/works/catalog.json`.
-- `03_scripts_en_data/sync_work.py`: Bouwt `docs/works/V2-VON/foundation/manifest.json` vanuit de LaTeX-bronbestanden.
+## 4. Automated Pipelines & Steward Tooling (`03_scripts_en_data/`)
+- `validate_submission.py` + `.github/workflows/validate_rippeer.yml`: Automated Gatekeeper validating `catalog.json`, `manifest.json` schemas, unique `partID`s, MathJax balance, bulk-upload limits (≤ 60 parts), and `AUTHOR_TERMS.md` acceptance.
+- `promote_submission.py`: Steward CLI tool that runs Gatekeeper checks, converts Markdown (`EXAMPLE_SUBMISSION.md` format) or `manifest.json` submissions into `docs/works/<WORK_ID>/foundation/`, updates `catalog.json`, and archives processed submissions to `submissions/_promoted/`.
+- `ai_journalist.py` + `.github/workflows/ai_journalist.yml`: Autonomous ***UrBits et Orbits*** science journalist posting multi-layered dispatches to Discord (`#daily-digest-press`), equipped with an anti-AI-flooding speed/length contemplation filter and `ALLOWED_SEED_CAFES` scoping.
+- `sync_work.py` & `03_pipeline_and_preflight.ipynb`: LaTeX-to-JSON build pipeline and interactive Steward operations notebook.
 
-## 5. Actieve & Geparkeerde Werken
-- **`V2-VON` (*On the Volume of Number*):** Actief op Stage 2 (*The Workbench*), 12 hoofdstukken, 704 unieke `partID`'s, groen `[PASS]` in de validator.
-- **`V1-SOW` (*The Scaffold of Witan*):** Geparkeerd (`status: "parked"`) tot de reviewronde van `V2-VON` volwassen is.
-
-## 6. Mogelijke Vervolgstappen
-- Bouwen van `docs/studio.html` (manuele bijwerktool voor alinea-splitsing, figuren/tabellen en audiofragmenten).
-- Aanmaken van `submissions/EXAMPLE_SUBMISSION.md` + GitHub Issue/PR-template voor externe auteurs.
+## 5. Active Works
+- **`V2-VON` (*On the Volume of Number*):** Active standalone work at **Stage 2 (The Workbench)** — 12 chapters, 704 unique `partID`s, embedded `document.pdf` toggle, passing all Gatekeeper checks.
