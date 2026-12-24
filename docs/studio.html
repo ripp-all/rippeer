@@ -264,6 +264,7 @@
         📂 Open Draft (.json / .md / .tex)
         <input type="file" accept=".json,.md,.tex,application/json,text/markdown,text/x-tex" multiple style="display:none;" onchange="handleFileUpload(event)" />
       </label>
+      <label class="btn" style="cursor:pointer; background:#1e293b; color:#e2e8f0; border:1px solid #334155;">Open Folder <input id="folderInput" type="file" webkitdirectory directory multiple style="display:none;" onchange="handleFileUpload(event)" /></label>
       <button type="button" class="success" onclick="exportManifest()">⬇ Export Clean manifest.json</button>
     </div>
   </header>
@@ -926,6 +927,100 @@
       })
       .catch(err => alert("Could not parse draft file(s): " + err.message));
   }, true);
+})();
+</script>
+
+
+<div id="studioDropOverlay" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(15,23,42,0.88); border:3px dashed #8b5cf6; align-items:center; justify-content:center; flex-direction:column; color:#f8fafc; pointer-events:none;">
+  <div style="font-size:1.5rem; font-weight:700; margin-bottom:8px;">Drop your project folder or manuscript here</div>
+  <div style="font-size:0.95rem; color:#cbd5e1;">Supports whole LaTeX folders (main.tex + subfiles), .md, or manifest.json</div>
+</div>
+
+<script>
+(function() {
+  const overlay = document.getElementById("studioDropOverlay");
+  let dragCounter = 0;
+
+  async function readEntryRecursive(entry, pathPrefix = "") {
+    if (!entry) return [];
+    if (entry.isFile) {
+      return new Promise(resolve => {
+        entry.file(file => {
+          const lower = file.name.toLowerCase();
+          if (lower.endsWith(".tex") || lower.endsWith(".md") || lower.endsWith(".json")) {
+            Object.defineProperty(file, "_relPath", { value: pathPrefix + file.name });
+            resolve([file]);
+          } else {
+            resolve([]);
+          }
+        }, () => resolve([]));
+      });
+    }
+    if (entry.isDirectory) {
+      const reader = entry.createReader();
+      const entries = await new Promise(resolve => {
+        const all = [];
+        function readBatch() {
+          reader.readEntries(batch => {
+            if (!batch.length) resolve(all);
+            else { all.push(...batch); readBatch(); }
+          }, () => resolve(all));
+        }
+        readBatch();
+      });
+      const nested = await Promise.all(
+        entries.map(ent => readEntryRecursive(ent, pathPrefix + entry.name + "/"))
+      );
+      return nested.flat();
+    }
+    return [];
+  }
+
+  window.addEventListener("dragenter", e => {
+    e.preventDefault();
+    dragCounter++;
+    if (overlay) overlay.style.display = "flex";
+  });
+
+  window.addEventListener("dragover", e => {
+    e.preventDefault();
+  });
+
+  window.addEventListener("dragleave", e => {
+    e.preventDefault();
+    dragCounter--;
+    if (dragCounter <= 0 && overlay) {
+      dragCounter = 0;
+      overlay.style.display = "none";
+    }
+  });
+
+  window.addEventListener("drop", async e => {
+    e.preventDefault();
+    dragCounter = 0;
+    if (overlay) overlay.style.display = "none";
+
+    const items = Array.from(e.dataTransfer?.items || []);
+    let collected = [];
+
+    if (items.length && items[0].webkitGetAsEntry) {
+      const nested = await Promise.all(
+        items.map(it => readEntryRecursive(it.webkitGetAsEntry()))
+      );
+      collected = nested.flat();
+    } else {
+      collected = Array.from(e.dataTransfer?.files || []);
+    }
+
+    if (!collected.length) return;
+
+    const fileInput = document.querySelector('input[type="file"][accept*=".json"]');
+    if (!fileInput) return;
+    const dt = new DataTransfer();
+    collected.forEach(f => dt.items.add(f));
+    fileInput.files = dt.files;
+    fileInput.dispatchEvent(new Event("change", { bubbles: true }));
+  });
 })();
 </script>
 
