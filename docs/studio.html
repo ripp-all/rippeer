@@ -960,6 +960,10 @@
         return stash({ type: "equation", latex: cleanedEq });
       });
 
+      body = body.replace(/\\begin\{table\*?\}(?:\[[^\]]*\])?([\s\S]*?)\\end\{table\*?\}/g, (_, inner) => {
+        return stash({ type: "paragraph", text: convertTexTableToHtml(inner) });
+      });
+
       body = convertListsToProse(body, protectedBlocks);
     }
 
@@ -1189,7 +1193,7 @@
         pageNum = auxMap[part.label].page;
       } else {
         // Fallback: zoek op de eerste 35 schone tekens van de caption door alle pagina's van de PDF
-        const probe = (part.caption || "").replace(/<[^>]+>/g, "").replace(/\$[^$]+\$/g, "").replace(/[^a-zA-Z0-9 ]/g, " ").replace(/\s+/g, " ").trim().slice(0, 32);
+        const probe = (part.caption || "").replace(/!+\s*VERNIEUWEN\s*!+/gi, "").replace(/<[^>]+>/g, "").replace(/\$[^$]+\$/g, "").replace(/[^a-zA-Z0-9 ]/g, " ").replace(/\s+/g, " ").trim().slice(0, 32);
         if (probe.length >= 6) {
           for (let p = 4; p <= pdfDoc.numPages; p++) {
             const pg = await pdfDoc.getPage(p);
@@ -1228,15 +1232,12 @@
       linesByY.sort((a, b) => a.y - b.y);
 
       let captionCanvasY = null;
-      const capPrefixRx = num
-        ? new RegExp(`^(?:Figure|Fig\\.?|Figuur)\\s+${num.replace(".", "\\.")}\\s*[:.]`, "i")
-        : /^(?:Figure|Fig\.?|Figuur)\s+\d+(?:\.\d+)?\s*[:.]/i;
-
-      const capLine = linesByY.find(l => capPrefixRx.test(l.text.trim()));
+      const numEsc = num ? num.replace(/\./g, "\\.") : "\\d+(?:\\.\\d+)?";
+      const capRx = new RegExp("(?:Figure|Fig\\.?|Figuur)\\s+" + numEsc + "\\s*[:.]", "i");
+      const capLine = linesByY.find(l => capRx.test(l.text));
       if (capLine) {
         captionCanvasY = capLine.y;
       } else {
-        // Skip als er geen echte caption-regel op deze pagina staat (voorkomt verkeerde pagina's / inhoudsopgave)
         continue;
       }
 
