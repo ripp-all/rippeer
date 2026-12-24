@@ -1246,7 +1246,6 @@
         const shortProbe = (part.caption || "").replace(/<[^>]+>/g, "").replace(/\$[^$]+\$/g, "").replace(/!+\s*VERNIEUWEN\s*!+/gi, "").replace(/[^a-zA-Z0-9 ]/g, " ").replace(/\s+/g, " ").trim().slice(0, 22);
         const probeLine = shortProbe ? linesByY.find(l => l.text.includes(shortProbe)) : null;
         if (probeLine) captionCanvasY = probeLine.y;
-        else continue;
       }
 
       // Snijd koptekst en alinea's boven het diagram weg door de laatste tekstregel boven het plaatje te zoeken
