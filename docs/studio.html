@@ -518,7 +518,7 @@
                   <span>🖼️ <strong>Rendered image:</strong> <input type="text" value="${escapeHtml(imgPath)}" onchange="updateMediaField('${item.pid}', 'rendered_img', this.value)" style="width:310px; padding:2px 6px; font-family:monospace; font-size:0.8rem;" /></span>
                   <label class="mini-btn">Preview Local Replacement <input type="file" accept="image/*" style="display:none;" onchange="previewLocalImage(event, '${item.pid}')" /></label>
                 </div>
-                ${imgSrc ? `<img id="img-${item.pid}" src="${imgSrc}" alt="${item.pid}" onerror="this.style.opacity='0.35'" />` : `<img id="img-${item.pid}" style="display:none;" />`}
+                ${(window.__rippeerCroppedAssets && window.__rippeerCroppedAssets[item.pid]?.objectUrl) || imgSrc ? `<img id="img-${item.pid}" src="${(window.__rippeerCroppedAssets && window.__rippeerCroppedAssets[item.pid]?.objectUrl) || imgSrc}" alt="${item.pid}" onerror="this.style.opacity='0.35'" />` : `<img id="img-${item.pid}" style="display:none;" />`}
               </div>
             ` : ""}
 
@@ -1226,7 +1226,7 @@
       if (blob) {
         const assetRelPath = `works/${workID}/foundation/assets/${pid}.png`;
         const objUrl = URL.createObjectURL(blob);
-        part.src = objUrl;
+        part.rendered_img = assetRelPath;
         part._exportSrc = assetRelPath;
         part.figNumber = num;
         window.__rippeerCroppedAssets[pid] = {
