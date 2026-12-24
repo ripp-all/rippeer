@@ -258,6 +258,11 @@
     window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cloudflare.com";
   }
 </script>
+<script>
+  if (window.pdfjsLib) {
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cloudflare.com";
+  }
+</script>
 
 </head>
 <body>
@@ -791,14 +796,19 @@
       .trim();
   }
 
-  function convertListsToProse(tex) {
+  function convertListsToProse(tex, protectedBlocks) {
+    const restoreInlineTokens = (s) => s.replace(/@@RIPPEER_BLK_(\d+)@@/g, (_, idx) => {
+      const b = protectedBlocks[Number(idx)];
+      if (b && b.type === "equation") return `\n$$\n${b.latex}\n$$\n`;
+      return "";
+    });
     tex = tex.replace(/\\begin\{enumerate\}([\s\S]*?)\\end\{enumerate\}/g, (_, inner) => {
-      const items = inner.split(/\\item\b/).map(s => s.trim()).filter(Boolean);
-      return "\n\n" + items.map((it, i) => `${i + 1}. ${it.replace(/\s+/g, " ")}`).join("\n") + "\n\n";
+      const items = inner.split(/\\item\b/).map(s => restoreInlineTokens(s).trim()).filter(Boolean);
+      return "\n\n" + items.map((it, i) => `${i + 1}. ${it.replace(/[ \t]+/g, " ")}`).join("\n") + "\n\n";
     });
     tex = tex.replace(/\\begin\{itemize\}([\s\S]*?)\\end\{itemize\}/g, (_, inner) => {
-      const items = inner.split(/\\item\b/).map(s => s.trim()).filter(Boolean);
-      return "\n\n" + items.map(it => `• ${it.replace(/\s+/g, " ")}`).join("\n") + "\n\n";
+      const items = inner.split(/\\item\b/).map(s => restoreInlineTokens(s).trim()).filter(Boolean);
+      return "\n\n" + items.map(it => `• ${it.replace(/[ \t]+/g, " ")}`).join("\n") + "\n\n";
     });
     return tex;
   }
@@ -868,7 +878,7 @@
         return stash({ type: "equation", latex: cleanedEq });
       });
 
-      body = convertListsToProse(body);
+      body = convertListsToProse(body, protectedBlocks);
     }
 
     const chapters = [];
@@ -1158,13 +1168,15 @@
       const blob = await new Promise(res => outCanvas.toBlob(res, "image/png"));
       if (blob) {
         const assetRelPath = `works/${workID}/foundation/assets/${pid}.png`;
-        part.src = assetRelPath;
+        const objUrl = URL.createObjectURL(blob);
+        part.src = objUrl;
+        part._exportSrc = assetRelPath;
         part.figNumber = num;
         window.__rippeerCroppedAssets[pid] = {
           fileName: `${pid}.png`,
           relPath: assetRelPath,
           blob,
-          objectUrl: URL.createObjectURL(blob)
+          objectUrl: objUrl
         };
         count++;
       }
@@ -1264,6 +1276,9 @@
     }
     const zip = new window.JSZip();
     const cleanCopy = JSON.parse(JSON.stringify(window.manifest));
+    for (const [pid, a] of Object.entries(window.__rippeerCroppedAssets || {})) {
+      if (cleanCopy.parts && cleanCopy.parts[pid]) cleanCopy.parts[pid].src = a.relPath;
+    }
     zip.file("manifest.json", JSON.stringify(cleanCopy, null, 2) + "\n");
     const assetsFolder = zip.folder("assets");
     for (const a of assets) {
