@@ -251,8 +251,13 @@
     }
   </style>
 
-<script src="https://cloudflare.com"></script>
-<script src="https://cloudflare.com"></script>
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script>
+  if (window.pdfjsLib) {
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js";
+  }
+</script>
 <script>
   if (window.pdfjsLib) {
     window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cloudflare.com";
@@ -1000,7 +1005,7 @@
       return new Promise(resolve => {
         entry.file(file => {
           const lower = file.name.toLowerCase();
-          if (lower.endsWith(".tex") || lower.endsWith(".md") || lower.endsWith(".json") || lower.endsWith(".aux") || lower.endsWith(".pdf")) {
+          if (lower.endsWith(".tex") || lower.endsWith(".md") || lower.endsWith(".json") || lower.endsWith(".aux") || lower.endsWith(".pdf") || lower.endsWith(".png") || lower.endsWith(".jpg") || lower.endsWith(".svg")) {
             Object.defineProperty(file, "_relPath", { value: pathPrefix + file.name });
             resolve([file]);
           } else {
