@@ -21,45 +21,6 @@
       "description": "Sci-fi, horror, and experimental fiction tested for pacing, voice, and worldbuilding."
     }
   ],
-  "bars": [
-    {
-      "workID": "V2-VON",
-      "cafeID": "exact-theory",
-      "title": "On the Volume of Number",
-      "subtitle": "Foundation v1.0 · Geometric & Spectral Exploration",
-      "author": "Independent Outsider (Seed Steward)",
-      "stage": "Stage 2 · The Workbench",
-      "status": "active",
-      "solicitingFlairs": [
-        "Scientist",
-        "Lecturer",
-        "Layperson",
-        "Autodidact"
-      ],
-      "hookQuote": "Only after open, part-by-part review will we know whether this is a genuine insight or a well-documented brain-fart.",
-      "hotPuzzle": "OMQ: Can the volume-membrane resonance bridge local prime gaps without circularity?",
-      "readerUrl": "reader.html?work=V2-VON",
-      "discussUrl": "https://github.com"
-    },
-    {
-      "workID": "V1-SOW",
-      "cafeID": "nonfiction-history",
-      "title": "The Scaffold of Witan",
-      "subtitle": "Historical & Conceptual Foundation",
-      "author": "Independent Outsider",
-      "stage": "Stage 1 · Coming Soon",
-      "status": "parked",
-      "solicitingFlairs": [
-        "Journalist",
-        "Expert",
-        "Layperson"
-      ],
-      "hookQuote": "Tracing the historical scaffolding behind collective reasoning before the numbers take over.",
-      "hotPuzzle": "Parked while Volume II undergoes its first community stress-test.",
-      "readerUrl": "#",
-      "discussUrl": "https://github.com"
-    }
-  ],
   "merchShowcase": [
     {
       "quote": "Brilliant or Brain-Fart? — Under Open Peer Review.",
