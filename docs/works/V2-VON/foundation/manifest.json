@@ -5215,7 +5215,7 @@
       "type": "paragraph",
       "chapter": "C09",
       "section": "V2-C09-S-10",
-      "text": "We conclude this inquiry by stepping back from the discrete spectra to view the physical picture as a whole. Throughout these chapters, we have seen that the Quadrature Geometric Frame does not treat space as an empty, passive container expanding into nothingness. Instead, what we observe as spatial expansion behaves like the pinched nozzle of a deflating balloon&mdash;a visual intuition introduced in Volume I (<em>The Scaffold of Witan</em>) that finds its quantitative counterpart in Table <span class=\"ref-badge\" data-label=\"tab:projectionplanerangeforalls\" title=\"tab:projectionplanerangeforalls\">4.2</span>.",
+      "text": "This book is the product of an independent, self-directed geometric inquiry and stands entirely on its own. Every diagram, table, and numerical relation in these chapters can—and should—be examined strictly on its own geometric and mathematical merits.",
       "source_file": "chapter09.tex"
     },
     "V2-C09-P-d437": {
@@ -5277,7 +5277,7 @@
       "type": "paragraph",
       "chapter": "APP",
       "section": "V2-APP-S-01",
-      "text": "<ul style=\"margin:0.5rem 0 0.5rem 1.35rem; padding:0;\"><li style=\"margin-bottom:0.35rem;\"><strong>Core Question:</strong> How can a purely arithmetic value ($\\zeta(2) = \\frac{\\pi^2}{6}$) mirror three-dimensional spherical inflation without smuggling in unverified spatial assumptions?</li><li style=\"margin-bottom:0.35rem;\"><strong>Visual & Tabular Map:</strong> Follow Equations (2.3)&ndash;(2.16) alongside Figure <span class=\"ref-badge\" data-label=\"fig:volumembranemonosheet\" title=\"fig:volumembranemonosheet\">2.1</span> (the three-dimensional spiral surface).</li><li style=\"margin-bottom:0.35rem;\"><strong>Key Back-References:</strong> Anchored in Equation (<span class=\"ref-badge\" data-label=\"eq:volumeoverzeta\" title=\"eq:volumeoverzeta\">2.3</span>) ($\\frac{V_{sa}}{\\zeta(2)} = 2r_{sa}$) and the scale-invariant doubling ratios ($V: 1 \\to 8 \\to 64$; $SA: 1 \\to 4 \\to 16$).</li><li style=\"margin-bottom:0.35rem;\"><strong>Reflection:</strong> The algebra reveals a constant surface-scaling ratio of $4$. Rather than a physical sphere expanding into empty space, the progression behaves like a two-dimensional spiral sheet whose inward contraction projects the appearance of three-dimensional volume&mdash;the quantitative counterpart to the &ldquo;deflating balloon nozzle&rdquo; in Volume I.</li></ul>",
+      "text": "This book is the product of an independent, self-directed geometric inquiry and stands entirely on its own. Every diagram, table, and numerical relation in these chapters can—and should—be examined strictly on its own geometric and mathematical merits.",
       "source_file": "companion_guide.tex"
     },
     "V2-APP-S-02": {
