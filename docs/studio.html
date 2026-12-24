@@ -262,7 +262,7 @@
       
       <label class="file-btn">
         📂 Open Draft (.json / .md / .tex)
-        <input type="file" accept=".json,.md,.tex,application/json,text/markdown,text/x-tex" style="display:none;" onchange="handleFileUpload(event)" />
+        <input type="file" accept=".json,.md,.tex,application/json,text/markdown,text/x-tex" multiple style="display:none;" onchange="handleFileUpload(event)" />
       </label>
       <button type="button" class="success" onclick="exportManifest()">⬇ Export Clean manifest.json</button>
     </div>
@@ -715,12 +715,54 @@
     return (h >>> 0).toString(16).padStart(8, "0").slice(0, 4);
   }
 
+  function resolveTexIncludes(filesMap) {
+    const names = Object.keys(filesMap);
+    const mainName = names.find(n => n.toLowerCase() === "main.tex") || names[0];
+    const visited = new Set();
+
+    function expand(name) {
+      if (visited.has(name)) return "";
+      visited.add(name);
+      let txt = filesMap[name] || "";
+      txt = txt.replace(/\\(?:input|include)\{([^}]+)\}/g, (_, rawRef) => {
+        const cleanRef = rawRef.trim().replace(/^\.\//, "");
+        const base = cleanRef.split("/").pop();
+        const match = names.find(k =>
+          k === cleanRef ||
+          k === cleanRef + ".tex" ||
+          k === base ||
+          k === base + ".tex"
+        );
+        return match ? "\n\n" + expand(match) + "\n\n" : `\n\n% [Missing include: ${rawRef}]\n\n`;
+      });
+      return txt;
+    }
+
+    let merged = expand(mainName);
+    // Voeg eventuele overige geselecteerde .tex bestanden toe die niet via \input in main.tex stonden
+    for (const n of names) {
+      if (!visited.has(n)) {
+        merged += "\n\n" + expand(n);
+      }
+    }
+    return { mergedText: merged, primaryName: mainName };
+  }
+
+  function cleanTexProse(str) {
+    return str
+      .replace(/\\&/g, "&")
+      .replace(/\\%/g, "%")
+      .replace(/\\textit\{([^}]+)\}/g, "*$1*")
+      .replace(/\\emph\{([^}]+)\}/g, "*$1*")
+      .replace(/\\textbf\{([^}]+)\}/g, "**$1**")
+      .trim();
+  }
+
   function parseDraftToManifest(rawText, fileName) {
     const isTex = fileName.toLowerCase().endsWith(".tex");
     let meta = {};
     let body = rawText;
 
-    // Parse YAML frontmatter indien aanwezig
     const fmMatch = rawText.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
     if (fmMatch) {
       body = fmMatch[2];
@@ -734,44 +776,60 @@
       });
     }
 
+    if (isTex) {
+      // Strip LaTeX comments en preamble vóór \begin{document}
+      body = body.replace(/(^|[^\\])%.*$/gm, "$1");
+      const docStart = body.indexOf("\\begin{document}");
+      if (docStart !== -1) body = body.slice(docStart + 16);
+      const docEnd = body.indexOf("\\end{document}");
+      if (docEnd !== -1) body = body.slice(0, docEnd);
+      body = body.replace(/\\(?:maketitle|tableofcontents|newpage|clearpage|frontmatter|mainmatter|backmatter)\b/g, "");
+    }
+
     const workID = meta.workID || fileName.replace(/\.[^.]+$/, "").toUpperCase().replace(/[^A-Z0-9-]+/g, "-");
     const prefix = workID.includes("-") ? workID.split("-")[0] : workID;
     const chapters = [];
     const parts = {};
     let chNum = 0;
-    let curChId = `${prefix}-C01`;
-    let curChTitle = "Section 1";
+    let curChCode = `${prefix}-C01`;
+    let curChTitle = "Introduction";
 
     const blocks = body.trim().split(/\n\s*\n+/);
     for (const rawBlk of blocks) {
       const blk = rawBlk.trim();
       if (!blk) continue;
 
-      // Hoofdstukherkenning voor zowel Markdown (# ...) als LaTeX (\chapter{...} / \section{...})
       const mdHead = !isTex && blk.match(/^#{1,2}\s+(.+)$/);
       const texHead = isTex && blk.match(/^\\(?:chapter|section)\*?\{([^}]+)\}/);
       if (mdHead || texHead) {
         chNum += 1;
-        curChId = `${prefix}-C${String(chNum).padStart(2, "0")}`;
-        curChTitle = (mdHead ? mdHead[1] : texHead[1]).trim();
-        chapters.push({ id: curChId, title: curChTitle });
+        curChCode = `${prefix}-C${String(chNum).padStart(2, "0")}`;
+        curChTitle = cleanTexProse(mdHead ? mdHead[1] : texHead[1]);
+        chapters.push({ code: curChCode, id: curChCode, title: curChTitle });
+        // Als er na de \chapter{...} regel nog tekst in hetzelfde blok zat, verwerk die ook
+        const rest = blk.replace(/^\\(?:chapter|section)\*?\{[^}]+\}/, "").replace(/^#{1,2}\s+.+/, "").trim();
+        if (!rest) continue;
+        const pid = `${curChCode}-P-${shortHash(rest)}`;
+        parts[pid] = { partID: pid, chapterCode: curChCode, chapter: curChCode, type: "paragraph", text: cleanTexProse(rest) };
         continue;
       }
 
       if (chapters.length === 0) {
         chNum = 1;
-        chapters.push({ id: curChId, title: curChTitle });
+        chapters.push({ code: curChCode, id: curChCode, title: curChTitle });
       }
 
       const isDisplayMath = (blk.startsWith("$$") && blk.endsWith("$$")) ||
-                            (blk.startsWith("\\begin{equation") || blk.startsWith("\\["));
+                            (blk.startsWith("\\begin{equation") || blk.startsWith("\\begin{align") || blk.startsWith("\\["));
       if (isDisplayMath) {
         const cleanEq = blk.replace(/^\$\$|\$\$$/g, "").trim();
-        const pid = `${curChId}-E-${shortHash(cleanEq)}`;
-        parts[pid] = { partID: pid, chapter: curChId, type: "equation", latex: cleanEq };
+        const pid = `${curChCode}-E-${shortHash(cleanEq)}`;
+        parts[pid] = { partID: pid, chapterCode: curChCode, chapter: curChCode, type: "equation", latex: cleanEq };
       } else {
-        const pid = `${curChId}-P-${shortHash(blk)}`;
-        parts[pid] = { partID: pid, chapter: curChId, type: "paragraph", text: blk };
+        const cleaned = isTex ? cleanTexProse(blk) : blk;
+        if (!cleaned) continue;
+        const pid = `${curChCode}-P-${shortHash(cleaned)}`;
+        parts[pid] = { partID: pid, chapterCode: curChCode, chapter: curChCode, type: "paragraph", text: cleaned };
       }
     }
 
@@ -788,33 +846,30 @@
     };
   }
 
-  // Onderschep .md / .tex in de file input vóórdat de standaard JSON.parse hem leest
   document.addEventListener("change", function(e) {
     const inp = e.target;
-    if (!inp || inp.type !== "file" || !inp.files || !inp.files[0]) return;
-    const file = inp.files[0];
-    const lower = file.name.toLowerCase();
-    if (lower.endsWith(".md") || lower.endsWith(".tex")) {
-      e.stopImmediatePropagation();
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        try {
-          const manifestObj = parseDraftToManifest(String(ev.target.result || ""), file.name);
-          const jsonBlob = new File(
-            [JSON.stringify(manifestObj, null, 2)],
-            file.name.replace(/\.(md|tex)$/i, ".json"),
-            { type: "application/json" }
-          );
-          const dt = new DataTransfer();
-          dt.items.add(jsonBlob);
-          inp.files = dt.files;
-          inp.dispatchEvent(new Event("change", { bubbles: true }));
-        } catch (err) {
-          alert("Could not parse draft file: " + err.message);
-        }
-      };
-      reader.readAsText(file);
-    }
+    if (!inp || inp.type !== "file" || !inp.files || !inp.files.length) return;
+    const files = Array.from(inp.files);
+    const hasDraft = files.some(f => f.name.toLowerCase().endsWith(".md") || f.name.toLowerCase().endsWith(".tex"));
+    if (!hasDraft) return;
+
+    e.stopImmediatePropagation();
+    Promise.all(files.map(f => f.text().then(t => [f.name, t])))
+      .then(entries => {
+        const filesMap = Object.fromEntries(entries);
+        const { mergedText, primaryName } = resolveTexIncludes(filesMap);
+        const manifestObj = parseDraftToManifest(mergedText, primaryName);
+        const jsonBlob = new File(
+          [JSON.stringify(manifestObj, null, 2)],
+          primaryName.replace(/\.(md|tex)$/i, ".json"),
+          { type: "application/json" }
+        );
+        const dt = new DataTransfer();
+        dt.items.add(jsonBlob);
+        inp.files = dt.files;
+        inp.dispatchEvent(new Event("change", { bubbles: true }));
+      })
+      .catch(err => alert("Could not parse draft file(s): " + err.message));
   }, true);
 })();
 </script>
