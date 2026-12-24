@@ -717,47 +717,68 @@
   }
 
   function resolveTexIncludes(filesMap) {
-    const names = Object.keys(filesMap);
-    const mainName = names.find(n => n.toLowerCase() === "main.tex") || names[0];
+    const keys = Object.keys(filesMap);
+    const mainKey = keys.find(k => k.split("/").pop().toLowerCase() === "main.tex") || keys[0];
     const visited = new Set();
 
-    function expand(name) {
-      if (visited.has(name)) return "";
-      visited.add(name);
-      let txt = filesMap[name] || "";
+    function expand(key) {
+      if (visited.has(key)) return "";
+      visited.add(key);
+      let txt = filesMap[key] || "";
       txt = txt.replace(/\\(?:input|include)\{([^}]+)\}/g, (_, rawRef) => {
         const cleanRef = rawRef.trim().replace(/^\.\//, "");
         const base = cleanRef.split("/").pop();
-        const match = names.find(k =>
-          k === cleanRef ||
-          k === cleanRef + ".tex" ||
-          k === base ||
-          k === base + ".tex"
-        );
+        const match = keys.find(k => {
+          const kBase = k.split("/").pop();
+          return k === cleanRef || k === cleanRef + ".tex" || k.endsWith("/" + cleanRef) ||
+                 k.endsWith("/" + cleanRef + ".tex") || kBase === base || kBase === base + ".tex";
+        });
         return match ? "\n\n" + expand(match) + "\n\n" : `\n\n% [Missing include: ${rawRef}]\n\n`;
       });
       return txt;
     }
 
-    let merged = expand(mainName);
-    for (const n of names) {
-      if (!visited.has(n)) {
-        merged += "\n\n" + expand(n);
+    let merged = expand(mainKey);
+    for (const k of keys) {
+      if (!visited.has(k)) {
+        merged += "\n\n" + expand(k);
       }
     }
-    return { mergedText: merged, primaryName: mainName };
+    return { mergedText: merged, primaryKey: mainKey };
+  }
+
+  function deriveWorkMeta(primaryKey, rawText, meta) {
+    const folderPart = primaryKey.includes("/") ? primaryKey.split("/")[0] : "";
+    const baseName = primaryKey.split("/").pop().replace(/\.[^.]+$/, "");
+    let workID = meta.workID || "";
+    if (!workID) {
+      const src = (folderPart && baseName.toLowerCase() === "main") ? folderPart : baseName;
+      if (/scaffold_of_witan/i.test(src)) workID = "V1-SOW";
+      else if (/volume_of_number/i.test(src)) workID = "V2-VON";
+      else {
+        const cleaned = src.replace(/^\d+[_-]/, "").toUpperCase().replace(/[^A-Z0-9-]+/g, "-");
+        workID = cleaned && cleaned !== "MAIN" ? cleaned : "DRAFT-01";
+      }
+    }
+    const texTitleMatch = rawText.match(/\\title\{([^}]+)\}/);
+    const title = meta.title || (texTitleMatch ? texTitleMatch[1].replace(/\\\\/g, " ").trim() : workID);
+    return { workID, title };
   }
 
   function cleanTexProse(str) {
     return str
+      .replace(/\\addcontentsline\{[^}]*\}\{[^}]*\}\{[^}]*\}/g, "")
+      .replace(/\\(?:noindent|vspace\*?\{[^}]*\}|hspace\*?\{[^}]*\}|label\{[^}]*\}|centering)\b/g, "")
       .replace(/\\&/g, "&")
       .replace(/\\%/g, "%")
       .replace(/\\textit\{([^}]+)\}/g, "<em>$1</em>")
       .replace(/\\emph\{([^}]+)\}/g, "<em>$1</em>")
       .replace(/\\textbf\{([^}]+)\}/g, "<strong>$1</strong>")
+      .replace(/\\subsection\*?\{([^}]+)\}/g, "<h4>$1</h4>")
       .replace(/\\ref\{([^}]+)\}/g, "[$1]")
       .replace(/\\eqref\{([^}]+)\}/g, "($1)")
       .replace(/~/g, " ")
+      .replace(/^[ \t]+/gm, "")
       .trim();
   }
 
@@ -773,8 +794,8 @@
     return tex;
   }
 
-  function parseDraftToManifest(rawText, fileName) {
-    const isTex = fileName.toLowerCase().endsWith(".tex");
+  function parseDraftToManifest(rawText, primaryKey) {
+    const isTex = primaryKey.toLowerCase().endsWith(".tex");
     let meta = {};
     let body = rawText;
 
@@ -791,12 +812,17 @@
       });
     }
 
+    const { workID, title } = deriveWorkMeta(primaryKey, rawText, meta);
+    const prefix = workID.includes("-") ? workID.split("-")[0] : workID;
+
     const protectedBlocks = [];
     const stash = (obj) => {
       const token = `@@RIPPEER_BLK_${protectedBlocks.length}@@`;
       protectedBlocks.push(obj);
       return `\n\n${token}\n\n`;
     };
+
+    const hasChapterCmd = isTex && /\\chapter\*?\{/.test(body);
 
     if (isTex) {
       body = body.replace(/(^|[^\\])%.*$/gm, "$1");
@@ -806,7 +832,6 @@
       if (docEnd !== -1) body = body.slice(0, docEnd);
       body = body.replace(/\\(?:maketitle|tableofcontents|newpage|clearpage|frontmatter|mainmatter|backmatter)\b/g, "");
 
-      // 1. Bescherm volledige figure-omgevingen (inclusief TikZ) als één figure-kaart
       body = body.replace(/\\begin\{figure\*?\}(?:\[[^\]]*\])?([\s\S]*?)\\end\{figure\*?\}/g, (_, inner) => {
         const capMatch = inner.match(/\\caption\{([\s\S]*?)\}/);
         const lblMatch = inner.match(/\\label\{([^}]+)\}/);
@@ -815,30 +840,25 @@
         return stash({ type: "figure", caption, label, src: "", text: caption });
       });
 
-      // 2. Bescherm volledige equation / align omgevingen als één formule-kaart
       body = body.replace(/\\begin\{(equation\*?|align\*?|gather\*?)\}([\s\S]*?)\\end\{\1\}/g, (full, env, inner) => {
         const cleanedEq = inner.replace(/\\label\{[^}]+\}/g, "").trim();
         return stash({ type: "equation", latex: cleanedEq });
       });
 
-      // 3. Zet enumerate en itemize netjes om naar genummerde/bullet lijsten
       body = convertListsToProse(body);
     }
 
-    const workID = meta.workID || fileName.replace(/\.[^.]+$/, "").toUpperCase().replace(/[^A-Z0-9-]+/g, "-");
-    const prefix = workID.includes("-") ? workID.split("-")[0] : workID;
     const chapters = [];
     const parts = {};
     let chNum = 0;
     let curChCode = `${prefix}-C01`;
-    let curChTitle = "Introduction";
+    let curChTitle = "Front Matter";
 
     const blocks = body.trim().split(/\n\s*\n+/);
     for (const rawBlk of blocks) {
       const blk = rawBlk.trim();
       if (!blk) continue;
 
-      // Herstel beschermde figure- of equation-blokken
       const tokMatch = blk.match(/^@@RIPPEER_BLK_(\d+)@@$/);
       if (tokMatch) {
         if (chapters.length === 0) {
@@ -857,17 +877,35 @@
       }
 
       const mdHead = !isTex && blk.match(/^#{1,2}\s+(.+)$/);
-      const texHead = isTex && blk.match(/^\\(?:chapter|section)\*?\{([^}]+)\}/);
+      const texHead = isTex && (hasChapterCmd
+        ? blk.match(/^\\chapter\*?\{([^}]+)\}/)
+        : blk.match(/^\\section\*?\{([^}]+)\}/));
+
       if (mdHead || texHead) {
         chNum += 1;
         curChCode = `${prefix}-C${String(chNum).padStart(2, "0")}`;
-        const rawTitle = (mdHead ? mdHead[1] : texHead[1]).replace(/\$/g, "").replace(/\\circ/g, "°").replace(/\\text\{([^}]+)\}/g, "$1");
+        const rawTitle = (mdHead ? mdHead[1] : texHead[1])
+          .replace(/\$/g, "")
+          .replace(/\\circ/g, "°")
+          .replace(/\^\^?/g, "^")
+          .replace(/\\text\{([^}]+)\}/g, "$1");
         curChTitle = cleanTexProse(rawTitle);
         chapters.push({ code: curChCode, id: curChCode, title: curChTitle });
         const rest = blk.replace(/^\\(?:chapter|section)\*?\{[^}]+\}/, "").replace(/^#{1,2}\s+.+/, "").trim();
         if (!rest) continue;
-        const pid = `${curChCode}-P-${shortHash(rest)}`;
-        parts[pid] = { partID: pid, chapterCode: curChCode, chapter: curChCode, type: "paragraph", text: cleanTexProse(rest) };
+        const cleanedRest = cleanTexProse(rest);
+        if (cleanedRest) {
+          const pid = `${curChCode}-P-${shortHash(cleanedRest)}`;
+          parts[pid] = { partID: pid, chapterCode: curChCode, chapter: curChCode, type: "paragraph", text: cleanedRest };
+        }
+        continue;
+      }
+
+      // Als het document \chapter gebruikt, maak van \section een nette tussenkop in het huidige hoofdstuk
+      if (isTex && hasChapterCmd && blk.startsWith("\\section")) {
+        const secTitle = blk.replace(/^\\section\*?\{([^}]+)\}[\s\S]*$/, "$1");
+        const pid = `${curChCode}-P-${shortHash(secTitle)}`;
+        parts[pid] = { partID: pid, chapterCode: curChCode, chapter: curChCode, type: "paragraph", text: `<strong>${cleanTexProse(secTitle)}</strong>` };
         continue;
       }
 
@@ -892,7 +930,7 @@
     return {
       workID,
       cafeID: meta.cafeID || "exact-theory",
-      title: meta.title || workID,
+      title,
       subtitle: meta.subtitle || "",
       authors: meta.author ? [meta.author] : ["Draft Author"],
       stage: meta.stage || "Stage 1 · The Café",
@@ -910,14 +948,14 @@
     if (!hasDraft) return;
 
     e.stopImmediatePropagation();
-    Promise.all(files.map(f => f.text().then(t => [f.name, t])))
+    Promise.all(files.map(f => f.text().then(t => [f._relPath || f.webkitRelativePath || f.name, t])))
       .then(entries => {
         const filesMap = Object.fromEntries(entries);
-        const { mergedText, primaryName } = resolveTexIncludes(filesMap);
-        const manifestObj = parseDraftToManifest(mergedText, primaryName);
+        const { mergedText, primaryKey } = resolveTexIncludes(filesMap);
+        const manifestObj = parseDraftToManifest(mergedText, primaryKey);
         const jsonBlob = new File(
           [JSON.stringify(manifestObj, null, 2)],
-          primaryName.replace(/\.(md|tex)$/i, ".json"),
+          primaryKey.split("/").pop().replace(/\.(md|tex)$/i, ".json"),
           { type: "application/json" }
         );
         const dt = new DataTransfer();
