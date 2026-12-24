@@ -1194,7 +1194,6 @@
     const workID = manifestObj.workID || "WORK";
     let count = 0;
 
-    // Pre-cache tekstregels per pagina zodat we snel en exact op 'Figure X: <caption-begin>' matchen
     const pagesCache = [];
     for (let p = 1; p <= pdfDoc.numPages; p++) {
       const pg = await pdfDoc.getPage(p);
@@ -1207,7 +1206,7 @@
         if (!str) continue;
         const x = item.transform[4];
         const y = Math.round(viewport.height - (item.transform[5] * scale));
-        const existing = linesByY.find(l => Math.abs(l.y - y) < 10);
+        const existing = linesByY.find(l => Math.abs(l.y - y) < 12);
         if (existing) existing.chunks.push({ x, str });
         else linesByY.push({ y, chunks: [{ x, str }] });
       }
@@ -1216,7 +1215,8 @@
         l.text = l.chunks.map(c => c.str).join(" ").replace(/\s+/g, " ").trim();
       });
       linesByY.sort((a, b) => a.y - b.y);
-      pagesCache.push({ pageNum: p, pg, scale, viewport, linesByY });
+      const fullTextLower = linesByY.map(l => l.text).join(" ").toLowerCase();
+      pagesCache.push({ pageNum: p, pg, scale, viewport, linesByY, fullTextLower });
     }
 
     for (const [pid, part] of Object.entries(manifestObj.parts || {})) {
@@ -1228,52 +1228,48 @@
         .replace(/[^a-zA-Z0-9 ]/g, " ")
         .replace(/\s+/g, " ")
         .trim();
-      const probe = cleanCap.slice(0, 26).toLowerCase();
+      const probe = cleanCap.slice(0, 24).toLowerCase();
 
       let targetPage = null;
       let capLine = null;
 
-      // 1. Probeer eerst via .aux label + paginanummer
+      // 1. Eerst via .aux label + paginanummer
       if (part.label && auxMap[part.label]) {
         const { num, page: pNum } = auxMap[part.label];
         const entry = pagesCache[pNum - 1];
         if (entry) {
           targetPage = entry;
-          capLine = entry.linesByY.find(l => l.text.includes(`Figure ${num}`) || l.text.includes(`Fig. ${num}`)) || null;
+          capLine = entry.linesByY.find(l => l.text.includes(num) && /fig/i.test(l.text)) ||
+                    entry.linesByY.find(l => /fig/i.test(l.text)) || null;
         }
       }
 
-      // 2. Anders zoek de pagina (vanaf p.5, voorbij TOC) waar zowel 'Figure' als het begin van deze caption staat
+      // 2. Anders via caption-tekst op pagina's voorbij de inhoudsopgave (vanaf p.4)
       if (!targetPage && probe.length >= 6) {
         for (const entry of pagesCache) {
-          if (entry.pageNum < 5) continue;
-          const idx = entry.linesByY.findIndex(l =>
-            /(?:Figure|Fig\.?|Figuur)\s+\d+/i.test(l.text) &&
-            (l.text.toLowerCase().includes(probe) ||
-             (entry.linesByY[entry.linesByY.indexOf(l) + 1]?.text.toLowerCase().includes(probe)))
-          );
-          if (idx !== -1) {
+          if (entry.pageNum < 4) continue;
+          if (entry.fullTextLower.includes(probe)) {
             targetPage = entry;
-            capLine = entry.linesByY[idx];
+            capLine = entry.linesByY.find(l => l.text.toLowerCase().includes(probe.slice(0, 14))) ||
+                      entry.linesByY.find(l => /fig/i.test(l.text)) || null;
             break;
           }
         }
       }
 
-      if (!targetPage || !capLine) continue;
+      if (!targetPage) continue;
 
-      const { pg, scale, viewport, linesByY } = targetPage;
-      const captionCanvasY = capLine.y;
+      const { pg, viewport, linesByY } = targetPage;
+      const captionCanvasY = capLine ? capLine.y : Math.floor(viewport.height * 0.65);
 
-      // Zoek de laatste echte alinea-regel BOVEN het figuur (een regel met > 35 tekens die geen TikZ-label is)
       let topBound = Math.floor(viewport.height * 0.08);
-      const proseAbove = linesByY.filter(l => l.y < captionCanvasY - 45 && l.text.length > 38);
+      const proseAbove = linesByY.filter(l => l.y < captionCanvasY - 40 && l.text.length > 42);
       if (proseAbove.length) {
-        topBound = Math.max(topBound, proseAbove[proseAbove.length - 1].y + 18);
+        const candidateTop = proseAbove[proseAbove.length - 1].y + 18;
+        if (captionCanvasY - candidateTop >= 80) topBound = candidateTop;
       }
 
-      const bottomBound = Math.max(topBound + 40, captionCanvasY - 16);
-      if (bottomBound - topBound < 50) continue;
+      const bottomBound = Math.max(topBound + 80, captionCanvasY - 14);
 
       const fullCanvas = document.createElement("canvas");
       fullCanvas.width = Math.floor(viewport.width);
@@ -1281,14 +1277,13 @@
       const ctx = fullCanvas.getContext("2d");
       await pg.render({ canvasContext: ctx, viewport }).promise;
 
-      // Scan fijnmazig (elke pixel) in de strook [topBound .. bottomBound] op niet-witte pixels
       const imgData = ctx.getImageData(0, topBound, fullCanvas.width, bottomBound - topBound);
       const data = imgData.data;
       let minX = fullCanvas.width, minY = imgData.height, maxX = 0, maxY = 0;
       let inkPixels = 0;
 
-      for (let y = 0; y < imgData.height; y++) {
-        for (let x = 0; x < imgData.width; x++) {
+      for (let y = 0; y < imgData.height; y += 2) {
+        for (let x = 0; x < imgData.width; x += 2) {
           const idx = (y * imgData.width + x) * 4;
           if (data[idx] < 245 || data[idx + 1] < 245 || data[idx + 2] < 245) {
             inkPixels++;
@@ -1300,14 +1295,11 @@
         }
       }
 
-      // Sla lege witte vlakken over (zoals placeholders zonder tekening)
-      if (inkPixels < 150) continue;
-
       const pad = 18;
-      const cropX = Math.max(0, minX - pad);
-      const cropY = Math.max(0, topBound + minY - pad);
-      const cropW = Math.min(fullCanvas.width - cropX, (maxX - minX) + pad * 2);
-      const cropH = Math.min(fullCanvas.height - cropY, (maxY - minY) + pad * 2);
+      const cropX = inkPixels > 20 ? Math.max(0, minX - pad) : Math.floor(fullCanvas.width * 0.1);
+      const cropY = inkPixels > 20 ? Math.max(0, topBound + minY - pad) : topBound;
+      const cropW = inkPixels > 20 ? Math.min(fullCanvas.width - cropX, (maxX - minX) + pad * 2) : Math.floor(fullCanvas.width * 0.8);
+      const cropH = inkPixels > 20 ? Math.min(fullCanvas.height - cropY, (maxY - minY) + pad * 2) : (bottomBound - topBound);
 
       const outCanvas = document.createElement("canvas");
       outCanvas.width = Math.max(40, cropW);
