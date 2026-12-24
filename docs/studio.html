@@ -815,21 +815,58 @@
     return { workID, title };
   }
 
+  function replaceCmdBraced(str, cmdName, openTag, closeTag) {
+    let out = str;
+    const token = "\\" + cmdName + "{";
+    let idx = out.indexOf(token);
+    while (idx !== -1) {
+      const braced = extractBracedArg(out, idx + token.length - 1);
+      if (!braced) break;
+      out = out.slice(0, idx) + openTag + braced.content + closeTag + out.slice(braced.endIdx + 1);
+      idx = out.indexOf(token, idx + openTag.length);
+    }
+    return out;
+  }
+
+  function convertTexTableToHtml(tableInner) {
+    let cap = "";
+    const capIdx = tableInner.indexOf("\\caption{");
+    if (capIdx !== -1) {
+      const b = extractBracedArg(tableInner, capIdx + 8);
+      if (b) cap = `<div style="font-weight:600; margin-bottom:6px;">Table: ${cleanTexProse(b.content)}</div>`;
+    }
+    const tabMatch = tableInner.match(/\\begin\{tabular\*?\}(?:\{[^}]*\})?\{[^}]*\}([\s\S]*?)\\end\{tabular\*?\}/);
+    if (!tabMatch) return cap || "[Table]";
+    let body = tabMatch[1]
+      .replace(/\\(?:toprule|midrule|bottomrule|hline|cline\{[^}]*\})\b/g, "")
+      .trim();
+    const rows = body.split(/\\\\/).map(r => r.trim()).filter(Boolean);
+    if (!rows.length) return cap;
+    const htmlRows = rows.map((row, rIdx) => {
+      const cells = row.split(/(?<!\\)&/).map(c => cleanTexProse(c.trim()));
+      const tag = rIdx === 0 ? "th" : "td";
+      const cellStyle = rIdx === 0
+        ? 'style="text-align:left; padding:6px 8px; border-bottom:2px solid #cbd5e1; background:#f8fafc;"'
+        : 'style="text-align:left; padding:5px 8px; border-bottom:1px solid #e2e8f0;"';
+      return "<tr>" + cells.map(c => `<${tag} ${cellStyle}>${c}</${tag}>`).join("") + "</tr>";
+    }).join("");
+    return `${cap}<table style="width:100%; border-collapse:collapse; font-size:0.85rem; margin-top:4px;">${htmlRows}</table>`;
+  }
+
   function cleanTexProse(str) {
-    return str
+    let out = str
       .replace(/\\addcontentsline\{[^}]*\}\{[^}]*\}\{[^}]*\}/g, "")
-      .replace(/\\(?:noindent|vspace\*?\{[^}]*\}|hspace\*?\{[^}]*\}|label\{[^}]*\}|centering)\b/g, "")
-      .replace(/\\&/g, "&")
+      .replace(/\\(?:noindent|vspace\*?\{[^}]*\}|hspace\*?\{[^}]*\}|label\{[^}]*\}|centering|enquote)\b/g, "")
+      .replace(/\\&/g, "&amp;")
       .replace(/\\%/g, "%")
-      .replace(/\\textit\{([^}]+)\}/g, "<em>$1</em>")
-      .replace(/\\emph\{([^}]+)\}/g, "<em>$1</em>")
-      .replace(/\\textbf\{([^}]+)\}/g, "<strong>$1</strong>")
       .replace(/\\subsection\*?\{([^}]+)\}/g, "<h4>$1</h4>")
       .replace(/\\ref\{([^}]+)\}/g, "[$1]")
       .replace(/\\eqref\{([^}]+)\}/g, "($1)")
-      .replace(/~/g, " ")
-      .replace(/^[ \t]+/gm, "")
-      .trim();
+      .replace(/~/g, " ");
+    out = replaceCmdBraced(out, "textbf", "<strong>", "</strong>");
+    out = replaceCmdBraced(out, "textit", "<em>", "</em>");
+    out = replaceCmdBraced(out, "emph", "<em>", "</em>");
+    return out.replace(/^[ \t]+/gm, "").trim();
   }
 
   function convertListsToProse(tex, protectedBlocks) {
@@ -1146,7 +1183,7 @@
         // Fallback: zoek op de eerste 35 schone tekens van de caption door alle pagina's van de PDF
         const probe = (part.caption || "").replace(/<[^>]+>/g, "").replace(/\$[^$]+\$/g, "").replace(/[^a-zA-Z0-9 ]/g, " ").replace(/\s+/g, " ").trim().slice(0, 32);
         if (probe.length >= 6) {
-          for (let p = 1; p <= pdfDoc.numPages; p++) {
+          for (let p = 4; p <= pdfDoc.numPages; p++) {
             const pg = await pdfDoc.getPage(p);
             const tc = await pg.getTextContent();
             const joined = tc.items.map(it => it.str || "").join(" ").replace(/\s+/g, " ");
@@ -1165,26 +1202,41 @@
       const viewport = page.getViewport({ scale });
       const textContent = await page.getTextContent();
 
-      // Zoek de Y-positie van "Figure X" in canvas-coördinaten
-      let captionCanvasY = null;
-      const targets = [`Figure ${num}:`, `Figure ${num}.`, `Fig. ${num}`, `Figuur ${num}`];
+      // Groepeer PDF-tekstitems per regel (op Y-coördinaat) zodat we echte 'Figure X:' captions vinden i.p.v. lopende verwijzingen
+      const linesByY = [];
       for (const item of textContent.items) {
-        const str = item.str || "";
-        if (targets.some(t => str.includes(t))) {
-          const pdfY = item.transform[5];
-          captionCanvasY = viewport.height - (pdfY * scale);
+        const str = (item.str || "").trim();
+        if (!str) continue;
+        const y = Math.round(viewport.height - (item.transform[5] * scale));
+        const existing = linesByY.find(l => Math.abs(l.y - y) < 8);
+        if (existing) existing.text += " " + str;
+        else linesByY.push({ y, text: str });
+      }
+      linesByY.sort((a, b) => a.y - b.y);
+
+      let captionCanvasY = null;
+      const capPrefixRx = num
+        ? new RegExp(`^(?:Figure|Fig\\.?|Figuur)\\s+${num.replace(".", "\\.")}\\s*[:.]`, "i")
+        : /^(?:Figure|Fig\.?|Figuur)\s+\d+(?:\.\d+)?\s*[:.]/i;
+
+      const capLine = linesByY.find(l => capPrefixRx.test(l.text.trim()));
+      if (capLine) {
+        captionCanvasY = capLine.y;
+      } else {
+        // Skip als er geen echte caption-regel op deze pagina staat (voorkomt verkeerde pagina's / inhoudsopgave)
+        continue;
+      }
+
+      // Zoek de laatste tekstregel BOVEN het figuur (met een grote verticale sprong > 90px) om koptekst en alinea's erboven af te snijden
+      let topBound = Math.floor(fullCanvas.height * 0.08);
+      const linesAbove = linesByY.filter(l => l.y < captionCanvasY - 40);
+      for (let i = linesAbove.length - 1; i >= 0; i--) {
+        const gap = (i === linesAbove.length - 1 ? captionCanvasY : linesAbove[i + 1].y) - linesAbove[i].y;
+        if (gap > 110 && linesAbove[i].y < captionCanvasY - 120) {
+          topBound = Math.max(topBound, linesAbove[i].y + 14);
           break;
         }
       }
-
-      const fullCanvas = document.createElement("canvas");
-      fullCanvas.width = Math.floor(viewport.width);
-      fullCanvas.height = Math.floor(viewport.height);
-      const ctx = fullCanvas.getContext("2d");
-      await page.render({ canvasContext: ctx, viewport }).promise;
-
-      // Scan op niet-witte pixels boven de caption om het diagram strak bij te snijden
-      const topBound = Math.floor(fullCanvas.height * 0.06);
       const bottomBound = captionCanvasY
         ? Math.max(topBound + 60, Math.floor(captionCanvasY - 18))
         : Math.floor(fullCanvas.height * 0.62);
