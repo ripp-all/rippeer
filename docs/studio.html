@@ -866,6 +866,14 @@
     out = replaceCmdBraced(out, "textbf", "<strong>", "</strong>");
     out = replaceCmdBraced(out, "textit", "<em>", "</em>");
     out = replaceCmdBraced(out, "emph", "<em>", "</em>");
+    let tpIdx = out.indexOf("\\texorpdfstring{");
+    while (tpIdx !== -1) {
+      const a1 = extractBracedArg(out, tpIdx + 15);
+      const a2 = a1 ? extractBracedArg(out, a1.endIdx + 1) : null;
+      if (!a1 || !a2) break;
+      out = out.slice(0, tpIdx) + a1.content + out.slice(a2.endIdx + 1);
+      tpIdx = out.indexOf("\\texorpdfstring{", tpIdx);
+    }
     return out.replace(/^[ \t]+/gm, "").trim();
   }
 
@@ -1207,11 +1215,16 @@
       for (const item of textContent.items) {
         const str = (item.str || "").trim();
         if (!str) continue;
+        const x = item.transform[4];
         const y = Math.round(viewport.height - (item.transform[5] * scale));
-        const existing = linesByY.find(l => Math.abs(l.y - y) < 8);
-        if (existing) existing.text += " " + str;
-        else linesByY.push({ y, text: str });
+        const existing = linesByY.find(l => Math.abs(l.y - y) < 10);
+        if (existing) existing.chunks.push({ x, str });
+        else linesByY.push({ y, chunks: [{ x, str }] });
       }
+      linesByY.forEach(l => {
+        l.chunks.sort((a, b) => a.x - b.x);
+        l.text = l.chunks.map(c => c.str).join(" ").replace(/\s+/g, " ").trim();
+      });
       linesByY.sort((a, b) => a.y - b.y);
 
       let captionCanvasY = null;
