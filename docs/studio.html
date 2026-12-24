@@ -826,11 +826,25 @@
 
     if (isTex) {
       body = body.replace(/(^|[^\\])%.*$/gm, "$1");
+      const preambleMacros = {};
+      const preambleText = body.includes("\\begin{document}") ? body.slice(0, body.indexOf("\\begin{document}")) : "";
+      preambleText.replace(/\\(?:re)?newcommand\*?\{\\([a-zA-Z]+)\}(?:\[\d+\])?\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}/g, (_, mName, mBody) => {
+        preambleMacros[mName] = mBody.trim();
+        return "";
+      });
+      const expandCustomMacros = (txt) => {
+        let out = txt;
+        for (const [mName, mBody] of Object.entries(preambleMacros)) {
+          const rx = new RegExp("\\\\" + mName + "(?![a-zA-Z])", "g");
+          out = out.replace(rx, () => mBody);
+        }
+        return out;
+      };
       const docStart = body.indexOf("\\begin{document}");
       if (docStart !== -1) body = body.slice(docStart + 16);
       const docEnd = body.indexOf("\\end{document}");
       if (docEnd !== -1) body = body.slice(0, docEnd);
-      body = body.replace(/\\(?:maketitle|tableofcontents|newpage|clearpage|frontmatter|mainmatter|backmatter)\b/g, "");
+      body = expandCustomMacros(body).replace(/\\(?:maketitle|tableofcontents|newpage|clearpage|frontmatter|mainmatter|backmatter)\b/g, "").replace(/\\(?:begin|end)\{samepage\}/g, "");
 
       body = body.replace(/\\begin\{figure\*?\}(?:\[[^\]]*\])?([\s\S]*?)\\end\{figure\*?\}/g, (_, inner) => {
         const capMatch = inner.match(/\\caption\{([\s\S]*?)\}/);
