@@ -867,6 +867,10 @@
       .replace(/--/g, "–")
       .replace(/\\subsection\*?\{([^}]+)\}/g, "<h4>$1</h4>")
       .replace(/\\ref\{([^}]+)\}/g, "[$1]")
+      .replace(/\\begin\{thebibliography\}\{[^}]*\}/g, "<h4>References</h4>")
+      .replace(/\\end\{thebibliography\}/g, "")
+      .replace(/\\bibitem\{([^}]+)\}\s*/g, "• ")
+      .replace(/\\cite\{([^}]+)\}/g, "[$1]")
       .replace(/\\eqref\{([^}]+)\}/g, "($1)")
       .replace(/~/g, " ");
     out = replaceCmdBraced(out, "textbf", "<strong>", "</strong>");
@@ -1190,39 +1194,15 @@
     const workID = manifestObj.workID || "WORK";
     let count = 0;
 
-    for (const [pid, part] of Object.entries(manifestObj.parts || {})) {
-      if (part.type !== "figure") continue;
-      let num = "";
-      let pageNum = null;
-      if (part.label && auxMap[part.label]) {
-        num = auxMap[part.label].num;
-        pageNum = auxMap[part.label].page;
-      } else {
-        // Fallback: zoek op de eerste 35 schone tekens van de caption door alle pagina's van de PDF
-        const probe = (part.caption || "").replace(/!+\s*VERNIEUWEN\s*!+/gi, "").replace(/<[^>]+>/g, "").replace(/\$[^$]+\$/g, "").replace(/[^a-zA-Z0-9 ]/g, " ").replace(/\s+/g, " ").trim().slice(0, 32);
-        if (probe.length >= 6) {
-          for (let p = 4; p <= pdfDoc.numPages; p++) {
-            const pg = await pdfDoc.getPage(p);
-            const tc = await pg.getTextContent();
-            const joined = tc.items.map(it => it.str || "").join(" ").replace(/\s+/g, " ");
-            if (joined.includes(probe)) {
-              pageNum = p;
-              const mFig = joined.match(/Figure\s+(\d+(?:\.\d+)?)/i);
-              if (mFig) num = mFig[1];
-              break;
-            }
-          }
-        }
-      }
-      if (!pageNum || pageNum < 1 || pageNum > pdfDoc.numPages) continue;
-      const page = await pdfDoc.getPage(pageNum);
+    // Pre-cache tekstregels per pagina zodat we snel en exact op 'Figure X: <caption-begin>' matchen
+    const pagesCache = [];
+    for (let p = 1; p <= pdfDoc.numPages; p++) {
+      const pg = await pdfDoc.getPage(p);
       const scale = 2.2;
-      const viewport = page.getViewport({ scale });
-      const textContent = await page.getTextContent();
-
-      // Groepeer PDF-tekstitems per regel (op Y-coördinaat) zodat we echte 'Figure X:' captions vinden i.p.v. lopende verwijzingen
+      const viewport = pg.getViewport({ scale });
+      const tc = await pg.getTextContent();
       const linesByY = [];
-      for (const item of textContent.items) {
+      for (const item of tc.items) {
         const str = (item.str || "").trim();
         if (!str) continue;
         const x = item.transform[4];
@@ -1236,49 +1216,82 @@
         l.text = l.chunks.map(c => c.str).join(" ").replace(/\s+/g, " ").trim();
       });
       linesByY.sort((a, b) => a.y - b.y);
+      pagesCache.push({ pageNum: p, pg, scale, viewport, linesByY });
+    }
 
-      let captionCanvasY = null;
-      const capLine = linesByY.find(l => /(?:Figure|Fig\.?|Figuur)\s+\d+/i.test(l.text));
-      if (capLine) {
-        captionCanvasY = capLine.y;
-      } else {
-        // Fallback: pak de regel die de eerste woorden van de caption bevat
-        const shortProbe = (part.caption || "").replace(/<[^>]+>/g, "").replace(/\$[^$]+\$/g, "").replace(/!+\s*VERNIEUWEN\s*!+/gi, "").replace(/[^a-zA-Z0-9 ]/g, " ").replace(/\s+/g, " ").trim().slice(0, 22);
-        const probeLine = shortProbe ? linesByY.find(l => l.text.includes(shortProbe)) : null;
-        if (probeLine) captionCanvasY = probeLine.y;
-      }
+    for (const [pid, part] of Object.entries(manifestObj.parts || {})) {
+      if (part.type !== "figure") continue;
+      const cleanCap = (part.caption || "")
+        .replace(/<[^>]+>/g, "")
+        .replace(/\$[^$]+\$/g, "")
+        .replace(/!+\s*VERNIEUWEN\s*!+/gi, "")
+        .replace(/[^a-zA-Z0-9 ]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      const probe = cleanCap.slice(0, 26).toLowerCase();
 
-      // Snijd koptekst en alinea's boven het diagram weg door de laatste tekstregel boven het plaatje te zoeken
-      let topBound = Math.floor(viewport.height * 0.08);
-      const linesAbove = linesByY.filter(l => l.y < captionCanvasY - 35);
-      for (let i = linesAbove.length - 1; i >= 0; i--) {
-        const nextY = i === linesAbove.length - 1 ? captionCanvasY : linesAbove[i + 1].y;
-        if (nextY - linesAbove[i].y > 95) {
-          topBound = Math.max(topBound, linesAbove[i].y + 12);
-          break;
+      let targetPage = null;
+      let capLine = null;
+
+      // 1. Probeer eerst via .aux label + paginanummer
+      if (part.label && auxMap[part.label]) {
+        const { num, page: pNum } = auxMap[part.label];
+        const entry = pagesCache[pNum - 1];
+        if (entry) {
+          targetPage = entry;
+          capLine = entry.linesByY.find(l => l.text.includes(`Figure ${num}`) || l.text.includes(`Fig. ${num}`)) || null;
         }
       }
+
+      // 2. Anders zoek de pagina (vanaf p.5, voorbij TOC) waar zowel 'Figure' als het begin van deze caption staat
+      if (!targetPage && probe.length >= 6) {
+        for (const entry of pagesCache) {
+          if (entry.pageNum < 5) continue;
+          const idx = entry.linesByY.findIndex(l =>
+            /(?:Figure|Fig\.?|Figuur)\s+\d+/i.test(l.text) &&
+            (l.text.toLowerCase().includes(probe) ||
+             (entry.linesByY[entry.linesByY.indexOf(l) + 1]?.text.toLowerCase().includes(probe)))
+          );
+          if (idx !== -1) {
+            targetPage = entry;
+            capLine = entry.linesByY[idx];
+            break;
+          }
+        }
+      }
+
+      if (!targetPage || !capLine) continue;
+
+      const { pg, scale, viewport, linesByY } = targetPage;
+      const captionCanvasY = capLine.y;
+
+      // Zoek de laatste echte alinea-regel BOVEN het figuur (een regel met > 35 tekens die geen TikZ-label is)
+      let topBound = Math.floor(viewport.height * 0.08);
+      const proseAbove = linesByY.filter(l => l.y < captionCanvasY - 45 && l.text.length > 38);
+      if (proseAbove.length) {
+        topBound = Math.max(topBound, proseAbove[proseAbove.length - 1].y + 18);
+      }
+
+      const bottomBound = Math.max(topBound + 40, captionCanvasY - 16);
+      if (bottomBound - topBound < 50) continue;
 
       const fullCanvas = document.createElement("canvas");
       fullCanvas.width = Math.floor(viewport.width);
       fullCanvas.height = Math.floor(viewport.height);
       const ctx = fullCanvas.getContext("2d");
-      await page.render({ canvasContext: ctx, viewport }).promise;
+      await pg.render({ canvasContext: ctx, viewport }).promise;
 
-      const bottomBound = captionCanvasY
-        ? Math.max(topBound + 60, Math.floor(captionCanvasY - 18))
-        : Math.floor(fullCanvas.height * 0.62);
-
+      // Scan fijnmazig (elke pixel) in de strook [topBound .. bottomBound] op niet-witte pixels
       const imgData = ctx.getImageData(0, topBound, fullCanvas.width, bottomBound - topBound);
       const data = imgData.data;
-      let minX = fullCanvas.width, minY = bottomBound - topBound, maxX = 0, maxY = 0;
-      let foundInk = false;
+      let minX = fullCanvas.width, minY = imgData.height, maxX = 0, maxY = 0;
+      let inkPixels = 0;
 
-      for (let y = 0; y < imgData.height; y += 2) {
-        for (let x = 0; x < imgData.width; x += 2) {
+      for (let y = 0; y < imgData.height; y++) {
+        for (let x = 0; x < imgData.width; x++) {
           const idx = (y * imgData.width + x) * 4;
           if (data[idx] < 245 || data[idx + 1] < 245 || data[idx + 2] < 245) {
-            foundInk = true;
+            inkPixels++;
             if (x < minX) minX = x;
             if (x > maxX) maxX = x;
             if (y < minY) minY = y;
@@ -1287,15 +1300,14 @@
         }
       }
 
-      const pad = 20;
-      const cropX = foundInk ? Math.max(0, minX - pad) : Math.floor(fullCanvas.width * 0.08);
-      const cropY = foundInk ? Math.max(0, topBound + minY - pad) : topBound;
-      const cropW = foundInk
-        ? Math.min(fullCanvas.width - cropX, (maxX - minX) + pad * 2)
-        : Math.floor(fullCanvas.width * 0.84);
-      const cropH = foundInk
-        ? Math.min(fullCanvas.height - cropY, (maxY - minY) + pad * 2)
-        : (bottomBound - topBound);
+      // Sla lege witte vlakken over (zoals placeholders zonder tekening)
+      if (inkPixels < 150) continue;
+
+      const pad = 18;
+      const cropX = Math.max(0, minX - pad);
+      const cropY = Math.max(0, topBound + minY - pad);
+      const cropW = Math.min(fullCanvas.width - cropX, (maxX - minX) + pad * 2);
+      const cropH = Math.min(fullCanvas.height - cropY, (maxY - minY) + pad * 2);
 
       const outCanvas = document.createElement("canvas");
       outCanvas.width = Math.max(40, cropW);
@@ -1307,8 +1319,6 @@
         const assetRelPath = `works/${workID}/foundation/assets/${pid}.png`;
         const objUrl = URL.createObjectURL(blob);
         part.rendered_img = assetRelPath;
-        part._exportSrc = assetRelPath;
-        part.figNumber = num;
         window.__rippeerCroppedAssets[pid] = {
           fileName: `${pid}.png`,
           relPath: assetRelPath,
