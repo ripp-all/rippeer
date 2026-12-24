@@ -52,6 +52,7 @@ def fetch_github_discussions(token: str) -> list:
             title
             url
             body
+            createdAt
             updatedAt
             comments(first: 30) {
               nodes {
@@ -80,21 +81,68 @@ def fetch_github_discussions(token: str) -> list:
     return res.get("data", {}).get("repository", {}).get("discussions", {}).get("nodes", [])
 
 
+def parse_iso(ts: str) -> datetime | None:
+    if not ts:
+        return None
+    try:
+        return datetime.fromisoformat(ts.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+def score_comment_humanity(comment: dict, prev_time: datetime | None) -> tuple[float, bool]:
+    body = (comment.get("body") or "").strip()
+    c_time = parse_iso(comment.get("createdAt", ""))
+    delta_sec = (c_time - prev_time).total_seconds() if (c_time and prev_time) else 9999.0
+
+    # Instant wall-of-text (< 10 min en > 1400 tekens) krijgt lage weging (anti-AI-flooding)
+    if delta_sec < 600 and len(body) > 1400:
+        return 0.25, False
+    # Extreem snelle reactie (< 90 sec) op complexe tekst weegt lichter
+    if delta_sec < 90 and len(body) > 400:
+        return 0.5, False
+    return 2.0, True
+
 def find_hotspot(discussions: list, parts_index: dict) -> dict | None:
     best = None
-    best_score = 0
+    best_score = 0.0
     for d in discussions:
         comments = d.get("comments", {}).get("nodes", [])
-        full_blob = d.get("title", "") + "\n" + d.get("body", "") + "\n" + "\n".join(c.get("body", "") for c in comments)
+        prev_time = parse_iso(d.get("createdAt", ""))
+        human_count = 0
+        comment_score = 0.0
+        synthetic_notes = 0
+
+        for c in comments:
+            w, is_human = score_comment_humanity(c, prev_time)
+            comment_score += w
+            if is_human:
+                human_count += 1
+            else:
+                synthetic_notes += 1
+            c_dt = parse_iso(c.get("createdAt", ""))
+            if c_dt:
+                prev_time = c_dt
+
+        # Eis minimaal 2 bezonken menselijke reacties voordat iets een hotspot wordt
+        if human_count < 2:
+            continue
+
+        full_blob = d.get("title", "") + "
+" + d.get("body", "") + "
+" + "
+".join(c.get("body", "") for c in comments)
         found_pids = [p for p in PART_ID_RE.findall(full_blob) if p in parts_index]
         friction_hits = len(FRICTION_WORDS.findall(full_blob))
-        score = len(comments) * 2 + friction_hits * 3 + (2 if found_pids else 0)
-        if len(comments) >= 2 and score > best_score:
+        score = comment_score + friction_hits * 3.0 + (2.0 if found_pids else 0.0)
+
+        if score > best_score:
             best_score = score
             target_pid = found_pids[0] if found_pids else None
             best = {
                 "mode": "hotspot",
                 "score": score,
+                "human_comments": human_count,
+                "synthetic_comments": synthetic_notes,
                 "discussion": d,
                 "pid": target_pid,
                 "part": parts_index.get(target_pid) if target_pid else None,
