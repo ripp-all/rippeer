@@ -1238,27 +1238,28 @@
       linesByY.sort((a, b) => a.y - b.y);
 
       let captionCanvasY = null;
-      const capLine = linesByY.find(l => {
-        const m = l.text.match(/(?:Figure|Fig\.?|Figuur)\s+(\d+(?:\.\d+)?)\s*[:.]/i);
-        if (!m) return false;
-        return !num || m[1] === num;
-      });
+      const capLine = linesByY.find(l => /(?:Figure|Fig\.?|Figuur)\s+\d+/i.test(l.text));
       if (capLine) {
         captionCanvasY = capLine.y;
       } else {
-        continue;
+        // Fallback: pak de regel die de eerste woorden van de caption bevat
+        const shortProbe = (part.caption || "").replace(/<[^>]+>/g, "").replace(/\$[^$]+\$/g, "").replace(/!+\s*VERNIEUWEN\s*!+/gi, "").replace(/[^a-zA-Z0-9 ]/g, " ").replace(/\s+/g, " ").trim().slice(0, 22);
+        const probeLine = shortProbe ? linesByY.find(l => l.text.includes(shortProbe)) : null;
+        if (probeLine) captionCanvasY = probeLine.y;
+        else continue;
       }
 
-      // Zoek de laatste tekstregel BOVEN het figuur (met een grote verticale sprong > 90px) om koptekst en alinea's erboven af te snijden
+      // Snijd koptekst en alinea's boven het diagram weg door de laatste tekstregel boven het plaatje te zoeken
       let topBound = Math.floor(fullCanvas.height * 0.08);
-      const linesAbove = linesByY.filter(l => l.y < captionCanvasY - 40);
+      const linesAbove = linesByY.filter(l => l.y < captionCanvasY - 35);
       for (let i = linesAbove.length - 1; i >= 0; i--) {
-        const gap = (i === linesAbove.length - 1 ? captionCanvasY : linesAbove[i + 1].y) - linesAbove[i].y;
-        if (gap > 110 && linesAbove[i].y < captionCanvasY - 120) {
-          topBound = Math.max(topBound, linesAbove[i].y + 14);
+        const nextY = i === linesAbove.length - 1 ? captionCanvasY : linesAbove[i + 1].y;
+        if (nextY - linesAbove[i].y > 95) {
+          topBound = Math.max(topBound, linesAbove[i].y + 12);
           break;
         }
       }
+
       const bottomBound = captionCanvasY
         ? Math.max(topBound + 60, Math.floor(captionCanvasY - 18))
         : Math.floor(fullCanvas.height * 0.62);
