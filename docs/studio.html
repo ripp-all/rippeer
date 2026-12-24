@@ -1260,6 +1260,12 @@
         }
       }
 
+      const fullCanvas = document.createElement("canvas");
+      fullCanvas.width = Math.floor(viewport.width);
+      fullCanvas.height = Math.floor(viewport.height);
+      const ctx = fullCanvas.getContext("2d");
+      await page.render({ canvasContext: ctx, viewport }).promise;
+
       const bottomBound = captionCanvasY
         ? Math.max(topBound + 60, Math.floor(captionCanvasY - 18))
         : Math.floor(fullCanvas.height * 0.62);
