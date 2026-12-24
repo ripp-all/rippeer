@@ -739,7 +739,6 @@
     }
 
     let merged = expand(mainName);
-    // Voeg eventuele overige geselecteerde .tex bestanden toe die niet via \input in main.tex stonden
     for (const n of names) {
       if (!visited.has(n)) {
         merged += "\n\n" + expand(n);
@@ -752,10 +751,25 @@
     return str
       .replace(/\\&/g, "&")
       .replace(/\\%/g, "%")
-      .replace(/\\textit\{([^}]+)\}/g, "*$1*")
-      .replace(/\\emph\{([^}]+)\}/g, "*$1*")
-      .replace(/\\textbf\{([^}]+)\}/g, "**$1**")
+      .replace(/\\textit\{([^}]+)\}/g, "<em>$1</em>")
+      .replace(/\\emph\{([^}]+)\}/g, "<em>$1</em>")
+      .replace(/\\textbf\{([^}]+)\}/g, "<strong>$1</strong>")
+      .replace(/\\ref\{([^}]+)\}/g, "[$1]")
+      .replace(/\\eqref\{([^}]+)\}/g, "($1)")
+      .replace(/~/g, " ")
       .trim();
+  }
+
+  function convertListsToProse(tex) {
+    tex = tex.replace(/\\begin\{enumerate\}([\s\S]*?)\\end\{enumerate\}/g, (_, inner) => {
+      const items = inner.split(/\\item\b/).map(s => s.trim()).filter(Boolean);
+      return "\n\n" + items.map((it, i) => `${i + 1}. ${it.replace(/\s+/g, " ")}`).join("\n") + "\n\n";
+    });
+    tex = tex.replace(/\\begin\{itemize\}([\s\S]*?)\\end\{itemize\}/g, (_, inner) => {
+      const items = inner.split(/\\item\b/).map(s => s.trim()).filter(Boolean);
+      return "\n\n" + items.map(it => `• ${it.replace(/\s+/g, " ")}`).join("\n") + "\n\n";
+    });
+    return tex;
   }
 
   function parseDraftToManifest(rawText, fileName) {
@@ -776,14 +790,38 @@
       });
     }
 
+    const protectedBlocks = [];
+    const stash = (obj) => {
+      const token = `@@RIPPEER_BLK_${protectedBlocks.length}@@`;
+      protectedBlocks.push(obj);
+      return `\n\n${token}\n\n`;
+    };
+
     if (isTex) {
-      // Strip LaTeX comments en preamble vóór \begin{document}
       body = body.replace(/(^|[^\\])%.*$/gm, "$1");
       const docStart = body.indexOf("\\begin{document}");
       if (docStart !== -1) body = body.slice(docStart + 16);
       const docEnd = body.indexOf("\\end{document}");
       if (docEnd !== -1) body = body.slice(0, docEnd);
       body = body.replace(/\\(?:maketitle|tableofcontents|newpage|clearpage|frontmatter|mainmatter|backmatter)\b/g, "");
+
+      // 1. Bescherm volledige figure-omgevingen (inclusief TikZ) als één figure-kaart
+      body = body.replace(/\\begin\{figure\*?\}(?:\[[^\]]*\])?([\s\S]*?)\\end\{figure\*?\}/g, (_, inner) => {
+        const capMatch = inner.match(/\\caption\{([\s\S]*?)\}/);
+        const lblMatch = inner.match(/\\label\{([^}]+)\}/);
+        const caption = capMatch ? cleanTexProse(capMatch[1].replace(/\s+/g, " ")) : "Figure (attach cropped PDF image)";
+        const label = lblMatch ? lblMatch[1].trim() : "";
+        return stash({ type: "figure", caption, label, src: "", text: caption });
+      });
+
+      // 2. Bescherm volledige equation / align omgevingen als één formule-kaart
+      body = body.replace(/\\begin\{(equation\*?|align\*?|gather\*?)\}([\s\S]*?)\\end\{\1\}/g, (full, env, inner) => {
+        const cleanedEq = inner.replace(/\\label\{[^}]+\}/g, "").trim();
+        return stash({ type: "equation", latex: cleanedEq });
+      });
+
+      // 3. Zet enumerate en itemize netjes om naar genummerde/bullet lijsten
+      body = convertListsToProse(body);
     }
 
     const workID = meta.workID || fileName.replace(/\.[^.]+$/, "").toUpperCase().replace(/[^A-Z0-9-]+/g, "-");
@@ -799,14 +837,32 @@
       const blk = rawBlk.trim();
       if (!blk) continue;
 
+      // Herstel beschermde figure- of equation-blokken
+      const tokMatch = blk.match(/^@@RIPPEER_BLK_(\d+)@@$/);
+      if (tokMatch) {
+        if (chapters.length === 0) {
+          chNum = 1;
+          chapters.push({ code: curChCode, id: curChCode, title: curChTitle });
+        }
+        const item = protectedBlocks[Number(tokMatch[1])];
+        if (item.type === "figure") {
+          const pid = `${curChCode}-F-${shortHash(item.caption + item.label)}`;
+          parts[pid] = { partID: pid, chapterCode: curChCode, chapter: curChCode, ...item };
+        } else if (item.type === "equation") {
+          const pid = `${curChCode}-E-${shortHash(item.latex)}`;
+          parts[pid] = { partID: pid, chapterCode: curChCode, chapter: curChCode, ...item };
+        }
+        continue;
+      }
+
       const mdHead = !isTex && blk.match(/^#{1,2}\s+(.+)$/);
       const texHead = isTex && blk.match(/^\\(?:chapter|section)\*?\{([^}]+)\}/);
       if (mdHead || texHead) {
         chNum += 1;
         curChCode = `${prefix}-C${String(chNum).padStart(2, "0")}`;
-        curChTitle = cleanTexProse(mdHead ? mdHead[1] : texHead[1]);
+        const rawTitle = (mdHead ? mdHead[1] : texHead[1]).replace(/\$/g, "").replace(/\\circ/g, "°").replace(/\\text\{([^}]+)\}/g, "$1");
+        curChTitle = cleanTexProse(rawTitle);
         chapters.push({ code: curChCode, id: curChCode, title: curChTitle });
-        // Als er na de \chapter{...} regel nog tekst in hetzelfde blok zat, verwerk die ook
         const rest = blk.replace(/^\\(?:chapter|section)\*?\{[^}]+\}/, "").replace(/^#{1,2}\s+.+/, "").trim();
         if (!rest) continue;
         const pid = `${curChCode}-P-${shortHash(rest)}`;
@@ -819,10 +875,9 @@
         chapters.push({ code: curChCode, id: curChCode, title: curChTitle });
       }
 
-      const isDisplayMath = (blk.startsWith("$$") && blk.endsWith("$$")) ||
-                            (blk.startsWith("\\begin{equation") || blk.startsWith("\\begin{align") || blk.startsWith("\\["));
+      const isDisplayMath = (blk.startsWith("$$") && blk.endsWith("$$")) || blk.startsWith("\\[");
       if (isDisplayMath) {
-        const cleanEq = blk.replace(/^\$\$|\$\$$/g, "").trim();
+        const cleanEq = blk.replace(/^\$\$|\$\$$/g, "").replace(/^\\\[|\\\]$/g, "").trim();
         const pid = `${curChCode}-E-${shortHash(cleanEq)}`;
         parts[pid] = { partID: pid, chapterCode: curChCode, chapter: curChCode, type: "equation", latex: cleanEq };
       } else {
