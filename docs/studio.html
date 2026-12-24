@@ -261,8 +261,8 @@
     <div class="topbar-actions">
       
       <label class="file-btn">
-        📂 Open manifest.json
-        <input type="file" accept=".json" style="display:none;" onchange="handleFileUpload(event)" />
+        📂 Open Draft (.json / .md / .tex)
+        <input type="file" accept=".json,.md,.tex,application/json,text/markdown,text/x-tex" style="display:none;" onchange="handleFileUpload(event)" />
       </label>
       <button type="button" class="success" onclick="exportManifest()">⬇ Export Clean manifest.json</button>
     </div>
@@ -703,5 +703,121 @@
       a.click();
     }
   </script>
+
+<script>
+(function() {
+  function shortHash(str) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 0x01000193);
+    }
+    return (h >>> 0).toString(16).padStart(8, "0").slice(0, 4);
+  }
+
+  function parseDraftToManifest(rawText, fileName) {
+    const isTex = fileName.toLowerCase().endsWith(".tex");
+    let meta = {};
+    let body = rawText;
+
+    // Parse YAML frontmatter indien aanwezig
+    const fmMatch = rawText.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
+    if (fmMatch) {
+      body = fmMatch[2];
+      fmMatch[1].split(/\r?\n/).forEach(line => {
+        const idx = line.indexOf(":");
+        if (idx > 0 && !line.startsWith(" ")) {
+          const k = line.slice(0, idx).trim();
+          const v = line.slice(idx + 1).trim().replace(/^["']|["']$/g, "");
+          if (v) meta[k] = v;
+        }
+      });
+    }
+
+    const workID = meta.workID || fileName.replace(/\.[^.]+$/, "").toUpperCase().replace(/[^A-Z0-9-]+/g, "-");
+    const prefix = workID.includes("-") ? workID.split("-")[0] : workID;
+    const chapters = [];
+    const parts = {};
+    let chNum = 0;
+    let curChId = `${prefix}-C01`;
+    let curChTitle = "Section 1";
+
+    const blocks = body.trim().split(/\n\s*\n+/);
+    for (const rawBlk of blocks) {
+      const blk = rawBlk.trim();
+      if (!blk) continue;
+
+      // Hoofdstukherkenning voor zowel Markdown (# ...) als LaTeX (\chapter{...} / \section{...})
+      const mdHead = !isTex && blk.match(/^#{1,2}\s+(.+)$/);
+      const texHead = isTex && blk.match(/^\\(?:chapter|section)\*?\{([^}]+)\}/);
+      if (mdHead || texHead) {
+        chNum += 1;
+        curChId = `${prefix}-C${String(chNum).padStart(2, "0")}`;
+        curChTitle = (mdHead ? mdHead[1] : texHead[1]).trim();
+        chapters.push({ id: curChId, title: curChTitle });
+        continue;
+      }
+
+      if (chapters.length === 0) {
+        chNum = 1;
+        chapters.push({ id: curChId, title: curChTitle });
+      }
+
+      const isDisplayMath = (blk.startsWith("$$") && blk.endsWith("$$")) ||
+                            (blk.startsWith("\\begin{equation") || blk.startsWith("\\["));
+      if (isDisplayMath) {
+        const cleanEq = blk.replace(/^\$\$|\$\$$/g, "").trim();
+        const pid = `${curChId}-E-${shortHash(cleanEq)}`;
+        parts[pid] = { partID: pid, chapter: curChId, type: "equation", latex: cleanEq };
+      } else {
+        const pid = `${curChId}-P-${shortHash(blk)}`;
+        parts[pid] = { partID: pid, chapter: curChId, type: "paragraph", text: blk };
+      }
+    }
+
+    return {
+      workID,
+      cafeID: meta.cafeID || "exact-theory",
+      title: meta.title || workID,
+      subtitle: meta.subtitle || "",
+      authors: meta.author ? [meta.author] : ["Draft Author"],
+      stage: meta.stage || "Stage 1 · The Café",
+      version: "v1.0",
+      chapters,
+      parts
+    };
+  }
+
+  // Onderschep .md / .tex in de file input vóórdat de standaard JSON.parse hem leest
+  document.addEventListener("change", function(e) {
+    const inp = e.target;
+    if (!inp || inp.type !== "file" || !inp.files || !inp.files[0]) return;
+    const file = inp.files[0];
+    const lower = file.name.toLowerCase();
+    if (lower.endsWith(".md") || lower.endsWith(".tex")) {
+      e.stopImmediatePropagation();
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const manifestObj = parseDraftToManifest(String(ev.target.result || ""), file.name);
+          const jsonBlob = new File(
+            [JSON.stringify(manifestObj, null, 2)],
+            file.name.replace(/\.(md|tex)$/i, ".json"),
+            { type: "application/json" }
+          );
+          const dt = new DataTransfer();
+          dt.items.add(jsonBlob);
+          inp.files = dt.files;
+          inp.dispatchEvent(new Event("change", { bubbles: true }));
+        } catch (err) {
+          alert("Could not parse draft file: " + err.message);
+        }
+      };
+      reader.readAsText(file);
+    }
+  }, true);
+})();
+</script>
+
 </body>
 </html>

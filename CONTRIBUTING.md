@@ -23,11 +23,17 @@ To keep discussions productive and free of dogmatism:
 ---
 
 ## 3. Submitting a New Work to The RipPeer Strip
-1. **Format your draft:** Either build and export a `manifest.json` directly in **Workbench Studio** (`https://rippeer.com`), or prepare a Markdown file following `submissions/EXAMPLE_SUBMISSION.md` (maximum 60 parts per initial Stage 1 submission; no full-text dumps of existing scriptures or external books).
-2. **State your falsification target (`onTheTable`):** Clearly define your core hypothesis, identify suspected weak spots, and select the `solicitingFlairs` you invite to stress-test the work.
-3. **Open a Pull Request:** Place your submission inside `submissions/<WORK-ID>/` with `acceptedAuthorTerms: true`. Once the automated **Gatekeeper** (`validate_submission.py`) passes, the Seed Steward promotes it via `promote_submission.py` onto live *The RipPeer Strip*.
+RipPeer supports three direct manuscript formats for Stage 1 submissions: **Markdown (`.md`)**, **LaTeX (`.tex`)**, and pre-structured **`manifest.json`**.
 
----
+1. **Prepare & Split in Workbench Studio (Recommended):**
+   * Open **Workbench Studio** (`https://strip.rippeer.com/studio.html`) and load your local `.md`, `.tex`, or `manifest.json` file.
+   * Use the **Split Advice (>160 words)** detector to break dense blocks into granular, reviewable `partID`s, then click **Export Clean `manifest.json`**.
+2. **Or Use the Markdown / LaTeX Template Directly:**
+   * Copy `submissions/EXAMPLE_SUBMISSION.md` into `submissions/<YOUR-WORK-ID>/<YOUR-WORK-ID>.md` (or `.tex`), set `acceptedAuthorTerms: true`, define your falsification question (`onTheTable`), and list your `solicitingFlairs`.
+   * *Note on `.docx` or raw `.pdf` drafts:* Convert prose drafts to Markdown (`.md`) first so every paragraph and equation receives a stable `partID` (you may include a companion `document.pdf` alongside your submission for the Reader's **Workbench ↔ PDF** toggle).
+3. **Open a Pull Request:**
+   * Submit your folder inside `submissions/<YOUR-WORK-ID>/` via a GitHub Pull Request. Once the automated **RipPeer Gatekeeper** (`validate_submission.py`) passes, the Seed Steward promotes your work onto *The RipPeer Strip*.
+
 
 ## 4. Working Group Etiquette (Schools & Universities)
 * **Education Leads:** Keep student workspaces supportive and focused on reproducible verification (e.g., running Python scripts or replicating compass constructions).
