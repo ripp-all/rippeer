@@ -1171,6 +1171,7 @@
 <script>
 (function() {
   window.__rippeerCroppedAssets = window.__rippeerCroppedAssets || {};
+  window.__rippeerCropReport = window.__rippeerCropReport || {};
 
   function parseAuxFiguresClient(auxTexts) {
     const map = {};
@@ -1244,6 +1245,8 @@
                     entry.linesByY.find(l => /fig/i.test(l.text)) || null;
         }
       }
+      const auxHit = !!(part.label && auxMap[part.label]);
+      const pageHasText = targetPage ? targetPage.linesByY.length > 0 : false;
 
       // 2. Anders zoek op pagina's (vanaf p.4) waar een 'Figure'-regel staat met deze woordenreeks erin of eronder
       if (!targetPage && probe.length >= 8) {
@@ -1263,7 +1266,23 @@
         }
       }
 
-      if (!targetPage) continue;
+      if (!targetPage) {
+        window.__rippeerCropReport[pid] = {
+          status: "unmatched",
+          label: part.label || null,
+          auxCount: Object.keys(auxMap).length,
+          probe
+        };
+        continue;
+      }
+      window.__rippeerCropReport[pid] = {
+        status: auxHit ? "aux_page" : "probe_page",
+        label: part.label || null,
+        page: targetPage.pageNum,
+        pageHasText,
+        captionFound: !!capLine,
+        probe
+      };
 
       const { pg, viewport, linesByY } = targetPage;
       const captionCanvasY = capLine ? capLine.y : Math.floor(viewport.height * 0.65);
