@@ -725,7 +725,7 @@
       });
     }
 
-    function getActiveManifest() { return manifest; }
+    function getActiveManifest() { if (manifest) window.manifest = manifest; return manifest; }
     window.__rippeerGetManifest = getActiveManifest;
 
     function exportManifest() {
@@ -1622,7 +1622,7 @@
       if (card && relPath) {
         const img = card.querySelector("img");
         if (img) {
-          img.src = window.__rippeerCroppedAssets?.[pid]?.objectUrl || img.src;
+          if (window.__rippeerCroppedAssets?.[pid]?.objectUrl) img.src = window.__rippeerCroppedAssets[pid].objectUrl;
           img.style.display = "block";
         }
         const pathInput = card.querySelector("input[type='text']");
@@ -1636,27 +1636,41 @@
   }
 
   window.__rippeerOverrideAsset = function(pid, file) {
-    if (!file || !window.manifest || !pid) return null;
-    const workID = window.manifest.workID || "WORK";
+    if (!file || !pid) return null;
+    const m = window.manifest || (typeof window.__rippeerGetManifest === "function" ? window.__rippeerGetManifest() : null);
+    const workID = (m && m.workID) || "WORK";
     const targetName = `${pid}.png`;
     const targetRelPath = `works/${workID}/foundation/assets/${targetName}`;
     const objectUrl = URL.createObjectURL(file);
+
+    window.__rippeerCroppedAssets = window.__rippeerCroppedAssets || {};
     window.__rippeerCroppedAssets[pid] = {
       fileName: targetName,
       relPath: targetRelPath,
       blob: file,
-      objectUrl,
-      overriddenAt: new Date().toISOString()
+      objectUrl
     };
-    if (window.manifest.parts && window.manifest.parts[pid]) {
-      window.manifest.parts[pid].rendered_img = targetRelPath;
-      window.manifest.parts[pid].src = targetRelPath;
+
+    if (m && m.parts && m.parts[pid]) {
+      m.parts[pid].rendered_img = targetRelPath;
+      m.parts[pid].src = targetRelPath;
     }
-    const imgEl = document.getElementById("img-" + pid);
+
+    const imgEl = document.getElementById("img-" + pid)
+      || document.querySelector(`[data-rippeer-selected="1"] img`);
     if (imgEl) {
       imgEl.src = objectUrl;
       imgEl.style.display = "block";
       imgEl.style.opacity = "1";
+    }
+
+    const card = document.querySelector(`[data-rippeer-selected="1"]`);
+    if (card) {
+      for (const inp of card.querySelectorAll("input[type='text']")) {
+        if (inp.value.includes("/assets/") || inp.value.includes("foundation/assets/")) {
+          inp.value = targetRelPath;
+        }
+      }
     }
     return targetRelPath;
   };
