@@ -1484,12 +1484,18 @@
       return l.endsWith(".md") || l.endsWith(".tex");
     });
     window.__rippeerSourceFiles = {};
+    const skipRx = /\.(aux|log|synctex\.gz|txss2|lnk|out|toc|lof|lot)$/i;
+    const keepStagingRx = /\.(png|jpe?g|webp|gif|svg|tiff?|eps|pdf|tikz)$/i;
     for (const f of files) {
-      const rel = f._relPath || f.webkitRelativePath || f.name;
-      if (!/\.(tex|md|json|aux)$/i.test(f.name)) {
+      const rel = String(f._relPath || f.webkitRelativePath || f.name).replace(/\\/g, "/");
+      const base = f.name || rel.split("/").pop();
+      if (!base || base === ".gitkeep" || skipRx.test(base)) continue;
+      const inAssetTree = /(?:^|\/)?(?:figures|tables|tikz)\//i.test(rel);
+      if (keepStagingRx.test(base) || (inAssetTree && /\.tex$/i.test(base))) {
         window.__rippeerSourceFiles[rel] = f;
       }
     }
+    console.info("[RipPeer Studio] Staging files kept:", Object.keys(window.__rippeerSourceFiles).length);
     if (!draftFiles.length) return;
 
     e.stopImmediatePropagation();
@@ -1550,6 +1556,38 @@
   }, true);
 
   // Post-export nacontrole: overschrijf expliciet works/<workID>/foundation/assets/<partID>.png
+
+  if (!window.__rippeerPasteHookInstalled) {
+    window.__rippeerPasteHookInstalled = true;
+    window.__rippeerActivePartId = null;
+
+    document.addEventListener("click", (ev) => {
+      const card = ev.target.closest("[data-part-id], .part-card");
+      if (!card) return;
+      const idEl = card.querySelector("[id^='img-']");
+      const pid = card.dataset?.partId || (idEl ? idEl.id.replace(/^img-/, "") : null);
+      if (pid) window.__rippeerActivePartId = pid;
+    }, true);
+
+    document.addEventListener("paste", (ev) => {
+      const pid = window.__rippeerActivePartId;
+      if (!pid || typeof window.__rippeerOverrideAsset !== "function") return;
+      const items = ev.clipboardData?.items || [];
+      for (const item of items) {
+        if (item.type && item.type.startsWith("image/")) {
+          const blob = item.getAsFile();
+          if (blob) {
+            const file = new File([blob], `${pid}.png`, { type: blob.type || "image/png" });
+            const relPath = window.__rippeerOverrideAsset(pid, file);
+            console.info("[RipPeer Studio] Pasted image ->", relPath);
+            ev.preventDefault();
+            break;
+          }
+        }
+      }
+    });
+  }
+
   window.__rippeerOverrideAsset = function(pid, file) {
     if (!file || !window.manifest || !pid) return null;
     const workID = window.manifest.workID || "WORK";

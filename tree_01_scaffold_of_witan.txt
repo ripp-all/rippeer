@@ -1,0 +1,260 @@
+Folder PATH listing for volume Windows 
+Volume serial number is 2A00-80BC
+C:\DEV\PROJECT_RIPPEER\RIPPEER\01_SCAFFOLD_OF_WITAN
+¦   01_scaffold_of_witan_guide.ipynb
+¦   main.aux
+¦   main.lof
+¦   main.log
+¦   main.lot
+¦   main.out
+¦   main.pdf
+¦   main.synctex.gz
+¦   main.tex
+¦   main.toc
+¦   TheScaffoldOfWitan.txss2
+¦   
++---bronnen2020
+¦   ¦   analysis of the metrological workbook.pdf
+¦   ¦   bron_blogger_export.xml
+¦   ¦   mathematical model structured across 9 prime-indexed series.pdf
+¦   ¦   The hall of records.docx
+¦   ¦   The hall of records.pdf
+¦   ¦   Witan_primeplot_algorithm.png
+¦   ¦   
+¦   +---md
+¦           Virgo_Rises_Blog_Archief_2019_2022.md
+¦           
++---figures
+¦       .gitkeep
+¦       CHAPTER02-C04-F-Squaring_the_circle.png
+¦       transect_latitude_witan.png
+¦       
++---tex
+    ¦   .gitkeep
+    ¦   chapter01.aux
+    ¦   chapter01.log
+    ¦   chapter01.tex
+    ¦   chapter02.aux
+    ¦   chapter02.tex
+    ¦   chapter03.aux
+    ¦   chapter03.log
+    ¦   chapter03.tex
+    ¦   chapter04.aux
+    ¦   chapter04.tex
+    ¦   chapter05.aux
+    ¦   chapter05.tex
+    ¦   chapter06.aux
+    ¦   chapter06.tex
+    ¦   
+    +---figures
+    ¦   ¦   CHAPTER02-C04-F-Squaring_the_circle.png
+    ¦   ¦   chp01tikz01_sumformula.tex
+    ¦   ¦   chp01tikz02_productformula.tex
+    ¦   ¦   chp03tikz01_primorialupperlower.tex
+    ¦   ¦   chp03tikz02_quadratureconstantleap.tex
+    ¦   ¦   chp03tikz03_primorialhexagon.tex
+    ¦   ¦   chp03tikz04_empty.tex
+    ¦   ¦   chp04tikz01_againsumformula.tex
+    ¦   ¦   chp04tikz02_theprojectionplane.tex
+    ¦   ¦   chp04tikz03_thetriangularplane.tex
+    ¦   ¦   chp04tikz04_triangular2projectionplane.tex
+    ¦   ¦   chp04tikz05_exceedindtriangularplane.tex
+    ¦   ¦   chp04tikz06_projectionplaneextendedzeta.tex
+    ¦   ¦   chp04tikz07_projectionplanebulk.tex
+    ¦   ¦   chp04tikz08_triangularplanebulk.tex
+    ¦   ¦   chp04tikz09_projectionplaneregression.tex
+    ¦   ¦   chp04tikz10_fractalstack.log
+    ¦   ¦   chp04tikz10_fractalstack.tex
+    ¦   ¦   chp05tikz01_hexchordvshbar.tex
+    ¦   ¦   chp05tikz02_planckbaseunitychord.tex
+    ¦   ¦   chp05tikz03_plottriangularn1andn2.tex
+    ¦   ¦   chp05tikz04_planckbasettransitionn3to4.tex
+    ¦   ¦   chp05tikz05_plottriangularrange.tex
+    ¦   ¦   chp05tikz06_root2equilibrium.tex
+    ¦   ¦   chp06tikz01_zetaaffectedareaconfigurations.tex
+    ¦   ¦   chp06tikz02_M-branemonosurface.tex
+    ¦   ¦   chp06tikz03_M-branemonosurfaceradiigroupIII.tex
+    ¦   ¦   chp06tikz04_M-branemonosurfaceareacontraction.tex
+    ¦   ¦   chp06tikz05_M-branemonosurfacezetaequilibrium.tex
+    ¦   ¦   chp06tikz06_Mbranemonosurface-detail9over60.tex
+    ¦   ¦   chp07tikz02_quadraturegeometricframework.tex
+    ¦   ¦   chp07tikz03_qgfnaturalstate.tex
+    ¦   ¦   chp07tikz04_qgfnaturalstatenormalizedpole.tex
+    ¦   ¦   chp07tikz08_paircorrelationproportionalchord.tex
+    ¦   ¦   chp07tikz11_interlacedzetazeros.tex
+    ¦   ¦   chp08tikz01_spectrumcompositstacklinks.tex
+    ¦   ¦   chp08tikz01_spectrumcoreorthodiag.tex
+    ¦   ¦   Figure 5.3 Triangular numbers - chord density.PNG
+    ¦   ¦   Figure 5.4 Plot Triangular Tn=1 and Tn=2.PNG
+    ¦   ¦   Figure 5.5 Planck base - Transition Tn=3 to Tn=4.PNG
+    ¦   ¦   Figure 7.02 Quadrature Geometric Framework.PNG
+    ¦   ¦   Figure 7.03 QGF natural state.PNG
+    ¦   ¦   Figure 7.04 QGF natural state normalized pole.PNG
+    ¦   ¦   IAS_convex_set_bron_wikipedia.JPG
+    ¦   ¦   IAS_QGF_grf_chord_projection_source_pair_corr.JPG
+    ¦   ¦   IAS_QGF_grf_pair_correlation_decent_min_max_groups_of_n_zeros.JPG
+    ¦   ¦   IAS_QGF_grf_pair_correlation_decent_min_max_levels.JPG
+    ¦   ¦   IAS_QGF_grf_pair_correlation_L0_to_L3_detail_interlaced.jpg
+    ¦   ¦   IAS_QGF_grf_zeta_zero_as_proportional_chord.JPG
+    ¦   ¦   IAS_QGF_grf_zeta_zero_normalized_pole_range.JPG
+    ¦   ¦   IAS_QGF_prime_core_set.JPG
+    ¦   ¦   IAS_QGF_prime_QofC.JPG
+    ¦   ¦   IAS_QGF_prime_spiral_equilibrium.JPG
+    ¦   ¦   IAS_QGF_prime_spiral_project_stack.JPG
+    ¦   ¦   IAS_QGF_prime_spiral_project_stack_radials.JPG
+    ¦   ¦   IAS_QGF_prime_stretching_8x8_fractal_stack_1over5.JPG
+    ¦   ¦   IAS_QGF_prime_stretching_8x8_fractal_stack_zeta.JPG
+    ¦   ¦   IAS_QGF_prime_stretching_8x8_plane.JPG
+    ¦   ¦   IAS_QGF_prime_stretching_full_stack.JPG
+    ¦   ¦   IAS_QGF_prime_stretching_spiral.JPG
+    ¦   ¦   IAS_QGF_prime_stretching_spiral_cusp.JPG
+    ¦   ¦   IAS_QGF_Primorial_spectrum_4_frames.JPG
+    ¦   ¦   IAS_QGF_Primorial_spectrum_p5_vs_n10.JPG
+    ¦   ¦   IAS_QGF_Primorial_spectrum_p7_vs_p11.JPG
+    ¦   ¦   IAS_QGF_ps_50x50_set_q_1078282205.00.JPG
+    ¦   ¦   IAS_QGF_ps_50x50_set_q_120.00.JPG
+    ¦   ¦   IAS_QGF_ps_50x50_set_q_121.00.JPG
+    ¦   ¦   IAS_QGF_ps_50x50_set_q_125.00.JPG
+    ¦   ¦   IAS_QGF_ps_50x50_set_q_1616615.00.JPG
+    ¦   ¦   IAS_QGF_ps_50x50_set_q_37182145.00.JPG
+    ¦   ¦   IAS_QGF_ps_50x50_set_q_385.00.JPG
+    ¦   ¦   IAS_QGF_ps_50x50_set_q_5005.00.JPG
+    ¦   ¦   IAS_QGF_ps_50x50_set_q_85085.00.JPG
+    ¦   ¦   IAS_QGF_ps_50x50_set_q_929553625.00.JPG
+    ¦   ¦   IAS_QGF_SA_270deg_triangle.JPG
+    ¦   ¦   IAS_QGF_ZETA_L1_SPIRAL.JPG
+    ¦   ¦   IMG_6223 - Shortcut.lnk
+    ¦   ¦   mbrane_monosheet.png
+    ¦   ¦   OSF_tikz_chp01tikz01_sumformula.tex
+    ¦   ¦   OSF_tikz_Primorial Horizon_Archimedean_radial_mapping.tex
+    ¦   ¦   OSF_tikz_Primorial Horizon_radial_mapping.tex
+    ¦   ¦   OSF_tikz_T4.01_DiscreteTriangularAffectedarea.tex
+    ¦   ¦   Pair correlation numerical calculation by Odlyzko.JPG
+    ¦   ¦   testimage.tikz
+    ¦   ¦   tikz_empty.tex
+    ¦   ¦   transect_latitude_witan copy.png
+    ¦   ¦   transect_latitude_witan.png
+    ¦   ¦   Upper and Lower bound partial primorial sum.png
+    ¦   ¦   Upper and Lower bound partial primorial sum.svg
+    ¦   ¦   wikipedia-particle-in-a-box.JPG
+    ¦   ¦   wikipedia-qh-oscillator.JPG
+    ¦   ¦   wikipedia_triangularnumbers.JPG
+    ¦   ¦   
+    ¦   +---primorialpnover6spectrum
+    ¦   ¦       IAS_QGF_ps_50x50_set_q_005.00.JPG
+    ¦   ¦       IAS_QGF_ps_50x50_set_q_035.00.JPG
+    ¦   ¦       IAS_QGF_ps_50x50_set_q_1078282205.00.JPG
+    ¦   ¦       IAS_QGF_ps_50x50_set_q_1616615.00.JPG
+    ¦   ¦       IAS_QGF_ps_50x50_set_q_37182145.00.JPG
+    ¦   ¦       IAS_QGF_ps_50x50_set_q_385.00.JPG
+    ¦   ¦       IAS_QGF_ps_50x50_set_q_5005.00.JPG
+    ¦   ¦       IAS_QGF_ps_50x50_set_q_85085.00.JPG
+    ¦   ¦       IAS_QGF_ps_50x50_set_q_929553625.00.JPG
+    ¦   ¦       
+    ¦   +---primorialspectrum
+    ¦   ¦       IAS_QGF_Primorial_spectrum_n1.JPG
+    ¦   ¦       IAS_QGF_Primorial_spectrum_n2.JPG
+    ¦   ¦       IAS_QGF_Primorial_spectrum_n3.JPG
+    ¦   ¦       IAS_QGF_Primorial_spectrum_n4.JPG
+    ¦   ¦       IAS_QGF_Primorial_spectrum_n5.JPG
+    ¦   ¦       IAS_QGF_Primorial_spectrum_n6.JPG
+    ¦   ¦       IAS_QGF_Primorial_spectrum_n7.JPG
+    ¦   ¦       IAS_QGF_Primorial_spectrum_n8.JPG
+    ¦   ¦       IAS_QGF_Primorial_spectrum_n9.JPG
+    ¦   ¦       
+    ¦   +---spectcompstacklinks
+    ¦   ¦       IAS_QGF_ps_50x50_set_q_025.00.JPG
+    ¦   ¦       IAS_QGF_ps_50x50_set_q_049.00.JPG
+    ¦   ¦       IAS_QGF_ps_50x50_set_q_055.00.JPG
+    ¦   ¦       IAS_QGF_ps_50x50_set_q_085.00.JPG
+    ¦   ¦       IAS_QGF_ps_50x50_set_q_091.00.JPG
+    ¦   ¦       IAS_QGF_ps_50x50_set_q_115.00.JPG
+    ¦   ¦       IAS_QGF_ps_50x50_set_q_121.00.JPG
+    ¦   ¦       
+    ¦   +---spectcompstackmidfield
+    ¦   ¦       IAS_QGF_ps_50x50_set_q_035.00.JPG
+    ¦   ¦       IAS_QGF_ps_50x50_set_q_065.00.JPG
+    ¦   ¦       IAS_QGF_ps_50x50_set_q_077.00.JPG
+    ¦   ¦       IAS_QGF_ps_50x50_set_q_095.00.JPG
+    ¦   ¦       IAS_QGF_ps_50x50_set_q_119.00.JPG
+    ¦   ¦       IAS_QGF_ps_50x50_set_q_125.00.JPG
+    ¦   ¦       
+    ¦   +---spectorthodiag
+    ¦           CHAPTER02-C04-F-Squaring_the_circle.png
+    ¦           IAS_QGF_ps_50x50_set_q_001.00.JPG
+    ¦           IAS_QGF_ps_50x50_set_q_005.00.JPG
+    ¦           IAS_QGF_ps_50x50_set_q_007.00.JPG
+    ¦           IAS_QGF_ps_50x50_set_q_011.00.JPG
+    ¦           IAS_QGF_ps_50x50_set_q_013.00.JPG
+    ¦           IAS_QGF_ps_50x50_set_q_017.00.JPG
+    ¦           IAS_QGF_ps_50x50_set_q_019.00.JPG
+    ¦           IAS_QGF_ps_50x50_set_q_023.00.JPG
+    ¦           IAS_QGF_ps_50x50_set_q_025.00.JPG
+    ¦           
+    +---tables
+    ¦       chp02_table_zetaasscaleinvarprop.tex
+    ¦       chp02_table_zetafunctionvalues.log
+    ¦       chp02_table_zetafunctionvalues.tex
+    ¦       chp03_table_primoriallbuboscillation.tex
+    ¦       chp03_table_primorialroot2approach.tex
+    ¦       chp04_table_discretetriangularcontinuesprojection.tex
+    ¦       chp04_table_projectionplanerange4alls.tex
+    ¦       chp04_table_thebaseofplancksconstant.tex
+    ¦       chp04_table_thesavolumeequilibrium.tex
+    ¦       chp05_table_hexagonalequilibrium.tex
+    ¦       chp06_table_3_5_propsphericalvscartesian.tex
+    ¦       chp07_table_chordlengthandrelativedensity.tex
+    ¦       chp07_table_level1chordcoordinates.tex
+    ¦       chp07_table_nontrivialzerolevels.tex
+    ¦       chp07_table_nontrivialzerotounitychord.tex
+    ¦       chp07_table_qgfstandardchordanddeviation.tex
+    ¦       chp08_table_spectrumorthogonaldiagonalfullcycle.tex
+    ¦       data.txt
+    ¦       graphtest.tex
+    ¦       table_sjabloon.tex
+    ¦       
+    +---tikz
+            chp01tikz01_sumformula.tex
+            chp01tikz02_productformula.tex
+            chp03tikz01_primorialupperlower.tex
+            chp03tikz02_quadratureconstantleap.tex
+            chp03tikz03_primorialhexagon.tex
+            chp03tikz04_empty.tex
+            chp03tikz04_Quadraturecontinuum.tex
+            chp04tikz01_againsumformula.tex
+            chp04tikz02_theprojectionplane.tex
+            chp04tikz03_thetriangularplane.tex
+            chp04tikz04_triangular2projectionplane.tex
+            chp04tikz05_exceedindtriangularplane.tex
+            chp04tikz06_projectionplaneextendedzeta.tex
+            chp04tikz07_projectionplanebulk.tex
+            chp04tikz08_triangularplanebulk.tex
+            chp04tikz09_projectionplaneregression.tex
+            chp04tikz10_fractalstack.tex
+            chp05tikz01_hexchordvshbar.tex
+            chp05tikz02_planckbaseunitychord.tex
+            chp05tikz03_plottriangularn1andn2.tex
+            chp05tikz04_planckbasettransitionn3to4.tex
+            chp05tikz05_plottriangularrange.tex
+            chp05tikz06_root2equilibrium.tex
+            chp06tikz01_zetaaffectedareaconfigurations.tex
+            chp06tikz02_M-branemonosurface.tex
+            chp06tikz03_M-branemonosurfaceradiigroupIII.tex
+            chp06tikz04_M-branemonosurfaceareacontraction.tex
+            chp06tikz05_M-branemonosurfacezetaequilibrium.tex
+            chp06tikz06_Mbranemonosurface-detail9over60.tex
+            chp07tikz02_quadraturegeometricframework.tex
+            chp07tikz03_qgfnaturalstate.tex
+            chp07tikz04_qgfnaturalstatenormalizedpole.tex
+            chp07tikz08_paircorrelationproportionalchord.tex
+            chp07tikz11_interlacedzetazeros.tex
+            chp08tikz01_spectrumcompositstacklinks.tex
+            chp08tikz01_spectrumcoreorthodiag.tex
+            figure_3_3_quadrature.tex
+            figure_3_3_quadrature_NIEUW.tex
+            OSF_tikz_chp01tikz01_sumformula.tex
+            OSF_tikz_Primorial Horizon_Archimedean_radial_mapping.tex
+            OSF_tikz_Primorial Horizon_radial_mapping.tex
+            OSF_tikz_T4.01_DiscreteTriangularAffectedarea.tex
+            tikz_empty.tex
+            
