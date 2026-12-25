@@ -1638,6 +1638,9 @@
 
   async function loadRippeerBundleZip(file) {
     if (!file) return false;
+    if (window.__rippeerIsLoadingZip) return false;
+    window.__rippeerIsLoadingZip = true;
+    try {
     const JSZipLib = window.JSZip;
     if (!JSZipLib) {
       console.warn("[RipPeer Studio] JSZip not available for ZIP import");
@@ -1757,6 +1760,10 @@
       }
     }
 
+    if (typeof window.__rippeerActivateStudioUi === "function") {
+      window.__rippeerActivateStudioUi(parsedManifest);
+    }
+
     console.info("[RipPeer Studio] Loaded ZIP bundle:", {
       workID,
       assets: Object.keys(restoredAssets).length,
@@ -1764,9 +1771,123 @@
       hasConfig: Boolean(subConfig)
     });
     return true;
+    } finally {
+      window.__rippeerIsLoadingZip = false;
+    }
   }
 
   window.__rippeerLoadBundleZip = loadRippeerBundleZip;
+
+  if (!window.__rippeerStudioUiHooksInstalled) {
+    window.__rippeerStudioUiHooksInstalled = true;
+    window.__rippeerIsLoadingZip = false;
+
+    const SKIP_RX = /\.(aux|log|synctex\.gz|txss2|lnk|out|toc|lof|lot)$/i;
+
+    window.__rippeerActivateStudioUi = function(parsedManifest) {
+      if (parsedManifest) {
+        window.manifest = parsedManifest;
+      }
+
+      // Verberg dropzone / empty-state overlays als die nog zichtbaar zijn
+      const hideSelectors = [
+        "#dropZone", ".drop-zone", ".dropzone",
+        "#emptyState", ".empty-state", "[data-drop-overlay]"
+      ];
+      for (const sel of hideSelectors) {
+        document.querySelectorAll(sel).forEach((el) => {
+          const text = (el.textContent || "").toLowerCase();
+          if (
+            el.id === "dropZone" ||
+            el.matches(".drop-zone, .dropzone, .empty-state, [data-drop-overlay]") ||
+            text.includes("drop your project folder")
+          ) {
+            el.style.display = "none";
+            el.classList.add("hidden");
+          }
+        });
+      }
+
+      // Zet knoppen in de header/toolbar weer actief indien disabled
+      document.querySelectorAll("header button, .toolbar button, #exportBtn, [data-requires-manifest]").forEach((btn) => {
+        btn.disabled = false;
+        btn.removeAttribute("aria-disabled");
+        btn.classList.remove("opacity-50", "pointer-events-none", "disabled");
+      });
+
+      // Gebruik bij voorkeur de eigen laad-/render-hook van studio.html
+      const candidates = [
+        "__rippeerApplyManifest",
+        "__rippeerRenderStudio",
+        "renderStudio",
+        "renderAll",
+        "renderChapters",
+        "renderParts"
+      ];
+      for (const fnName of candidates) {
+        const fn = window[fnName];
+        if (typeof fn === "function") {
+          try {
+            fn(parsedManifest);
+            break;
+          } catch (err) {
+            console.warn(`[RipPeer Studio] ${fnName} failed during ZIP render hook:`, err);
+          }
+        }
+      }
+
+      // Herstel objectURL-previews op gerenderde kaarten
+      const assets = window.__rippeerCroppedAssets || {};
+      for (const [pid, asset] of Object.entries(assets)) {
+        if (!asset || !asset.objectUrl) continue;
+        const imgEl = document.getElementById("img-" + pid) || document.querySelector(`[data-part-id="${pid}"] img`);
+        if (imgEl) {
+          imgEl.src = asset.objectUrl;
+          imgEl.style.display = "block";
+        }
+      }
+    };
+
+    // Koppel Open Folder (webkitdirectory) aan window.__rippeerSourceFiles + config
+    document.addEventListener("change", async (ev) => {
+      const inp = ev.target;
+      if (!inp || inp.type !== "file" || !inp.files || !inp.files.length) return;
+      const files = Array.from(inp.files);
+      const isFolder = Boolean(inp.webkitdirectory) || files.some((f) => (f.webkitRelativePath || "").includes("/"));
+      if (!isFolder) return;
+
+      const nextSourceFiles = {};
+      let commonPrefix = "";
+      const rels = files.map((f) => (f.webkitRelativePath || f.name).replace(/\\/g, "/"));
+      if (rels.length && rels.every((r) => r.includes("/"))) {
+        const firstSeg = rels[0].split("/")[0] + "/";
+        if (rels.every((r) => r.startsWith(firstSeg))) commonPrefix = firstSeg;
+      }
+
+      for (const f of files) {
+        const rawRel = (f.webkitRelativePath || f.name).replace(/\\/g, "/");
+        const rel = commonPrefix && rawRel.startsWith(commonPrefix) ? rawRel.slice(commonPrefix.length) : rawRel;
+        const base = (f.name || rel.split("/").pop() || "");
+        if (!base || base === ".gitkeep" || SKIP_RX.test(base)) continue;
+
+        if (base === "submission.config.json") {
+          try {
+            window.__rippeerSubmissionConfig = JSON.parse(await f.text());
+          } catch (e) {
+            console.warn("[RipPeer Studio] Could not parse submission.config.json from folder:", e);
+          }
+          continue;
+        }
+
+        const cleanRel = rel.startsWith("staging/") ? rel.slice("staging/".length) : rel;
+        nextSourceFiles[cleanRel] = f;
+      }
+
+      window.__rippeerSourceFiles = nextSourceFiles;
+      console.info("[RipPeer Studio] Open Folder bound staging files:", Object.keys(nextSourceFiles).length);
+    }, true);
+  }
+
 
   if (!window.__rippeerZipDropHookInstalled) {
     window.__rippeerZipDropHookInstalled = true;
