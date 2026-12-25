@@ -1785,58 +1785,62 @@
     const SKIP_RX = /\.(aux|log|synctex\.gz|txss2|lnk|out|toc|lof|lot)$/i;
 
     window.__rippeerActivateStudioUi = function(parsedManifest) {
-      if (parsedManifest) {
-        window.manifest = parsedManifest;
+      let m = parsedManifest || window.manifest || null;
+      if (m && typeof window.normalizeManifest === "function") {
+        try {
+          m = window.normalizeManifest(m) || m;
+        } catch (err) {
+          console.warn("[RipPeer Studio] normalizeManifest failed:", err);
+        }
+      }
+      if (m) {
+        window.manifest = m;
+        if (typeof manifest !== "undefined") {
+          try { manifest = m; } catch (_) {}
+        }
       }
 
-      // Verberg dropzone / empty-state overlays als die nog zichtbaar zijn
-      const hideSelectors = [
-        "#dropZone", ".drop-zone", ".dropzone",
-        "#emptyState", ".empty-state", "[data-drop-overlay]"
-      ];
-      for (const sel of hideSelectors) {
-        document.querySelectorAll(sel).forEach((el) => {
-          const text = (el.textContent || "").toLowerCase();
-          if (
-            el.id === "dropZone" ||
-            el.matches(".drop-zone, .dropzone, .empty-state, [data-drop-overlay]") ||
-            text.includes("drop your project folder")
-          ) {
-            el.style.display = "none";
-            el.classList.add("hidden");
-          }
-        });
+      // 1. Verberg #studioDropOverlay (en eventuele overige drop-overlays)
+      const overlay = document.getElementById("studioDropOverlay");
+      if (overlay) {
+        overlay.style.setProperty("display", "none", "important");
+        overlay.classList.add("hidden");
       }
+      document.querySelectorAll("#dropZone, .drop-zone, .dropzone, .empty-state, [data-drop-overlay]").forEach((el) => {
+        el.style.setProperty("display", "none", "important");
+        el.classList.add("hidden");
+      });
 
-      // Zet knoppen in de header/toolbar weer actief indien disabled
+      // 2. Zet knoppen in header/toolbar weer actief
       document.querySelectorAll("header button, .toolbar button, #exportBtn, [data-requires-manifest]").forEach((btn) => {
         btn.disabled = false;
         btn.removeAttribute("aria-disabled");
         btn.classList.remove("opacity-50", "pointer-events-none", "disabled");
       });
 
-      // Gebruik bij voorkeur de eigen laad-/render-hook van studio.html
-      const candidates = [
-        "__rippeerApplyManifest",
-        "__rippeerRenderStudio",
-        "renderStudio",
-        "renderAll",
-        "renderChapters",
-        "renderParts"
-      ];
-      for (const fnName of candidates) {
+      // 3. Teken hoofdstukken en parts via de echte Studio-functies
+      for (const fnName of ["renderAll", "renderParts"]) {
         const fn = window[fnName];
         if (typeof fn === "function") {
           try {
-            fn(parsedManifest);
-            break;
+            fn(m);
           } catch (err) {
-            console.warn(`[RipPeer Studio] ${fnName} failed during ZIP render hook:`, err);
+            console.warn(`[RipPeer Studio] ${fnName} failed:`, err);
           }
         }
       }
 
-      // Herstel objectURL-previews op gerenderde kaarten
+      // Kies eerste hoofdstuk als er nog geen actief hoofdstuk geselecteerd is
+      const chapters = Array.isArray(m && m.chapters) ? m.chapters : [];
+      if (chapters.length && typeof window.selectChapter === "function") {
+        const hasActive = document.querySelector("[data-chapter-id].active, .chapter-item.active, .chapter-card.active");
+        if (!hasActive) {
+          const firstId = chapters[0].id || chapters[0].chapterID || 0;
+          try { window.selectChapter(firstId); } catch (_) {}
+        }
+      }
+
+      // 4. Herstel objectURL-previews op gerenderde kaarten
       const assets = window.__rippeerCroppedAssets || {};
       for (const [pid, asset] of Object.entries(assets)) {
         if (!asset || !asset.objectUrl) continue;
