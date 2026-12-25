@@ -719,6 +719,9 @@
       });
     }
 
+    function getActiveManifest() { return manifest; }
+    window.__rippeerGetManifest = getActiveManifest;
+
     function exportManifest() {
       if (!manifest) return;
       const blob = new Blob([JSON.stringify(manifest, null, 2)], { type: "application/json" });
@@ -1585,13 +1588,21 @@
   // Bundel manifest.json + assets/*.png in één ZIP wanneer er afbeeldingen zijn
   const origExport = window.exportManifest;
   window.exportManifest = async function() {
+    const activeManifest = window.manifest || (typeof window.__rippeerGetManifest === "function" ? window.__rippeerGetManifest() : null);
     const assets = Object.values(window.__rippeerCroppedAssets || {});
-    if (!assets.length || !window.JSZip || !window.manifest) {
+    const stagingCount = Object.keys(window.__rippeerSourceFiles || {}).length;
+    if ((!assets.length && !stagingCount) || !window.JSZip || !activeManifest) {
+      console.warn("[RipPeer Studio] Fallback to manifest.json only:", {
+        assetsCount: assets.length,
+        stagingCount,
+        hasJSZip: !!window.JSZip,
+        hasManifest: !!activeManifest
+      });
       if (typeof origExport === "function") return origExport();
       return;
     }
     const zip = new window.JSZip();
-    const cleanCopy = JSON.parse(JSON.stringify(window.manifest));
+    const cleanCopy = JSON.parse(JSON.stringify(activeManifest));
     for (const [pid, a] of Object.entries(window.__rippeerCroppedAssets || {})) {
       if (cleanCopy.parts && cleanCopy.parts[pid]) {
         cleanCopy.parts[pid].src = a.relPath;
