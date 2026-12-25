@@ -1987,8 +1987,8 @@
       }
     }
     console.info("[RipPeer Studio] Publish readiness:", window.__rippeerCheckPublishReadiness(cleanCopy));
-    const zipBlob = await await window.__rippeerAttachBundleToZip(zip, typeof manifest !== 'undefined' ? manifest : window.manifest);
-    zip.generateAsync({ type: "blob" });
+    await window.__rippeerAttachBundleToZip(zip, typeof manifest !== 'undefined' ? manifest : window.manifest);
+    const zipBlob = await zip.generateAsync({ type: "blob" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(zipBlob);
     a.download = `${cleanCopy.workID || "rippeer"}-submission.zip`;
