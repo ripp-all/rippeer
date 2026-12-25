@@ -1244,46 +1244,85 @@
 
       // 1. Eerst via .aux label + paginanummer
       let captionSource = "none";
-      if (part.label && auxMap[part.label]) {
-        const { num, page: pNum } = auxMap[part.label];
-        const entry = pagesCache[pNum - 1];
-        if (entry) {
-          targetPage = entry;
-          const norm = (s) => String(s || "").toLowerCase().replace(/[-–—]/g, " ").replace(/[^a-z0-9. ]/g, " ").replace(/\s+/g, " ").trim();
-          const numClean = String(num || "").trim().replace(/[{}]/g, "");
-          const numRx = numClean ? new RegExp("(?:^|[^0-9])" + numClean.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?:$|[^0-9])") : null;
-          const probeWords = norm(probe).split(" ").filter(w => w.length >= 4).slice(0, 3);
+      let matchedBy = "none";
+      let offsetUsed = 0;
+      const norm = (s) => String(s || "").toLowerCase().replace(/[-–—]/g, " ").replace(/[^a-z0-9. ]/g, " ").replace(/\s+/g, " ").trim();
+      const auxInfo = (part.label && auxMap[part.label]) ? auxMap[part.label] : null;
+      const numClean = auxInfo ? String(auxInfo.num || "").trim().replace(/[{}]/g, "") : "";
+      const numCompact = numClean.replace(/\s+/g, "");
+      const numRx = numClean ? new RegExp("(?:^|[^0-9])" + numClean.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?:$|[^0-9])") : null;
+      const probeWords = norm(probe).split(" ").filter(w => w.length >= 4).slice(0, 3);
 
-          let byNum = null;
-          let byProbe = null;
-          let byAnyFig = null;
+      function findCaptionOnPage(entry) {
+        let byNum = null, byProbe = null, byAnyFig = null;
+        for (let i = 0; i < entry.linesByY.length; i++) {
+          const win = [
+            entry.linesByY[i], entry.linesByY[i + 1], entry.linesByY[i + 2],
+            entry.linesByY[i + 3], entry.linesByY[i + 4]
+          ].filter(Boolean);
+          const winText = win.map(x => x.text).join(" ");
+          const winCompact = winText.replace(/\s+/g, "");
+          const winNorm = norm(winText);
+          const hasFigWord = /(?:fig\.?|figure|figuur)\b/i.test(winText);
+          if (!byNum && numCompact && hasFigWord && (numRx?.test(winText) || winCompact.includes(numCompact))) byNum = entry.linesByY[i];
+          if (!byProbe && probeWords.length >= 2 && probeWords.every(w => winNorm.includes(w))) byProbe = entry.linesByY[i];
+          if (!byAnyFig && hasFigWord) byAnyFig = entry.linesByY[i];
+        }
+        if (byNum) return { line: byNum, src: "num_fig" };
+        if (byProbe) return { line: byProbe, src: "probe_line" };
+        if (byAnyFig) return { line: byAnyFig, src: "any_fig" };
+        return { line: null, src: "fallback_65pct" };
+      }
 
-          const numCompact = numClean.replace(/\s+/g, "");
-          for (let i = 0; i < entry.linesByY.length; i++) {
-            const win = [
-              entry.linesByY[i], entry.linesByY[i + 1], entry.linesByY[i + 2],
-              entry.linesByY[i + 3], entry.linesByY[i + 4]
-            ].filter(Boolean);
-            const winText = win.map(x => x.text).join(" ");
-            const winCompact = winText.replace(/\s+/g, "");
-            const winNorm = norm(winText);
-            const hasFigWord = /(?:fig\.?|figure|figuur)\b/i.test(winText);
+      if (typeof window.__rippeerPdfOffset !== "number") window.__rippeerPdfOffset = 0;
 
-            if (!byNum && numCompact && hasFigWord && (numRx?.test(winText) || winCompact.includes(numCompact))) {
-              byNum = entry.linesByY[i];
-            }
-            if (!byProbe && probeWords.length >= 2 && probeWords.every(w => winNorm.includes(w))) {
-              byProbe = entry.linesByY[i];
-            }
-            if (!byAnyFig && hasFigWord) {
-              byAnyFig = entry.linesByY[i];
+      if (auxInfo) {
+        const candidates = [
+          { off: window.__rippeerPdfOffset, idx: auxInfo.page - 1 + window.__rippeerPdfOffset },
+          { off: 0, idx: auxInfo.page - 1 }
+        ];
+        for (const c of candidates) {
+          const entry = pagesCache[c.idx];
+          if (!entry) continue;
+          const hit = findCaptionOnPage(entry);
+          if (hit.src === "num_fig" || hit.src === "probe_line") {
+            targetPage = entry;
+            capLine = hit.line;
+            captionSource = hit.src;
+            matchedBy = c.off !== 0 ? "aux_offset" : "aux_exact";
+            offsetUsed = c.off;
+            window.__rippeerPdfOffset = c.off;
+            break;
+          }
+        }
+        if (!targetPage && (numCompact || probeWords.length >= 2)) {
+          for (const entry of pagesCache) {
+            if (entry.pageNum < 2) continue;
+            const hit = findCaptionOnPage(entry);
+            if (hit.src === "num_fig" || hit.src === "probe_line") {
+              targetPage = entry;
+              capLine = hit.line;
+              captionSource = hit.src;
+              matchedBy = "scan_all_pages";
+              offsetUsed = entry.pageNum - auxInfo.page;
+              window.__rippeerPdfOffset = offsetUsed;
+              break;
             }
           }
-
-          capLine = byNum || byProbe || byAnyFig || null;
-          captionSource = byNum ? "num_fig" : byProbe ? "probe_line" : byAnyFig ? "any_fig" : "fallback_65pct";
+        }
+        if (!targetPage) {
+          const fallbackEntry = pagesCache[auxInfo.page - 1 + window.__rippeerPdfOffset] || pagesCache[auxInfo.page - 1];
+          if (fallbackEntry) {
+            targetPage = fallbackEntry;
+            const hit = findCaptionOnPage(fallbackEntry);
+            capLine = hit.line;
+            captionSource = hit.src;
+            matchedBy = "aux_fallback";
+            offsetUsed = fallbackEntry.pageNum - auxInfo.page;
+          }
         }
       }
+      const auxHit = !!auxInfo;
       const auxHit = !!(part.label && auxMap[part.label]);
       const pageHasText = targetPage ? targetPage.linesByY.length > 0 : false;
 
@@ -1307,11 +1346,17 @@
 
       if (!targetPage) {
         window.__rippeerCropReport[pid] = {
-          status: "unmatched",
-          label: part.label || null,
-          auxCount: Object.keys(auxMap).length,
-          probe
-        };
+        status: auxHit ? "aux_page" : "probe_page",
+        label: part.label || null,
+        page: targetPage.pageNum,
+        pageHasText,
+        captionFound: !!capLine,
+        captionSource,
+        matchedBy,
+        offsetUsed,
+        auxNum: auxMap[part.label]?.num || null,
+        probe
+      };
         continue;
       }
       window.__rippeerCropReport[pid] = {
