@@ -1826,6 +1826,25 @@
     };
   };
 
+
+  if (!window.__rippeerSafeObjectURLInstalled) {
+    window.__rippeerSafeObjectURLInstalled = true;
+    const origCreateObjectURL = URL.createObjectURL.bind(URL);
+    URL.createObjectURL = function(obj) {
+      let target = obj;
+      if (target && !(target instanceof Blob) && !(target instanceof MediaSource)) {
+        if (target.blob instanceof Blob) target = target.blob;
+        else if (target.file instanceof Blob) target = target.file;
+        else if (target.content instanceof Blob) target = target.content;
+      }
+      if (!(target instanceof Blob) && !(target instanceof MediaSource)) {
+        console.warn("[RipPeer Studio] createObjectURL received non-Blob, wrapping fallback:", obj);
+        target = new Blob([String(target ?? "")], { type: "application/octet-stream" });
+      }
+      return origCreateObjectURL(target);
+    };
+  }
+
   window.__rippeerAttachBundleToZip = async function(zip, activeManifest) {
     if (!zip) return;
     const m = activeManifest || window.manifest || {};
