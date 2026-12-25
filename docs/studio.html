@@ -1396,13 +1396,15 @@
       const captionCanvasY = capLine ? capLine.y : Math.floor(viewport.height * 0.88);
 
       let topBound = Math.floor(viewport.height * 0.08);
-      const proseAbove = linesByY.filter(l => l.y < captionCanvasY - 40 && l.text.length > 42);
+      const isHeadingLine = (t) => /^(?:chapter\s+\d+|\d+(?:\.\d+)+\s+[A-Z]|contents\b)/i.test(String(t || '').trim());
+      if (capLine && isHeadingLine(capLine.text)) capLine = null;
+      const proseAbove = linesByY.filter(l => l.y < captionCanvasY - 48 && l.text.length > 75 && !isHeadingLine(l.text));
       if (proseAbove.length) {
         const candidateTop = proseAbove[proseAbove.length - 1].y + 18;
         if (captionCanvasY - candidateTop >= 80) topBound = candidateTop;
       }
 
-      const bottomBound = Math.max(topBound + 60, captionCanvasY - 26);
+      const bottomBound = Math.max(topBound + 80, captionCanvasY - 10);
 
       const fullCanvas = document.createElement("canvas");
       fullCanvas.width = Math.floor(viewport.width);
@@ -1428,7 +1430,7 @@
         }
       }
 
-      const pad = 18;
+      const pad = 36;
       const cropX = inkPixels > 20 ? Math.max(0, minX - pad) : Math.floor(fullCanvas.width * 0.1);
       const cropY = inkPixels > 20 ? Math.max(0, topBound + minY - pad) : topBound;
       const cropW = inkPixels > 20 ? Math.min(fullCanvas.width - cropX, (maxX - minX) + pad * 2) : Math.floor(fullCanvas.width * 0.8);
