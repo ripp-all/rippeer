@@ -1242,14 +1242,32 @@
         const entry = pagesCache[pNum - 1];
         if (entry) {
           targetPage = entry;
-          const numClean = String(num || "").trim();
-          const byNum = numClean ? entry.linesByY.find(l => l.text.includes(numClean) && /(?:fig|figure|figuur)/i.test(l.text)) : null;
-          const byProbe = (!byNum && probe.length >= 8)
-            ? entry.linesByY.find(l => l.text.toLowerCase().replace(/[^a-z0-9 ]/g, " ").includes(probe))
-            : null;
-          const byAnyFig = (!byNum && !byProbe)
-            ? entry.linesByY.find(l => /(?:fig|figure|figuur)/i.test(l.text))
-            : null;
+          const norm = (s) => String(s || "").toLowerCase().replace(/[-–—]/g, " ").replace(/[^a-z0-9. ]/g, " ").replace(/\s+/g, " ").trim();
+          const numClean = String(num || "").trim().replace(/[{}]/g, "");
+          const numRx = numClean ? new RegExp("(?:^|[^0-9])" + numClean.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?:$|[^0-9])") : null;
+          const probeWords = norm(probe).split(" ").filter(w => w.length >= 4).slice(0, 3);
+
+          let byNum = null;
+          let byProbe = null;
+          let byAnyFig = null;
+
+          for (let i = 0; i < entry.linesByY.length; i++) {
+            const win = [entry.linesByY[i], entry.linesByY[i + 1], entry.linesByY[i + 2]].filter(Boolean);
+            const winText = win.map(x => x.text).join(" ");
+            const winNorm = norm(winText);
+            const hasFigWord = /(?:fig\.?|figure|figuur)\b/i.test(winText);
+
+            if (!byNum && numRx && hasFigWord && numRx.test(winText)) {
+              byNum = entry.linesByY[i];
+            }
+            if (!byProbe && probeWords.length >= 2 && probeWords.every(w => winNorm.includes(w))) {
+              byProbe = entry.linesByY[i];
+            }
+            if (!byAnyFig && hasFigWord) {
+              byAnyFig = entry.linesByY[i];
+            }
+          }
+
           capLine = byNum || byProbe || byAnyFig || null;
           captionSource = byNum ? "num_fig" : byProbe ? "probe_line" : byAnyFig ? "any_fig" : "fallback_65pct";
         }
@@ -1291,11 +1309,12 @@
         pageHasText,
         captionFound: !!capLine,
         captionSource,
+        auxNum: auxMap[part.label]?.num || null,
         probe
       };
 
       const { pg, viewport, linesByY } = targetPage;
-      const captionCanvasY = capLine ? capLine.y : Math.floor(viewport.height * 0.65);
+      const captionCanvasY = capLine ? capLine.y : Math.floor(viewport.height * 0.88);
 
       let topBound = Math.floor(viewport.height * 0.08);
       const proseAbove = linesByY.filter(l => l.y < captionCanvasY - 40 && l.text.length > 42);
