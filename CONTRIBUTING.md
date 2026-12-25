@@ -34,6 +34,10 @@ RipPeer supports three direct manuscript formats for Stage 1 submissions: **Mark
 3. **Open a Pull Request:**
    * Submit your folder inside `submissions/<YOUR-WORK-ID>/` via a GitHub Pull Request. Once the automated **RipPeer Gatekeeper** (`validate_submission.py`) passes, the Seed Steward promotes your work onto *The RipPeer Strip*.
 
+### Vrijgave & Opschoning (`publish-ready`)
+- **Nacontrole in de PR:** Laat `manifest.json`, `assets/` en `staging/` staan zolang je nog figuren of tabellen vervangt.
+- **Bron-PDF instellen:** Leg de lokale naam van je gecompileerde PDF (bijv. `main.pdf` of `document.pdf`) vast in `submission.config.json` onder `sourceMainPdf`.
+- **Vrijgave-label:** Zodra alle `assets/`-verwijzingen kloppen en je akkoord bent, markeert de steward de PR met `publish-ready`. De workflow plaatst dan `manifest.json`, alleen gerefereerde `assets/<partID>.png`-bestanden en `<workID>_<slug>.pdf` onder `docs/works/<workID>/foundation/` (met `foundation_pdf` in `manifest.json`), en verwijdert `staging/`.
 
 ## 4. Working Group Etiquette (Schools & Universities)
 * **Education Leads:** Keep student workspaces supportive and focused on reproducible verification (e.g., running Python scripts or replicating compass constructions).

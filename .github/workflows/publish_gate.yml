@@ -1,0 +1,166 @@
+name: Publish Gate & Cleanup
+
+on:
+  pull_request:
+    types: [labeled, synchronize, opened, reopened]
+    paths:
+      - "submissions/**"
+
+jobs:
+  validate-and-promote:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate submission, config, assets & PDF
+        run: |
+          python3 - <<'PY'
+          import json, re, sys
+          from pathlib import Path
+
+          def slugify(text: str) -> str:
+              s = re.sub(r"[^a-zA-Z0-9]+", "-", (text or "").strip().lower()).strip("-")
+              return s or "document"
+
+          def safe_rel_path(sub_dir: Path, raw_rel: str) -> Path | None:
+              if not raw_rel:
+                  return None
+              rel = Path(raw_rel.replace("\\", "/"))
+              if rel.is_absolute() or ".." in rel.parts:
+                  return None
+              candidate = (sub_dir / rel).resolve()
+              if sub_dir.resolve() not in candidate.parents and candidate != sub_dir.resolve():
+                  return None
+              return candidate
+
+          for sub_dir in sorted(Path("submissions").iterdir()):
+              if not sub_dir.is_dir():
+                  continue
+              manifest_path = sub_dir / "manifest.json"
+              if not manifest_path.exists():
+                  continue
+
+              data = json.loads(manifest_path.read_text(encoding="utf-8"))
+              work_id = data.get("workID") or sub_dir.name
+              cfg_path = sub_dir / "submission.config.json"
+              cfg = json.loads(cfg_path.read_text(encoding="utf-8")) if cfg_path.exists() else {}
+
+              title = cfg.get("title") or data.get("title") or work_id
+              if cfg.get("title") and data.get("title") and cfg["title"] != data["title"]:
+                  print(f"WARNING {work_id}: title mismatch between submission.config.json and manifest.json")
+
+              # Check bron-PDF (indien geconfigureerd of aanwezig)
+              raw_pdf = cfg.get("sourceMainPdf")
+              pdf_candidate = safe_rel_path(sub_dir, raw_pdf) if raw_pdf else None
+              if raw_pdf and (pdf_candidate is None or not pdf_candidate.exists()):
+                  print(f"Gatekeeper failed ({work_id}): configured sourceMainPdf not found: {raw_pdf}")
+                  sys.exit(1)
+
+              # Check gerefereerde assets
+              parts = data.get("parts") or {}
+              assets_dir = sub_dir / "assets"
+              referenced = set()
+              errors = []
+              for pid, part in parts.items():
+                  ptype = str(part.get("type", "")).lower()
+                  if ptype in ("figure", "table"):
+                      ref = str(part.get("rendered_img") or part.get("src") or "")
+                      expected = f"works/{work_id}/foundation/assets/{pid}.png"
+                      if ref != expected:
+                          errors.append(f"{pid}: ref={ref} (expected {expected})")
+                      fname = Path(ref).name
+                      if not fname or not (assets_dir / fname).exists():
+                          errors.append(f"{pid}: missing asset {fname}")
+                      referenced.add(fname)
+
+              if errors:
+                  print("Gatekeeper failed:", *errors, sep="\n - ")
+                  sys.exit(1)
+
+              pub_pdf = cfg.get("publishedPdfName") or f"{work_id}_{slugify(title)}.pdf"
+              print(f"OK {work_id}: {len(referenced)} assets verified, target PDF={pub_pdf}")
+          PY
+
+      - name: Promote clean foundation & strip staging on publish-ready
+        if: contains(github.event.pull_request.labels.*.name, 'publish-ready')
+        run: |
+          python3 - <<'PY'
+          import json, re, shutil
+          from pathlib import Path
+
+          def slugify(text: str) -> str:
+              s = re.sub(r"[^a-zA-Z0-9]+", "-", (text or "").strip().lower()).strip("-")
+              return s or "document"
+
+          def resolve_source_pdf(sub_dir: Path, cfg: dict) -> Path | None:
+              raw = cfg.get("sourceMainPdf")
+              if raw:
+                  p = (sub_dir / raw.replace("\\", "/"))
+                  if p.exists():
+                      return p
+              for fallback in ("main.pdf", "document.pdf"):
+                  p = sub_dir / fallback
+                  if p.exists():
+                      return p
+              return None
+
+          for sub_dir in sorted(Path("submissions").iterdir()):
+              if not sub_dir.is_dir():
+                  continue
+              manifest_path = sub_dir / "manifest.json"
+              if not manifest_path.exists():
+                  continue
+
+              data = json.loads(manifest_path.read_text(encoding="utf-8"))
+              work_id = data.get("workID") or sub_dir.name
+              cfg_path = sub_dir / "submission.config.json"
+              cfg = json.loads(cfg_path.read_text(encoding="utf-8")) if cfg_path.exists() else {}
+
+              title = cfg.get("title") or data.get("title") or work_id
+              pub_pdf_name = cfg.get("publishedPdfName") or f"{work_id}_{slugify(title)}.pdf"
+              pub_pdf_name = re.sub(r"[^a-zA-Z0-9._-]+", "-", pub_pdf_name)
+              if not pub_pdf_name.lower().endswith(".pdf"):
+                  pub_pdf_name += ".pdf"
+
+              dest = Path("docs/works") / work_id / "foundation"
+              dest_assets = dest / "assets"
+              if dest.exists():
+                  shutil.rmtree(dest)
+              dest_assets.mkdir(parents=True, exist_ok=True)
+
+              # 1. Alleen gerefereerde assets kopiëren (allowlist)
+              referenced = set()
+              for pid, part in (data.get("parts") or {}).items():
+                  if str(part.get("type", "")).lower() in ("figure", "table"):
+                      fname = Path(str(part.get("rendered_img") or part.get("src") or "")).name
+                      if fname:
+                          referenced.add(fname)
+
+              for fname in sorted(referenced):
+                  src_file = sub_dir / "assets" / fname
+                  if src_file.exists():
+                      shutil.copy2(src_file, dest_assets / fname)
+
+              # 2. Foundation PDF uniek hernoemd plaatsen + pad in manifest vastleggen
+              src_pdf = resolve_source_pdf(sub_dir, cfg)
+              if src_pdf is not None:
+                  shutil.copy2(src_pdf, dest / pub_pdf_name)
+                  data["foundation_pdf"] = f"works/{work_id}/foundation/{pub_pdf_name}"
+              else:
+                  print(f"WARNING: {work_id} promoted without source PDF")
+
+              (dest / "manifest.json").write_text(
+                  json.dumps(data, indent=2, ensure_ascii=False) + "\n",
+                  encoding="utf-8",
+              )
+
+              # 3. Staging en tijdelijke bronmappen opruimen in de submission
+              staging = sub_dir / "staging"
+              if staging.exists():
+                  shutil.rmtree(staging)
+
+              print(f"Promoted {work_id} -> {dest} ({len(referenced)} assets, pdf={pub_pdf_name})")
+          PY
