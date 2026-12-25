@@ -1801,6 +1801,82 @@
     }, true);
   }
 
+
+  window.__rippeerBuildSubmissionConfig = function(activeManifest) {
+    const prev = window.__rippeerSubmissionConfig || {};
+    const m = activeManifest || window.manifest || {};
+    const workID = prev.workID || m.workID || "WORK";
+    const title = prev.title || m.title || workID;
+    const slug = String(title)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "document";
+
+    return {
+      ...prev,
+      workID,
+      title,
+      sourceType: prev.sourceType || "latex",
+      sourceMainPdf: prev.sourceMainPdf || "main.pdf",
+      publishedPdfName: prev.publishedPdfName || `${workID}_${slug}.pdf`,
+      manifestFile: "manifest.json",
+      assetsDir: "assets",
+      stagingDir: "staging",
+      publishReady: Boolean(prev.publishReady)
+    };
+  };
+
+  window.__rippeerAttachBundleToZip = async function(zip, activeManifest) {
+    if (!zip) return;
+    const m = activeManifest || window.manifest || {};
+    const cfg = window.__rippeerBuildSubmissionConfig(m);
+    window.__rippeerSubmissionConfig = cfg;
+
+    // 1. submission.config.json altijd mee-exporteren
+    zip.file("submission.config.json", JSON.stringify(cfg, null, 2) + "\n");
+
+    // 2. Actieve assets uit __rippeerCroppedAssets veiligstellen (zonder dubbele paden)
+    const assets = window.__rippeerCroppedAssets || {};
+    for (const [pid, asset] of Object.entries(assets)) {
+      if (!asset) continue;
+      const fname = asset.fileName || `${pid}.png`;
+      const target = `assets/${fname}`;
+      if (zip.file(target)) continue;
+      if (asset.blob) {
+        zip.file(target, asset.blob);
+      } else if (asset.file) {
+        zip.file(target, asset.file);
+      }
+    }
+
+    // 3. Staging-boom (opgeschoond) mee-exporteren, tenzij expliciet gestript
+    const stripStaging = Boolean(window.__rippeerStripStagingOnExport);
+    const sourceFiles = window.__rippeerSourceFiles || {};
+    const skipRx = /\.(aux|log|synctex\.gz|txss2|lnk|out|toc|lof|lot)$/i;
+    let stagingCount = 0;
+
+    if (!stripStaging) {
+      for (const [rawRel, f] of Object.entries(sourceFiles)) {
+        if (!f) continue;
+        const rel = String(rawRel).replace(/\\/g, "/").replace(/^\/+/, "");
+        const base = (f.name || rel.split("/").pop() || "");
+        if (!base || base === ".gitkeep" || skipRx.test(base)) continue;
+        const cleanRel = rel.startsWith("staging/") ? rel.slice("staging/".length) : rel;
+        const zipPath = `staging/${cleanRel}`;
+        if (zip.file(zipPath)) continue;
+        zip.file(zipPath, f);
+        stagingCount++;
+      }
+    }
+
+    console.info("[RipPeer Studio] Bundle attached to ZIP:", {
+      workID: cfg.workID,
+      hasConfig: true,
+      stagingFiles: stagingCount,
+      strippedStaging: stripStaging
+    });
+  };
+
   window.__rippeerOverrideAsset = function(pid, file) {
     if (!file || !pid) return null;
     const m = window.manifest || (typeof window.__rippeerGetManifest === "function" ? window.__rippeerGetManifest() : null);
@@ -1892,7 +1968,8 @@
       }
     }
     console.info("[RipPeer Studio] Publish readiness:", window.__rippeerCheckPublishReadiness(cleanCopy));
-    const zipBlob = await zip.generateAsync({ type: "blob" });
+    const zipBlob = await await window.__rippeerAttachBundleToZip(zip, typeof manifest !== 'undefined' ? manifest : window.manifest);
+    zip.generateAsync({ type: "blob" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(zipBlob);
     a.download = `${cleanCopy.workID || "rippeer"}-submission.zip`;
