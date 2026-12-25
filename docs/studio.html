@@ -1635,6 +1635,172 @@
     });
   }
 
+
+  async function loadRippeerBundleZip(file) {
+    if (!file) return false;
+    const JSZipLib = window.JSZip;
+    if (!JSZipLib) {
+      console.warn("[RipPeer Studio] JSZip not available for ZIP import");
+      alert("ZIP-import vereist JSZip. Pak de ZIP eerst uit en gebruik Open Folder.");
+      return false;
+    }
+
+    const buf = await file.arrayBuffer();
+    const zip = await JSZipLib.loadAsync(buf);
+
+    // Verzamel entries en strip eventuele enkele root-map als manifest.json daaronder staat
+    const rawEntries = [];
+    zip.forEach((relPath, entry) => {
+      if (entry.dir) return;
+      const norm = String(relPath).replace(/\\/g, "/").replace(/^\/+/, "");
+      if (!norm || norm.startsWith("__MACOSX/")) return;
+      rawEntries.push([norm, entry]);
+    });
+
+    let rootPrefix = "";
+    const topManifest = rawEntries.find(([k]) => k === "manifest.json");
+    if (!topManifest) {
+      const nested = rawEntries.find(([k]) => /^[^/]+\/manifest\.json$/i.test(k));
+      if (nested) rootPrefix = nested[0].slice(0, -"manifest.json".length);
+    }
+
+    const entries = new Map();
+    for (const [k, entry] of rawEntries) {
+      const clean = rootPrefix && k.startsWith(rootPrefix) ? k.slice(rootPrefix.length) : k;
+      entries.set(clean, entry);
+    }
+
+    const manifestEntry = entries.get("manifest.json");
+    if (!manifestEntry) {
+      alert("Geen manifest.json gevonden in de ZIP.");
+      return false;
+    }
+
+    // Ruim oude objectURLs op om state-drift en lekken te voorkomen
+    if (window.__rippeerCroppedAssets) {
+      for (const v of Object.values(window.__rippeerCroppedAssets)) {
+        if (v && v.objectUrl) {
+          try { URL.revokeObjectURL(v.objectUrl); } catch (_) {}
+        }
+      }
+    }
+
+    const manifestText = await manifestEntry.async("string");
+    const parsedManifest = JSON.parse(manifestText);
+
+    // submission.config.json (optioneel)
+    let subConfig = null;
+    const cfgEntry = entries.get("submission.config.json");
+    if (cfgEntry) {
+      try {
+        subConfig = JSON.parse(await cfgEntry.async("string"));
+      } catch (e) {
+        console.warn("[RipPeer Studio] Invalid submission.config.json in ZIP", e);
+      }
+    }
+    window.__rippeerSubmissionConfig = subConfig;
+
+    // Assets herstellen
+    const restoredAssets = {};
+    const workID = (subConfig && subConfig.workID) || parsedManifest.workID || "WORK";
+    for (const [rel, entry] of entries.entries()) {
+      if (!/^assets\/[^/]+$/i.test(rel)) continue;
+      const fname = rel.split("/").pop();
+      const pid = fname.replace(/\.[^.]+$/, "");
+      const blob = await entry.async("blob");
+      const objectUrl = URL.createObjectURL(blob);
+      restoredAssets[pid] = {
+        fileName: fname,
+        relPath: `works/${workID}/foundation/assets/${fname}`,
+        blob,
+        objectUrl
+      };
+    }
+    window.__rippeerCroppedAssets = restoredAssets;
+
+    // Staging herstellen (met hetzelfde ruisfilter)
+    const skipRx = /\.(aux|log|synctex\.gz|txss2|lnk|out|toc|lof|lot)$/i;
+    const keepStagingRx = /\.(png|jpe?g|webp|gif|svg|tiff?|eps|pdf|tikz)$/i;
+    const restoredStaging = {};
+    for (const [rel, entry] of entries.entries()) {
+      if (!rel.startsWith("staging/")) continue;
+      const inner = rel.slice("staging/".length);
+      const base = inner.split("/").pop();
+      if (!base || base === ".gitkeep" || skipRx.test(base)) continue;
+      const inAssetTree = /(?:^|\/)?(?:figures|tables|tikz)\//i.test(inner);
+      if (keepStagingRx.test(base) || (inAssetTree && /\.tex$/i.test(base))) {
+        const blob = await entry.async("blob");
+        restoredStaging[inner] = new File([blob], base, { type: blob.type || "application/octet-stream" });
+      }
+    }
+    window.__rippeerSourceFiles = restoredStaging;
+
+    // Manifest in actieve UI-state zetten en herrenderen
+    window.manifest = parsedManifest;
+    if (typeof manifest !== "undefined") {
+      try { manifest = parsedManifest; } catch (_) {}
+    }
+    if (typeof window.__rippeerApplyManifest === "function") {
+      window.__rippeerApplyManifest(parsedManifest);
+    } else if (typeof renderAll === "function") {
+      renderAll();
+    } else if (typeof renderParts === "function") {
+      renderParts();
+    }
+
+    // Herstelde asset-previews op bestaande kaarten zetten
+    for (const [pid, asset] of Object.entries(restoredAssets)) {
+      const imgEl = document.getElementById("img-" + pid);
+      if (imgEl && asset.objectUrl) {
+        imgEl.src = asset.objectUrl;
+        imgEl.style.display = "block";
+      }
+    }
+
+    console.info("[RipPeer Studio] Loaded ZIP bundle:", {
+      workID,
+      assets: Object.keys(restoredAssets).length,
+      stagingFiles: Object.keys(restoredStaging).length,
+      hasConfig: Boolean(subConfig)
+    });
+    return true;
+  }
+
+  window.__rippeerLoadBundleZip = loadRippeerBundleZip;
+
+  if (!window.__rippeerZipDropHookInstalled) {
+    window.__rippeerZipDropHookInstalled = true;
+
+    window.addEventListener("dragover", (ev) => {
+      const files = ev.dataTransfer?.files;
+      if (files && files.length === 1 && /\.zip$/i.test(files[0].name)) {
+        ev.preventDefault();
+      }
+    });
+
+    window.addEventListener("drop", async (ev) => {
+      const files = ev.dataTransfer?.files;
+      if (!files || files.length !== 1) return;
+      const f = files[0];
+      if (!/\.zip$/i.test(f.name)) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      await loadRippeerBundleZip(f);
+    }, true);
+
+    document.addEventListener("change", async (ev) => {
+      const inp = ev.target;
+      if (!inp || inp.type !== "file" || !inp.files || !inp.files.length) return;
+      const f = inp.files[0];
+      if (/\.zip$/i.test(f.name)) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        await loadRippeerBundleZip(f);
+        inp.value = "";
+      }
+    }, true);
+  }
+
   window.__rippeerOverrideAsset = function(pid, file) {
     if (!file || !pid) return null;
     const m = window.manifest || (typeof window.__rippeerGetManifest === "function" ? window.__rippeerGetManifest() : null);
