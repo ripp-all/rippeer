@@ -1236,13 +1236,22 @@
       let capLine = null;
 
       // 1. Eerst via .aux label + paginanummer
+      let captionSource = "none";
       if (part.label && auxMap[part.label]) {
         const { num, page: pNum } = auxMap[part.label];
         const entry = pagesCache[pNum - 1];
         if (entry) {
           targetPage = entry;
-          capLine = entry.linesByY.find(l => l.text.includes(num) && /fig/i.test(l.text)) ||
-                    entry.linesByY.find(l => /fig/i.test(l.text)) || null;
+          const numClean = String(num || "").trim();
+          const byNum = numClean ? entry.linesByY.find(l => l.text.includes(numClean) && /(?:fig|figure|figuur)/i.test(l.text)) : null;
+          const byProbe = (!byNum && probe.length >= 8)
+            ? entry.linesByY.find(l => l.text.toLowerCase().replace(/[^a-z0-9 ]/g, " ").includes(probe))
+            : null;
+          const byAnyFig = (!byNum && !byProbe)
+            ? entry.linesByY.find(l => /(?:fig|figure|figuur)/i.test(l.text))
+            : null;
+          capLine = byNum || byProbe || byAnyFig || null;
+          captionSource = byNum ? "num_fig" : byProbe ? "probe_line" : byAnyFig ? "any_fig" : "fallback_65pct";
         }
       }
       const auxHit = !!(part.label && auxMap[part.label]);
@@ -1281,6 +1290,7 @@
         page: targetPage.pageNum,
         pageHasText,
         captionFound: !!capLine,
+        captionSource,
         probe
       };
 
