@@ -1090,7 +1090,7 @@
       return new Promise(resolve => {
         entry.file(file => {
           const lower = file.name.toLowerCase();
-          if (lower.endsWith(".tex") || lower.endsWith(".md") || lower.endsWith(".json") || lower.endsWith(".aux") || lower.endsWith(".pdf") || lower.endsWith(".png") || lower.endsWith(".jpg") || lower.endsWith(".svg")) {
+          if (/\.(tex|md|json|aux|pdf|png|jpe?g|webp|gif|svg|tiff?|eps)$/i.test(lower)) {
             Object.defineProperty(file, "_relPath", { value: pathPrefix + file.name });
             resolve([file]);
           } else {
@@ -1172,6 +1172,19 @@
 (function() {
   window.__rippeerCroppedAssets = window.__rippeerCroppedAssets || {};
   window.__rippeerCropReport = window.__rippeerCropReport || {};
+  window.__rippeerSourceFiles = window.__rippeerSourceFiles || {};
+  window.__rippeerCheckPublishReadiness = function(manifestObj) {
+    const m = manifestObj || window.manifest;
+    if (!m || !m.parts) return { ready: false, missing: [] };
+    const missing = [];
+    for (const [pid, part] of Object.entries(m.parts)) {
+      const t = String(part.type || "").toLowerCase();
+      if (t !== "figure" && t !== "table") continue;
+      const ref = String(part.rendered_img || part.src || "");
+      if (!ref.includes("/assets/")) missing.push({ pid, type: t, ref });
+    }
+    return { ready: missing.length === 0, missing };
+  };
   window.__rippeerDumpLines = function(pageNum) {
     const pages = window.__rippeerPagesCache || [];
     const pg = pages.find(x => x.pageNum === pageNum);
@@ -1467,6 +1480,13 @@
       const l = f.name.toLowerCase();
       return l.endsWith(".md") || l.endsWith(".tex");
     });
+    window.__rippeerSourceFiles = {};
+    for (const f of files) {
+      const rel = f._relPath || f.webkitRelativePath || f.name;
+      if (!/\.(tex|md|json|aux)$/i.test(f.name)) {
+        window.__rippeerSourceFiles[rel] = f;
+      }
+    }
     if (!draftFiles.length) return;
 
     e.stopImmediatePropagation();
@@ -1587,6 +1607,15 @@
       seen.add(cleanName);
       assetsFolder.file(cleanName, a.blob);
     }
+    const rawEntries = Object.entries(window.__rippeerSourceFiles || {});
+    if (rawEntries.length && !window.__rippeerStripStagingOnExport) {
+      const stagingFolder = zip.folder("staging");
+      for (const [relPath, fileObj] of rawEntries) {
+        const cleanRel = String(relPath).replace(/^\/+/, "");
+        if (cleanRel) stagingFolder.file(cleanRel, fileObj);
+      }
+    }
+    console.info("[RipPeer Studio] Publish readiness:", window.__rippeerCheckPublishReadiness(cleanCopy));
     const zipBlob = await zip.generateAsync({ type: "blob" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(zipBlob);
