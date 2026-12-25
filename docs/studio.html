@@ -1247,6 +1247,7 @@
       let matchedBy = "none";
       let offsetUsed = 0;
       const norm = (s) => String(s || "").toLowerCase().replace(/[-–—]/g, " ").replace(/[^a-z0-9. ]/g, " ").replace(/\s+/g, " ").trim();
+      const isTocPage = (entry) => { const joined = entry.linesByY.map(l => l.text).join(" "); const dotLeaders = entry.linesByY.filter(l => /\.{4,}/.test(l.text)).length; return dotLeaders >= 3 || (/\bcontents\b/i.test(joined) && dotLeaders >= 1); };
       const auxInfo = (part.label && auxMap[part.label]) ? auxMap[part.label] : null;
       const numClean = auxInfo ? String(auxInfo.num || "").trim().replace(/[{}]/g, "") : "";
       const numCompact = numClean.replace(/\s+/g, "");
@@ -1285,7 +1286,7 @@
           const entry = pagesCache[c.idx];
           if (!entry) continue;
           const hit = findCaptionOnPage(entry);
-          if (hit.src === "num_fig" || hit.src === "probe_line") {
+          if (!isTocPage(entry) && (hit.src === "num_fig" || hit.src === "probe_line")) {
             targetPage = entry;
             capLine = hit.line;
             captionSource = hit.src;
@@ -1296,17 +1297,37 @@
           }
         }
         if (!targetPage && (numCompact || probeWords.length >= 2)) {
+          const usedKeys = new Set(
+            Object.values(window.__rippeerCropReport || {})
+              .filter(r => r && r.page && r.capY != null)
+              .map(r => `${r.page}:${Math.round(r.capY / 40)}`)
+          );
           for (const entry of pagesCache) {
-            if (entry.pageNum < 2) continue;
+            if (entry.pageNum < 2 || isTocPage(entry)) continue;
             const hit = findCaptionOnPage(entry);
-            if (hit.src === "num_fig" || hit.src === "probe_line") {
+            const hitKey = hit.line ? `${entry.pageNum}:${Math.round(hit.line.y / 40)}` : "";
+            if (hit.src === "num_fig" && !usedKeys.has(hitKey)) {
               targetPage = entry;
               capLine = hit.line;
               captionSource = hit.src;
-              matchedBy = "scan_all_pages";
+              matchedBy = "scan_all_pages_num";
               offsetUsed = entry.pageNum - auxInfo.page;
-              window.__rippeerPdfOffset = offsetUsed;
               break;
+            }
+          }
+          if (!targetPage) {
+            for (const entry of pagesCache) {
+              if (entry.pageNum < 2 || isTocPage(entry)) continue;
+              const hit = findCaptionOnPage(entry);
+              const hitKey = hit.line ? `${entry.pageNum}:${Math.round(hit.line.y / 40)}` : "";
+              if (hit.src === "probe_line" && !usedKeys.has(hitKey)) {
+                targetPage = entry;
+                capLine = hit.line;
+                captionSource = hit.src;
+                matchedBy = "scan_all_pages_probe";
+                offsetUsed = entry.pageNum - auxInfo.page;
+                break;
+              }
             }
           }
         }
@@ -1348,6 +1369,8 @@
         status: auxHit ? "aux_page" : "probe_page",
         label: part.label || null,
         page: targetPage.pageNum,
+        capY: capLine ? capLine.y : null,
+        tocPage: isTocPage(targetPage),
         pageHasText,
         captionFound: !!capLine,
         captionSource,
