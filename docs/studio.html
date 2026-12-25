@@ -249,7 +249,13 @@
       .layout { grid-template-columns: 1fr; }
       aside.sidebar { position: static; height: auto; }
     }
-  </style>
+  
+[data-rippeer-selected="1"] {
+  outline: 2px solid #2563eb !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+</style>
 
 <script src="vendor/pdf.min.js"></script>
 <script src="vendor/jszip.min.js"></script>
@@ -1561,30 +1567,71 @@
     window.__rippeerPasteHookInstalled = true;
     window.__rippeerActivePartId = null;
 
+    function extractPartIdFromCard(card) {
+      if (!card) return null;
+      if (card.dataset && card.dataset.partId) return card.dataset.partId.trim();
+      const idEl = card.querySelector("[id^='img-'], [data-part-id]");
+      if (idEl?.dataset?.partId) return idEl.dataset.partId.trim();
+      if (idEl?.id) return idEl.id.replace(/^img-/, "").trim();
+      const txt = (card.innerText || "").match(/\bV\d+-C\d+-[A-Z]-\w+\b/);
+      return txt ? txt[0] : null;
+    }
+
+    function findPartCard(el) {
+      let cur = el;
+      for (let i = 0; cur && i < 8; i++) {
+        if (cur.matches && (cur.matches("[data-part-id], .part-card") || (cur.querySelector && cur.querySelector("input[value*='/assets/'], [id^='img-']")))) {
+          return cur;
+        }
+        cur = cur.parentElement;
+      }
+      return null;
+    }
+
     document.addEventListener("click", (ev) => {
-      const card = ev.target.closest("[data-part-id], .part-card");
+      const card = findPartCard(ev.target);
       if (!card) return;
-      const idEl = card.querySelector("[id^='img-']");
-      const pid = card.dataset?.partId || (idEl ? idEl.id.replace(/^img-/, "") : null);
-      if (pid) window.__rippeerActivePartId = pid;
+      const pid = extractPartIdFromCard(card);
+      if (!pid) return;
+      document.querySelectorAll('[data-rippeer-selected="1"]').forEach(el => el.removeAttribute("data-rippeer-selected"));
+      card.setAttribute("data-rippeer-selected", "1");
+      window.__rippeerActivePartId = pid;
+      window.__rippeerActiveCard = card;
     }, true);
 
     document.addEventListener("paste", (ev) => {
       const pid = window.__rippeerActivePartId;
-      if (!pid || typeof window.__rippeerOverrideAsset !== "function") return;
       const items = ev.clipboardData?.items || [];
+      let imgBlob = null;
+      let imgType = "image/png";
       for (const item of items) {
         if (item.type && item.type.startsWith("image/")) {
-          const blob = item.getAsFile();
-          if (blob) {
-            const file = new File([blob], `${pid}.png`, { type: blob.type || "image/png" });
-            const relPath = window.__rippeerOverrideAsset(pid, file);
-            console.info("[RipPeer Studio] Pasted image ->", relPath);
-            ev.preventDefault();
-            break;
-          }
+          imgBlob = item.getAsFile();
+          imgType = item.type;
+          break;
         }
       }
+      if (!imgBlob) return;
+      if (!pid || typeof window.__rippeerOverrideAsset !== "function") {
+        console.warn("[RipPeer Studio] Paste ignored: missing active partID", { pid });
+        return;
+      }
+      const file = new File([imgBlob], `${pid}.png`, { type: imgType });
+      const relPath = window.__rippeerOverrideAsset(pid, file);
+      const card = window.__rippeerActiveCard;
+      if (card && relPath) {
+        const img = card.querySelector("img");
+        if (img) {
+          img.src = window.__rippeerCroppedAssets?.[pid]?.objectUrl || img.src;
+          img.style.display = "block";
+        }
+        const pathInput = card.querySelector("input[type='text']");
+        if (pathInput && pathInput.value.includes("/assets/")) {
+          pathInput.value = relPath;
+        }
+      }
+      console.info("[RipPeer Studio] Pasted image ->", relPath, "for", pid);
+      ev.preventDefault();
     });
   }
 
