@@ -595,6 +595,18 @@
         const fn = p && p.friction_note;
         return Boolean(fn && (fn.summary || fn.test_question || fn.charge_prompt));
       }
+      function chapterHasFriction(ch) {
+        const partsMap = (manifestData && manifestData.parts) || {};
+        const pids = Array.isArray(ch && ch.parts) ? ch.parts : Object.keys(partsMap).filter(k => (partsMap[k] && partsMap[k].chapter) === (ch && ch.id));
+        return pids.some(hasFrictionNote);
+      }
+      function jumpToFirstFrictionChapter() {
+        const chapters = (manifestData && manifestData.chapters) || [];
+        const hit = chapters.find(chapterHasFriction);
+        if (hit && typeof selectChapter === "function") {
+          selectChapter(hit.id || hit.code || hit);
+        }
+      }
       function updateFrictionCount() {
         const el = document.getElementById("filter-friction-label-text");
         if (!el) return;
