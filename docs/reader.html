@@ -876,25 +876,7 @@
           <div class="explain-step"><strong>1. Done intuitively:</strong> ${ann.intuitive}</div>
           <div class="explain-step"><strong>2. Formal instrument:</strong> ${ann.formal}</div>
           <div class="explain-step"><strong>3. Verdict:</strong> ${ann.verdict}</div>
-        ${part && part.friction_note && (part.friction_note.summary || part.friction_note.test_question) ? `
-          <div class="explain-step" style="margin-top:0.55rem; padding-top:0.55rem; border-top:1px dashed rgba(148,163,184,0.35);">
-            <strong>4. Friction note:</strong>
-            <span style="font-size:0.78rem; opacity:0.85;">[${part.friction_note.tag || "note"} · ${part.friction_note.status || "open"}${part.friction_note.provisional ? " · provisional" : ""}]</span>
-            ${part.friction_note.summary ? `<div style="margin-top:0.25rem;">${part.friction_note.summary}</div>` : ""}
-            ${part.friction_note.test_question ? `<div style="margin-top:0.25rem;"><strong>Test:</strong> ${part.friction_note.test_question}</div>` : ""}
-            ${(part.friction_note.charge_prompt || part.friction_note.decharge_prompt) ? `
-              <details style="margin-top:0.3rem;">
-                <summary style="cursor:pointer; font-size:0.82rem;">Charge / Decharge</summary>
-                ${part.friction_note.charge_prompt ? `<div style="margin-top:0.2rem;"><strong>Charge:</strong> ${part.friction_note.charge_prompt}</div>` : ""}
-                ${part.friction_note.decharge_prompt ? `<div style="margin-top:0.2rem;"><strong>Decharge:</strong> ${part.friction_note.decharge_prompt}</div>` : ""}
-              </details>
-            ` : ""}
-          </div>
-        ` : `
-          <div class="explain-step" style="margin-top:0.55rem; opacity:0.75;">
-            <strong>4. Friction note:</strong> Not yet annotated. No friction note does not imply formal verification.
-          </div>
-        `}
+        ${(() => { const _p = (typeof part !== 'undefined' && part) ? part : (manifestData && manifestData.parts ? manifestData.parts[pid] : null); const fn = _p && _p.friction_note; if (!fn || (!fn.summary && !fn.test_question && !fn.charge_prompt)) { return `<div class="explain-step" style="margin-top:0.55rem; opacity:0.75;"><strong>4. Friction note:</strong> Not yet annotated. No friction note does not imply formal verification.</div>`; } const meta = `[${fn.tag || 'note'} · ${fn.status || 'open'}${fn.provisional ? ' · provisional' : ''}]`; const cd = (fn.charge_prompt || fn.decharge_prompt) ? `<details style="margin-top:0.3rem;"><summary style="cursor:pointer; font-size:0.82rem;">Charge / Decharge</summary>${fn.charge_prompt ? `<div style="margin-top:0.2rem;"><strong>Charge:</strong> ${fn.charge_prompt}</div>` : ''}${fn.decharge_prompt ? `<div style="margin-top:0.2rem;"><strong>Decharge:</strong> ${fn.decharge_prompt}</div>` : ''}</details>` : ''; return `<div class="explain-step" style="margin-top:0.55rem; padding-top:0.55rem; border-top:1px dashed rgba(148,163,184,0.35);"><strong>4. Friction note:</strong> <span style="font-size:0.78rem; opacity:0.85;">${meta}</span>${fn.summary ? `<div style="margin-top:0.25rem;">${fn.summary}</div>` : ''}${fn.test_question ? `<div style="margin-top:0.25rem;"><strong>Test:</strong> ${fn.test_question}</div>` : ''}${cd}</div>`; })()}
         </div>
         ${ann.reflection ? `<div class="reflection">${ann.reflection}</div>` : ""}
       `;
