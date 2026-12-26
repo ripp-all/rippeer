@@ -850,7 +850,16 @@
 
       if (sideMode === "track") {
         if (activeTrackIdx < 0 || !researchTracks[activeTrackIdx]) {
-          box.innerHTML = tabsHtml + `<p style="font-family:system-ui,sans-serif;font-size:0.9rem;">No active research track yet. Click <strong>+ Add Research Track</strong> in the top bar or import an existing <code>.json</code> track.</p>
+          
+      const escAttr = (s) => String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      const _curFn = (manifestData && manifestData.parts && manifestData.parts[pid] && manifestData.parts[pid].friction_note) || {};
+
+      box.innerHTML = tabsHtml + `<p style="font-family:system-ui,sans-serif;font-size:0.9rem;">No active research track yet. Click <strong>+ Add Research Track</strong> in the top bar or import an existing <code>.json</code> track.</p>
           <input type="file" id="import-track-file" accept=".json" style="font-size:0.82rem;" />`;
           hookTabEvents();
           return;
