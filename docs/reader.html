@@ -1341,5 +1341,69 @@
   };
 })();
 </script>
+
+<script>
+(function() {
+  const box = document.getElementById("context-box");
+  if (!box || box.dataset.editBound) return;
+  box.dataset.editBound = "true";
+
+  box.addEventListener("click", (e) => {
+    const toggle = e.target.closest("#edit-ann-toggle");
+    if (toggle) {
+      const panel = document.getElementById("edit-ann-panel");
+      if (panel) panel.classList.toggle("open");
+      return;
+    }
+    const saveBtn = e.target.closest("#ed-save-btn");
+    if (saveBtn) {
+      const pid = (typeof activePid !== "undefined" && activePid) ? activePid : null;
+      if (!pid) return;
+      const ov = (typeof loadOverrides === "function") ? loadOverrides() : {};
+      const fnSum = (document.getElementById("ed-fn-summary")?.value || "").trim();
+      const fnTest = (document.getElementById("ed-fn-test")?.value || "").trim();
+      const fnTag = (document.getElementById("ed-fn-tag")?.value || "").trim() || "note";
+      const fnProv = Boolean(document.getElementById("ed-fn-prov")?.checked);
+      const prevFn = (manifestData && manifestData.parts && manifestData.parts[pid] && manifestData.parts[pid].friction_note) || {};
+      const fnObj = (fnSum || fnTest) ? Object.assign({}, prevFn, {
+        tag: fnTag,
+        status: prevFn.status || "open",
+        provisional: fnProv,
+        summary: fnSum,
+        test_question: fnTest
+      }) : null;
+      ov[pid] = {
+        ann: {
+          intuitive: (document.getElementById("ed-intuitive")?.value || "").trim(),
+          formal: (document.getElementById("ed-formal")?.value || "").trim(),
+          verdict: (document.getElementById("ed-verdict")?.value || "").trim() || "Open for peer verification."
+        },
+        friction_note: fnObj
+      };
+      if (typeof saveOverrides === "function") saveOverrides(ov);
+      if (typeof applyOverridesToData === "function") applyOverridesToData();
+      if (typeof updateFrictionCount === "function") updateFrictionCount();
+      if (typeof renderChapterNav === "function") renderChapterNav();
+      if (typeof renderSidebar === "function") renderSidebar();
+      return;
+    }
+    const expBtn = e.target.closest("#ed-export-btn");
+    if (expBtn && typeof exportOverridesJson === "function") {
+      exportOverridesJson();
+      return;
+    }
+    const rstBtn = e.target.closest("#ed-reset-btn");
+    if (rstBtn) {
+      const pid = (typeof activePid !== "undefined" && activePid) ? activePid : null;
+      if (!pid || typeof loadOverrides !== "function") return;
+      const ov = loadOverrides();
+      delete ov[pid];
+      saveOverrides(ov);
+      if (typeof renderSidebar === "function") renderSidebar();
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
