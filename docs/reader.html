@@ -510,6 +510,7 @@
           ? `Alleen Core Thread & Uitleg (${tot})`
           : `Only Core Thread & Explained (${tot})`;
       }
+      if (typeof updateFrictionCount === 'function') updateFrictionCount();
     };
 
     async function init() {
@@ -535,7 +536,16 @@
           frictionCb.onchange = (e) => {
             onlyFriction = e.target.checked;
             renderChapterNav();
-            if (typeof renderParts === 'function') { renderParts(); } else if (typeof renderProposedRevisions === 'function') { renderProposedRevisions(); }
+            if (onlyFriction) {
+              const curCh = (manifestData.chapters || []).find(c => c.code === currentChapter);
+              if (curCh && chapterHasFriction(curCh)) {
+                selectChapter(currentChapter);
+              } else {
+                jumpToFirstFrictionChapter();
+              }
+            } else if (currentChapter) {
+              selectChapter(currentChapter);
+            }
           };
         }
         updateFrictionCount();
@@ -591,20 +601,22 @@
 
     
       function hasFrictionNote(pid) {
-        const p = manifestData && manifestData.parts ? manifestData.parts[pid] : null;
-        const fn = p && p.friction_note;
+        const prt = manifestData && manifestData.parts ? manifestData.parts[pid] : null;
+        const fn = prt && prt.friction_note;
         return Boolean(fn && (fn.summary || fn.test_question || fn.charge_prompt));
       }
       function chapterHasFriction(ch) {
-        const partsMap = (manifestData && manifestData.parts) || {};
-        const pids = Array.isArray(ch && ch.parts) ? ch.parts : Object.keys(partsMap).filter(k => (partsMap[k] && partsMap[k].chapter) === (ch && ch.id));
-        return pids.some(hasFrictionNote);
+        if (!ch || !manifestData || !manifestData.parts) return false;
+        const code = ch.code || ch;
+        return Object.entries(manifestData.parts).some(
+          ([pid, prt]) => prt && prt.chapter === code && hasFrictionNote(pid)
+        );
       }
       function jumpToFirstFrictionChapter() {
         const chapters = (manifestData && manifestData.chapters) || [];
         const hit = chapters.find(chapterHasFriction);
-        if (hit && typeof selectChapter === "function") {
-          selectChapter(hit.id || hit.code || hit);
+        if (hit && hit.code && typeof selectChapter === "function") {
+          selectChapter(hit.code);
         }
       }
       function updateFrictionCount() {
@@ -628,6 +640,7 @@
           );
           if (!hasCh && !hasPart) return;
         }
+        if (onlyFriction && !chapterHasFriction(ch)) return;
         const btn = document.createElement("button");
         btn.className = "ch-btn";
         btn.dataset.code = ch.code;
@@ -671,10 +684,11 @@
 <h2 class="ch-header" data-pid="${chPid}">${chInfo ? chInfo.title : code}${hasChAnn ? '<span class="ann-pill">Chapter Rode Draad</span>' : ''}</h2>`;
       pane.querySelector(".ch-header").onclick = () => { returnContext = null; selectPart(chPid, false); };
 
-      const entries = Object.entries(manifestData.parts).filter(([_, p]) => p.chapter === code);
+      const entries = Object.entries(manifestData.parts).filter(([pid, prt]) => prt.chapter === code && (!onlyFriction || hasFrictionNote(pid)));
       entries.forEach(([pid, p]) => {
         hasAnn = Boolean(annotationsData[pid]);
         if (onlyAnnotated && !hasAnn) return;
+        if (onlyFriction && !hasFrictionNote(pid)) return;
 
         if (p.type === "section") {
           const h3 = document.createElement("h3");
@@ -1266,18 +1280,5 @@
   };
 })();
 </script>
-
-
-      document.addEventListener("change", (e) => {
-        if (e.target && e.target.id === "filter-friction-cb") {
-          onlyFriction = Boolean(e.target.checked);
-          if (typeof updateFrictionCount === "function") updateFrictionCount();
-          if (typeof renderChapterNav === "function") renderChapterNav();
-          if (onlyFriction && typeof jumpToFirstFrictionChapter === "function") {
-            jumpToFirstFrictionChapter();
-          }
-        }
-      });
-    
 </body>
 </html>
