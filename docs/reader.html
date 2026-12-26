@@ -535,7 +535,7 @@
           frictionCb.onchange = (e) => {
             onlyFriction = e.target.checked;
             renderChapterNav();
-            renderParts();
+            if (typeof renderParts === 'function') { renderParts(); } else if (typeof renderProposedRevisions === 'function') { renderProposedRevisions(); }
           };
         }
         updateFrictionCount();
