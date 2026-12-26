@@ -125,6 +125,10 @@
           <input type="checkbox" id="filter-annotated-cb" style="margin-top:0.15rem; cursor:pointer;" />
           <span id="filter-label-text">Only Core Thread &amp; Explained</span>
         </label>
+        <label style="display:flex; align-items:flex-start; gap:0.45rem; margin-top:0.45rem; cursor:pointer; line-height:1.35;">
+          <input type="checkbox" id="filter-friction-cb" style="margin-top:0.15rem; cursor:pointer;" />
+          <span id="filter-friction-label-text">Having friction notes (0)</span>
+        </label>
       </div>
       <h4>Chapters</h4>
       <div id="chapter-list">Loading...</div>
@@ -164,6 +168,7 @@
     let currentChapter = null;
     let explainOpen = false;
     let onlyAnnotated = false;
+      let onlyFriction = false;
     let returnContext = null;
 
     let sideMode = "context";
@@ -525,6 +530,15 @@
         if (lblEl) lblEl.textContent = `Only Core Thread & Explained (${totalAnn})`;
 
         const filterCb = document.getElementById("filter-annotated-cb");
+        const frictionCb = document.getElementById("filter-friction-cb");
+        if (frictionCb) {
+          frictionCb.onchange = (e) => {
+            onlyFriction = e.target.checked;
+            renderChapterNav();
+            renderParts();
+          };
+        }
+        updateFrictionCount();
         if (filterCb) {
           filterCb.onchange = (e) => {
             onlyAnnotated = e.target.checked;
@@ -575,7 +589,21 @@
       }
     }
 
-    function renderChapterNav() {
+    
+      function hasFrictionNote(pid) {
+        const p = manifestData && manifestData.parts ? manifestData.parts[pid] : null;
+        const fn = p && p.friction_note;
+        return Boolean(fn && (fn.summary || fn.test_question || fn.charge_prompt));
+      }
+      function updateFrictionCount() {
+        const el = document.getElementById("filter-friction-label-text");
+        if (!el) return;
+        const keys = manifestData && manifestData.parts ? Object.keys(manifestData.parts) : [];
+        const cnt = keys.filter(hasFrictionNote).length;
+        el.textContent = `Having friction notes (${cnt})`;
+      }
+
+      function renderChapterNav() {
       const list = document.getElementById("chapter-list");
       list.innerHTML = "";
       const prefix = workID.split("-")[0];
@@ -848,6 +876,25 @@
           <div class="explain-step"><strong>1. Done intuitively:</strong> ${ann.intuitive}</div>
           <div class="explain-step"><strong>2. Formal instrument:</strong> ${ann.formal}</div>
           <div class="explain-step"><strong>3. Verdict:</strong> ${ann.verdict}</div>
+        ${part && part.friction_note && (part.friction_note.summary || part.friction_note.test_question) ? `
+          <div class="explain-step" style="margin-top:0.55rem; padding-top:0.55rem; border-top:1px dashed rgba(148,163,184,0.35);">
+            <strong>4. Friction note:</strong>
+            <span style="font-size:0.78rem; opacity:0.85;">[${part.friction_note.tag || "note"} · ${part.friction_note.status || "open"}${part.friction_note.provisional ? " · provisional" : ""}]</span>
+            ${part.friction_note.summary ? `<div style="margin-top:0.25rem;">${part.friction_note.summary}</div>` : ""}
+            ${part.friction_note.test_question ? `<div style="margin-top:0.25rem;"><strong>Test:</strong> ${part.friction_note.test_question}</div>` : ""}
+            ${(part.friction_note.charge_prompt || part.friction_note.decharge_prompt) ? `
+              <details style="margin-top:0.3rem;">
+                <summary style="cursor:pointer; font-size:0.82rem;">Charge / Decharge</summary>
+                ${part.friction_note.charge_prompt ? `<div style="margin-top:0.2rem;"><strong>Charge:</strong> ${part.friction_note.charge_prompt}</div>` : ""}
+                ${part.friction_note.decharge_prompt ? `<div style="margin-top:0.2rem;"><strong>Decharge:</strong> ${part.friction_note.decharge_prompt}</div>` : ""}
+              </details>
+            ` : ""}
+          </div>
+        ` : `
+          <div class="explain-step" style="margin-top:0.55rem; opacity:0.75;">
+            <strong>4. Friction note:</strong> Not yet annotated. No friction note does not imply formal verification.
+          </div>
+        `}
         </div>
         ${ann.reflection ? `<div class="reflection">${ann.reflection}</div>` : ""}
       `;

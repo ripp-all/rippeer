@@ -1097,7 +1097,14 @@
       "caption": "Primorial root 2 approach",
       "latex_label": "tab:primorialroot2approach",
       "rendered_img": "works/V2-VON/foundation/assets/V2-C03-T01.png",
-      "source_file": "chapter03.tex"
+      "source_file": "chapter03.tex",
+      "friction_note": {
+        "tag": "coincidence-check",
+        "status": "open",
+        "provisional": true,
+        "summary": "Een vier-decimalen-benadering tussen de partiële som van inverse primorials en sqrt(2*pi / 2.5^2) kan worden gelezen als structuurwet of 'bijna-identiteit'.",
+        "test_question": "Is deze benadering toevallige coïncidentie of volgt ze uit een aantoonbare asymptotische relatie?"
+      }
     },
     "V2-C03-S-01": {
       "type": "section",
@@ -1384,7 +1391,14 @@
       "caption": "Quadrature reference frame constructed with compass and unmarked straightedge: starting from unit segment $5$, nested <em>Vesica Piscis</em> arcs locate $E = 2.5$ and $F = 2.5^2 = 6.25$, defining a rotated square of exact area $A_{\\square} = 78.125$ alongside the circle of area $A_{\\circ} = 25\\pi$.",
       "latex_label": "fig:Quadraturereferenceframe",
       "rendered_img": "works/V2-VON/foundation/assets/V2-C03-F03.png",
-      "source_file": "chapter03.tex"
+      "source_file": "chapter03.tex",
+      "friction_note": {
+        "tag": "framing-contract",
+        "status": "open",
+        "provisional": true,
+        "summary": "Formules als A_square = A_circle en bijectieve sprongen tussen Q en R botsen direct met constructibiliteit en kardinaliteit.",
+        "test_question": "Hoe onderscheid je een projectieve her-indexering van een bewering over de getaltheoretische aard van pi?"
+      }
     },
     "V2-C03-P-32d5": {
       "type": "paragraph",
@@ -1506,14 +1520,28 @@
       "caption": "Primorial hexagon",
       "latex_label": "fig:primorialhexagon",
       "rendered_img": "works/V2-VON/foundation/assets/V2-C03-F04.png",
-      "source_file": "chapter03.tex"
+      "source_file": "chapter03.tex",
+      "friction_note": {
+        "tag": "framing-contract",
+        "status": "open",
+        "provisional": true,
+        "summary": "Behandelt twee ongelijke getallen (6.25 en 2*pi) als 'één en dezelfde grens door perspectiefkeuze' zonder expliciete coördinatentransformatie.",
+        "test_question": "Welke exacte transformatie verbindt beide grenzen zonder impliciete gelijkstelling?"
+      }
     },
     "V2-C04-P-cdd5": {
       "type": "paragraph",
       "chapter": "C04",
       "section": "V2-C04-S00",
       "text": "Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Triangular_number\" target=\"_blank\" rel=\"noopener\">A triangular number</a> or triangle number counts objects arranged in an equilateral triangle, [...]. The nth triangular number is the number of dots in the triangular arrangement with n dots on a side and is equal the sum of the n natural numbers from 1 to n.",
-      "source_file": "chapter04.tex"
+      "source_file": "chapter04.tex",
+      "friction_note": {
+        "tag": "limit-paradox",
+        "status": "open",
+        "provisional": true,
+        "summary": "Voorlopig anker voor de limiet-paradox van de driehoek (kern-intentie nog uit te analyseren in Research Track).",
+        "test_question": "Gaat het hier om een tel- of raster-artefact op een eindig rooster, en is die interpretatie houdbaar in de limiet?"
+      }
     },
     "V2-C04-E-01": {
       "type": "equation",
@@ -1856,7 +1884,14 @@
       "caption": "Projection plane range for all s",
       "latex_label": "tab:projectionplanerangeforalls",
       "rendered_img": "works/V2-VON/foundation/assets/V2-C04-T02.png",
-      "source_file": "chapter04.tex"
+      "source_file": "chapter04.tex",
+      "friction_note": {
+        "tag": "pole-vs-cutoff",
+        "status": "open",
+        "provisional": true,
+        "summary": "Hergebruikt het symbool zeta(1) voor een geometrische bovengrens/cutoff (pi^2/4) waar de klassieke harmonische reeks divergeert en een pool heeft.",
+        "test_question": "Blijft de vlak-ordening overeind als dit wordt hernoemd naar een eigen grens-symbool (los van zeta(1))?"
+      }
     },
     "V2-C04-P-345e": {
       "type": "paragraph",
@@ -2286,7 +2321,14 @@
       "caption": "The base of Planck's constant",
       "latex_label": "tab:thebaseofplancksconstant",
       "rendered_img": "works/V2-VON/foundation/assets/V2-C04-T03.png",
-      "source_file": "chapter04.tex"
+      "source_file": "chapter04.tex",
+      "friction_note": {
+        "tag": "units-scaling",
+        "status": "open",
+        "provisional": true,
+        "summary": "Dimensionale en topologische grootheden (vlak A, oppervlakte SA, volume V en straal) worden via schaalfactoren aan elkaar gekoppeld zonder expliciete eenheden- of domeinboekhouding.",
+        "test_question": "Welke identiteiten in tab:thebaseofplancksconstant en tab:projectionplanerangeforalls blijven geldig onder strikte dimensie-analyse?"
+      }
     },
     "V2-C04-P-07d1": {
       "type": "paragraph",
@@ -2535,7 +2577,16 @@
       "chapter": "C05",
       "section": "V2-C05-S-02",
       "text": "Observe that if we re-assign the orthogonal legs of the reference triangle by treating the hexagonal unit chord $\\overline{BC} = 1$ as the vertical leg alongside the half-base $\\overline{AB} = 0.5$, the resulting hypotenuse defines the unity chord $c_{\\hbar} = \\sqrt{\\overline{BC}^{2} + \\overline{AB}^{2}} = \\sqrt{1^{2} + 0.5^{2}} = \\sqrt{1\\frac{1}{4}} = \\frac{\\sqrt{5}}{2}$.",
-      "source_file": "chapter05.tex"
+      "source_file": "chapter05.tex",
+      "friction_note": {
+        "tag": "framing-contract",
+        "status": "open",
+        "provisional": true,
+        "summary": "De vierdewortel-reductie en vloer-normalisatie ordenen de modulus-reeks in schillen die visueel aansluiten bij de koorde-dichtheid, maar nemen Re(s)=1/2 als invoer en laten de complexe fase buiten beschouwing.",
+        "test_question": "Welke exacte schaling of statistiek blijft over als je de vloer-grens en steekproefgrootte varieert?",
+        "charge_prompt": "Laat zien waar een modulus- en schil-mapping (4th-root |a|, C_box) zonder fase-informatie of analytische voortzetting vastloopt als je de 1/2-lijn als strikte eigenschap wilt toetsen.",
+        "decharge_prompt": "Onderbouw met concrete passages en tabellen (zoals tab:nontrivialzerotounitychord en fig:interlacedzetazeros) welke hergroepering of schaal-invariantie wél standhoudt binnen de gekozen koorde- en schil-ordening, zonder complexe analyse te claimen."
+      }
     },
     "V2-C05-P-bd28": {
       "type": "paragraph",
@@ -3715,7 +3766,14 @@
       "caption": "Chord length and relative density",
       "latex_label": "tab:chordlengthandrelativedensity",
       "rendered_img": "works/V2-VON/foundation/assets/V2-C07-T02.png",
-      "source_file": "chapter07.tex"
+      "source_file": "chapter07.tex",
+      "friction_note": {
+        "tag": "coincidence-check",
+        "status": "open",
+        "provisional": true,
+        "summary": "De sprong van een meetkundig restant (n-6) naar 'priem-achtige' resonanties en matrices vol priemgetallen mist een afleidingsstap.",
+        "test_question": "Welke eigenschap van het overschot is daadwerkelijk priemspecifiek en wat is slechts modulair/meetkundig?"
+      }
     },
     "V2-C07-P-3fa3": {
       "type": "paragraph",
@@ -3929,7 +3987,14 @@
       "chapter": "C07",
       "section": "V2-C07-S-13",
       "text": "Figure <span class=\"ref-badge\" data-label=\"fig:GeometricPrimesandPaircorrelation\" title=\"fig:GeometricPrimesandPaircorrelation\">7.7</span> shows two series. The upper series simply plots the relative density $\\rho_{n}$ from the normalized chord length $\\forall n &gt; 0\\rightarrow x=\\frac{2n\\times \\sin\\left(\\frac{2\\pi}{2n}\\right)}{6}$. This is an absolute value which in the physical implementation of the QGF is the x-coordinate of the hexagon shaping ‘the box’ that the n-chords project into.",
-      "source_file": "chapter07.tex"
+      "source_file": "chapter07.tex",
+      "friction_note": {
+        "tag": "units-scaling",
+        "status": "open",
+        "provisional": true,
+        "summary": "Hoge numerieke precisie op een dimensieloze getallenreeks suggereert fysische afleiding van h / hbar waar eenheden en keuzes van voorfactoren meespelen.",
+        "test_question": "Hoe gevoelig is de match voor alternatieve normalisaties, eenhedenstelsels of afrondingskeuzes?"
+      }
     },
     "V2-C07-P-5c4a": {
       "type": "paragraph",
@@ -4479,7 +4544,14 @@
       "caption": "Stacking the core",
       "latex_label": "fig:primenumberstackingthecore",
       "rendered_img": "works/V2-VON/foundation/assets/V2-C08-F02.png",
-      "source_file": "chapter08.tex"
+      "source_file": "chapter08.tex",
+      "friction_note": {
+        "tag": "coincidence-check",
+        "status": "open",
+        "provisional": true,
+        "summary": "Combineert geselecteerde sommen, modulaire hoeken (7.2 deg) en 8x8-uitsneden tot een universele grens (0.96).",
+        "test_question": "Welke delen van dit patroon zijn robuust bij uitbreiding van het rooster voorbij de eerste priemgetallen?"
+      }
     },
     "V2-C08-P-8138": {
       "type": "paragraph",
