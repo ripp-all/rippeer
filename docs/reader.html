@@ -1267,5 +1267,17 @@
 })();
 </script>
 
+
+      document.addEventListener("change", (e) => {
+        if (e.target && e.target.id === "filter-friction-cb") {
+          onlyFriction = Boolean(e.target.checked);
+          if (typeof updateFrictionCount === "function") updateFrictionCount();
+          if (typeof renderChapterNav === "function") renderChapterNav();
+          if (onlyFriction && typeof jumpToFirstFrictionChapter === "function") {
+            jumpToFirstFrictionChapter();
+          }
+        }
+      });
+    
 </body>
 </html>
