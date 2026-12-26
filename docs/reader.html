@@ -167,6 +167,15 @@
   </div>
 
   <script>
+    function escAttr(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+    window.escAttr = escAttr;
     const params = new URLSearchParams(window.location.search);
     const workID = params.get("work") || "V2-VON";
     let manifestData = null;
