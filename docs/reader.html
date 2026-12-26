@@ -31,6 +31,12 @@
     .explain-btn { font-family: system-ui, sans-serif; font-size: 0.82rem; font-weight: 600; background: #0f766e; color: #ffffff; border: none; padding: 0.35rem 0.8rem; border-radius: 5px; cursor: pointer; }
     .explain-box { display: none; margin-top: 1rem; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 6px; padding: 1rem; font-family: system-ui, sans-serif; font-size: 0.88rem; line-height: 1.55; }
     .explain-box.open { display: block; }
+    .edit-btn { font-family: system-ui, sans-serif; font-size: 0.8rem; font-weight: 600; background: #1d4ed8; color: #ffffff; border: none; padding: 0.35rem 0.75rem; border-radius: 5px; cursor: pointer; }
+    .edit-box { display: none; margin-top: 0.85rem; background: #f8fafc; border: 1px solid #94a3b8; border-radius: 6px; padding: 0.85rem; font-family: system-ui, sans-serif; font-size: 0.83rem; }
+    .edit-box.open { display: block; }
+    .edit-box label { display: block; font-weight: 700; margin-top: 0.5rem; color: #0f172a; }
+    .edit-box textarea, .edit-box input, .edit-box select { width: 100%; font-family: system-ui, sans-serif; font-size: 0.82rem; border: 1px solid #cbd5e1; border-radius: 4px; padding: 0.35rem; margin-top: 0.2rem; }
+
     .explain-step { margin-bottom: 0.6rem; }
     .reflection { margin-top: 1rem; padding-top: 0.8rem; border-top: 1px dashed #cbd5e1; font-style: italic; color: #334155; font-size: 0.92rem; }
     .ref-badge { font-family: system-ui, sans-serif; font-weight: 600; color: #1d4ed8; background: #eff6ff; padding: 0 0.35rem; border-radius: 4px; }
@@ -513,6 +519,34 @@
       if (typeof updateFrictionCount === 'function') updateFrictionCount();
     };
 
+    
+      function getOverrideKey() { return `rippeer_ann_overrides_${workID}`; }
+      function loadOverrides() {
+        try { return JSON.parse(localStorage.getItem(getOverrideKey()) || "{}"); } catch { return {}; }
+      }
+      function saveOverrides(obj) {
+        localStorage.setItem(getOverrideKey(), JSON.stringify(obj));
+      }
+      function applyOverridesToData() {
+        const ov = loadOverrides();
+        Object.entries(ov).forEach(([targetPid, item]) => {
+          if (item.ann) {
+            annotationsData[targetPid] = Object.assign({}, annotationsData[targetPid] || {}, item.ann);
+          }
+          if (item.friction_note && manifestData && manifestData.parts && manifestData.parts[targetPid]) {
+            manifestData.parts[targetPid].friction_note = item.friction_note;
+          }
+        });
+      }
+      function exportOverridesJson() {
+        const payload = { workID, exported_at: new Date().toISOString(), overrides: loadOverrides() };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `rippeer_overrides_${workID}.json`;
+        a.click();
+      }
+    
     async function init() {
       try {
         const [mRes, aRes, rRes] = await Promise.all([
@@ -523,6 +557,7 @@
         manifestData = await mRes.json();
         const aJson = await aRes.json();
         annotationsData = aJson.annotations || {};
+        applyOverridesToData();
         if (rRes && rRes.ok) { const rJson = await rRes.json(); revisionsList = rJson.revisions || []; }
 
         document.getElementById("nav-title").textContent = `RipPeer Reader — ${manifestData.title}`;
@@ -887,6 +922,7 @@
           <button class="part-pill" id="copy-btn">partID: ${pid} (Copy)</button>
           <button class="pin-btn" id="pin-context-btn">+ Pin to Track</button>
           <button class="explain-btn" id="explain-toggle">${explainOpen ? "Hide Explain" : "Explain in Plain Language"}</button>
+          <button class="edit-btn" id="edit-ann-toggle">Edit</button>
         </div>
         <h3>${p.type.toUpperCase()} &bull; ${pid}</h3>
         <p style="font-size:0.9rem; color:#475569;">Source: <code>${p.source_file}</code> (${p.chapter})${p.latex_label ? ` &bull; Label: <code>${p.latex_label}</code>` : ""}</p>
@@ -904,7 +940,32 @@
           <div class="explain-step"><strong>3. Verdict:</strong> ${ann.verdict}</div>
         ${(() => { const _p = (typeof part !== 'undefined' && part) ? part : (manifestData && manifestData.parts ? manifestData.parts[pid] : null); const fn = _p && _p.friction_note; if (!fn || (!fn.summary && !fn.test_question && !fn.charge_prompt)) { return `<div class="explain-step" style="margin-top:0.55rem; opacity:0.75;"><strong>4. Friction note:</strong> Not yet annotated. No friction note does not imply formal verification.</div>`; } const meta = `[${fn.tag || 'note'} · ${fn.status || 'open'}${fn.provisional ? ' · provisional' : ''}]`; const cd = (fn.charge_prompt || fn.decharge_prompt) ? `<details style="margin-top:0.3rem;"><summary style="cursor:pointer; font-size:0.82rem;">Charge / Decharge</summary>${fn.charge_prompt ? `<div style="margin-top:0.2rem;"><strong>Charge:</strong> ${fn.charge_prompt}</div>` : ''}${fn.decharge_prompt ? `<div style="margin-top:0.2rem;"><strong>Decharge:</strong> ${fn.decharge_prompt}</div>` : ''}</details>` : ''; return `<div class="explain-step" style="margin-top:0.55rem; padding-top:0.55rem; border-top:1px dashed rgba(148,163,184,0.35);"><strong>4. Friction note:</strong> <span style="font-size:0.78rem; opacity:0.85;">${meta}</span>${fn.summary ? `<div style="margin-top:0.25rem;">${fn.summary}</div>` : ''}${fn.test_question ? `<div style="margin-top:0.25rem;"><strong>Test:</strong> ${fn.test_question}</div>` : ''}${cd}</div>`; })()}
         </div>
-        ${ann.reflection ? `<div class="reflection">${ann.reflection}</div>` : ""}
+        
+        <div class="edit-box" id="edit-ann-panel">
+          <strong>Edit Annotation &amp; Friction Note (Local Draft)</strong>
+          <label>1. Done intuitively</label>
+          <textarea id="ed-intuitive" rows="2">${(ann.intuitive || "").replace(/"/g, "&quot;")}</textarea>
+          <label>2. Formal instrument</label>
+          <textarea id="ed-formal" rows="2">${(ann.formal || "").replace(/"/g, "&quot;")}</textarea>
+          <label>3. Verdict</label>
+          <input id="ed-verdict" type="text" value="${(ann.verdict || "").replace(/"/g, "&quot;")}" />
+          <label>4. Friction note — tag</label>
+          <input id="ed-fn-tag" type="text" value="${((manifestData.parts[pid] && manifestData.parts[pid].friction_note && manifestData.parts[pid].friction_note.tag) || "").replace(/"/g, "&quot;")}" placeholder="coincidence-check / pole-vs-cutoff / framing-contract" />
+          <label>4. Friction note — summary</label>
+          <textarea id="ed-fn-summary" rows="3">${((manifestData.parts[pid] && manifestData.parts[pid].friction_note && manifestData.parts[pid].friction_note.summary) || "").replace(/"/g, "&quot;")}</textarea>
+          <label>4. Friction note — test question</label>
+          <textarea id="ed-fn-test" rows="2">${((manifestData.parts[pid] && manifestData.parts[pid].friction_note && manifestData.parts[pid].friction_note.test_question) || "").replace(/"/g, "&quot;")}</textarea>
+          <label style="display:flex; gap:0.4rem; align-items:center; font-weight:600;">
+            <input type="checkbox" id="ed-fn-prov" style="width:auto;" ${(manifestData.parts[pid] && manifestData.parts[pid].friction_note && manifestData.parts[pid].friction_note.provisional) ? "checked" : ""} /> Provisional
+          </label>
+          <div style="display:flex; gap:0.4rem; margin-top:0.65rem; flex-wrap:wrap;">
+            <button type="button" class="explain-btn" id="ed-save-btn">Save Draft</button>
+            <button type="button" class="side-tab" id="ed-export-btn">Export JSON</button>
+            <button type="button" class="side-tab" id="ed-reset-btn" style="color:#dc2626;">Reset Part</button>
+          </div>
+        </div>
+    
+      ${ann.reflection ? `<div class="reflection">${ann.reflection}</div>` : ""}
       `;
 
       if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([box]);
