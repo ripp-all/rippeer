@@ -531,19 +531,29 @@
     
       function getOverrideKey() { return `rippeer_ann_overrides_${workID}`; }
       function loadOverrides() {
-        try { return JSON.parse(localStorage.getItem(getOverrideKey()) || "{}"); } catch { return {}; }
+        try {
+          const parsed = JSON.parse(localStorage.getItem(getOverrideKey()) || "{}");
+          return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+        } catch { return {}; }
       }
       function saveOverrides(obj) {
         localStorage.setItem(getOverrideKey(), JSON.stringify(obj));
       }
       function applyOverridesToData() {
         const ov = loadOverrides();
+        const parts = manifestData && manifestData.parts;
         Object.entries(ov).forEach(([targetPid, item]) => {
-          if (item.ann) {
+          if (!item || typeof item !== "object") return;
+          if (annotationsData && typeof annotationsData === "object" &&
+              item.ann && typeof item.ann === "object") {
             annotationsData[targetPid] = Object.assign({}, annotationsData[targetPid] || {}, item.ann);
           }
-          if (item.friction_note && manifestData && manifestData.parts && manifestData.parts[targetPid]) {
-            manifestData.parts[targetPid].friction_note = item.friction_note;
+          if (parts && parts[targetPid] && Object.prototype.hasOwnProperty.call(item, "friction_note")) {
+            if (item.friction_note && typeof item.friction_note === "object") {
+              parts[targetPid].friction_note = item.friction_note;
+            } else {
+              delete parts[targetPid].friction_note;
+            }
           }
         });
       }
@@ -956,7 +966,17 @@
           <div class="explain-step"><strong>1. Done intuitively:</strong> ${ann.intuitive}</div>
           <div class="explain-step"><strong>2. Formal instrument:</strong> ${ann.formal}</div>
           <div class="explain-step"><strong>3. Verdict:</strong> ${ann.verdict}</div>
-        ${(() => { const _p = (typeof part !== 'undefined' && part) ? part : (manifestData && manifestData.parts ? manifestData.parts[pid] : null); const fn = _p && _p.friction_note; if (!fn || (!fn.summary && !fn.test_question && !fn.charge_prompt)) { return `<div class="explain-step" style="margin-top:0.55rem; opacity:0.75;"><strong>4. Friction note:</strong> Not yet annotated. No friction note does not imply formal verification.</div>`; } const meta = `[${fn.tag || 'note'} · ${fn.status || 'open'}${fn.provisional ? ' · provisional' : ''}]`; const cd = (fn.charge_prompt || fn.decharge_prompt) ? `<details style="margin-top:0.3rem;"><summary style="cursor:pointer; font-size:0.82rem;">Charge / Decharge</summary>${fn.charge_prompt ? `<div style="margin-top:0.2rem;"><strong>Charge:</strong> ${fn.charge_prompt}</div>` : ''}${fn.decharge_prompt ? `<div style="margin-top:0.2rem;"><strong>Decharge:</strong> ${fn.decharge_prompt}</div>` : ''}</details>` : ''; return `<div class="explain-step" style="margin-top:0.55rem; padding-top:0.55rem; border-top:1px dashed rgba(148,163,184,0.35);"><strong>4. Friction note:</strong> <span style="font-size:0.78rem; opacity:0.85;">${meta}</span>${fn.summary ? `<div style="margin-top:0.25rem;">${fn.summary}</div>` : ''}${fn.test_question ? `<div style="margin-top:0.25rem;"><strong>Test:</strong> ${fn.test_question}</div>` : ''}${cd}</div>`; })()}
+        ${(() => {
+          const _p = (typeof part !== 'undefined' && part) ? part : (manifestData && manifestData.parts ? manifestData.parts[pid] : null);
+          const fn = _p && _p.friction_note;
+          if (!fn || (!fn.summary && !fn.test_question && !fn.charge_prompt)) {
+            return `<div class="explain-step" style="margin-top:0.55rem; opacity:0.75;"><strong>4. Friction note:</strong> Not yet annotated. No friction note does not imply formal verification.</div>`;
+          }
+          const meta = `[${fn.tag || 'note'} · ${fn.status || 'open'}${fn.provisional ? ' · provisional' : ''}]`;
+          const summary = fn.summary ? `<div style="margin-top:0.25rem;">${escAttr(fn.summary)}</div>` : '';
+          const cd = (fn.charge_prompt || fn.decharge_prompt) ? `<details style="margin-top:0.3rem;"><summary style="cursor:pointer; font-size:0.82rem;">Charge / Decharge</summary>${fn.charge_prompt ? `<div style="margin-top:0.2rem;"><strong>Charge:</strong> ${fn.charge_prompt}</div>` : ''}${fn.decharge_prompt ? `<div style="margin-top:0.2rem;"><strong>Decharge:</strong> ${fn.decharge_prompt}</div>` : ''}</details>` : '';
+          return `<div class="explain-step" style="margin-top:0.55rem; padding-top:0.55rem; border-top:1px dashed rgba(148,163,184,0.35);"><strong>4. Friction note:</strong> <span style="font-size:0.78rem; opacity:0.85;">${meta}</span>${summary}${fn.test_question ? `<div style="margin-top:0.25rem;"><strong>Test:</strong> ${fn.test_question}</div>` : ''}${cd}</div>`;
+        })()}
         </div>
         
         <div class="edit-box" id="edit-ann-panel">
@@ -970,7 +990,7 @@
           <label>4. Friction note — tag</label>
           <input id="ed-fn-tag" type="text" value="${((manifestData.parts[pid] && manifestData.parts[pid].friction_note && manifestData.parts[pid].friction_note.tag) || "").replace(/"/g, "&quot;")}" placeholder="coincidence-check / pole-vs-cutoff / framing-contract" />
           <label>4. Friction note — summary</label>
-          <textarea id="ed-fn-summary" rows="3">${((manifestData.parts[pid] && manifestData.parts[pid].friction_note && manifestData.parts[pid].friction_note.summary) || "").replace(/"/g, "&quot;")}</textarea>
+          <textarea id="ed-fn-summary" rows="3">${escAttr((manifestData.parts[pid] && manifestData.parts[pid].friction_note && manifestData.parts[pid].friction_note.summary) || "")}</textarea>
           <label>4. Friction note — test question</label>
           <textarea id="ed-fn-test" rows="2">${((manifestData.parts[pid] && manifestData.parts[pid].friction_note && manifestData.parts[pid].friction_note.test_question) || "").replace(/"/g, "&quot;")}</textarea>
           <label>4. Friction note — charge prompt</label>
@@ -984,6 +1004,7 @@
             <button type="button" class="explain-btn" id="ed-save-btn">Save Draft</button>
             <button type="button" class="side-tab" id="ed-export-btn">Export JSON</button>
             <button type="button" class="side-tab" id="ed-reset-btn" style="color:#dc2626;">Reset Part</button>
+            <span id="ed-save-status" role="status" aria-live="polite"></span>
           </div>
         </div>
     
@@ -1371,33 +1392,36 @@
   box.dataset.editBound = "true";
 
   box.addEventListener("click", (e) => {
-    const toggle = e.target.closest("#edit-ann-toggle");
+    const target = e.target instanceof Element ? e.target : null;
+    const toggle = target && target.closest("#edit-ann-toggle");
     if (toggle) {
       const panel = document.getElementById("edit-ann-panel");
       if (panel) panel.classList.toggle("open");
       return;
     }
-    const saveBtn = e.target.closest("#ed-save-btn");
+    const saveBtn = target && target.closest("#ed-save-btn");
     if (saveBtn) {
-      const pid = (typeof activePid !== "undefined" && activePid) ? activePid : null;
-      if (!pid) return;
-      const ov = (typeof loadOverrides === "function") ? loadOverrides() : {};
+      const pid = (typeof activePid === "string" && activePid) ? activePid : null;
+      if (!pid || !manifestData || !manifestData.parts || !manifestData.parts[pid] ||
+          !annotationsData || typeof annotationsData !== "object") return;
+      const ov = loadOverrides();
       const fnSum = (document.getElementById("ed-fn-summary")?.value || "").trim();
       const fnTest = (document.getElementById("ed-fn-test")?.value || "").trim();
-      const fnTag = (document.getElementById("ed-fn-tag")?.value || "").trim() || "note";
+      const fnTagInput = (document.getElementById("ed-fn-tag")?.value || "").trim();
       const fnProv = Boolean(document.getElementById("ed-fn-prov")?.checked);
       const prevFn = (manifestData && manifestData.parts && manifestData.parts[pid] && manifestData.parts[pid].friction_note) || {};
       const fnCharge = (document.getElementById("ed-fn-charge")?.value || "").trim();
-          const fnDecharge = (document.getElementById("ed-fn-decharge")?.value || "").trim();
-          const fnObj = (fnSum || fnTest || fnCharge || fnDecharge) ? Object.assign({}, prevFn, {
-            tag: fnTag,
-            status: prevFn.status || "open",
-            provisional: fnProv,
-            summary: fnSum,
-            test_question: fnTest,
-            charge_prompt: fnCharge,
-            decharge_prompt: fnDecharge
-          }) : null;
+      const fnDecharge = (document.getElementById("ed-fn-decharge")?.value || "").trim();
+      const hasFrictionContent = fnTagInput || fnSum || fnTest || fnCharge || fnDecharge || fnProv;
+      const fnObj = hasFrictionContent ? Object.assign({}, prevFn, {
+        tag: fnTagInput || prevFn.tag || "note",
+        status: prevFn.status || "open",
+        provisional: fnProv,
+        summary: fnSum,
+        test_question: fnTest,
+        charge_prompt: fnCharge,
+        decharge_prompt: fnDecharge
+      }) : null;
       ov[pid] = {
         ann: {
           intuitive: (document.getElementById("ed-intuitive")?.value || "").trim(),
@@ -1406,19 +1430,26 @@
         },
         friction_note: fnObj
       };
-      if (typeof saveOverrides === "function") saveOverrides(ov);
-      if (typeof applyOverridesToData === "function") applyOverridesToData();
-      if (typeof updateFrictionCount === "function") updateFrictionCount();
-      if (typeof renderChapterNav === "function") renderChapterNav();
-      if (typeof renderSidebar === "function") renderSidebar();
+      saveOverrides(ov);
+      applyOverridesToData();
+      updateFrictionCount();
+      renderChapterNav();
+      renderSidebar();
+      const status = document.getElementById("ed-save-status");
+      if (status) {
+        status.textContent = "Saved";
+        setTimeout(() => {
+          if (status.isConnected) status.textContent = "";
+        }, 1200);
+      }
       return;
     }
-    const expBtn = e.target.closest("#ed-export-btn");
+    const expBtn = target && target.closest("#ed-export-btn");
     if (expBtn && typeof exportOverridesJson === "function") {
       exportOverridesJson();
       return;
     }
-    const rstBtn = e.target.closest("#ed-reset-btn");
+    const rstBtn = target && target.closest("#ed-reset-btn");
     if (rstBtn) {
       const pid = (typeof activePid !== "undefined" && activePid) ? activePid : null;
       if (!pid || typeof loadOverrides !== "function") return;
