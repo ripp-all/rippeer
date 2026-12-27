@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Validate and apply override to manifest.json
         env:
@@ -26,27 +26,42 @@ jobs:
           import json, os, re, sys
           from pathlib import Path
 
-          body = os.environ.get("ISSUE_BODY", "")
-          m = re.search(r"```json\s*(\{.*?\})\s*```", body, re.DOTALL)
-          if not m:
-              print("Geen ```json```-blok gevonden in issue body.", file=sys.stderr)
+          body = (os.environ.get("ISSUE_BODY") or "").strip()
+          if not body:
+              print("Issue body is leeg.", file=sys.stderr)
               sys.exit(1)
 
-          payload = json.loads(m.group(1))
-          work_id = payload.get("workID")
-          part_id = payload.get("partID")
-          ann = payload.get("ann")
-          has_fn_key = "friction_note" in payload
-          fn = payload.get("friction_note")
+          # 1. Probeer eerst een fenced ```json ... ```-blok, anders ruwe JSON in de body
+          m = re.search(r"```(?:json)?\s*(\{.*\})\s*```", body, re.DOTALL | re.IGNORECASE)
+          raw_json = m.group(1) if m else body
 
+          try:
+              payload = json.loads(raw_json)
+          except json.JSONDecodeError:
+              # Fallback: pak van eerste '{' tot laatste '}'
+              start, end = raw_json.find("{"), raw_json.rfind("}")
+              if start == -1 or end <= start:
+                  print("Geen geldig JSON-object gevonden in issue body.", file=sys.stderr)
+                  sys.exit(1)
+              payload = json.loads(raw_json[start : end + 1])
+
+          work_id = payload.get("workID")
           if not isinstance(work_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", work_id):
-              raise ValueError("Ongeldige workID.")
-          if not isinstance(part_id, str) or not re.fullmatch(r"[A-Za-z0-9._-]+", part_id):
-              raise ValueError("Ongeldige partID.")
-          if not isinstance(ann, dict):
-              raise ValueError("ann moet een object zijn.")
-          if not has_fn_key or (fn is not None and not isinstance(fn, dict)):
-              raise ValueError("friction_note moet een object of null zijn.")
+              raise ValueError("Ongeldige of ontbrekende workID.")
+
+          # 2. Normaliseer naar een lijst van (part_id, entry)
+          items = []
+          if isinstance(payload.get("overrides"), dict):
+              for pid, entry in payload["overrides"].items():
+                  if isinstance(entry, dict):
+                      items.append((pid, entry))
+          elif "partID" in payload:
+              items.append((payload.get("partID"), payload))
+          else:
+              raise ValueError("Payload moet ofwel 'partID' of een 'overrides'-object bevatten.")
+
+          if not items:
+              raise ValueError("Geen overrides gevonden om toe te passen.")
 
           manifest_path = Path(f"docs/works/{work_id}/foundation/manifest.json")
           if not manifest_path.exists():
@@ -54,27 +69,46 @@ jobs:
 
           data = json.loads(manifest_path.read_text(encoding="utf-8"))
           parts = data.get("parts")
-          if not isinstance(parts, dict) or part_id not in parts:
-              raise KeyError(f"partID '{part_id}' niet gevonden in {manifest_path}")
+          if not isinstance(parts, dict):
+              raise ValueError(f"Geen geldig 'parts'-object in {manifest_path}")
 
-          part = parts[part_id]
-          existing_ann = part.get("ann") if isinstance(part.get("ann"), dict) else {}
-          for k in ("intuitive", "formal", "verdict"):
-              if k in ann and isinstance(ann[k], str):
-                  existing_ann[k] = ann[k]
-          part["ann"] = existing_ann
+          updated = []
+          for part_id, entry in items:
+              if not isinstance(part_id, str) or not re.fullmatch(r"[A-Za-z0-9._-]+", part_id):
+                  raise ValueError(f"Ongeldige partID: {part_id!r}")
+              if part_id not in parts:
+                  raise KeyError(f"partID '{part_id}' niet gevonden in {manifest_path}")
 
-          if fn is None:
-              part.pop("friction_note", None)
-          else:
-              existing_fn = part.get("friction_note") if isinstance(part.get("friction_note"), dict) else {}
-              for k in ("tag", "status", "provisional", "summary", "test_question", "charge_prompt", "decharge_prompt"):
-                  if k in fn:
-                      existing_fn[k] = fn[k]
-              part["friction_note"] = existing_fn
+              ann = entry.get("ann")
+              if not isinstance(ann, dict):
+                  raise ValueError(f"ann voor '{part_id}' moet een object zijn.")
+
+              has_fn_key = "friction_note" in entry
+              fn = entry.get("friction_note")
+              if has_fn_key and fn is not None and not isinstance(fn, dict):
+                  raise ValueError(f"friction_note voor '{part_id}' moet een object of null zijn.")
+
+              part = parts[part_id]
+              existing_ann = part.get("ann") if isinstance(part.get("ann"), dict) else {}
+              for k in ("intuitive", "formal", "verdict"):
+                  if k in ann and isinstance(ann[k], str):
+                      existing_ann[k] = ann[k]
+              part["ann"] = existing_ann
+
+              if has_fn_key:
+                  if fn is None:
+                      part.pop("friction_note", None)
+                  else:
+                      existing_fn = part.get("friction_note") if isinstance(part.get("friction_note"), dict) else {}
+                      for k in ("tag", "status", "provisional", "summary", "test_question", "charge_prompt", "decharge_prompt"):
+                          if k in fn:
+                              existing_fn[k] = fn[k]
+                      part["friction_note"] = existing_fn
+
+              updated.append(part_id)
 
           manifest_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          print(f"Bijgewerkt: {manifest_path} [{part_id}]")
+          print(f"Bijgewerkt ({len(updated)}): {manifest_path} -> {', '.join(updated)}")
           PY
 
       - name: Create Pull Request
