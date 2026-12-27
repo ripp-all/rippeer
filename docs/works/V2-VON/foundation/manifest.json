@@ -1535,12 +1535,10 @@
       "section": "V2-C04-S00",
       "text": "Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Triangular_number\" target=\"_blank\" rel=\"noopener\">A triangular number</a> or triangle number counts objects arranged in an equilateral triangle, [...]. The nth triangular number is the number of dots in the triangular arrangement with n dots on a side and is equal the sum of the n natural numbers from 1 to n.",
       "source_file": "chapter04.tex",
-      "friction_note": {
-        "tag": "limit-paradox",
-        "status": "open",
-        "provisional": true,
-        "summary": "Voorlopig anker voor de limiet-paradox van de driehoek (kern-intentie nog uit te analyseren in Research Track).",
-        "test_question": "Gaat het hier om een tel- of raster-artefact op een eindig rooster, en is die interpretatie houdbaar in de limiet?"
+      "ann": {
+        "intuitive": "Not yet annotated. Rip-palls and working groups can submit a plain-language summary for this part.",
+        "formal": "Source: chapter04.tex",
+        "verdict": "Open for peer verification."
       }
     },
     "V2-C04-E-01": {
@@ -2578,14 +2576,10 @@
       "section": "V2-C05-S-02",
       "text": "Observe that if we re-assign the orthogonal legs of the reference triangle by treating the hexagonal unit chord $\\overline{BC} = 1$ as the vertical leg alongside the half-base $\\overline{AB} = 0.5$, the resulting hypotenuse defines the unity chord $c_{\\hbar} = \\sqrt{\\overline{BC}^{2} + \\overline{AB}^{2}} = \\sqrt{1^{2} + 0.5^{2}} = \\sqrt{1\\frac{1}{4}} = \\frac{\\sqrt{5}}{2}$.",
       "source_file": "chapter05.tex",
-      "friction_note": {
-        "tag": "framing-contract",
-        "status": "open",
-        "provisional": true,
-        "summary": "De vierdewortel-reductie en vloer-normalisatie ordenen de modulus-reeks in schillen die visueel aansluiten bij de koorde-dichtheid, maar nemen Re(s)=1/2 als invoer en laten de complexe fase buiten beschouwing.",
-        "test_question": "Welke exacte schaling of statistiek blijft over als je de vloer-grens en steekproefgrootte varieert?",
-        "charge_prompt": "Laat zien waar een modulus- en schil-mapping (4th-root |a|, C_box) zonder fase-informatie of analytische voortzetting vastloopt als je de 1/2-lijn als strikte eigenschap wilt toetsen.",
-        "decharge_prompt": "Onderbouw met concrete passages en tabellen (zoals tab:nontrivialzerotounitychord en fig:interlacedzetazeros) welke hergroepering of schaal-invariantie wél standhoudt binnen de gekozen koorde- en schil-ordening, zonder complexe analyse te claimen."
+      "ann": {
+        "intuitive": "Not yet annotated. Rip-palls and working groups can submit a plain-language summary for this part.",
+        "formal": "Source: chapter05.tex",
+        "verdict": "Open for peer verification."
       }
     },
     "V2-C05-P-bd28": {
@@ -4550,7 +4544,14 @@
         "status": "open",
         "provisional": true,
         "summary": "Combineert geselecteerde sommen, modulaire hoeken (7.2 deg) en 8x8-uitsneden tot een universele grens (0.96).",
-        "test_question": "Welke delen van dit patroon zijn robuust bij uitbreiding van het rooster voorbij de eerste priemgetallen?"
+        "test_question": "(XXX voor test XXX) Welke delen van dit patroon zijn robuust bij uitbreiding van het rooster voorbij de eerste priemgetallen?",
+        "charge_prompt": "",
+        "decharge_prompt": ""
+      },
+      "ann": {
+        "intuitive": "Not yet annotated. Rip-palls and working groups can submit a plain-language summary for this part.",
+        "formal": "LaTeX anchor: label{fig:primenumberstackingthecore} in chapter08.tex",
+        "verdict": "Open for peer verification."
       }
     },
     "V2-C08-P-8138": {
