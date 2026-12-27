@@ -969,10 +969,10 @@
         ${(() => {
           const _p = (typeof part !== 'undefined' && part) ? part : (manifestData && manifestData.parts ? manifestData.parts[pid] : null);
           const fn = _p && _p.friction_note;
-          if (!fn || (!fn.summary && !fn.test_question && !fn.charge_prompt)) {
+          if (!fn) {
             return `<div class="explain-step" style="margin-top:0.55rem; opacity:0.75;"><strong>4. Friction note:</strong> Not yet annotated. No friction note does not imply formal verification.</div>`;
           }
-          const meta = `[${fn.tag || 'note'} · ${fn.status || 'open'}${fn.provisional ? ' · provisional' : ''}]`;
+          const meta = `[${escAttr(fn.tag || 'note')} · ${escAttr(fn.status || 'open')}${fn.provisional ? ' · provisional' : ''}]`;
           const summary = fn.summary ? `<div style="margin-top:0.25rem;">${escAttr(fn.summary)}</div>` : '';
           const cd = (fn.charge_prompt || fn.decharge_prompt) ? `<details style="margin-top:0.3rem;"><summary style="cursor:pointer; font-size:0.82rem;">Charge / Decharge</summary>${fn.charge_prompt ? `<div style="margin-top:0.2rem;"><strong>Charge:</strong> ${fn.charge_prompt}</div>` : ''}${fn.decharge_prompt ? `<div style="margin-top:0.2rem;"><strong>Decharge:</strong> ${fn.decharge_prompt}</div>` : ''}</details>` : '';
           return `<div class="explain-step" style="margin-top:0.55rem; padding-top:0.55rem; border-top:1px dashed rgba(148,163,184,0.35);"><strong>4. Friction note:</strong> <span style="font-size:0.78rem; opacity:0.85;">${meta}</span>${summary}${fn.test_question ? `<div style="margin-top:0.25rem;"><strong>Test:</strong> ${fn.test_question}</div>` : ''}${cd}</div>`;
@@ -988,7 +988,7 @@
           <label>3. Verdict</label>
           <input id="ed-verdict" type="text" value="${(ann.verdict || "").replace(/"/g, "&quot;")}" />
           <label>4. Friction note — tag</label>
-          <input id="ed-fn-tag" type="text" value="${((manifestData.parts[pid] && manifestData.parts[pid].friction_note && manifestData.parts[pid].friction_note.tag) || "").replace(/"/g, "&quot;")}" placeholder="coincidence-check / pole-vs-cutoff / framing-contract" />
+          <input id="ed-fn-tag" type="text" value="${escAttr((manifestData.parts[pid] && manifestData.parts[pid].friction_note && manifestData.parts[pid].friction_note.tag) || "")}" placeholder="coincidence-check / pole-vs-cutoff / framing-contract" />
           <label>4. Friction note — summary</label>
           <textarea id="ed-fn-summary" rows="3">${escAttr((manifestData.parts[pid] && manifestData.parts[pid].friction_note && manifestData.parts[pid].friction_note.summary) || "")}</textarea>
           <label>4. Friction note — test question</label>
