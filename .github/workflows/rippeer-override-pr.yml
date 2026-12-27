@@ -1,0 +1,87 @@
+name: RipPeer Override to PR
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  override-pr:
+    if: contains(github.event.issue.labels.*.name, 'rippeer-override')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate and apply override to manifest.json
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys
+          from pathlib import Path
+
+          body = os.environ.get("ISSUE_BODY", "")
+          m = re.search(r"```json\s*(\{.*?\})\s*```", body, re.DOTALL)
+          if not m:
+              print("Geen ```json```-blok gevonden in issue body.", file=sys.stderr)
+              sys.exit(1)
+
+          payload = json.loads(m.group(1))
+          work_id = payload.get("workID")
+          part_id = payload.get("partID")
+          ann = payload.get("ann")
+          has_fn_key = "friction_note" in payload
+          fn = payload.get("friction_note")
+
+          if not isinstance(work_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", work_id):
+              raise ValueError("Ongeldige workID.")
+          if not isinstance(part_id, str) or not re.fullmatch(r"[A-Za-z0-9._-]+", part_id):
+              raise ValueError("Ongeldige partID.")
+          if not isinstance(ann, dict):
+              raise ValueError("ann moet een object zijn.")
+          if not has_fn_key or (fn is not None and not isinstance(fn, dict)):
+              raise ValueError("friction_note moet een object of null zijn.")
+
+          manifest_path = Path(f"docs/works/{work_id}/foundation/manifest.json")
+          if not manifest_path.exists():
+              raise FileNotFoundError(f"Manifest niet gevonden: {manifest_path}")
+
+          data = json.loads(manifest_path.read_text(encoding="utf-8"))
+          parts = data.get("parts")
+          if not isinstance(parts, dict) or part_id not in parts:
+              raise KeyError(f"partID '{part_id}' niet gevonden in {manifest_path}")
+
+          part = parts[part_id]
+          existing_ann = part.get("ann") if isinstance(part.get("ann"), dict) else {}
+          for k in ("intuitive", "formal", "verdict"):
+              if k in ann and isinstance(ann[k], str):
+                  existing_ann[k] = ann[k]
+          part["ann"] = existing_ann
+
+          if fn is None:
+              part.pop("friction_note", None)
+          else:
+              existing_fn = part.get("friction_note") if isinstance(part.get("friction_note"), dict) else {}
+              for k in ("tag", "status", "provisional", "summary", "test_question", "charge_prompt", "decharge_prompt"):
+                  if k in fn:
+                      existing_fn[k] = fn[k]
+              part["friction_note"] = existing_fn
+
+          manifest_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(f"Bijgewerkt: {manifest_path} [{part_id}]")
+          PY
+
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: rippeer-override/issue-${{ github.event.issue.number }}
+          delete-branch: true
+          title: "chore(manifest): apply override from issue #${{ github.event.issue.number }}"
+          body: "Automatisch gegenereerd vanuit issue #${{ github.event.issue.number }}."
+          commit-message: "chore(manifest): apply override from issue #${{ github.event.issue.number }}"
