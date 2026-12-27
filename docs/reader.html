@@ -84,7 +84,21 @@
       color: #6b21a8;
     }
 
-  </style>
+  
+    #ed-save-status {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 0.45rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(16, 185, 129, 0.14);
+      color: #065f46;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    #ed-save-status:empty { display: none; }
+</style>
   <script>
     window.MathJax = {
       loader: {load: ['[tex]/cancel']},
@@ -1517,16 +1531,15 @@
       try { navigator.clipboard?.writeText(jsonStr)?.catch?.(() => {}); } catch (_) {}
 
       const repoSlug = window.RIPPEER_REPO || "ripp-all/rippeer";
+      const fencedJson = "```json\n" + jsonStr + "\n```";
       const baseUrl = "https://github.com/" + repoSlug + "/issues/new?template=rippeer-override.yml";
       const issueUrl =
         baseUrl +
         "&labels=rippeer-override" +
         "&title=" + encodeURIComponent("[rippeer-override] " + work + " / " + pid) +
-        "&work_id=" + encodeURIComponent(work) +
-        "&part_id=" + encodeURIComponent(pid) +
-        "&payload_json=" + encodeURIComponent("```json\n" + jsonStr + "\n```");
+        "&body=" + encodeURIComponent(fencedJson);
 
-      if (jsonStr.length > 6000) {
+      if (issueUrl.length > 7500) {
         alert("Payload gekopieerd naar klembord (te lang voor URL). Plak hem in het Issue-formulier.");
         window.open(baseUrl, "_blank", "noopener");
       } else {
