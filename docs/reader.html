@@ -1404,44 +1404,51 @@
       const pid = (typeof activePid === "string" && activePid) ? activePid : null;
       if (!pid || !manifestData || !manifestData.parts || !manifestData.parts[pid] ||
           !annotationsData || typeof annotationsData !== "object") return;
-      const ov = loadOverrides();
+
+      const partObj = manifestData.parts[pid];
+      const prevFn = (partObj && partObj.friction_note) || {};
+
+      const fnTag = (document.getElementById("ed-fn-tag")?.value || "").trim() || "note";
       const fnSum = (document.getElementById("ed-fn-summary")?.value || "").trim();
       const fnTest = (document.getElementById("ed-fn-test")?.value || "").trim();
-      const fnTagInput = (document.getElementById("ed-fn-tag")?.value || "").trim();
-      const fnProv = Boolean(document.getElementById("ed-fn-prov")?.checked);
-      const prevFn = (manifestData && manifestData.parts && manifestData.parts[pid] && manifestData.parts[pid].friction_note) || {};
       const fnCharge = (document.getElementById("ed-fn-charge")?.value || "").trim();
       const fnDecharge = (document.getElementById("ed-fn-decharge")?.value || "").trim();
-      const hasFrictionContent = fnTagInput || fnSum || fnTest || fnCharge || fnDecharge || fnProv;
-      const fnObj = hasFrictionContent ? Object.assign({}, prevFn, {
-        tag: fnTagInput || prevFn.tag || "note",
-        status: prevFn.status || "open",
-        provisional: fnProv,
-        summary: fnSum,
-        test_question: fnTest,
-        charge_prompt: fnCharge,
-        decharge_prompt: fnDecharge
-      }) : null;
-      ov[pid] = {
-        ann: {
-          intuitive: (document.getElementById("ed-intuitive")?.value || "").trim(),
-          formal: (document.getElementById("ed-formal")?.value || "").trim(),
-          verdict: (document.getElementById("ed-verdict")?.value || "").trim() || "Open for peer verification."
-        },
-        friction_note: fnObj
+      const fnProv = Boolean(document.getElementById("ed-fn-prov")?.checked);
+
+      const annObj = {
+        intuitive: (document.getElementById("ed-intuitive")?.value || "").trim(),
+        formal: (document.getElementById("ed-formal")?.value || "").trim(),
+        verdict: (document.getElementById("ed-verdict")?.value || "").trim() || "Open for peer verification.",
       };
+
+      const hasFriction = Boolean(fnSum || fnTest || fnCharge || fnDecharge || (fnTag && fnTag !== "note"));
+      const fnObj = hasFriction
+        ? {
+            tag: fnTag,
+            status: prevFn.status || "open",
+            provisional: fnProv,
+            summary: fnSum,
+            test_question: fnTest,
+            charge_prompt: fnCharge,
+            decharge_prompt: fnDecharge,
+          }
+        : null;
+
+      const ov = loadOverrides();
+      ov[pid] = { ann: annObj, friction_note: fnObj };
       saveOverrides(ov);
-      applyOverridesToData();
-      updateFrictionCount();
-      renderChapterNav();
-      renderSidebar();
-      const status = document.getElementById("ed-save-status");
-      if (status) {
-        status.textContent = "Saved";
-        setTimeout(() => {
-          if (status.isConnected) status.textContent = "";
-        }, 1200);
-      }
+
+      annotationsData[pid] = Object.assign({}, annotationsData[pid] || {}, annObj);
+      if (fnObj) partObj.friction_note = fnObj;
+      else delete partObj.friction_note;
+
+      if (typeof applyOverridesToData === "function") applyOverridesToData();
+      if (typeof updateFrictionCount === "function") updateFrictionCount();
+      if (typeof renderChapterNav === "function") renderChapterNav();
+      if (typeof renderSidebar === "function") renderSidebar();
+
+      const statusEl = document.getElementById("ed-save-status");
+      if (statusEl) statusEl.textContent = "Saved draft";
       return;
     }
     const expBtn = target && target.closest("#ed-export-btn");
