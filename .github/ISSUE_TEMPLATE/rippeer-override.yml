@@ -1,0 +1,27 @@
+name: RipPeer Override Review
+description: Dien een annotatie- of friction_note-wijziging in voor review in manifest.json.
+title: "[rippeer-override] "
+labels: ["rippeer-override"]
+body:
+  - type: input
+    id: work_id
+    attributes:
+      label: Work ID
+      placeholder: V2-VON
+    validations:
+      required: true
+  - type: input
+    id: part_id
+    attributes:
+      label: Part ID
+      placeholder: V2-C04-P-cdd5
+    validations:
+      required: true
+  - type: textarea
+    id: payload_json
+    attributes:
+      label: Override Payload (JSON)
+      description: Gebruik friction_note: null om een friction note te verwijderen.
+      render: json
+    validations:
+      required: true

@@ -1012,6 +1012,7 @@
             <button type="button" class="explain-btn" id="ed-save-btn">Save Draft</button>
             <button type="button" class="side-tab" id="ed-export-btn">Export JSON</button>
             <button type="button" class="side-tab" id="ed-reset-btn" style="color:#dc2626;">Reset Part</button>
+            <button type="button" class="side-tab" id="ed-submit-review-btn">Submit for Review</button>
             <span id="ed-save-status" role="status" aria-live="polite"></span>
           </div>
         </div>
@@ -1465,6 +1466,7 @@
       return;
     }
     const rstBtn = target && target.closest("#ed-reset-btn");
+    const revBtn = target && target.closest("#ed-submit-review-btn");
     if (rstBtn) {
       const pid = (typeof activePid !== "undefined" && activePid) ? activePid : null;
       if (!pid || typeof loadOverrides !== "function") return;
@@ -1473,6 +1475,66 @@
       saveOverrides(ov);
       if (typeof renderSidebar === "function") renderSidebar();
     }
+    if (revBtn) {
+      const card = revBtn.closest("[data-part-id]") || document.querySelector(".part-card.active, .editor-panel");
+      const pid = (typeof activePid !== "undefined" && activePid) || (card && card.getAttribute("data-part-id")) || window.currentPartID || "";
+      if (!pid) return;
+      const storeKey = "rippeer_ann_overrides_" + (window.workID || new URLSearchParams(location.search).get("work") || "V2-VON");
+      const overrides = JSON.parse(localStorage.getItem(storeKey) || "{}");
+      const prev = overrides[pid] || {};
+      const prevFn = (prev && prev.friction_note) || {};
+
+      const ann = {
+        intuitive: (document.getElementById("ed-intuitive")?.value || "").trim(),
+        formal: (document.getElementById("ed-formal")?.value || "").trim(),
+        verdict: (document.getElementById("ed-verdict")?.value || "").trim(),
+      };
+
+      const fnTag = (document.getElementById("ed-fn-tag")?.value || "").trim();
+      const fnSum = (document.getElementById("ed-fn-summary")?.value || "").trim();
+      const fnTest = (document.getElementById("ed-fn-test")?.value || "").trim();
+      const fnCharge = (document.getElementById("ed-fn-charge")?.value || "").trim();
+      const fnDecharge = (document.getElementById("ed-fn-decharge")?.value || "").trim();
+      const fnProv = Boolean(document.getElementById("ed-fn-provisional")?.checked);
+
+      const hasFriction = Boolean(fnSum || fnTest || fnCharge || fnDecharge || (fnTag && fnTag !== "note"));
+      const frictionNote = hasFriction
+        ? {
+            tag: fnTag || "note",
+            status: prevFn.status || "open",
+            provisional: fnProv,
+            summary: fnSum,
+            test_question: fnTest,
+            charge_prompt: fnCharge,
+            decharge_prompt: fnDecharge,
+          }
+        : null;
+
+      const work = window.workID || new URLSearchParams(location.search).get("work") || "V2-VON";
+      const payload = { workID: work, partID: pid, ann, friction_note: frictionNote };
+      const jsonStr = JSON.stringify(payload, null, 2);
+
+      try { navigator.clipboard?.writeText(jsonStr)?.catch?.(() => {}); } catch (_) {}
+
+      const repoSlug = window.RIPPEER_REPO || "ripp-all/rippeer";
+      const baseUrl = "https://github.com/" + repoSlug + "/issues/new?template=rippeer-override.yml";
+      const issueUrl =
+        baseUrl +
+        "&labels=rippeer-override" +
+        "&title=" + encodeURIComponent("[rippeer-override] " + work + " / " + pid) +
+        "&work_id=" + encodeURIComponent(work) +
+        "&part_id=" + encodeURIComponent(pid) +
+        "&payload_json=" + encodeURIComponent("```json\n" + jsonStr + "\n```");
+
+      if (jsonStr.length > 6000) {
+        alert("Payload gekopieerd naar klembord (te lang voor URL). Plak hem in het Issue-formulier.");
+        window.open(baseUrl, "_blank", "noopener");
+      } else {
+        window.open(issueUrl, "_blank", "noopener");
+      }
+      return;
+    }
+
   });
 })();
 </script>
