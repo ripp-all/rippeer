@@ -4548,9 +4548,16 @@
       "friction_note": {
         "tag": "coincidence-check",
         "status": "open",
-        "provisional": true,
+        "provisional": false,
         "summary": "Combineert geselecteerde sommen, modulaire hoeken (7.2 deg) en 8x8-uitsneden tot een universele grens (0.96).",
-        "test_question": "Welke delen van dit patroon zijn robuust bij uitbreiding van het rooster voorbij de eerste priemgetallen?"
+        "test_question": "Welke delen van dit patroon zijn robuust bij uitbreiding van het rooster voorbij de eerste priemgetallen?",
+        "charge_prompt": "",
+        "decharge_prompt": ""
+      },
+      "ann": {
+        "intuitive": "Not yet annotated. Rip-palls and working groups can submit a plain-language summary for this part.",
+        "formal": "LaTeX anchor: label{fig:primenumberstackingthecore} in chapter08.tex",
+        "verdict": "Open for peer verification."
       }
     },
     "V2-C08-P-8138": {
