@@ -974,9 +974,9 @@
           <label>4. Friction note — test question</label>
           <textarea id="ed-fn-test" rows="2">${((manifestData.parts[pid] && manifestData.parts[pid].friction_note && manifestData.parts[pid].friction_note.test_question) || "").replace(/"/g, "&quot;")}</textarea>
           <label>4. Friction note — charge prompt</label>
-          <textarea id="ed-fn-charge" rows="2" placeholder="Where does the heuristic break or overclaim?">${escAttr(_curFn.charge_prompt)}</textarea>
+          <textarea id="ed-fn-charge" rows="2" placeholder="Where does the heuristic break or overclaim?">${escAttr(((manifestData && manifestData.parts && manifestData.parts[pid] && manifestData.parts[pid].friction_note) || {}).charge_prompt)}</textarea>
           <label>4. Friction note — decharge prompt</label>
-          <textarea id="ed-fn-decharge" rows="2" placeholder="What evidence or scope restriction would discharge this?">${escAttr(_curFn.decharge_prompt)}</textarea>
+          <textarea id="ed-fn-decharge" rows="2" placeholder="What evidence or scope restriction would discharge this?">${escAttr(((manifestData && manifestData.parts && manifestData.parts[pid] && manifestData.parts[pid].friction_note) || {}).decharge_prompt)}</textarea>
           <label style="display:flex; gap:0.4rem; align-items:center; font-weight:600;">
             <input type="checkbox" id="ed-fn-prov" style="width:auto;" ${(manifestData.parts[pid] && manifestData.parts[pid].friction_note && manifestData.parts[pid].friction_note.provisional) ? "checked" : ""} /> Provisional
           </label>
