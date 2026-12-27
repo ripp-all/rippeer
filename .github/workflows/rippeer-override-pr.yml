@@ -114,6 +114,7 @@ jobs:
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v6
         with:
+          token: ${{ secrets.RIPPEER_PR_TOKEN }}
           branch: rippeer-override/issue-${{ github.event.issue.number }}
           delete-branch: true
           title: "chore(manifest): apply override from issue #${{ github.event.issue.number }}"
